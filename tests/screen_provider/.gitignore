@@ -1,0 +1,8 @@
+# 真实截图与临时协调文件不入库（测试只保留 JSON/日志证据）
+out/*.png
+out/*.jpg
+out/*.jpeg
+out/*.webp
+out/*.bmp
+out/*.tmp
+out/t4-ready.flag

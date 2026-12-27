@@ -2,42 +2,47 @@
 
 `MiniGameBot` 是基于 Bot.js 1.0.4（Node.js v16.14.0，CommonJS，第二代 API）的游戏自动化框架。
 
-当前进度：
+## 当前进度
 
-- **Phase 1 — Core Skeleton**：已通过并冻结（`main.node.js` / `core/` / `platform/` 保持 Phase 1 实现，不包含正式截图、点击、滑动、找图、找色）。
+- **Phase 1 — Core Skeleton**：已通过并冻结（`main.node.js` / `core/` / `platform/device.js` 保持 Phase 1 实现，不包含正式截图、点击、滑动、找图、找色）。
 - **Phase 2A — Node.js MediaProjection 自动授权可行性**：已在 MuMu / Android 12 / 720×1280 竖屏实测通过（10/10），见 [`reports/phase-2a-node-media-projection.md`](reports/phase-2a-node-media-projection.md)。
-- **Phase 2A.1 — 边界与稳定性补测**：已完成独立实验（测试 A 无 root、B 拒绝授权、D 60 帧连续、E 停止后重新申请均 PASS；测试 C 超时后引擎自行退出 FAIL，详见报告 §12）。
-- **尚未集成**：正式 `Screen Provider`、`Actions`、`Vision`、`Game Layer`；实验代码仍位于 `experiments/node-media-projection/`，不接入正式入口。**未引入 Rhino**。
+- **Phase 2A.1 — 边界与稳定性补测**：独立实验完成（测试 A 无 root、B 拒绝授权、D 60 帧连续、E 停止后重新申请均 PASS；测试 C 调用方超时后底层 Promise 仍 pending、脚本结束后引擎保持 `running`，属历史部分通过记录，详见 Phase 2A 报告 §12）。
+- **Phase 2B.1 — Formal Screen Provider**：**已实现并在当前 MuMu 15 FPS 环境完成 T1–T8 设备实测（全部 PASS）**。新增正式模块 `platform/screen-provider.js`（`createScreenProvider`），含状态机、授权/采集会话生命周期、调用方超时与底层请求分离、迟到 resolve 清理、明确 Image 借用契约和只读诊断。见 [`reports/phase-2b-1-screen-provider.md`](reports/phase-2b-1-screen-provider.md)。**尚未接入 `main.node.js`，等待架构师审核**。
+- **尚未开始 / 未集成**：正式入口接入、Phase 2B.2 帧流/时间戳/过期帧、`Actions`、`Vision` / OCR、`Game Layer`。实验代码仍位于 `experiments/node-media-projection/`，不接入正式入口。**未引入 Rhino**。
+
+> 当前实测环境：MuMu 模拟器 / Android 12 / 720×1280 竖屏 / Bot.js 1.0.4 / Node.js v16.14.0 / 显示刷新率 **15 FPS**。
+> 尚未验证：横屏/旋转、VMOS、云手机、30/60 FPS 性能与帧流、长时间运行稳定性。不能据此推断所有设备或所有 Android 版本。
 
 ## 已完成的里程碑
 
 | 阶段 | 内容 | 状态 | 证据 |
 |---|---|---|---|
-| Phase 1 | Core Skeleton：配置加载、统一日志、通用小工具、设备信息读取、运行时能力探测（按 `MODULE_AVAILABLE → FUNCTION_AVAILABLE → PERMISSION_GRANTED → RUNTIME_TESTED` 分级） | 已通过、已冻结 | `reports/phase-1-core-skeleton.md` |
-| Phase 2A | 纯 Node.js 实现 `requestScreenCapture → 无障碍识别系统授权弹窗 → 7 重约束自动点击“立即开始” → 取得 ScreenCapturer → 同一授权会话读取 5 帧、保存 PNG、image.readImageSync 复读` | 已通过（MuMu 实测，10/10） | `reports/phase-2a-node-media-projection.md` |
-| Phase 2A.1 | 测试 A 无 root 授权+5 帧（PASS）；B 拒绝授权（PASS）；C 超时与资源清理（**FAIL / 部分通过**：脚本侧轮询和定时器可清理，但未决请求会使 Node 引擎保持 `running`，需人工关闭系统弹窗后才退出）；D 60 帧连续（PASS，60/60）；E 停止后重新授权（PASS） | 已完成，待架构师审核 | 报告 §12、`experiments/node-media-projection/results/` |
-
-Phase 2A / 2A.1 的结论仅代表 **MuMu 模拟器 / Android 12 / 720×1280 竖屏 / Bot.js 1.0.4 / 中文系统弹窗** 这一实测环境；不代表所有设备或所有 Android 版本。
+| Phase 1 | Core Skeleton：配置加载、统一日志、通用工具、设备信息读取、运行时能力探测（`MODULE_AVAILABLE → FUNCTION_AVAILABLE → PERMISSION_GRANTED → RUNTIME_TESTED`） | 已通过、已冻结 | `reports/phase-1-core-skeleton.md`、`tests/out/` |
+| Phase 2A | 纯 Node.js：`requestScreenCapture → 无障碍识别系统授权弹窗 → 7 重约束自动点击“立即开始” → 取得 ScreenCapturer → 同一授权会话读取 5 帧、保存 PNG、readImageSync 复读` | 已通过（MuMu 实测 10/10） | `reports/phase-2a-node-media-projection.md` |
+| Phase 2A.1 | 独立实验 A 无 root 授权+5 帧（PASS）；B 拒绝授权（PASS）；C 超时与资源清理（**历史 FAIL/部分通过**：调用方超时不取消底层 Promise，未决请求使引擎保持 `running`，人工关闭系统弹窗后退出）；D 60 帧连续（PASS）；E 停止后重新授权（PASS） | 已完成，历史记录保留 | Phase 2A 报告 §12、`experiments/node-media-projection/results/` |
+| **Phase 2B.1** | **正式 `Screen Provider`：状态机、授权/采集会话、调用方超时分离、迟到 resolve/reject 清理、stop 后重新授权、错误路径、Image 借用契约、只读诊断；真实设备 T1–T8 全部 PASS** | **已完成，待架构师审核** | `reports/phase-2b-1-screen-provider.md`、`tests/screen_provider/out/` |
 
 ## 环境
 
 - MuMu 模拟器（`127.0.0.1:16384`）
-- Bot.js 1.0.4 · Node.js v16.14.0 · V8 9.4
+- Bot.js 1.0.4 · Node.js v16.14.0 · V8 9.4（Phase 2B.1 实测；本地 Windows 单测运行 Node v22）
 - Android 12 / SDK 32 · 720×1280 竖屏 · density 2 / 320 dpi
+- 当前显示刷新率：15.000001 FPS（`dumpsys display` 的 `mActiveSfDisplayMode`；仅本机当前设置，不写死在代码中）
 - 设备工作目录：`/storage/emulated/0/botjs/mcp/MiniGameBot`（Bot.js AI 工作区 `*.node.js` 入口规则）
 
 ## 目录结构
 
 ```
 MiniGameBot/
-├── main.node.js                 # Phase 1 统一入口（冻结；不含正式截图/操作）
+├── main.node.js                 # Phase 1 统一入口（冻结；尚未接入 Screen Provider）
 ├── core/
 │   ├── logger.js                # 分级日志 + 单文件轮转（1 份备份）
 │   ├── config.js                # JSON 配置加载（明确错误码）
 │   └── utils.js                 # sleep / isObject / isFunction / clamp / safeJoin
 ├── platform/
 │   ├── device.js                # 设备信息（每次新鲜读取）+ 方向纯函数
-│   └── capabilities.js          # 运行时能力探测（只读；Phase 1 冻结）
+│   ├── capabilities.js          # 运行时能力探测（只读；Phase 2B.1 仅更新 media_projection 说明/证据，不调用 MediaProjection）
+│   └── screen-provider.js       # Phase 2B.1 正式 Screen Provider（未接入 main.node.js）
 ├── config/
 │   └── default.json
 ├── logs/                        # 运行日志（*.log 不入库）+ last-startup.json 启动快照
@@ -46,19 +51,21 @@ MiniGameBot/
 │   ├── t_utils.node.js / t_config.node.js / t_logger.node.js
 │   ├── t_device.node.js / t_capabilities.node.js / t_main.node.js
 │   ├── manual_landscape_probe.node.js
-│   └── out/                     # Phase 1 实跑测试结果 JSON（证据）
+│   ├── out/                     # Phase 1 设备回归结果 JSON（证据）
+│   └── screen_provider/         # Phase 2B.1 正式 Provider 测试
+│       ├── README.md
+│       ├── unit.node.js         # 本地注入替身单测（不替代真机）
+│       ├── lib/device-kit.js
+│       ├── t1_normal.node.js … t8_continuous.node.js
+│       └── out/                 # 真机结果 JSON/日志 + 历史 attempt 记录；PNG/临时文件排除
 ├── experiments/
 │   └── node-media-projection/   # Phase 2A / 2A.1 独立实验区（不接入正式入口）
-│       ├── inspect.node.js / accessibility-monitor.node.js / dialog-probe.node.js
-│       ├── request-capture.node.js / capture-result.node.js
-│       ├── no-root-capture.node.js / deny-capture.node.js
-│       ├── timeout-cleanup.node.js / stability-60-frames.node.js
-│       ├── reauthorize-after-stop.node.js
 │       ├── README.md
-│       └── results/             # 实验 JSON/日志证据；真实截图 *.png 本地保留且 .gitignore 排除
+│       └── results/             # 实验 JSON/日志证据；真实截图 *.png 本地保留且排除
 └── reports/
     ├── phase-1-core-skeleton.md
-    └── phase-2a-node-media-projection.md   # Phase 2A + §12 Phase 2A.1 补测结果
+    ├── phase-2a-node-media-projection.md   # Phase 2A + §12 Phase 2A.1 补测结果
+    └── phase-2b-1-screen-provider.md       # Phase 2B.1 正式 Screen Provider 报告
 ```
 
 ## 运行与复现
@@ -87,20 +94,26 @@ timeoutMs = 30000
 
 预期：返回 `status=finished`，设备日志 `logs/minigamebot.log` 与启动快照 `logs/last-startup.json` 落盘。
 
-3. 运行 Phase 1 测试：对 `tests/t_utils.node.js`、`t_config.node.js`、`t_logger.node.js`、`t_device.node.js`、`t_capabilities.node.js`、`t_main.node.js` 逐个执行 `engines.run_file`，结果写入 `tests/out/<name>.result.json`。本仓库 `tests/out/` 内为 Phase 1 设备实跑结果（6 个套件共 168 项断言全部 PASS；含审核修正新增的 `probeRoot` 与 `image.readImageSync` 场景测试）。
+3. 运行 Phase 1 测试：对 `tests/t_utils.node.js`、`t_config.node.js`、`t_logger.node.js`、`t_device.node.js`、`t_capabilities.node.js`、`t_main.node.js` 逐个执行 `engines.run_file`，结果写入 `tests/out/<name>.result.json`。Phase 2B.1 更新 `capabilities.media_projection` 说明后已回归 `t_capabilities`（52/52 PASS）与 `t_main`（16/16 PASS）。
 
-### Phase 2A / 2A.1 独立实验
+### Phase 2B.1 — 正式 Screen Provider 测试
 
-实验脚本不接入正式入口，均通过 Bot.js MCP `engines.run_file` 在设备上单独运行；运行前设备需已启用无障碍服务并保持 Bot.js 在前台（Android 10+ 授权要求）。详细步骤、安全约束和结果见 [`experiments/node-media-projection/README.md`](experiments/node-media-projection/README.md) 与报告 §12。
+- 本地单测：`node D:\MiniGameBot\tests\screen_provider\unit.node.js`（46/46 PASS，仅用于逻辑验证，不能替代真机）。
+- 设备测试：同步 `platform/screen-provider.js` 与 `tests/screen_provider/`，通过 Bot.js MCP `engines.run_file` 逐个运行 T1–T8。详细步骤、T4 宿主人工关闭弹窗编排、历史失败尝试见 [`tests/screen_provider/README.md`](tests/screen_provider/README.md)。
+- 结果位置：`tests/screen_provider/out/*.result.json` 与 `*.progress.log`。最终 T1–T8 全部 PASS；每次脚本结束均确认 MCP `engines.list count=0`（引擎正常退出）。
 
-注意：`timeout-cleanup.node.js` 会故意保留一个未决授权请求并在超时后不点击；当前 Bot.js 1.0.4 下引擎不会自行结束，必须人工关闭残留系统授权弹窗（例如 adb `input keyevent 4`）后请求才 reject、引擎退出；不要用 `engines.stopAll()` 清理。
+### Phase 2A / 2A.1 独立实验（历史）
+
+实验脚本不接入正式入口，均通过 Bot.js MCP `engines.run_file` 在设备上单独运行；运行前设备需已启用无障碍服务并保持 Bot.js 在前台（Android 10+ 授权要求）。详细步骤见 [`experiments/node-media-projection/README.md`](experiments/node-media-projection/README.md) 与 Phase 2A 报告 §12。
+
+注意：`timeout-cleanup.node.js` 会故意保留一个未决授权请求并在超时后不点击；该历史实验脚本不会自行结束，必须人工关闭残留系统授权弹窗（例如 adb `input keyevent 4`）后请求才 reject、引擎退出；不要用 `engines.stopAll()` 清理。
 
 ## Phase 1 基线实跑摘要（历史，已冻结）
 
 - `main.node.js`：审核修正后回归 `status=finished`（3629 ms；快照 `durationMs=2734`），`capabilities.ok=true`
 - 设备：720×1280 portrait，density 2 / 320 dpi，model SM-A5260，Android 12 / SDK 32
 - Phase 1 能力探测结果：`node_runtime / filesystem / shell_exec / root / accessibility_service = RUNTIME_TESTED`；`accessibility_actions = PERMISSION_GRANTED`（未执行动作）；`image_processing = FUNCTION_AVAILABLE`（5 个关键导出齐全，未读图）；`screenshot_root_screencap = PERMISSION_GRANTED`（前提分项全 true，未截图）
-- 说明：Phase 1 的 `platform/capabilities.js` 已冻结，仍只做静态分级、不调用 MediaProjection；MediaProjection 的运行时实测证据来自 Phase 2A / 2A.1 独立实验，而不是 Phase 1 能力探测模块
+- Phase 2B.1 对 `platform/capabilities.js` 做了最小说明更新：`probeCapabilities` 仍为只读、不调用 MediaProjection，所以能力探测条目本身仍为 `NOT_TESTED`（“本探测未执行”，不谎报 flag）；`detail/evidence` 指向 `reports/phase-2b-1-screen-provider.md` 的真实设备验证结果，并明确未验证范围
 - 横竖屏：`classifyOrientation(720,1280)→portrait`、`classifyOrientation(1280,720)→landscape` 纯函数 PASS；实时横屏实测仍 **NOT TESTED**（MuMu 该实例 adb 旋屏不生效）
 
 Phase 1 完整结果、日志样例、失败记录与排障过程见 `reports/phase-1-core-skeleton.md`。
@@ -121,31 +134,35 @@ Phase 1 完整结果、日志样例、失败记录与排障过程见 `reports/ph
 | `image` 模块 5 个关键导出完整存在性检查 | 已验证（导出 + 替身单测） | MuMu / 通用 |
 | 截图前提严格校验 `image.readImageSync` | 已验证（替身单测 + 真机导出齐全） | 通用 |
 | Node.js MediaProjection 发起授权 + 无障碍识别弹窗 + 严格约束自动点击“立即开始” | 已验证（Phase 2A） | MuMu / Android 12 / 720×1280 竖屏 / Bot.js 1.0.4 / 中文弹窗 |
-| MediaProjection 同一授权会话连续读帧、PNG 保存、`image.readImageSync` 复读 | 已验证（Phase 2A 5 帧；2A.1 测试 D 60 帧） | 仅当前 MuMu 环境 |
+| MediaProjection 同一授权会话连续读帧、PNG 保存、`image.readImageSync` 复读 | 已验证（Phase 2A 5 帧；2A.1 测试 D 60 帧；2B.1 T8 15 次 getFrame） | 仅当前 MuMu 环境 |
 | 无 root 环境下 MediaProjection 授权 + 连续 5 帧（不调用 shell/root） | 已验证（Phase 2A.1 测试 A，PASS） | 仅当前 MuMu 环境 |
-| 用户拒绝授权（点击“取消”）→ `ScreenCaptureRequestError` + 正常收尾 | 已验证（Phase 2A.1 测试 B，PASS） | 仅当前 MuMu 环境 |
-| 授权请求长期未决时引擎自行退出 | **未解决（Phase 2A.1 测试 C，FAIL / 部分通过）** | 脚本轮询/定时器可清理，但 Promise pending 会使引擎保持 `running`，需人工关闭系统弹窗后退出 |
-| `ScreenCapturer.stop()` 后再次申请授权 + 新会话读图 | 已验证（Phase 2A.1 测试 E，PASS；第二次会再次弹窗） | 仅当前 MuMu 环境 |
-| 正式 Screen Provider（接入 `main.node.js` / 统一截图接口） | 尚未集成 | 待 Phase 2B |
-| 正式 `screen.initialize()/capture()/release()` 接口与 Image 生命周期封装 | 未开始 | 待 Phase 2B 设计 |
+| 用户拒绝授权（点击“取消”）→ `ScreenCaptureRequestError` + 正常收尾 | 已验证（Phase 2A.1 测试 B；Phase 2B.1 T2 PASS） | 仅当前 MuMu 环境 |
+| **正式 Screen Provider**：`createScreenProvider(options)` → `requestPermission / getFrame / stop / getStatus / getDiagnostics` | **已验证（Phase 2B.1 T1–T8 全部 PASS，尚未接入 main.node.js）** | 仅当前 MuMu / Android 12 / 720×1280 竖屏 / Bot.js 1.0.4 / 15 FPS |
+| 调用方 `timeoutMs` 超时与底层 Promise 分离：超时后保持 `AUTH_PENDING`、第二次请求 `SCREEN_REQUEST_PENDING`、`stop()` 被拒绝、人工关弹窗后记录真实 reject 并恢复 | 已验证（Phase 2B.1 T4 PASS） | 仅当前 MuMu 环境；宿主通过 adb `keyevent 4` 人工关弹窗 |
+| 迟到 resolve：调用方已超时但最终取得 capturer，Provider 等待首帧可用后实际 `stop()` 并回 `IDLE`，再申请授权成功 | 已验证（Phase 2B.1 T5 PASS；历史立即 stop 导致引擎不退出的问题已定位并规避） | 仅当前 MuMu 环境 |
+| `stop()` 后重新授权 + 新会话读图 + 旧会话不再被使用 | 已验证（Phase 2B.1 T6 PASS；Phase 2A.1 测试 E PASS） | 仅当前 MuMu 环境 |
+| Image 借用契约：`getFrame()` 返回真实 Image 借用引用；下一帧或 `stop()` 后失效（实测 stop 后 width/height 变 0） | 已验证（Phase 2B.1 T3 观察项 + 代码/文档说明） | 未提供内存副本 API |
+| **授权请求长期未决时引擎自行退出** | **历史问题（Phase 2A.1 测试 C FAIL / 部分通过）；Phase 2B.1 T4 设计为调用方超时后 Provider 继续观察，系统弹窗关闭后 reject 并正常退出；未决期间引擎保持运行属预期** | 需人工处理系统弹窗；未假设存在底层取消 API |
+| 正式 Provider 接入 `main.node.js` / Phase 2B.2 帧流/时间戳/过期帧 | 未开始 | 等架构师审核 Phase 2B.1 后决定 |
 | Actions（点击/长按/滑动/按键） | 未开始 | Phase 2C |
 | Vision / OCR / 找图找色 / Game Layer | 未开始 | 后续阶段 |
 | 实时横屏读取（1280×720）与横屏授权/截图 | 未测试（NOT TESTED） | 待专项验证 |
 | VMOS 兼容 | 未测试（NOT TESTED） | VMOS |
 | 云手机兼容 | 未测试（NOT TESTED） | 云手机 |
 | 后台 / 锁屏 / 其他 App 前台时授权 | 未测试（NOT TESTED） | 当前要求 Bot.js 在前台 |
-| >60 帧长时间稳定性与 Android 原生内存/句柄泄漏 | 未测试（NOT TESTED；60 帧仅初步指标） | 待 Phase 2B 长稳测试 |
+| 30 FPS / 60 FPS 性能与帧流稳定性 | 未测试（NOT TESTED） | 当前仅 15 FPS 显示环境实测；代码无固定 FPS 假设 |
+| >60 帧长时间稳定性与 Android 原生内存/句柄泄漏 | 未测试（NOT TESTED；60 帧/15 帧仅为短时观察） | 待 Phase 2B.2 长稳观测 |
 
 ## 约束
 
 - 只用 Node.js 第二代 API（`device` / `shell` / `accessibility` / `image` / `media_projection` + Node 内置模块），CommonJS，无第三方 npm，无 Rhino / AutoJS 旧全局
-- 不修改 Bot.js 系统/MCP 设置，不把 MuMu 的 root 权限当作所有设备的默认条件
-- Phase 1 正式代码（`main.node.js` / `core/` / `platform/`）保持冻结：不包含正式截图、点击、找图、找色、MediaProjection 调用；相关能力仅在 `experiments/node-media-projection/` 独立脚本中验证
-- 实验脚本的安全规则：自动点击只允许在多重约束确认属于 MediaProjection 授权弹窗后执行；不使用固定坐标；不盲点“允许/确定/立即开始”；不使用 `engines.stopAll()` 清理实验
+- 不修改 Bot.js 系统/MCP 设置，不把 MuMu 的 root 权限当作所有设备的默认条件；MCP 仅作为开发/设备测试工具，不是运行时依赖
+- Phase 1 核心（`main.node.js` / `core/` / `platform/device.js`）保持冻结：不包含正式截图、点击、找图、找色；`platform/screen-provider.js` 是 Phase 2B.1 新增正式模块，但尚未接入 `main.node.js`；`platform/capabilities.js` 仅做 MediaProjection 说明/证据的最小更新，探测本身仍不调用 MediaProjection
+- Screen Provider 的安全规则：自动点击只允许在多重约束确认属于 MediaProjection 授权弹窗后执行；不使用固定坐标；不盲点“允许/确定/立即开始”；不自动点击“取消/拒绝”（T2 拒绝测试由测试侧严格校验后只点取消）；不使用 `engines.stopAll()` / 杀引擎 / `process.exit()` 处理超时
 - 不操作游戏、不操作支付账户、不修改 MCP 配置
-- 仓库不包含访问令牌、设备截图、个人文件；真实截图 `results/*.png` 及 `logs/*.log` 已 `.gitignore` 排除
+- 仓库不包含访问令牌、设备截图、个人文件；真实截图 `*.png`、临时文件与日志已 `.gitignore` 排除
 
 ## 说明
 
-- 版本：Phase 1 Core Skeleton 0.1.0（已冻结）+ Phase 2A / 2A.1 独立实验（已验证，尚未集成到正式入口）
-- 下一步等待架构师审核 Phase 2A.1 结果后再决定是否进入 Phase 2B（正式 Screen Provider）；当前不引入 Rhino。
+- 版本：Phase 1 Core Skeleton 0.1.0（已冻结）+ Phase 2A / 2A.1 独立实验（已验证）+ Phase 2B.1 正式 Screen Provider（已实现、真机 T1–T8 PASS，尚未接入 `main.node.js`）
+- 下一步：等待架构师审核 Phase 2B.1 代码、报告与真实设备证据后，再决定是否进入 Phase 2B.2；本轮不进入 Phase 2B.2、不开发 Actions、不开发 Vision / OCR，不引入 Rhino。

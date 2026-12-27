@@ -1,10 +1,10 @@
 {
   "test": "t_main",
-  "time": "2026-12-27T10:05:48.642Z",
+  "time": "2026-12-27T12:10:50.917Z",
   "passed": 16,
   "failed": 0,
   "total": 16,
-  "durationMs": 2243,
+  "durationMs": 2191,
   "checks": [
     {
       "label": "run() 返回 summary 对象",
@@ -64,14 +64,14 @@
     {
       "label": "durationMs 为数值",
       "pass": true,
-      "detail": 1587
+      "detail": 1512
     },
     {
       "label": "logs/minigamebot.log 存在且比启动前更大",
       "pass": true,
       "detail": {
-        "before": 2412,
-        "after": 4832
+        "before": 7251,
+        "after": 9671
       }
     },
     {
@@ -134,7 +134,7 @@
       "version": "0.1.0",
       "phase": "phase-1-core-skeleton"
     },
-    "durationMs": 1587,
+    "durationMs": 1512,
     "boot": {
       "projectRoot": "/storage/emulated/0/botjs/mcp/MiniGameBot",
       "script": "/storage/emulated/0/botjs/mcp/MiniGameBot/main.node.js",
@@ -184,5 +184,5 @@
     }
   },
   "logFile": "/storage/emulated/0/botjs/mcp/MiniGameBot/logs/minigamebot.log",
-  "logBytesAfter": 7251
+  "logBytesAfter": 12090
 }

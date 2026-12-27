@@ -1,0 +1,1049 @@
+{
+  "test": "t8_continuous",
+  "startedAt": "2026-12-27T12:11:18.709Z",
+  "finishedAt": "2026-12-27T12:11:22.805Z",
+  "durationMs": 4096,
+  "steps": [
+    {
+      "t": "2026-12-27T12:11:18.715Z",
+      "ms": 6,
+      "step": "script_start",
+      "data": {
+        "note": "T8 单次授权连续读取 15 张图像；记录真实读取耗时/间隔；不代表 FPS"
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:19.384Z",
+      "ms": 675,
+      "step": "foreground",
+      "data": {
+        "needed": false,
+        "beforePkg": "org.botjs.app",
+        "beforeAct": "org.botjs.app.feature.workspace.MainActivity",
+        "afterPkg": "org.botjs.app"
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:19.425Z",
+      "ms": 716,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:19.431Z",
+      "ms": 722,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:19.473Z",
+      "ms": 764,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:20.266Z",
+      "ms": 1557,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-27T12:11:20.266Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:20.283Z",
+      "ms": 1574,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-27T12:11:20.276Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:20.466Z",
+      "ms": 1757,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:20.474Z",
+      "ms": 1765,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:20.483Z",
+      "ms": 1774,
+      "step": "authorized",
+      "data": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-1",
+        "elapsedMs": 1095
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:20.915Z",
+      "ms": 2206,
+      "step": "frame_done",
+      "data": {
+        "index": 1,
+        "getFrameMs": 213,
+        "intervalFromPrevCallStartMs": null,
+        "gapFromPrevCallEndMs": null,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:21.067Z",
+      "ms": 2358,
+      "step": "frame_done",
+      "data": {
+        "index": 2,
+        "getFrameMs": 0,
+        "intervalFromPrevCallStartMs": 428,
+        "gapFromPrevCallEndMs": 215,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:21.196Z",
+      "ms": 2487,
+      "step": "frame_done",
+      "data": {
+        "index": 3,
+        "getFrameMs": 0,
+        "intervalFromPrevCallStartMs": 147,
+        "gapFromPrevCallEndMs": 147,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:21.332Z",
+      "ms": 2623,
+      "step": "frame_done",
+      "data": {
+        "index": 4,
+        "getFrameMs": 0,
+        "intervalFromPrevCallStartMs": 128,
+        "gapFromPrevCallEndMs": 128,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:21.475Z",
+      "ms": 2766,
+      "step": "frame_done",
+      "data": {
+        "index": 5,
+        "getFrameMs": 0,
+        "intervalFromPrevCallStartMs": 141,
+        "gapFromPrevCallEndMs": 141,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:21.605Z",
+      "ms": 2896,
+      "step": "frame_done",
+      "data": {
+        "index": 6,
+        "getFrameMs": 0,
+        "intervalFromPrevCallStartMs": 138,
+        "gapFromPrevCallEndMs": 138,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:21.762Z",
+      "ms": 3053,
+      "step": "frame_done",
+      "data": {
+        "index": 7,
+        "getFrameMs": 0,
+        "intervalFromPrevCallStartMs": 134,
+        "gapFromPrevCallEndMs": 134,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:21.891Z",
+      "ms": 3182,
+      "step": "frame_done",
+      "data": {
+        "index": 8,
+        "getFrameMs": 0,
+        "intervalFromPrevCallStartMs": 157,
+        "gapFromPrevCallEndMs": 157,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:22.005Z",
+      "ms": 3296,
+      "step": "frame_done",
+      "data": {
+        "index": 9,
+        "getFrameMs": 1,
+        "intervalFromPrevCallStartMs": 124,
+        "gapFromPrevCallEndMs": 124,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:22.140Z",
+      "ms": 3431,
+      "step": "frame_done",
+      "data": {
+        "index": 10,
+        "getFrameMs": 1,
+        "intervalFromPrevCallStartMs": 114,
+        "gapFromPrevCallEndMs": 113,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:22.260Z",
+      "ms": 3551,
+      "step": "frame_done",
+      "data": {
+        "index": 11,
+        "getFrameMs": 0,
+        "intervalFromPrevCallStartMs": 137,
+        "gapFromPrevCallEndMs": 136,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:22.389Z",
+      "ms": 3680,
+      "step": "frame_done",
+      "data": {
+        "index": 12,
+        "getFrameMs": 0,
+        "intervalFromPrevCallStartMs": 121,
+        "gapFromPrevCallEndMs": 121,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:22.518Z",
+      "ms": 3809,
+      "step": "frame_done",
+      "data": {
+        "index": 13,
+        "getFrameMs": 0,
+        "intervalFromPrevCallStartMs": 127,
+        "gapFromPrevCallEndMs": 127,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:22.652Z",
+      "ms": 3943,
+      "step": "frame_done",
+      "data": {
+        "index": 14,
+        "getFrameMs": 0,
+        "intervalFromPrevCallStartMs": 127,
+        "gapFromPrevCallEndMs": 127,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:22.770Z",
+      "ms": 4061,
+      "step": "frame_done",
+      "data": {
+        "index": 15,
+        "getFrameMs": 0,
+        "intervalFromPrevCallStartMs": 135,
+        "gapFromPrevCallEndMs": 135,
+        "width": 720,
+        "height": 1280,
+        "bytes": 262490,
+        "sha8": "94f2c3bd",
+        "rereadOk": true,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:22.778Z",
+      "ms": 4069,
+      "step": "loop_done",
+      "data": {
+        "targetReads": 15,
+        "successfulReads": 15,
+        "failedReads": 0,
+        "totalLoopMs": 2276,
+        "getFrameMs": {
+          "count": 15,
+          "min": 0,
+          "avg": 14.33,
+          "max": 213,
+          "p95": 213
+        },
+        "intervalBetweenCallStartsMs": {
+          "count": 14,
+          "min": 114,
+          "avg": 154.14,
+          "max": 428,
+          "p95": 428
+        },
+        "gapAfterPreviousCallEndMs": {
+          "count": 14,
+          "min": 113,
+          "avg": 138.79,
+          "max": 215,
+          "p95": 215
+        },
+        "uniqueSha8Count": 1,
+        "uniqueSha8": [
+          "94f2c3bd"
+        ],
+        "note": "这些是 API 读取耗时/调用间隔，不是屏幕实际输出帧率；15 次读取不代表 15 FPS。"
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:22.793Z",
+      "ms": 4084,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:22.796Z",
+      "ms": 4087,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-1",
+          "previousState": "ACTIVE"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:11:22.808Z",
+      "ms": 4099,
+      "step": "test_finished_summary",
+      "data": {
+        "pass": true,
+        "conditions": {
+          "authOk": true,
+          "readsCount": true,
+          "allFramesPass": true,
+          "noFrameErrors": true,
+          "stopOk": true,
+          "diagOk": true,
+          "noErrors": true
+        },
+        "successfulReads": 15,
+        "failedReads": 0,
+        "uniqueSha8Count": 1,
+        "getFrameMs": {
+          "count": 15,
+          "min": 0,
+          "avg": 14.33,
+          "max": 213,
+          "p95": 213
+        },
+        "intervalBetweenCallStartsMs": {
+          "count": 14,
+          "min": 114,
+          "avg": 154.14,
+          "max": 428,
+          "p95": 428
+        },
+        "totalLoopMs": 2276,
+        "finalState": "IDLE",
+        "fpsWarning": "15 张图像不等于 15 FPS；实际间隔见 stats，未将截图读取次数当作帧率",
+        "tempPngDeleted": true
+      }
+    }
+  ],
+  "deviceInfo": {
+    "ok": true,
+    "screen": {
+      "width": 720,
+      "height": 1280,
+      "orientation": "portrait",
+      "aspectRatio": 0.5625,
+      "density": 2,
+      "densityDpi": 320,
+      "scaledDensity": 2,
+      "rotationDegrees": null,
+      "rotationNote": "Bot.js device module does not expose rotation degrees; orientation is derived from width/height"
+    },
+    "device": {
+      "brand": "Samsung",
+      "model": "SM-A5260",
+      "productName": "a52xq",
+      "device": "a52xq",
+      "board": "SM-A5260",
+      "androidRelease": "12",
+      "sdkInt": 32,
+      "sdkName": "unknown"
+    },
+    "missing": [
+      "screen.rotationDegrees"
+    ],
+    "errors": []
+  },
+  "providerOptions": null,
+  "statuses": {
+    "initial": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T12:11:19.387Z",
+      "callerTimedOut": false
+    },
+    "active": {
+      "state": "ACTIVE",
+      "isAuthorized": true,
+      "hasCapturer": true,
+      "requestPending": false,
+      "sessionId": "screen-session-1",
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T12:11:20.466Z",
+      "callerTimedOut": false
+    },
+    "afterStop": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T12:11:22.793Z",
+      "callerTimedOut": false
+    },
+    "before_finish": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T12:11:22.793Z",
+      "callerTimedOut": false
+    }
+  },
+  "diagnostics": {
+    "final": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "captureRequestCount": 15,
+      "captureSuccessCount": 15,
+      "captureFailureCount": 0,
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T12:11:20.266Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T12:11:20.276Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "before_finish": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "captureRequestCount": 15,
+      "captureSuccessCount": 15,
+      "captureFailureCount": 0,
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T12:11:20.266Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T12:11:20.276Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    }
+  },
+  "errors": [],
+  "summary": {
+    "pass": true,
+    "conditions": {
+      "authOk": true,
+      "readsCount": true,
+      "allFramesPass": true,
+      "noFrameErrors": true,
+      "stopOk": true,
+      "diagOk": true,
+      "noErrors": true
+    },
+    "successfulReads": 15,
+    "failedReads": 0,
+    "uniqueSha8Count": 1,
+    "getFrameMs": {
+      "count": 15,
+      "min": 0,
+      "avg": 14.33,
+      "max": 213,
+      "p95": 213
+    },
+    "intervalBetweenCallStartsMs": {
+      "count": 14,
+      "min": 114,
+      "avg": 154.14,
+      "max": 428,
+      "p95": 428
+    },
+    "totalLoopMs": 2276,
+    "finalState": "IDLE",
+    "fpsWarning": "15 张图像不等于 15 FPS；实际间隔见 stats，未将截图读取次数当作帧率",
+    "tempPngDeleted": true
+  },
+  "requestResult": {
+    "ok": true,
+    "state": "ACTIVE",
+    "sessionId": "screen-session-1",
+    "elapsedMs": 1095
+  },
+  "frames": [
+    {
+      "index": 1,
+      "startOffsetMs": 0,
+      "endOffsetMs": 213,
+      "getFrameMs": 213,
+      "gapFromPrevCallEndMs": null,
+      "intervalFromPrevCallStartMs": null,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    },
+    {
+      "index": 2,
+      "startOffsetMs": 428,
+      "endOffsetMs": 428,
+      "getFrameMs": 0,
+      "gapFromPrevCallEndMs": 215,
+      "intervalFromPrevCallStartMs": 428,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    },
+    {
+      "index": 3,
+      "startOffsetMs": 575,
+      "endOffsetMs": 575,
+      "getFrameMs": 0,
+      "gapFromPrevCallEndMs": 147,
+      "intervalFromPrevCallStartMs": 147,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    },
+    {
+      "index": 4,
+      "startOffsetMs": 703,
+      "endOffsetMs": 703,
+      "getFrameMs": 0,
+      "gapFromPrevCallEndMs": 128,
+      "intervalFromPrevCallStartMs": 128,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    },
+    {
+      "index": 5,
+      "startOffsetMs": 844,
+      "endOffsetMs": 844,
+      "getFrameMs": 0,
+      "gapFromPrevCallEndMs": 141,
+      "intervalFromPrevCallStartMs": 141,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    },
+    {
+      "index": 6,
+      "startOffsetMs": 982,
+      "endOffsetMs": 982,
+      "getFrameMs": 0,
+      "gapFromPrevCallEndMs": 138,
+      "intervalFromPrevCallStartMs": 138,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    },
+    {
+      "index": 7,
+      "startOffsetMs": 1116,
+      "endOffsetMs": 1116,
+      "getFrameMs": 0,
+      "gapFromPrevCallEndMs": 134,
+      "intervalFromPrevCallStartMs": 134,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    },
+    {
+      "index": 8,
+      "startOffsetMs": 1273,
+      "endOffsetMs": 1273,
+      "getFrameMs": 0,
+      "gapFromPrevCallEndMs": 157,
+      "intervalFromPrevCallStartMs": 157,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    },
+    {
+      "index": 9,
+      "startOffsetMs": 1397,
+      "endOffsetMs": 1398,
+      "getFrameMs": 1,
+      "gapFromPrevCallEndMs": 124,
+      "intervalFromPrevCallStartMs": 124,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    },
+    {
+      "index": 10,
+      "startOffsetMs": 1511,
+      "endOffsetMs": 1512,
+      "getFrameMs": 1,
+      "gapFromPrevCallEndMs": 113,
+      "intervalFromPrevCallStartMs": 114,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    },
+    {
+      "index": 11,
+      "startOffsetMs": 1648,
+      "endOffsetMs": 1648,
+      "getFrameMs": 0,
+      "gapFromPrevCallEndMs": 136,
+      "intervalFromPrevCallStartMs": 137,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    },
+    {
+      "index": 12,
+      "startOffsetMs": 1769,
+      "endOffsetMs": 1769,
+      "getFrameMs": 0,
+      "gapFromPrevCallEndMs": 121,
+      "intervalFromPrevCallStartMs": 121,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    },
+    {
+      "index": 13,
+      "startOffsetMs": 1896,
+      "endOffsetMs": 1896,
+      "getFrameMs": 0,
+      "gapFromPrevCallEndMs": 127,
+      "intervalFromPrevCallStartMs": 127,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    },
+    {
+      "index": 14,
+      "startOffsetMs": 2023,
+      "endOffsetMs": 2023,
+      "getFrameMs": 0,
+      "gapFromPrevCallEndMs": 127,
+      "intervalFromPrevCallStartMs": 127,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    },
+    {
+      "index": 15,
+      "startOffsetMs": 2158,
+      "endOffsetMs": 2158,
+      "getFrameMs": 0,
+      "gapFromPrevCallEndMs": 135,
+      "intervalFromPrevCallStartMs": 135,
+      "width": 720,
+      "height": 1280,
+      "bytes": 262490,
+      "sha8": "94f2c3bd",
+      "rereadOk": true,
+      "pass": true,
+      "error": null
+    }
+  ],
+  "frameErrors": [],
+  "memoryBefore": {
+    "rss": 884101120,
+    "heapTotal": 17924096,
+    "heapUsed": 12837624,
+    "external": 2541916,
+    "arrayBuffers": 83589
+  },
+  "memoryAfterLoop": {
+    "rss": 955932672,
+    "heapTotal": 19759104,
+    "heapUsed": 9824360,
+    "external": 6092850,
+    "arrayBuffers": 4093522
+  },
+  "stats": {
+    "targetReads": 15,
+    "successfulReads": 15,
+    "failedReads": 0,
+    "totalLoopMs": 2276,
+    "getFrameMs": {
+      "count": 15,
+      "min": 0,
+      "avg": 14.33,
+      "max": 213,
+      "p95": 213
+    },
+    "intervalBetweenCallStartsMs": {
+      "count": 14,
+      "min": 114,
+      "avg": 154.14,
+      "max": 428,
+      "p95": 428
+    },
+    "gapAfterPreviousCallEndMs": {
+      "count": 14,
+      "min": 113,
+      "avg": 138.79,
+      "max": 215,
+      "p95": 215
+    },
+    "uniqueSha8Count": 1,
+    "uniqueSha8": [
+      "94f2c3bd"
+    ],
+    "note": "这些是 API 读取耗时/调用间隔，不是屏幕实际输出帧率；15 次读取不代表 15 FPS。"
+  },
+  "stopResult": {
+    "ok": true,
+    "alreadyStopped": false,
+    "stoppedSessionId": "screen-session-1",
+    "state": "IDLE"
+  },
+  "memoryFinal": {
+    "rss": 944857088,
+    "heapTotal": 19759104,
+    "heapUsed": 10225408,
+    "external": 6149682,
+    "arrayBuffers": 4150354
+  },
+  "finalMemory": {
+    "rss": 944857088,
+    "heapTotal": 19759104,
+    "heapUsed": 10252624,
+    "external": 6149682,
+    "arrayBuffers": 4150354
+  }
+}

@@ -1,0 +1,1242 @@
+{
+  "test": "phase2b1_screen_provider_unit",
+  "note": "本地注入替身逻辑单测，不能替代真实设备 T1-T8",
+  "time": "2026-12-27T12:09:08.788Z",
+  "durationMs": 263,
+  "passed": 46,
+  "failed": 0,
+  "total": 46,
+  "unhandledRejections": [],
+  "checks": [
+    {
+      "label": "正常授权返回 ok/ACTIVE/sessionId",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-1",
+        "callerTimedOut": false,
+        "obtainedAt": "2026-12-27T12:09:08.530Z"
+      }
+    },
+    {
+      "label": "正常授权状态 ACTIVE / isAuthorized / hasCapturer / !requestPending",
+      "pass": true,
+      "detail": {
+        "state": "ACTIVE",
+        "isAuthorized": true,
+        "hasCapturer": true,
+        "requestPending": false,
+        "sessionId": "screen-session-1",
+        "lastError": null,
+        "lastStateChangeTime": "2026-12-27T12:09:08.530Z",
+        "callerTimedOut": false
+      }
+    },
+    {
+      "label": "request 传给 media_projection 的 orientation=AUTO 且未写死屏幕尺寸",
+      "pass": true,
+      "detail": {
+        "orientation": 1
+      }
+    },
+    {
+      "label": "getFrame 返回真实借用 Image（同一对象引用）",
+      "pass": true,
+      "detail": {
+        "width": 720,
+        "height": 1280
+      }
+    },
+    {
+      "label": "getStatus 快照已冻结且嵌套 lastError 不存在",
+      "pass": true,
+      "detail": {
+        "frozen": true
+      }
+    },
+    {
+      "label": "外部修改状态快照不影响 Provider",
+      "pass": true,
+      "detail": {
+        "mutationBlocked": true,
+        "stateNow": "ACTIVE"
+      }
+    },
+    {
+      "label": "stop 成功返回 stoppedSessionId 并回到 IDLE",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-1",
+        "state": "IDLE"
+      }
+    },
+    {
+      "label": "重复 stop 安全（alreadyStopped=true）",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "alreadyStopped": true,
+        "stoppedSessionId": null,
+        "state": "IDLE"
+      }
+    },
+    {
+      "label": "诊断计数：请求1/成功1/当前会话0/stopAttempt2/stopSuccess2",
+      "pass": true,
+      "detail": {
+        "state": "IDLE",
+        "lastError": null,
+        "permissionRequestCount": 1,
+        "permissionSuccessCount": 1,
+        "permissionDeniedCount": 0,
+        "permissionTimeoutCount": 0,
+        "duplicateRequestRejectCount": 0,
+        "lateResolveCount": 0,
+        "lateRejectCount": 0,
+        "lateCapturerStopAttemptCount": 0,
+        "lateCapturerStopSuccessCount": 0,
+        "activeCapturerSessionCount": 0,
+        "stopAttemptCount": 2,
+        "stopSuccessCount": 2,
+        "stopFailureCount": 0,
+        "captureRequestCount": 1,
+        "captureSuccessCount": 1,
+        "captureFailureCount": 0,
+        "dialogObservedCount": 1,
+        "dialogAcceptedCount": 1,
+        "dialogRejectedCount": 0,
+        "dialogClickAttemptCount": 1,
+        "dialogClickSuccessCount": 1,
+        "pollErrorCount": 0,
+        "internalErrorCount": 0,
+        "lastDialog": {
+          "at": "2026-12-27T12:09:08.530Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        },
+        "lastClick": {
+          "at": "2026-12-27T12:09:08.530Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        },
+        "lastLateResolve": null
+      }
+    },
+    {
+      "label": "拒绝请求 reject 为 ScreenProviderError/SCREEN_PERMISSION_DENIED",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_DENIED",
+        "message": "MediaProjection authorization failed or was denied (request rejected): ScreenCaptureRequestError: code = 0",
+        "underlyingName": "ScreenCaptureRequestError",
+        "underlyingMessage": "code = 0",
+        "details": {
+          "sessionId": "screen-session-1",
+          "stateAtFailure": "AUTH_PENDING",
+          "underlyingName": "ScreenCaptureRequestError",
+          "underlyingMessage": "code = 0"
+        }
+      }
+    },
+    {
+      "label": "拒绝错误保留底层类型与原因（ScreenCaptureRequestError / code = 0 / cause）",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_DENIED",
+        "message": "MediaProjection authorization failed or was denied (request rejected): ScreenCaptureRequestError: code = 0",
+        "underlyingName": "ScreenCaptureRequestError",
+        "underlyingMessage": "code = 0",
+        "details": {
+          "sessionId": "screen-session-1",
+          "stateAtFailure": "AUTH_PENDING",
+          "underlyingName": "ScreenCaptureRequestError",
+          "underlyingMessage": "code = 0"
+        }
+      }
+    },
+    {
+      "label": "拒绝后 DENIED、无 capturer、无挂起请求、lastError 保留底层名称",
+      "pass": true,
+      "detail": {
+        "state": "DENIED",
+        "isAuthorized": false,
+        "hasCapturer": false,
+        "requestPending": false,
+        "sessionId": null,
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_PERMISSION_DENIED",
+          "message": "MediaProjection authorization failed or was denied (request rejected): ScreenCaptureRequestError: code = 0",
+          "underlyingName": "ScreenCaptureRequestError",
+          "underlyingMessage": "code = 0",
+          "details": {
+            "sessionId": "screen-session-1",
+            "stateAtFailure": "AUTH_PENDING",
+            "underlyingName": "ScreenCaptureRequestError",
+            "underlyingMessage": "code = 0"
+          }
+        },
+        "lastStateChangeTime": "2026-12-27T12:09:08.543Z",
+        "callerTimedOut": false
+      }
+    },
+    {
+      "label": "测试环境未误点允许按钮",
+      "pass": true,
+      "detail": {
+        "clickAllowCount": 0
+      }
+    },
+    {
+      "label": "DENIED 状态 stop() 完成清理回 IDLE",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "alreadyStopped": true,
+        "cleanedState": "DENIED",
+        "stoppedSessionId": null,
+        "state": "IDLE"
+      }
+    },
+    {
+      "label": "DENIED 清理后可再次请求授权成功",
+      "pass": true,
+      "detail": {
+        "res2": {
+          "ok": true,
+          "state": "ACTIVE",
+          "sessionId": "screen-session-2",
+          "callerTimedOut": false,
+          "obtainedAt": "2026-12-27T12:09:08.545Z"
+        },
+        "requests": 2
+      }
+    },
+    {
+      "label": "并发第二次 requestPermission 返回 SCREEN_REQUEST_PENDING",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        }
+      }
+    },
+    {
+      "label": "并发时仅一次底层 requestScreenCapture 调用，首次成功 ACTIVE",
+      "pass": true,
+      "detail": {
+        "requests": 1,
+        "res1": {
+          "ok": true,
+          "state": "ACTIVE",
+          "sessionId": "screen-session-1",
+          "callerTimedOut": false,
+          "obtainedAt": "2026-12-27T12:09:08.563Z"
+        }
+      }
+    },
+    {
+      "label": "ACTIVE 时再次 requestPermission 返回 SCREEN_ALREADY_AUTHORIZED 且不新增底层请求",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_ALREADY_AUTHORIZED",
+        "message": "ScreenProvider is already ACTIVE; stop() the current session before requesting a new one",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "ACTIVE",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "label": "诊断 duplicateRequestRejectCount=2 / permissionRequestCount=1",
+      "pass": true,
+      "detail": {
+        "state": "ACTIVE",
+        "lastError": null,
+        "permissionRequestCount": 1,
+        "permissionSuccessCount": 1,
+        "permissionDeniedCount": 0,
+        "permissionTimeoutCount": 0,
+        "duplicateRequestRejectCount": 2,
+        "lateResolveCount": 0,
+        "lateRejectCount": 0,
+        "lateCapturerStopAttemptCount": 0,
+        "lateCapturerStopSuccessCount": 0,
+        "activeCapturerSessionCount": 1,
+        "stopAttemptCount": 0,
+        "stopSuccessCount": 0,
+        "stopFailureCount": 0,
+        "captureRequestCount": 0,
+        "captureSuccessCount": 0,
+        "captureFailureCount": 0,
+        "dialogObservedCount": 1,
+        "dialogAcceptedCount": 1,
+        "dialogRejectedCount": 0,
+        "dialogClickAttemptCount": 1,
+        "dialogClickSuccessCount": 1,
+        "pollErrorCount": 0,
+        "internalErrorCount": 0,
+        "lastDialog": {
+          "at": "2026-12-27T12:09:08.563Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        },
+        "lastClick": {
+          "at": "2026-12-27T12:09:08.563Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        },
+        "lastLateResolve": null
+      }
+    },
+    {
+      "label": "调用方超时返回 SCREEN_PERMISSION_TIMEOUT 且说明底层仍 pending",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_TIMEOUT",
+        "message": "requestPermission caller timed out after 35ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "timeoutMs": 35,
+          "timeoutAt": "2026-12-27T12:09:08.601Z",
+          "sessionId": "screen-session-1",
+          "state": "AUTH_PENDING",
+          "underlyingPending": true,
+          "callerTimedOut": true,
+          "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+        }
+      }
+    },
+    {
+      "label": "超时后 Provider 仍为 AUTH_PENDING / requestPending=true / callerTimedOut=true / 无 capturer",
+      "pass": true,
+      "detail": {
+        "state": "AUTH_PENDING",
+        "isAuthorized": false,
+        "hasCapturer": false,
+        "requestPending": true,
+        "sessionId": "screen-session-1",
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_PERMISSION_TIMEOUT",
+          "message": "requestPermission caller timed out after 35ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "timeoutMs": 35,
+            "timeoutAt": "2026-12-27T12:09:08.601Z",
+            "sessionId": "screen-session-1",
+            "state": "AUTH_PENDING",
+            "underlyingPending": true,
+            "callerTimedOut": true,
+            "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+          }
+        },
+        "lastStateChangeTime": "2026-12-27T12:09:08.565Z",
+        "callerTimedOut": true
+      }
+    },
+    {
+      "label": "autoClick=false 时弹窗已观测但未点击允许按钮",
+      "pass": true,
+      "detail": {
+        "state": "AUTH_PENDING",
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_PERMISSION_TIMEOUT",
+          "message": "requestPermission caller timed out after 35ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "timeoutMs": 35,
+            "timeoutAt": "2026-12-27T12:09:08.601Z",
+            "sessionId": "screen-session-1",
+            "state": "AUTH_PENDING",
+            "underlyingPending": true,
+            "callerTimedOut": true,
+            "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+          }
+        },
+        "permissionRequestCount": 1,
+        "permissionSuccessCount": 0,
+        "permissionDeniedCount": 0,
+        "permissionTimeoutCount": 1,
+        "duplicateRequestRejectCount": 0,
+        "lateResolveCount": 0,
+        "lateRejectCount": 0,
+        "lateCapturerStopAttemptCount": 0,
+        "lateCapturerStopSuccessCount": 0,
+        "activeCapturerSessionCount": 0,
+        "stopAttemptCount": 0,
+        "stopSuccessCount": 0,
+        "stopFailureCount": 0,
+        "captureRequestCount": 0,
+        "captureSuccessCount": 0,
+        "captureFailureCount": 0,
+        "dialogObservedCount": 1,
+        "dialogAcceptedCount": 1,
+        "dialogRejectedCount": 0,
+        "dialogClickAttemptCount": 0,
+        "dialogClickSuccessCount": 0,
+        "pollErrorCount": 0,
+        "internalErrorCount": 0,
+        "lastDialog": {
+          "at": "2026-12-27T12:09:08.565Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        },
+        "lastClick": null,
+        "lastLateResolve": null
+      }
+    },
+    {
+      "label": "超时后再次 requestPermission 被拒绝为 SCREEN_REQUEST_PENDING",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        }
+      }
+    },
+    {
+      "label": "AUTH_PENDING 时 stop() 被拒绝为 SCREEN_STOP_BLOCKED_PENDING_AUTH，状态不变",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_STOP_BLOCKED_PENDING_AUTH",
+        "message": "stop() cannot cancel a pending MediaProjection authorization request; wait for the user/system dialog to resolve",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "underlyingCancelApiAvailable": false
+        }
+      }
+    },
+    {
+      "label": "超时后人工关闭弹窗（底层 reject）-> DENIED，lateRejectCount=1，无 capturer",
+      "pass": true,
+      "detail": {
+        "status": {
+          "state": "DENIED",
+          "isAuthorized": false,
+          "hasCapturer": false,
+          "requestPending": false,
+          "sessionId": null,
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_PERMISSION_DENIED",
+            "message": "MediaProjection authorization failed or was denied (rejected after caller timeout): ScreenCaptureRequestError: code = 0",
+            "underlyingName": "ScreenCaptureRequestError",
+            "underlyingMessage": "code = 0",
+            "details": {
+              "sessionId": "screen-session-1",
+              "stateAtFailure": "AUTH_PENDING",
+              "underlyingName": "ScreenCaptureRequestError",
+              "underlyingMessage": "code = 0"
+            }
+          },
+          "lastStateChangeTime": "2026-12-27T12:09:08.622Z",
+          "callerTimedOut": false
+        },
+        "diag": {
+          "state": "DENIED",
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_PERMISSION_DENIED",
+            "message": "MediaProjection authorization failed or was denied (rejected after caller timeout): ScreenCaptureRequestError: code = 0",
+            "underlyingName": "ScreenCaptureRequestError",
+            "underlyingMessage": "code = 0",
+            "details": {
+              "sessionId": "screen-session-1",
+              "stateAtFailure": "AUTH_PENDING",
+              "underlyingName": "ScreenCaptureRequestError",
+              "underlyingMessage": "code = 0"
+            }
+          },
+          "permissionRequestCount": 1,
+          "permissionSuccessCount": 0,
+          "permissionDeniedCount": 1,
+          "permissionTimeoutCount": 1,
+          "duplicateRequestRejectCount": 1,
+          "lateResolveCount": 0,
+          "lateRejectCount": 1,
+          "lateCapturerStopAttemptCount": 0,
+          "lateCapturerStopSuccessCount": 0,
+          "activeCapturerSessionCount": 0,
+          "stopAttemptCount": 1,
+          "stopSuccessCount": 0,
+          "stopFailureCount": 1,
+          "captureRequestCount": 0,
+          "captureSuccessCount": 0,
+          "captureFailureCount": 0,
+          "dialogObservedCount": 1,
+          "dialogAcceptedCount": 1,
+          "dialogRejectedCount": 0,
+          "dialogClickAttemptCount": 0,
+          "dialogClickSuccessCount": 0,
+          "pollErrorCount": 0,
+          "internalErrorCount": 0,
+          "lastDialog": {
+            "at": "2026-12-27T12:09:08.565Z",
+            "ok": true,
+            "reasons": {
+              "activityOk": true,
+              "titleIdentityOk": true,
+              "textOk": true,
+              "classOk": true,
+              "pkgOk": true,
+              "shortIdOk": true,
+              "clickableOk": true,
+              "boundsOk": true,
+              "screenKnown": true,
+              "cancelOk": true
+            },
+            "pkg": "com.android.systemui",
+            "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+            "titleText": "要开始使用Bot.js录制或投射内容吗？",
+            "buttonText": "立即开始",
+            "buttonBounds": [
+              486,
+              783,
+              646,
+              879
+            ]
+          },
+          "lastClick": null,
+          "lastLateResolve": null
+        }
+      }
+    },
+    {
+      "label": "超时残留清理后可重新授权成功",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-2",
+        "callerTimedOut": false,
+        "obtainedAt": "2026-12-27T12:09:08.629Z"
+      }
+    },
+    {
+      "label": "迟到场景：调用方在底层完成前已超时",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_TIMEOUT",
+        "message": "requestPermission caller timed out after 20ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "timeoutMs": 20,
+          "timeoutAt": "2026-12-27T12:09:08.651Z",
+          "sessionId": "screen-session-1",
+          "state": "AUTH_PENDING",
+          "underlyingPending": true,
+          "callerTimedOut": true,
+          "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+        }
+      }
+    },
+    {
+      "label": "迟到场景：超时瞬间状态仍为 AUTH_PENDING",
+      "pass": true,
+      "detail": {
+        "state": "AUTH_PENDING",
+        "isAuthorized": false,
+        "hasCapturer": false,
+        "requestPending": true,
+        "sessionId": "screen-session-1",
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_PERMISSION_TIMEOUT",
+          "message": "requestPermission caller timed out after 20ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "timeoutMs": 20,
+            "timeoutAt": "2026-12-27T12:09:08.651Z",
+            "sessionId": "screen-session-1",
+            "state": "AUTH_PENDING",
+            "underlyingPending": true,
+            "callerTimedOut": true,
+            "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+          }
+        },
+        "lastStateChangeTime": "2026-12-27T12:09:08.631Z",
+        "callerTimedOut": true
+      }
+    },
+    {
+      "label": "迟到 resolve 被处理并最终回到 IDLE",
+      "pass": true,
+      "detail": {
+        "state": "IDLE",
+        "isAuthorized": false,
+        "hasCapturer": false,
+        "requestPending": false,
+        "sessionId": null,
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_PERMISSION_TIMEOUT",
+          "message": "requestPermission caller timed out after 20ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "timeoutMs": 20,
+            "timeoutAt": "2026-12-27T12:09:08.651Z",
+            "sessionId": "screen-session-1",
+            "state": "AUTH_PENDING",
+            "underlyingPending": true,
+            "callerTimedOut": true,
+            "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+          }
+        },
+        "lastStateChangeTime": "2026-12-27T12:09:08.694Z",
+        "callerTimedOut": false
+      }
+    },
+    {
+      "label": "迟到场景确实发生了点击允许与迟到 resolve",
+      "pass": true,
+      "detail": {
+        "allowClickedAt": 1798373348683,
+        "lateResolvedAt": 1798373348694
+      }
+    },
+    {
+      "label": "迟到 capturer 被实际 stop：lateResolveCount=1 / stopAttempt=1 / stopSuccess=1 / stopCalls=1",
+      "pass": true,
+      "detail": {
+        "diag": {
+          "state": "IDLE",
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_PERMISSION_TIMEOUT",
+            "message": "requestPermission caller timed out after 20ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+            "underlyingName": null,
+            "underlyingMessage": null,
+            "details": {
+              "timeoutMs": 20,
+              "timeoutAt": "2026-12-27T12:09:08.651Z",
+              "sessionId": "screen-session-1",
+              "state": "AUTH_PENDING",
+              "underlyingPending": true,
+              "callerTimedOut": true,
+              "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+            }
+          },
+          "permissionRequestCount": 1,
+          "permissionSuccessCount": 0,
+          "permissionDeniedCount": 0,
+          "permissionTimeoutCount": 1,
+          "duplicateRequestRejectCount": 0,
+          "lateResolveCount": 1,
+          "lateRejectCount": 0,
+          "lateCapturerStopAttemptCount": 1,
+          "lateCapturerStopSuccessCount": 1,
+          "activeCapturerSessionCount": 0,
+          "stopAttemptCount": 0,
+          "stopSuccessCount": 0,
+          "stopFailureCount": 0,
+          "captureRequestCount": 0,
+          "captureSuccessCount": 0,
+          "captureFailureCount": 0,
+          "dialogObservedCount": 1,
+          "dialogAcceptedCount": 1,
+          "dialogRejectedCount": 0,
+          "dialogClickAttemptCount": 1,
+          "dialogClickSuccessCount": 1,
+          "pollErrorCount": 0,
+          "internalErrorCount": 0,
+          "lastDialog": {
+            "at": "2026-12-27T12:09:08.683Z",
+            "ok": true,
+            "reasons": {
+              "activityOk": true,
+              "titleIdentityOk": true,
+              "textOk": true,
+              "classOk": true,
+              "pkgOk": true,
+              "shortIdOk": true,
+              "clickableOk": true,
+              "boundsOk": true,
+              "screenKnown": true,
+              "cancelOk": true
+            },
+            "pkg": "com.android.systemui",
+            "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+            "titleText": "要开始使用Bot.js录制或投射内容吗？",
+            "buttonText": "立即开始",
+            "buttonBounds": [
+              486,
+              783,
+              646,
+              879
+            ]
+          },
+          "lastClick": {
+            "at": "2026-12-27T12:09:08.683Z",
+            "sessionId": "screen-session-1",
+            "target": "button1/立即开始",
+            "attempted": true,
+            "result": true,
+            "error": null
+          },
+          "lastLateResolve": {
+            "at": "2026-12-27T12:09:08.694Z",
+            "sessionId": "screen-session-1",
+            "capturerCtor": "Object",
+            "firstFrameWait": {
+              "attempted": true,
+              "timedOut": false,
+              "error": null,
+              "elapsedMs": 0
+            },
+            "stopAttempted": true,
+            "stopSucceeded": true,
+            "error": null
+          }
+        },
+        "stopCalls": 1
+      }
+    },
+    {
+      "label": "迟到清理后 status: IDLE / 无 capturer / 无 pending / lastLateResolve.stopSucceeded=true",
+      "pass": true,
+      "detail": {
+        "status": {
+          "state": "IDLE",
+          "isAuthorized": false,
+          "hasCapturer": false,
+          "requestPending": false,
+          "sessionId": null,
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_PERMISSION_TIMEOUT",
+            "message": "requestPermission caller timed out after 20ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+            "underlyingName": null,
+            "underlyingMessage": null,
+            "details": {
+              "timeoutMs": 20,
+              "timeoutAt": "2026-12-27T12:09:08.651Z",
+              "sessionId": "screen-session-1",
+              "state": "AUTH_PENDING",
+              "underlyingPending": true,
+              "callerTimedOut": true,
+              "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+            }
+          },
+          "lastStateChangeTime": "2026-12-27T12:09:08.694Z",
+          "callerTimedOut": false
+        },
+        "lastLateResolve": {
+          "at": "2026-12-27T12:09:08.694Z",
+          "sessionId": "screen-session-1",
+          "capturerCtor": "Object",
+          "firstFrameWait": {
+            "attempted": true,
+            "timedOut": false,
+            "error": null,
+            "elapsedMs": 0
+          },
+          "stopAttempted": true,
+          "stopSucceeded": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "label": "迟到清理后 getFrame 明确拒绝 SCREEN_NOT_AUTHORIZED",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_NOT_AUTHORIZED",
+        "message": "getFrame requires an ACTIVE session (current state=IDLE)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "IDLE",
+          "isAuthorized": false,
+          "hasCapturer": false,
+          "sessionId": null
+        }
+      }
+    },
+    {
+      "label": "迟到清理后 Provider 可重新授权成功",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-2",
+        "callerTimedOut": false,
+        "obtainedAt": "2026-12-27T12:09:08.699Z"
+      }
+    },
+    {
+      "label": "首次 stop 失败 reject SCREEN_STOP_FAILED 并进入 ERROR",
+      "pass": true,
+      "detail": {
+        "err": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_STOP_FAILED",
+          "message": "ScreenCapturer.stop() failed: simulated capturer.stop failure #1",
+          "underlyingName": "Error",
+          "underlyingMessage": "simulated capturer.stop failure #1",
+          "details": {
+            "sessionId": "screen-session-1",
+            "previousState": "ACTIVE",
+            "referenceRetained": true
+          }
+        },
+        "status": {
+          "state": "ERROR",
+          "isAuthorized": false,
+          "hasCapturer": true,
+          "requestPending": false,
+          "sessionId": "screen-session-1",
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_STOP_FAILED",
+            "message": "ScreenCapturer.stop() failed: simulated capturer.stop failure #1",
+            "underlyingName": "Error",
+            "underlyingMessage": "simulated capturer.stop failure #1",
+            "details": {
+              "sessionId": "screen-session-1",
+              "previousState": "ACTIVE",
+              "referenceRetained": true
+            }
+          },
+          "lastStateChangeTime": "2026-12-27T12:09:08.701Z",
+          "callerTimedOut": false
+        }
+      }
+    },
+    {
+      "label": "ERROR 状态未清理前 requestPermission 被拒绝为 SCREEN_ERROR_STATE",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_ERROR_STATE",
+        "message": "ScreenProvider is in ERROR state; stop() must complete actual cleanup before requesting again",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "ERROR",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "label": "错误状态重试 stop 成功后 ERROR -> IDLE 且释放 capturer 引用",
+      "pass": true,
+      "detail": {
+        "res": {
+          "ok": true,
+          "alreadyStopped": false,
+          "stoppedSessionId": "screen-session-1",
+          "state": "IDLE"
+        },
+        "status": {
+          "state": "IDLE",
+          "isAuthorized": false,
+          "hasCapturer": false,
+          "requestPending": false,
+          "sessionId": null,
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_STOP_FAILED",
+            "message": "ScreenCapturer.stop() failed: simulated capturer.stop failure #1",
+            "underlyingName": "Error",
+            "underlyingMessage": "simulated capturer.stop failure #1",
+            "details": {
+              "sessionId": "screen-session-1",
+              "previousState": "ACTIVE",
+              "referenceRetained": true
+            }
+          },
+          "lastStateChangeTime": "2026-12-27T12:09:08.702Z",
+          "callerTimedOut": false
+        }
+      }
+    },
+    {
+      "label": "stop 诊断：attempt=2 / success=1 / failure=1",
+      "pass": true,
+      "detail": {
+        "state": "IDLE",
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_STOP_FAILED",
+          "message": "ScreenCapturer.stop() failed: simulated capturer.stop failure #1",
+          "underlyingName": "Error",
+          "underlyingMessage": "simulated capturer.stop failure #1",
+          "details": {
+            "sessionId": "screen-session-1",
+            "previousState": "ACTIVE",
+            "referenceRetained": true
+          }
+        },
+        "permissionRequestCount": 1,
+        "permissionSuccessCount": 1,
+        "permissionDeniedCount": 0,
+        "permissionTimeoutCount": 0,
+        "duplicateRequestRejectCount": 0,
+        "lateResolveCount": 0,
+        "lateRejectCount": 0,
+        "lateCapturerStopAttemptCount": 0,
+        "lateCapturerStopSuccessCount": 0,
+        "activeCapturerSessionCount": 0,
+        "stopAttemptCount": 2,
+        "stopSuccessCount": 1,
+        "stopFailureCount": 1,
+        "captureRequestCount": 0,
+        "captureSuccessCount": 0,
+        "captureFailureCount": 0,
+        "dialogObservedCount": 1,
+        "dialogAcceptedCount": 1,
+        "dialogRejectedCount": 0,
+        "dialogClickAttemptCount": 1,
+        "dialogClickSuccessCount": 1,
+        "pollErrorCount": 0,
+        "internalErrorCount": 0,
+        "lastDialog": {
+          "at": "2026-12-27T12:09:08.701Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        },
+        "lastClick": {
+          "at": "2026-12-27T12:09:08.701Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        },
+        "lastLateResolve": null
+      }
+    },
+    {
+      "label": "未授权 getFrame 明确拒绝 SCREEN_NOT_AUTHORIZED",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_NOT_AUTHORIZED",
+        "message": "getFrame requires an ACTIVE session (current state=IDLE)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "IDLE",
+          "isAuthorized": false,
+          "hasCapturer": false,
+          "sessionId": null
+        }
+      }
+    },
+    {
+      "label": "IDLE 重复 stop 安全且不抛错",
+      "pass": true,
+      "detail": {
+        "s1": {
+          "ok": true,
+          "alreadyStopped": true,
+          "stoppedSessionId": null,
+          "state": "IDLE"
+        },
+        "s2": {
+          "ok": true,
+          "alreadyStopped": true,
+          "stoppedSessionId": null,
+          "state": "IDLE"
+        }
+      }
+    },
+    {
+      "label": "stop 后 getFrame 明确拒绝 SCREEN_NOT_AUTHORIZED 且不读取旧 capturer",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_NOT_AUTHORIZED",
+        "message": "getFrame requires an ACTIVE session (current state=IDLE)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "IDLE",
+          "isAuthorized": false,
+          "hasCapturer": false,
+          "sessionId": null
+        }
+      }
+    },
+    {
+      "label": "诊断无增长数组字段（全部为标量或有界对象）",
+      "pass": true,
+      "detail": {
+        "keys": [
+          "state",
+          "lastError",
+          "permissionRequestCount",
+          "permissionSuccessCount",
+          "permissionDeniedCount",
+          "permissionTimeoutCount",
+          "duplicateRequestRejectCount",
+          "lateResolveCount",
+          "lateRejectCount",
+          "lateCapturerStopAttemptCount",
+          "lateCapturerStopSuccessCount",
+          "activeCapturerSessionCount",
+          "stopAttemptCount",
+          "stopSuccessCount",
+          "stopFailureCount",
+          "captureRequestCount",
+          "captureSuccessCount",
+          "captureFailureCount",
+          "dialogObservedCount",
+          "dialogAcceptedCount",
+          "dialogRejectedCount",
+          "dialogClickAttemptCount",
+          "dialogClickSuccessCount",
+          "pollErrorCount",
+          "internalErrorCount",
+          "lastDialog",
+          "lastClick",
+          "lastLateResolve"
+        ]
+      }
+    },
+    {
+      "label": "诊断 captureRequestCount=2 / captureFailureCount=2",
+      "pass": true,
+      "detail": {
+        "state": "IDLE",
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_NOT_AUTHORIZED",
+          "message": "getFrame requires an ACTIVE session (current state=IDLE)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "IDLE",
+            "isAuthorized": false,
+            "hasCapturer": false,
+            "sessionId": null
+          }
+        },
+        "permissionRequestCount": 1,
+        "permissionSuccessCount": 1,
+        "permissionDeniedCount": 0,
+        "permissionTimeoutCount": 0,
+        "duplicateRequestRejectCount": 0,
+        "lateResolveCount": 0,
+        "lateRejectCount": 0,
+        "lateCapturerStopAttemptCount": 0,
+        "lateCapturerStopSuccessCount": 0,
+        "activeCapturerSessionCount": 0,
+        "stopAttemptCount": 3,
+        "stopSuccessCount": 3,
+        "stopFailureCount": 0,
+        "captureRequestCount": 2,
+        "captureSuccessCount": 0,
+        "captureFailureCount": 2,
+        "dialogObservedCount": 1,
+        "dialogAcceptedCount": 1,
+        "dialogRejectedCount": 0,
+        "dialogClickAttemptCount": 1,
+        "dialogClickSuccessCount": 1,
+        "pollErrorCount": 0,
+        "internalErrorCount": 0,
+        "lastDialog": {
+          "at": "2026-12-27T12:09:08.703Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        },
+        "lastClick": {
+          "at": "2026-12-27T12:09:08.703Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        },
+        "lastLateResolve": null
+      }
+    },
+    {
+      "label": "createScreenProvider 非法 pollIntervalMs 抛 SCREEN_INVALID_ARGUMENT",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_INVALID_ARGUMENT",
+        "message": "pollIntervalMs must be a positive finite number (got 0)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "option": "pollIntervalMs"
+        }
+      }
+    },
+    {
+      "label": "requestPermission 非法 timeoutMs 拒绝 SCREEN_INVALID_ARGUMENT 且状态仍 IDLE",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_INVALID_ARGUMENT",
+        "message": "timeoutMs must be a positive finite number (got -5)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "option": "timeoutMs"
+        }
+      }
+    },
+    {
+      "label": "全程无 unhandledRejection",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "providerLogCount": 97
+}

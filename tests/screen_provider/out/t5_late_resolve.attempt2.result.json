@@ -1,0 +1,1557 @@
+{
+  "test": "t5_late_resolve",
+  "startedAt": "2026-12-27T12:04:43.392Z",
+  "finishedAt": "2026-12-27T12:04:46.913Z",
+  "durationMs": 3522,
+  "steps": [
+    {
+      "t": "2026-12-27T12:04:43.400Z",
+      "ms": 8,
+      "step": "script_start",
+      "data": {
+        "note": "T5 调用方超时后底层迟到 resolve；真实 MediaProjection 实测"
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:44.264Z",
+      "ms": 872,
+      "step": "foreground",
+      "data": {
+        "needed": false,
+        "beforePkg": "org.botjs.app",
+        "beforeAct": "org.botjs.app.feature.workspace.MainActivity",
+        "afterPkg": "org.botjs.app"
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:44.350Z",
+      "ms": 958,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:44.354Z",
+      "ms": 962,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 120,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:44.383Z",
+      "ms": 991,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:44.595Z",
+      "ms": 1203,
+      "step": "provider_warn",
+      "data": {
+        "message": "[screen-provider] caller_timeout",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 120,
+          "state": "AUTH_PENDING",
+          "requestPending": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:44.605Z",
+      "ms": 1213,
+      "step": "caller_timeout_returned",
+      "data": {
+        "rejected": true,
+        "result": null,
+        "error": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_PERMISSION_TIMEOUT",
+          "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "timeoutMs": 120,
+            "timeoutAt": "2026-12-27T12:04:44.593Z",
+            "sessionId": "screen-session-1",
+            "state": "AUTH_PENDING",
+            "underlyingPending": true,
+            "callerTimedOut": true,
+            "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+          },
+          "causeName": null,
+          "causeMessage": null,
+          "stack": "ScreenProviderError: requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)\n    at Timeout._onTimeout (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:472:30)\n    at listOnTimeout (node:internal/timers:559:17)\n    at processTimers (node:internal/timers:502:7)"
+        },
+        "elapsedMs": 326
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:44.637Z",
+      "ms": 1245,
+      "step": "status_right_after_timeout",
+      "data": {
+        "status": {
+          "state": "AUTH_PENDING",
+          "isAuthorized": false,
+          "hasCapturer": false,
+          "requestPending": true,
+          "sessionId": "screen-session-1",
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_PERMISSION_TIMEOUT",
+            "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+            "underlyingName": null,
+            "underlyingMessage": null,
+            "details": {
+              "timeoutMs": 120,
+              "timeoutAt": "2026-12-27T12:04:44.593Z",
+              "sessionId": "screen-session-1",
+              "state": "AUTH_PENDING",
+              "underlyingPending": true,
+              "callerTimedOut": true,
+              "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+            }
+          },
+          "lastStateChangeTime": "2026-12-27T12:04:44.383Z",
+          "callerTimedOut": true
+        },
+        "diagnostics": {
+          "state": "AUTH_PENDING",
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_PERMISSION_TIMEOUT",
+            "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+            "underlyingName": null,
+            "underlyingMessage": null,
+            "details": {
+              "timeoutMs": 120,
+              "timeoutAt": "2026-12-27T12:04:44.593Z",
+              "sessionId": "screen-session-1",
+              "state": "AUTH_PENDING",
+              "underlyingPending": true,
+              "callerTimedOut": true,
+              "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+            }
+          },
+          "permissionRequestCount": 1,
+          "permissionSuccessCount": 0,
+          "permissionDeniedCount": 0,
+          "permissionTimeoutCount": 1,
+          "duplicateRequestRejectCount": 0,
+          "lateResolveCount": 0,
+          "lateRejectCount": 0,
+          "lateCapturerStopAttemptCount": 0,
+          "lateCapturerStopSuccessCount": 0,
+          "activeCapturerSessionCount": 0,
+          "stopAttemptCount": 0,
+          "stopSuccessCount": 0,
+          "stopFailureCount": 0,
+          "captureRequestCount": 0,
+          "captureSuccessCount": 0,
+          "captureFailureCount": 0,
+          "dialogObservedCount": 0,
+          "dialogAcceptedCount": 0,
+          "dialogRejectedCount": 0,
+          "dialogClickAttemptCount": 0,
+          "dialogClickSuccessCount": 0,
+          "pollErrorCount": 0,
+          "internalErrorCount": 0,
+          "lastDialog": null,
+          "lastClick": null,
+          "lastLateResolve": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:45.193Z",
+      "ms": 1801,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-27T12:04:45.193Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:45.211Z",
+      "ms": 1819,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-27T12:04:45.202Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:45.250Z",
+      "ms": 1858,
+      "step": "timeline_dialog_click_observed",
+      "data": {
+        "at": "2026-12-27T12:04:45.250Z",
+        "offsetMs": 974,
+        "event": "dialog_click_observed",
+        "status": {
+          "state": "AUTH_PENDING",
+          "isAuthorized": false,
+          "hasCapturer": false,
+          "requestPending": true,
+          "sessionId": "screen-session-1",
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_PERMISSION_TIMEOUT",
+            "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+            "underlyingName": null,
+            "underlyingMessage": null,
+            "details": {
+              "timeoutMs": 120,
+              "timeoutAt": "2026-12-27T12:04:44.593Z",
+              "sessionId": "screen-session-1",
+              "state": "AUTH_PENDING",
+              "underlyingPending": true,
+              "callerTimedOut": true,
+              "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+            }
+          },
+          "lastStateChangeTime": "2026-12-27T12:04:44.383Z",
+          "callerTimedOut": true
+        },
+        "diag": {
+          "dialogClickAttemptCount": 1,
+          "dialogClickSuccessCount": 1
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:45.495Z",
+      "ms": 2103,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "late_resolve_take_ownership",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:45.533Z",
+      "ms": 2141,
+      "step": "provider_warn",
+      "data": {
+        "message": "[screen-provider] late_resolve_detected_stopping_capturer",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:45.546Z",
+      "ms": 2154,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "late_resolve_capturer_stopped",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:45.559Z",
+      "ms": 2167,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] late_resolve_cleaned",
+        "extra": {
+          "at": "2026-12-27T12:04:45.495Z",
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer",
+          "stopAttempted": true,
+          "stopSucceeded": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:45.596Z",
+      "ms": 2204,
+      "step": "timeline_late_resolve_observed",
+      "data": {
+        "at": "2026-12-27T12:04:45.595Z",
+        "offsetMs": 1319,
+        "event": "late_resolve_observed",
+        "status": {
+          "state": "IDLE",
+          "isAuthorized": false,
+          "hasCapturer": false,
+          "requestPending": false,
+          "sessionId": null,
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_PERMISSION_TIMEOUT",
+            "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+            "underlyingName": null,
+            "underlyingMessage": null,
+            "details": {
+              "timeoutMs": 120,
+              "timeoutAt": "2026-12-27T12:04:44.593Z",
+              "sessionId": "screen-session-1",
+              "state": "AUTH_PENDING",
+              "underlyingPending": true,
+              "callerTimedOut": true,
+              "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+            }
+          },
+          "lastStateChangeTime": "2026-12-27T12:04:45.546Z",
+          "callerTimedOut": false
+        },
+        "diag": {
+          "lateResolveCount": 1,
+          "lateCapturerStopAttemptCount": 1,
+          "lateCapturerStopSuccessCount": 1,
+          "lastLateResolve": {
+            "at": "2026-12-27T12:04:45.495Z",
+            "sessionId": "screen-session-1",
+            "capturerCtor": "ScreenCapturer",
+            "stopAttempted": true,
+            "stopSucceeded": true,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:45.604Z",
+      "ms": 2212,
+      "step": "after_late_handling",
+      "data": {
+        "settled": true,
+        "status": {
+          "state": "IDLE",
+          "isAuthorized": false,
+          "hasCapturer": false,
+          "requestPending": false,
+          "sessionId": null,
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_PERMISSION_TIMEOUT",
+            "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+            "underlyingName": null,
+            "underlyingMessage": null,
+            "details": {
+              "timeoutMs": 120,
+              "timeoutAt": "2026-12-27T12:04:44.593Z",
+              "sessionId": "screen-session-1",
+              "state": "AUTH_PENDING",
+              "underlyingPending": true,
+              "callerTimedOut": true,
+              "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+            }
+          },
+          "lastStateChangeTime": "2026-12-27T12:04:45.546Z",
+          "callerTimedOut": false
+        },
+        "diagnostics": {
+          "state": "IDLE",
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_PERMISSION_TIMEOUT",
+            "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+            "underlyingName": null,
+            "underlyingMessage": null,
+            "details": {
+              "timeoutMs": 120,
+              "timeoutAt": "2026-12-27T12:04:44.593Z",
+              "sessionId": "screen-session-1",
+              "state": "AUTH_PENDING",
+              "underlyingPending": true,
+              "callerTimedOut": true,
+              "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+            }
+          },
+          "permissionRequestCount": 1,
+          "permissionSuccessCount": 0,
+          "permissionDeniedCount": 0,
+          "permissionTimeoutCount": 1,
+          "duplicateRequestRejectCount": 0,
+          "lateResolveCount": 1,
+          "lateRejectCount": 0,
+          "lateCapturerStopAttemptCount": 1,
+          "lateCapturerStopSuccessCount": 1,
+          "activeCapturerSessionCount": 0,
+          "stopAttemptCount": 0,
+          "stopSuccessCount": 0,
+          "stopFailureCount": 0,
+          "captureRequestCount": 0,
+          "captureSuccessCount": 0,
+          "captureFailureCount": 0,
+          "dialogObservedCount": 1,
+          "dialogAcceptedCount": 1,
+          "dialogRejectedCount": 0,
+          "dialogClickAttemptCount": 1,
+          "dialogClickSuccessCount": 1,
+          "pollErrorCount": 0,
+          "internalErrorCount": 0,
+          "lastDialog": {
+            "at": "2026-12-27T12:04:45.193Z",
+            "ok": true,
+            "reasons": {
+              "activityOk": true,
+              "titleIdentityOk": true,
+              "textOk": true,
+              "classOk": true,
+              "pkgOk": true,
+              "shortIdOk": true,
+              "clickableOk": true,
+              "boundsOk": true,
+              "screenKnown": true,
+              "cancelOk": true
+            },
+            "pkg": "com.android.systemui",
+            "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+            "titleText": "要开始使用Bot.js录制或投射内容吗？",
+            "buttonText": "立即开始",
+            "buttonBounds": [
+              486,
+              783,
+              646,
+              879
+            ]
+          },
+          "lastClick": {
+            "at": "2026-12-27T12:04:45.202Z",
+            "sessionId": "screen-session-1",
+            "target": "button1/立即开始",
+            "attempted": true,
+            "result": true,
+            "error": null
+          },
+          "lastLateResolve": {
+            "at": "2026-12-27T12:04:45.495Z",
+            "sessionId": "screen-session-1",
+            "capturerCtor": "ScreenCapturer",
+            "stopAttempted": true,
+            "stopSucceeded": true,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:45.680Z",
+      "ms": 2288,
+      "step": "provider_warn",
+      "data": {
+        "message": "[screen-provider] getFrame_failed",
+        "extra": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_NOT_AUTHORIZED",
+          "message": "getFrame requires an ACTIVE session (current state=IDLE)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "IDLE",
+            "isAuthorized": false,
+            "hasCapturer": false,
+            "sessionId": null
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:45.731Z",
+      "ms": 2339,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-2",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:45.737Z",
+      "ms": 2345,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-2",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:45.775Z",
+      "ms": 2383,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-2",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:46.408Z",
+      "ms": 3016,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-27T12:04:46.408Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:46.417Z",
+      "ms": 3025,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-27T12:04:46.411Z",
+          "sessionId": "screen-session-2",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:46.480Z",
+      "ms": 3088,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-2",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:46.485Z",
+      "ms": 3093,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-2",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:46.870Z",
+      "ms": 3478,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:46.884Z",
+      "ms": 3492,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-2",
+          "previousState": "ACTIVE"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:46.889Z",
+      "ms": 3497,
+      "step": "final_state",
+      "data": {
+        "status": {
+          "state": "IDLE",
+          "isAuthorized": false,
+          "hasCapturer": false,
+          "requestPending": false,
+          "sessionId": null,
+          "lastError": null,
+          "lastStateChangeTime": "2026-12-27T12:04:46.870Z",
+          "callerTimedOut": false
+        },
+        "late": {
+          "state": "IDLE",
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_PERMISSION_TIMEOUT",
+            "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+            "underlyingName": null,
+            "underlyingMessage": null,
+            "details": {
+              "timeoutMs": 120,
+              "timeoutAt": "2026-12-27T12:04:44.593Z",
+              "sessionId": "screen-session-1",
+              "state": "AUTH_PENDING",
+              "underlyingPending": true,
+              "callerTimedOut": true,
+              "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+            }
+          },
+          "permissionRequestCount": 1,
+          "permissionSuccessCount": 0,
+          "permissionDeniedCount": 0,
+          "permissionTimeoutCount": 1,
+          "duplicateRequestRejectCount": 0,
+          "lateResolveCount": 1,
+          "lateRejectCount": 0,
+          "lateCapturerStopAttemptCount": 1,
+          "lateCapturerStopSuccessCount": 1,
+          "activeCapturerSessionCount": 0,
+          "stopAttemptCount": 0,
+          "stopSuccessCount": 0,
+          "stopFailureCount": 0,
+          "captureRequestCount": 0,
+          "captureSuccessCount": 0,
+          "captureFailureCount": 0,
+          "dialogObservedCount": 1,
+          "dialogAcceptedCount": 1,
+          "dialogRejectedCount": 0,
+          "dialogClickAttemptCount": 1,
+          "dialogClickSuccessCount": 1,
+          "pollErrorCount": 0,
+          "internalErrorCount": 0,
+          "lastDialog": {
+            "at": "2026-12-27T12:04:45.193Z",
+            "ok": true,
+            "reasons": {
+              "activityOk": true,
+              "titleIdentityOk": true,
+              "textOk": true,
+              "classOk": true,
+              "pkgOk": true,
+              "shortIdOk": true,
+              "clickableOk": true,
+              "boundsOk": true,
+              "screenKnown": true,
+              "cancelOk": true
+            },
+            "pkg": "com.android.systemui",
+            "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+            "titleText": "要开始使用Bot.js录制或投射内容吗？",
+            "buttonText": "立即开始",
+            "buttonBounds": [
+              486,
+              783,
+              646,
+              879
+            ]
+          },
+          "lastClick": {
+            "at": "2026-12-27T12:04:45.202Z",
+            "sessionId": "screen-session-1",
+            "target": "button1/立即开始",
+            "attempted": true,
+            "result": true,
+            "error": null
+          },
+          "lastLateResolve": {
+            "at": "2026-12-27T12:04:45.495Z",
+            "sessionId": "screen-session-1",
+            "capturerCtor": "ScreenCapturer",
+            "stopAttempted": true,
+            "stopSucceeded": true,
+            "error": null
+          }
+        },
+        "finalDiag": {
+          "state": "IDLE",
+          "lastError": null,
+          "permissionRequestCount": 2,
+          "permissionSuccessCount": 1,
+          "permissionDeniedCount": 0,
+          "permissionTimeoutCount": 1,
+          "duplicateRequestRejectCount": 0,
+          "lateResolveCount": 1,
+          "lateRejectCount": 0,
+          "lateCapturerStopAttemptCount": 1,
+          "lateCapturerStopSuccessCount": 1,
+          "activeCapturerSessionCount": 0,
+          "stopAttemptCount": 1,
+          "stopSuccessCount": 1,
+          "stopFailureCount": 0,
+          "captureRequestCount": 2,
+          "captureSuccessCount": 1,
+          "captureFailureCount": 1,
+          "dialogObservedCount": 2,
+          "dialogAcceptedCount": 2,
+          "dialogRejectedCount": 0,
+          "dialogClickAttemptCount": 2,
+          "dialogClickSuccessCount": 2,
+          "pollErrorCount": 0,
+          "internalErrorCount": 0,
+          "lastDialog": {
+            "at": "2026-12-27T12:04:46.408Z",
+            "ok": true,
+            "reasons": {
+              "activityOk": true,
+              "titleIdentityOk": true,
+              "textOk": true,
+              "classOk": true,
+              "pkgOk": true,
+              "shortIdOk": true,
+              "clickableOk": true,
+              "boundsOk": true,
+              "screenKnown": true,
+              "cancelOk": true
+            },
+            "pkg": "com.android.systemui",
+            "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+            "titleText": "要开始使用Bot.js录制或投射内容吗？",
+            "buttonText": "立即开始",
+            "buttonBounds": [
+              486,
+              783,
+              646,
+              879
+            ]
+          },
+          "lastClick": {
+            "at": "2026-12-27T12:04:46.411Z",
+            "sessionId": "screen-session-2",
+            "target": "button1/立即开始",
+            "attempted": true,
+            "result": true,
+            "error": null
+          },
+          "lastLateResolve": {
+            "at": "2026-12-27T12:04:45.495Z",
+            "sessionId": "screen-session-1",
+            "capturerCtor": "ScreenCapturer",
+            "stopAttempted": true,
+            "stopSucceeded": true,
+            "error": null
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T12:04:46.906Z",
+      "ms": 3514,
+      "step": "active_handles_at_finish",
+      "data": []
+    },
+    {
+      "t": "2026-12-27T12:04:46.917Z",
+      "ms": 3525,
+      "step": "test_finished_summary",
+      "data": {
+        "pass": false,
+        "conditions": {
+          "timeoutBeforeResolve": true,
+          "pendingRightAfterTimeout": true,
+          "lateResolveObserved": true,
+          "lateCapturerStopActuallySucceeded": true,
+          "finalIdleNoCapturer": true,
+          "noLeftoverDialog": false,
+          "getFrameAfterLateRejected": true,
+          "reauthorizeAfterLateOk": true,
+          "finalIdleAfterReauth": true,
+          "diagOk": true,
+          "noErrors": true
+        },
+        "callerTimeoutMs": 120,
+        "lateResolveHandled": true,
+        "lateCapturerStopAttempted": true,
+        "lateCapturerStopSucceeded": true,
+        "finalState": "IDLE",
+        "getFrameAfterLateCode": "SCREEN_NOT_AUTHORIZED",
+        "tempPngDeleted": true
+      }
+    }
+  ],
+  "deviceInfo": {
+    "ok": true,
+    "screen": {
+      "width": 720,
+      "height": 1280,
+      "orientation": "portrait",
+      "aspectRatio": 0.5625,
+      "density": 2,
+      "densityDpi": 320,
+      "scaledDensity": 2,
+      "rotationDegrees": null,
+      "rotationNote": "Bot.js device module does not expose rotation degrees; orientation is derived from width/height"
+    },
+    "device": {
+      "brand": "Samsung",
+      "model": "SM-A5260",
+      "productName": "a52xq",
+      "device": "a52xq",
+      "board": "SM-A5260",
+      "androidRelease": "12",
+      "sdkInt": 32,
+      "sdkName": "unknown"
+    },
+    "missing": [
+      "screen.rotationDegrees"
+    ],
+    "errors": []
+  },
+  "providerOptions": {
+    "autoClick": true,
+    "pollIntervalMs": 250,
+    "defaultTimeoutMs": 45000,
+    "callerTimeoutForT5": 120,
+    "frameTimeoutMs": 5000
+  },
+  "statuses": {
+    "initial": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T12:04:44.275Z",
+      "callerTimedOut": false
+    },
+    "rightAfterTimeout": {
+      "state": "AUTH_PENDING",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": true,
+      "sessionId": "screen-session-1",
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_TIMEOUT",
+        "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "timeoutMs": 120,
+          "timeoutAt": "2026-12-27T12:04:44.593Z",
+          "sessionId": "screen-session-1",
+          "state": "AUTH_PENDING",
+          "underlyingPending": true,
+          "callerTimedOut": true,
+          "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+        }
+      },
+      "lastStateChangeTime": "2026-12-27T12:04:44.383Z",
+      "callerTimedOut": true
+    },
+    "afterLateHandling": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_TIMEOUT",
+        "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "timeoutMs": 120,
+          "timeoutAt": "2026-12-27T12:04:44.593Z",
+          "sessionId": "screen-session-1",
+          "state": "AUTH_PENDING",
+          "underlyingPending": true,
+          "callerTimedOut": true,
+          "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+        }
+      },
+      "lastStateChangeTime": "2026-12-27T12:04:45.546Z",
+      "callerTimedOut": false
+    },
+    "final": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T12:04:46.870Z",
+      "callerTimedOut": false
+    },
+    "before_finish": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T12:04:46.870Z",
+      "callerTimedOut": false
+    }
+  },
+  "diagnostics": {
+    "rightAfterTimeout": {
+      "state": "AUTH_PENDING",
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_TIMEOUT",
+        "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "timeoutMs": 120,
+          "timeoutAt": "2026-12-27T12:04:44.593Z",
+          "sessionId": "screen-session-1",
+          "state": "AUTH_PENDING",
+          "underlyingPending": true,
+          "callerTimedOut": true,
+          "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+        }
+      },
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 0,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 1,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 0,
+      "stopSuccessCount": 0,
+      "stopFailureCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "dialogObservedCount": 0,
+      "dialogAcceptedCount": 0,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 0,
+      "dialogClickSuccessCount": 0,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": null,
+      "lastClick": null,
+      "lastLateResolve": null
+    },
+    "afterLateHandling": {
+      "state": "IDLE",
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_TIMEOUT",
+        "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "timeoutMs": 120,
+          "timeoutAt": "2026-12-27T12:04:44.593Z",
+          "sessionId": "screen-session-1",
+          "state": "AUTH_PENDING",
+          "underlyingPending": true,
+          "callerTimedOut": true,
+          "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+        }
+      },
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 0,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 1,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 1,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 1,
+      "lateCapturerStopSuccessCount": 1,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 0,
+      "stopSuccessCount": 0,
+      "stopFailureCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T12:04:45.193Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T12:04:45.202Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": {
+        "at": "2026-12-27T12:04:45.495Z",
+        "sessionId": "screen-session-1",
+        "capturerCtor": "ScreenCapturer",
+        "stopAttempted": true,
+        "stopSucceeded": true,
+        "error": null
+      }
+    },
+    "final": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 2,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 1,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 1,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 1,
+      "lateCapturerStopSuccessCount": 1,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "captureRequestCount": 2,
+      "captureSuccessCount": 1,
+      "captureFailureCount": 1,
+      "dialogObservedCount": 2,
+      "dialogAcceptedCount": 2,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 2,
+      "dialogClickSuccessCount": 2,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T12:04:46.408Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T12:04:46.411Z",
+        "sessionId": "screen-session-2",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": {
+        "at": "2026-12-27T12:04:45.495Z",
+        "sessionId": "screen-session-1",
+        "capturerCtor": "ScreenCapturer",
+        "stopAttempted": true,
+        "stopSucceeded": true,
+        "error": null
+      }
+    },
+    "before_finish": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 2,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 1,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 1,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 1,
+      "lateCapturerStopSuccessCount": 1,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "captureRequestCount": 2,
+      "captureSuccessCount": 1,
+      "captureFailureCount": 1,
+      "dialogObservedCount": 2,
+      "dialogAcceptedCount": 2,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 2,
+      "dialogClickSuccessCount": 2,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T12:04:46.408Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T12:04:46.411Z",
+        "sessionId": "screen-session-2",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": {
+        "at": "2026-12-27T12:04:45.495Z",
+        "sessionId": "screen-session-1",
+        "capturerCtor": "ScreenCapturer",
+        "stopAttempted": true,
+        "stopSucceeded": true,
+        "error": null
+      }
+    }
+  },
+  "errors": [],
+  "summary": {
+    "pass": false,
+    "conditions": {
+      "timeoutBeforeResolve": true,
+      "pendingRightAfterTimeout": true,
+      "lateResolveObserved": true,
+      "lateCapturerStopActuallySucceeded": true,
+      "finalIdleNoCapturer": true,
+      "noLeftoverDialog": false,
+      "getFrameAfterLateRejected": true,
+      "reauthorizeAfterLateOk": true,
+      "finalIdleAfterReauth": true,
+      "diagOk": true,
+      "noErrors": true
+    },
+    "callerTimeoutMs": 120,
+    "lateResolveHandled": true,
+    "lateCapturerStopAttempted": true,
+    "lateCapturerStopSucceeded": true,
+    "finalState": "IDLE",
+    "getFrameAfterLateCode": "SCREEN_NOT_AUTHORIZED",
+    "tempPngDeleted": true
+  },
+  "firstCall": {
+    "rejected": true,
+    "result": null,
+    "error": {
+      "name": "ScreenProviderError",
+      "code": "SCREEN_PERMISSION_TIMEOUT",
+      "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+      "underlyingName": null,
+      "underlyingMessage": null,
+      "details": {
+        "timeoutMs": 120,
+        "timeoutAt": "2026-12-27T12:04:44.593Z",
+        "sessionId": "screen-session-1",
+        "state": "AUTH_PENDING",
+        "underlyingPending": true,
+        "callerTimedOut": true,
+        "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+      },
+      "causeName": null,
+      "causeMessage": null,
+      "stack": "ScreenProviderError: requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)\n    at Timeout._onTimeout (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:472:30)\n    at listOnTimeout (node:internal/timers:559:17)\n    at processTimers (node:internal/timers:502:7)"
+    },
+    "elapsedMs": 326
+  },
+  "lateTimeline": [
+    {
+      "at": "2026-12-27T12:04:45.250Z",
+      "offsetMs": 974,
+      "event": "dialog_click_observed",
+      "status": {
+        "state": "AUTH_PENDING",
+        "isAuthorized": false,
+        "hasCapturer": false,
+        "requestPending": true,
+        "sessionId": "screen-session-1",
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_PERMISSION_TIMEOUT",
+          "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "timeoutMs": 120,
+            "timeoutAt": "2026-12-27T12:04:44.593Z",
+            "sessionId": "screen-session-1",
+            "state": "AUTH_PENDING",
+            "underlyingPending": true,
+            "callerTimedOut": true,
+            "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+          }
+        },
+        "lastStateChangeTime": "2026-12-27T12:04:44.383Z",
+        "callerTimedOut": true
+      },
+      "diag": {
+        "dialogClickAttemptCount": 1,
+        "dialogClickSuccessCount": 1
+      }
+    },
+    {
+      "at": "2026-12-27T12:04:45.595Z",
+      "offsetMs": 1319,
+      "event": "late_resolve_observed",
+      "status": {
+        "state": "IDLE",
+        "isAuthorized": false,
+        "hasCapturer": false,
+        "requestPending": false,
+        "sessionId": null,
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_PERMISSION_TIMEOUT",
+          "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "timeoutMs": 120,
+            "timeoutAt": "2026-12-27T12:04:44.593Z",
+            "sessionId": "screen-session-1",
+            "state": "AUTH_PENDING",
+            "underlyingPending": true,
+            "callerTimedOut": true,
+            "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+          }
+        },
+        "lastStateChangeTime": "2026-12-27T12:04:45.546Z",
+        "callerTimedOut": false
+      },
+      "diag": {
+        "lateResolveCount": 1,
+        "lateCapturerStopAttemptCount": 1,
+        "lateCapturerStopSuccessCount": 1,
+        "lastLateResolve": {
+          "at": "2026-12-27T12:04:45.495Z",
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer",
+          "stopAttempted": true,
+          "stopSucceeded": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "at": "2026-12-27T12:04:45.602Z",
+      "offsetMs": 1327,
+      "event": "settled_IDLE",
+      "status": {
+        "state": "IDLE",
+        "isAuthorized": false,
+        "hasCapturer": false,
+        "requestPending": false,
+        "sessionId": null,
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_PERMISSION_TIMEOUT",
+          "message": "requestPermission caller timed out after 120ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "timeoutMs": 120,
+            "timeoutAt": "2026-12-27T12:04:44.593Z",
+            "sessionId": "screen-session-1",
+            "state": "AUTH_PENDING",
+            "underlyingPending": true,
+            "callerTimedOut": true,
+            "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+          }
+        },
+        "lastStateChangeTime": "2026-12-27T12:04:45.546Z",
+        "callerTimedOut": false
+      }
+    }
+  ],
+  "lateHandlingWaitMs": 921,
+  "uiAfterLate": {
+    "pkg": "org.botjs.app",
+    "act": "com.android.systemui.media.MediaProjectionPermissionActivity"
+  },
+  "getFrameAfterLate": {
+    "rejected": true,
+    "error": {
+      "name": "ScreenProviderError",
+      "code": "SCREEN_NOT_AUTHORIZED",
+      "message": "getFrame requires an ACTIVE session (current state=IDLE)",
+      "underlyingName": null,
+      "underlyingMessage": null,
+      "details": {
+        "state": "IDLE",
+        "isAuthorized": false,
+        "hasCapturer": false,
+        "sessionId": null
+      },
+      "causeName": null,
+      "causeMessage": null,
+      "stack": "ScreenProviderError: getFrame requires an ACTIVE session (current state=IDLE)\n    at ScreenProvider._failFrame (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:917:15)\n    at ScreenProvider.getFrame (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:528:12)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/t5_late_resolve.node.js:95:49)"
+    }
+  },
+  "reauthorize": {
+    "ok": true,
+    "state": "ACTIVE",
+    "sessionId": "screen-session-2",
+    "elapsedMs": 802
+  },
+  "reauthorizeFrame": {
+    "width": 720,
+    "height": 1280,
+    "bytes": 3682,
+    "sha256": "8bcdfdd04b44f0b305054026856ec884353e9113a4c02689c191d27c9c8b8899",
+    "sha8": "8bcdfdd0",
+    "rereadOk": true,
+    "rereadWidth": 720,
+    "rereadHeight": 1280,
+    "error": null,
+    "pass": true
+  },
+  "reauthorizeStop": {
+    "ok": true,
+    "alreadyStopped": false,
+    "stoppedSessionId": "screen-session-2",
+    "state": "IDLE"
+  },
+  "finalStatus": {
+    "state": "IDLE",
+    "isAuthorized": false,
+    "hasCapturer": false,
+    "requestPending": false,
+    "sessionId": null,
+    "lastError": null,
+    "lastStateChangeTime": "2026-12-27T12:04:46.870Z",
+    "callerTimedOut": false
+  },
+  "finalDiagnostics": {
+    "state": "IDLE",
+    "lastError": null,
+    "permissionRequestCount": 2,
+    "permissionSuccessCount": 1,
+    "permissionDeniedCount": 0,
+    "permissionTimeoutCount": 1,
+    "duplicateRequestRejectCount": 0,
+    "lateResolveCount": 1,
+    "lateRejectCount": 0,
+    "lateCapturerStopAttemptCount": 1,
+    "lateCapturerStopSuccessCount": 1,
+    "activeCapturerSessionCount": 0,
+    "stopAttemptCount": 1,
+    "stopSuccessCount": 1,
+    "stopFailureCount": 0,
+    "captureRequestCount": 2,
+    "captureSuccessCount": 1,
+    "captureFailureCount": 1,
+    "dialogObservedCount": 2,
+    "dialogAcceptedCount": 2,
+    "dialogRejectedCount": 0,
+    "dialogClickAttemptCount": 2,
+    "dialogClickSuccessCount": 2,
+    "pollErrorCount": 0,
+    "internalErrorCount": 0,
+    "lastDialog": {
+      "at": "2026-12-27T12:04:46.408Z",
+      "ok": true,
+      "reasons": {
+        "activityOk": true,
+        "titleIdentityOk": true,
+        "textOk": true,
+        "classOk": true,
+        "pkgOk": true,
+        "shortIdOk": true,
+        "clickableOk": true,
+        "boundsOk": true,
+        "screenKnown": true,
+        "cancelOk": true
+      },
+      "pkg": "com.android.systemui",
+      "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+      "titleText": "要开始使用Bot.js录制或投射内容吗？",
+      "buttonText": "立即开始",
+      "buttonBounds": [
+        486,
+        783,
+        646,
+        879
+      ]
+    },
+    "lastClick": {
+      "at": "2026-12-27T12:04:46.411Z",
+      "sessionId": "screen-session-2",
+      "target": "button1/立即开始",
+      "attempted": true,
+      "result": true,
+      "error": null
+    },
+    "lastLateResolve": {
+      "at": "2026-12-27T12:04:45.495Z",
+      "sessionId": "screen-session-1",
+      "capturerCtor": "ScreenCapturer",
+      "stopAttempted": true,
+      "stopSucceeded": true,
+      "error": null
+    }
+  },
+  "finalMemory": {
+    "rss": 765956096,
+    "heapTotal": 19496960,
+    "heapUsed": 10629328,
+    "external": 3083865,
+    "arrayBuffers": 341286
+  }
+}

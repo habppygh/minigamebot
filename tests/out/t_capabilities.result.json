@@ -1,10 +1,10 @@
 {
   "test": "t_capabilities",
-  "time": "2026-12-27T10:05:45.076Z",
+  "time": "2026-12-27T12:10:47.561Z",
   "passed": 52,
   "failed": 0,
   "total": 52,
-  "durationMs": 1679,
+  "durationMs": 1750,
   "checks": [
     {
       "label": "normalizeExecResult({code:0,stdout:\"uid=0(root)\",stderr:\"\"})",
@@ -192,9 +192,31 @@
       }
     },
     {
-      "label": "media_projection = NOT_TESTED（不探测不调用）",
+      "label": "media_projection：本探测不调用，status=NOT_TESTED 且 detail/evidence 指向 Phase 2B.1 实测报告",
       "pass": true,
-      "detail": null
+      "detail": {
+        "status": "NOT_TESTED",
+        "moduleAvailable": null,
+        "functionAvailable": null,
+        "permissionGranted": null,
+        "runtimeTested": null,
+        "detail": "本能力探测不调用、不探测 media_projection（避免触发系统授权弹窗），因此本探测条目为 NOT_TESTED；Phase 2B.1 正式 Screen Provider（platform/screen-provider.js）已在 MuMu Android 12 / Bot.js 1.0.4 实测，结果见 reports/phase-2b-1-screen-provider.md（不代表横屏/VMOS/云手机/30或60 FPS 已验证）",
+        "evidence": {
+          "probeExecuted": false,
+          "verifiedBy": "Phase 2A / 2A.1 experiments + Phase 2B.1 platform/screen-provider.js",
+          "verifiedReport": "reports/phase-2b-1-screen-provider.md",
+          "verifiedEnvironment": "MuMu Android 12 / SDK 32 / Bot.js 1.0.4 / Node 16.14.0 / 720x1280 portrait / display 15 FPS",
+          "notVerified": [
+            "landscape",
+            "rotation",
+            "VMOS",
+            "cloud phone",
+            "30 FPS",
+            "60 FPS",
+            "long-run stability beyond tested frames"
+          ]
+        }
+      }
     },
     {
       "label": "report.summary 与各能力 status 一致",

@@ -353,14 +353,25 @@ async function probeCapabilities(options) {
     }
   });
 
-  // ---------- 9. MediaProjection（本阶段不探测、不调用） ----------
+  // ---------- 9. MediaProjection（本探测不调用；正式 Screen Provider 实测结果见报告） ----------
+  // 说明：probeCapabilities 保持只读、无副作用，不在此处调用 requestScreenCapture（会弹系统授权框）。
+  // 因此本探测条目仍只能是 NOT_TESTED（“本探测未执行”），不谎报模块/权限/运行时标志。
+  // 正式 Node.js MediaProjection 能力已在 Phase 2A / 2A.1 / 2B.1 用独立实验和 platform/screen-provider.js
+  // 在 MuMu Android 12（720×1280 竖屏，Bot.js 1.0.4，Node 16.14.0，15 FPS）真实设备验证；
+  // 横屏、VMOS、云手机、30/60 FPS 尚未验证，不能据此推断所有设备。
   caps.media_projection = makeEntry({
     moduleAvailable: null,
     functionAvailable: null,
     permissionGranted: null,
     runtimeTested: null,
-    detail: '本阶段不调用、不探测：Node API media_projection.requestScreenCapture() 在 Phase 0 已知导致 V8 崩溃；MCP screen source=system 需人工点授权（Phase 1 第二轮）。此处仅标记 NOT_TESTED',
-    evidence: null
+    detail: '本能力探测不调用、不探测 media_projection（避免触发系统授权弹窗），因此本探测条目为 NOT_TESTED；Phase 2B.1 正式 Screen Provider（platform/screen-provider.js）已在 MuMu Android 12 / Bot.js 1.0.4 实测，结果见 reports/phase-2b-1-screen-provider.md（不代表横屏/VMOS/云手机/30或60 FPS 已验证）',
+    evidence: {
+      probeExecuted: false,
+      verifiedBy: 'Phase 2A / 2A.1 experiments + Phase 2B.1 platform/screen-provider.js',
+      verifiedReport: 'reports/phase-2b-1-screen-provider.md',
+      verifiedEnvironment: 'MuMu Android 12 / SDK 32 / Bot.js 1.0.4 / Node 16.14.0 / 720x1280 portrait / display 15 FPS',
+      notVerified: ['landscape', 'rotation', 'VMOS', 'cloud phone', '30 FPS', '60 FPS', 'long-run stability beyond tested frames']
+    }
   });
 
   report.summary = {};

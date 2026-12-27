@@ -54,7 +54,7 @@ const { probeCapabilities, LEVELS, normalizeExecResult } = require('../platform/
   s.check('accessibility_actions 未跑动作：runtimeTested=false', caps.accessibility_actions && caps.accessibility_actions.runtimeTested === false && typeof caps.accessibility_actions.detail === 'string', caps.accessibility_actions && caps.accessibility_actions.status);
   s.check('image_processing 未跑读图：runtimeTested=false', caps.image_processing && caps.image_processing.runtimeTested === false, caps.image_processing && caps.image_processing.status);
   s.check('screenshot_root_screencap：ready=true 但 runtimeTested=false（本阶段不截图）', caps.screenshot_root_screencap && caps.screenshot_root_screencap.evidence && caps.screenshot_root_screencap.evidence.ready === true && caps.screenshot_root_screencap.runtimeTested === false, caps.screenshot_root_screencap && caps.screenshot_root_screencap.evidence);
-  s.check('media_projection = NOT_TESTED（不探测不调用）', caps.media_projection && caps.media_projection.status === 'NOT_TESTED');
+  s.check('media_projection：本探测不调用，status=NOT_TESTED 且 detail/evidence 指向 Phase 2B.1 实测报告', caps.media_projection && caps.media_projection.status === 'NOT_TESTED' && caps.media_projection.runtimeTested === null && caps.media_projection.evidence && caps.media_projection.evidence.probeExecuted === false && /Phase 2B\.1/.test(caps.media_projection.detail || '') && /reports\/phase-2b-1-screen-provider\.md/.test(caps.media_projection.detail || ''), caps.media_projection);
   s.check('report.summary 与各能力 status 一致', names.every((n) => report.summary[n] === caps[n].status));
 
   // ------------------------------------------------------------------
