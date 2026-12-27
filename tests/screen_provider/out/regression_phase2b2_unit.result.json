@@ -1,0 +1,1098 @@
+{
+  "phase": "2B.2",
+  "kind": "local-unit-fake-env",
+  "generatedAt": "2026-12-27T13:16:44.575Z",
+  "durationMs": 341,
+  "passed": 45,
+  "failed": 0,
+  "total": 45,
+  "unhandledRejections": [],
+  "checks": [
+    {
+      "label": "handler 收到 720x1280 借用 Image",
+      "pass": true,
+      "detail": {
+        "width": 720,
+        "height": 1280
+      }
+    },
+    {
+      "label": "consumeNextFrame 成功返回冻结统计对象",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "frameSequence": 1,
+        "sessionId": "screen-session-1",
+        "frameArrivalTime": "2026-12-27T13:16:44.245Z",
+        "frameArrivalMonotonicMs": 124613177.6164,
+        "frameIntervalMs": null,
+        "getFrameWaitMs": 1.5505000054836273,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 0.1436000019311905,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+        "errorCount": 0,
+        "clockSource": "process.hrtime.bigint"
+      }
+    },
+    {
+      "label": "frameSequence 仅对真实新帧递增（第1帧=1，第2帧=2）",
+      "pass": true,
+      "detail": {
+        "f1": 1,
+        "f2": 2
+      }
+    },
+    {
+      "label": "每次消费调用一次 nextImage，未读取 latestImageOrNull",
+      "pass": true,
+      "detail": {
+        "nextImageCalls": 2,
+        "latestImageCalls": 0
+      }
+    },
+    {
+      "label": "统计含 sessionId/时间/等待/分辨率/handlerDuration/droppedCount=null/errorCount/clockSource",
+      "pass": true,
+      "detail": {
+        "f1": {
+          "ok": true,
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:16:44.245Z",
+          "frameArrivalMonotonicMs": 124613177.6164,
+          "frameIntervalMs": null,
+          "getFrameWaitMs": 1.5505000054836273,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 0.1436000019311905,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        },
+        "f2": {
+          "ok": true,
+          "frameSequence": 2,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:16:44.246Z",
+          "frameArrivalMonotonicMs": 124613178.3261,
+          "frameIntervalMs": 0.7097000032663345,
+          "getFrameWaitMs": 0.2378999888896942,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 0.07119999825954437,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      }
+    },
+    {
+      "label": "诊断 frameStream 计数：presented=2 / delivered=2 / consumeSuccess=2 / capture 旧计数未被污染",
+      "pass": true,
+      "detail": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 2,
+        "deliveredFrameCount": 2,
+        "consumeRequestCount": 2,
+        "consumeSuccessCount": 2,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 2,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:16:44.246Z",
+          "frameArrivalMonotonicMs": 124613178.3261,
+          "frameIntervalMs": 0.7097000032663345,
+          "getFrameWaitMs": 0.2378999888896942,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 0.07119999825954437,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      }
+    },
+    {
+      "label": "getDiagnostics 仍为冻结对象且无无界数组字段",
+      "pass": true,
+      "detail": {
+        "keys": [
+          "state",
+          "lastError",
+          "permissionRequestCount",
+          "permissionSuccessCount",
+          "permissionDeniedCount",
+          "permissionTimeoutCount",
+          "duplicateRequestRejectCount",
+          "lateResolveCount",
+          "lateRejectCount",
+          "lateCapturerStopAttemptCount",
+          "lateCapturerStopSuccessCount",
+          "activeCapturerSessionCount",
+          "stopAttemptCount",
+          "stopSuccessCount",
+          "stopFailureCount",
+          "stopUnderlyingCallCount",
+          "stopConcurrentJoinCount",
+          "captureRequestCount",
+          "captureSuccessCount",
+          "captureFailureCount",
+          "frameStream",
+          "dialogObservedCount",
+          "dialogAcceptedCount",
+          "dialogRejectedCount",
+          "dialogClickAttemptCount",
+          "dialogClickSuccessCount",
+          "pollErrorCount",
+          "internalErrorCount",
+          "lastDialog",
+          "lastClick",
+          "lastLateResolve"
+        ]
+      }
+    },
+    {
+      "label": "handler 被调用两次",
+      "pass": true,
+      "detail": {
+        "handlerCalls": 2
+      }
+    },
+    {
+      "label": "handler 返回 Promise 被拒绝为 SCREEN_HANDLER_ASYNC",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_HANDLER_ASYNC",
+        "message": "consumeNextFrame handler returned a Promise/thenable; the handler must consume the borrowed Image synchronously and return a non-thenable value",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 0.04479999840259552,
+          "contractViolation": true,
+          "note": "Provider cannot revoke a borrowed Image retained by an async handler; frame is not counted as successfully consumed."
+        }
+      }
+    },
+    {
+      "label": "异步 handler 不计入 delivered/consumeSuccess，handlerAsyncRejectCount=1，frameSequence 已推进",
+      "pass": true,
+      "detail": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 1,
+        "deliveredFrameCount": 0,
+        "consumeRequestCount": 1,
+        "consumeSuccessCount": 0,
+        "consumeFailureCount": 1,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 1,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": null
+      }
+    },
+    {
+      "label": "handler 返回 thenable 对象同样 SCREEN_HANDLER_ASYNC",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_HANDLER_ASYNC",
+        "message": "consumeNextFrame handler returned a Promise/thenable; the handler must consume the borrowed Image synchronously and return a non-thenable value",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "frameSequence": 2,
+          "sessionId": "screen-session-1",
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 0.13669998943805695,
+          "contractViolation": true,
+          "note": "Provider cannot revoke a borrowed Image retained by an async handler; frame is not counted as successfully consumed."
+        }
+      }
+    },
+    {
+      "label": "handler 同步抛错包装 SCREEN_HANDLER_ERROR",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_HANDLER_ERROR",
+        "message": "consumeNextFrame handler threw synchronously: boom",
+        "underlyingName": "Error",
+        "underlyingMessage": "boom",
+        "details": {
+          "frameSequence": 3,
+          "sessionId": "screen-session-1",
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 0.057099997997283936
+        }
+      }
+    },
+    {
+      "label": "handlerErrorCount=1，失败后仍可继续消费下一帧",
+      "pass": true,
+      "detail": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 3,
+        "deliveredFrameCount": 0,
+        "consumeRequestCount": 3,
+        "consumeSuccessCount": 0,
+        "consumeFailureCount": 3,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 2,
+        "handlerErrorCount": 1,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": null
+      }
+    },
+    {
+      "label": "handler 错误后下一次 consume 正常成功且 frameSequence=4",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "frameSequence": 4,
+        "sessionId": "screen-session-1",
+        "frameArrivalTime": "2026-12-27T13:16:44.272Z",
+        "frameArrivalMonotonicMs": 124613204.9055,
+        "frameIntervalMs": 0.45430000126361847,
+        "getFrameWaitMs": 0.05979999899864197,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 0.019700005650520325,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+        "errorCount": 3,
+        "clockSource": "process.hrtime.bigint"
+      }
+    },
+    {
+      "label": "同一 Provider 并发第二个 consume 被拒绝 SCREEN_CONSUMER_BUSY",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_CONSUMER_BUSY",
+        "message": "Another frame operation is already in progress on this ScreenProvider (kind=consumeNextFrame); single-consumer policy rejects concurrent consumption",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "ACTIVE",
+          "sessionId": "screen-session-1",
+          "busyKind": "consumeNextFrame",
+          "busySince": "2026-12-27T13:16:44.274Z"
+        }
+      }
+    },
+    {
+      "label": "consume 期间并发 getFrame 同样 SCREEN_CONSUMER_BUSY 且不读取 capturer",
+      "pass": true,
+      "detail": {
+        "err": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_CONSUMER_BUSY",
+          "message": "Another frame operation is already in progress on this ScreenProvider (kind=consumeNextFrame)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "ACTIVE",
+            "sessionId": "screen-session-1",
+            "busyKind": "consumeNextFrame"
+          }
+        },
+        "latestImageCalls": 0
+      }
+    },
+    {
+      "label": "并发 BUSY 被拒期间只启动一次 nextImage、handler 只执行一次",
+      "pass": true,
+      "detail": {
+        "nextImageCalls": 1,
+        "handlerCount": 0
+      }
+    },
+    {
+      "label": "getStatus 暴露 frameBusy/frameBusyKind",
+      "pass": true,
+      "detail": {
+        "state": "ACTIVE",
+        "isAuthorized": true,
+        "hasCapturer": true,
+        "requestPending": false,
+        "sessionId": "screen-session-1",
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_CONSUMER_BUSY",
+          "message": "Another frame operation is already in progress on this ScreenProvider (kind=consumeNextFrame)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "ACTIVE",
+            "sessionId": "screen-session-1",
+            "busyKind": "consumeNextFrame"
+          }
+        },
+        "lastStateChangeTime": "2026-12-27T13:16:44.274Z",
+        "callerTimedOut": false,
+        "stopInProgress": false,
+        "frameBusy": true,
+        "frameBusyKind": "consumeNextFrame"
+      }
+    },
+    {
+      "label": "唯一等待中的 consume 成功交付一次",
+      "pass": true,
+      "detail": {
+        "f1": {
+          "ok": true,
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:16:44.275Z",
+          "frameArrivalMonotonicMs": 124613207.6511,
+          "frameIntervalMs": null,
+          "getFrameWaitMs": 1.1840000003576279,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 0.025199994444847107,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 1,
+          "clockSource": "process.hrtime.bigint"
+        },
+        "handlerCount": 1
+      }
+    },
+    {
+      "label": "consumerBusyRejectCount=1（consume BUSY）、getFrame BUSY 计入 captureFailureCount=1，diagnostics 冻结",
+      "pass": true,
+      "detail": {
+        "frameStream": {
+          "clockSource": "process.hrtime.bigint",
+          "presentedFrameCount": 1,
+          "deliveredFrameCount": 1,
+          "consumeRequestCount": 2,
+          "consumeSuccessCount": 1,
+          "consumeFailureCount": 1,
+          "consumerBusyRejectCount": 1,
+          "handlerAsyncRejectCount": 0,
+          "handlerErrorCount": 0,
+          "frameTimeoutCount": 0,
+          "nextImageErrorCount": 0,
+          "nextImageSettledAfterStopCount": 0,
+          "frameBusy": false,
+          "frameBusyKind": null,
+          "lastFrame": {
+            "ok": true,
+            "frameSequence": 1,
+            "sessionId": "screen-session-1",
+            "frameArrivalTime": "2026-12-27T13:16:44.275Z",
+            "frameArrivalMonotonicMs": 124613207.6511,
+            "frameIntervalMs": null,
+            "getFrameWaitMs": 1.1840000003576279,
+            "imageWidth": 720,
+            "imageHeight": 1280,
+            "handlerDurationMs": 0.025199994444847107,
+            "droppedFrameCount": null,
+            "droppedFrameCountKnown": false,
+            "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+            "errorCount": 1,
+            "clockSource": "process.hrtime.bigint"
+          }
+        },
+        "captureFailureCount": 1
+      }
+    },
+    {
+      "label": "getFrame 等待期间并发 getFrame 返回 SCREEN_CONSUMER_BUSY",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_CONSUMER_BUSY",
+        "message": "Another frame operation is already in progress on this ScreenProvider (kind=getFrame)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "ACTIVE",
+          "sessionId": "screen-session-1",
+          "busyKind": "getFrame"
+        }
+      }
+    },
+    {
+      "label": "stop 在 getFrame 等待期间成功完成",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-1",
+        "state": "IDLE"
+      }
+    },
+    {
+      "label": "被 stop 的 getFrame 返回 SCREEN_SESSION_CHANGED 而不是读取旧 capturer 返回 Image",
+      "pass": true,
+      "detail": {
+        "err": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_SESSION_CHANGED",
+          "message": "Screen session changed or stop started while waiting for an image; refusing to use stale capturer",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "IDLE",
+            "sessionId": null,
+            "stopInProgress": false,
+            "waitedMs": 500
+          }
+        },
+        "latestAfterStop": 0
+      }
+    },
+    {
+      "label": "stop 后状态 IDLE、无 capturer、frameBusy 已释放",
+      "pass": true,
+      "detail": {
+        "state": "IDLE",
+        "isAuthorized": false,
+        "hasCapturer": false,
+        "requestPending": false,
+        "sessionId": null,
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_SESSION_CHANGED",
+          "message": "Screen session changed or stop started while waiting for an image; refusing to use stale capturer",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "IDLE",
+            "sessionId": null,
+            "stopInProgress": false,
+            "waitedMs": 500
+          }
+        },
+        "lastStateChangeTime": "2026-12-27T13:16:44.288Z",
+        "callerTimedOut": false,
+        "stopInProgress": false,
+        "frameBusy": false,
+        "frameBusyKind": null
+      }
+    },
+    {
+      "label": "并发 stop 期间 stopOperation 暴露 stopInProgress=true 且仅调用一次 capturer.stop",
+      "pass": true,
+      "detail": {
+        "status": {
+          "state": "ACTIVE",
+          "isAuthorized": true,
+          "hasCapturer": true,
+          "requestPending": false,
+          "sessionId": "screen-session-1",
+          "lastError": null,
+          "lastStateChangeTime": "2026-12-27T13:16:44.289Z",
+          "callerTimedOut": false,
+          "stopInProgress": true,
+          "frameBusy": false,
+          "frameBusyKind": null
+        },
+        "stopCalls": 1
+      }
+    },
+    {
+      "label": "并发 stop 进行中 getFrame/consume 被拒 SESSION_CHANGED(stopInProgress) 且不读 capturer",
+      "pass": true,
+      "detail": {
+        "get": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_SESSION_CHANGED",
+          "message": "Screen session stop is in progress; refusing to read capturer",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "ACTIVE",
+            "sessionId": "screen-session-1",
+            "stopInProgress": true
+          }
+        },
+        "consume": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_SESSION_CHANGED",
+          "message": "Screen session stop is in progress; refusing to consume a frame from capturer",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "ACTIVE",
+            "sessionId": "screen-session-1",
+            "stopInProgress": true
+          }
+        },
+        "latest": 0,
+        "next": 0
+      }
+    },
+    {
+      "label": "三个并发 stop 全部成功并返回同一 stoppedSessionId/IDLE",
+      "pass": true,
+      "detail": [
+        {
+          "ok": true,
+          "alreadyStopped": false,
+          "stoppedSessionId": "screen-session-1",
+          "state": "IDLE"
+        },
+        {
+          "ok": true,
+          "alreadyStopped": false,
+          "stoppedSessionId": "screen-session-1",
+          "state": "IDLE"
+        },
+        {
+          "ok": true,
+          "alreadyStopped": false,
+          "stoppedSessionId": "screen-session-1",
+          "state": "IDLE"
+        }
+      ]
+    },
+    {
+      "label": "并发 stop 返回对象为冻结对象",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "并发 stop 诊断：底层调用1次，stopAttempt+3，stopSuccess+3，join+2，当前会话0",
+      "pass": true,
+      "detail": {
+        "stopCalls": 1,
+        "diag": {
+          "state": "IDLE",
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_SESSION_CHANGED",
+            "message": "Screen session stop is in progress; refusing to consume a frame from capturer",
+            "underlyingName": null,
+            "underlyingMessage": null,
+            "details": {
+              "state": "ACTIVE",
+              "sessionId": "screen-session-1",
+              "stopInProgress": true
+            }
+          },
+          "permissionRequestCount": 1,
+          "permissionSuccessCount": 1,
+          "permissionDeniedCount": 0,
+          "permissionTimeoutCount": 0,
+          "duplicateRequestRejectCount": 0,
+          "lateResolveCount": 0,
+          "lateRejectCount": 0,
+          "lateCapturerStopAttemptCount": 0,
+          "lateCapturerStopSuccessCount": 0,
+          "activeCapturerSessionCount": 0,
+          "stopAttemptCount": 3,
+          "stopSuccessCount": 3,
+          "stopFailureCount": 0,
+          "stopUnderlyingCallCount": 1,
+          "stopConcurrentJoinCount": 2,
+          "captureRequestCount": 1,
+          "captureSuccessCount": 0,
+          "captureFailureCount": 1,
+          "frameStream": {
+            "clockSource": "process.hrtime.bigint",
+            "presentedFrameCount": 0,
+            "deliveredFrameCount": 0,
+            "consumeRequestCount": 1,
+            "consumeSuccessCount": 0,
+            "consumeFailureCount": 1,
+            "consumerBusyRejectCount": 0,
+            "handlerAsyncRejectCount": 0,
+            "handlerErrorCount": 0,
+            "frameTimeoutCount": 0,
+            "nextImageErrorCount": 0,
+            "nextImageSettledAfterStopCount": 0,
+            "frameBusy": false,
+            "frameBusyKind": null,
+            "lastFrame": null
+          },
+          "dialogObservedCount": 1,
+          "dialogAcceptedCount": 1,
+          "dialogRejectedCount": 0,
+          "dialogClickAttemptCount": 1,
+          "dialogClickSuccessCount": 1,
+          "pollErrorCount": 0,
+          "internalErrorCount": 0,
+          "lastDialog": {
+            "at": "2026-12-27T13:16:44.289Z",
+            "ok": true,
+            "reasons": {
+              "activityOk": true,
+              "titleIdentityOk": true,
+              "textOk": true,
+              "classOk": true,
+              "pkgOk": true,
+              "shortIdOk": true,
+              "clickableOk": true,
+              "boundsOk": true,
+              "screenKnown": true,
+              "cancelOk": true
+            },
+            "pkg": "com.android.systemui",
+            "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+            "titleText": "要开始使用Bot.js录制或投射内容吗？",
+            "buttonText": "立即开始",
+            "buttonBounds": [
+              486,
+              783,
+              646,
+              879
+            ]
+          },
+          "lastClick": {
+            "at": "2026-12-27T13:16:44.289Z",
+            "sessionId": "screen-session-1",
+            "target": "button1/立即开始",
+            "attempted": true,
+            "result": true,
+            "error": null
+          },
+          "lastLateResolve": null
+        }
+      }
+    },
+    {
+      "label": "并发 stop 成功后重新授权新会话可正常读取并 stop",
+      "pass": true,
+      "detail": {
+        "res2": {
+          "ok": true,
+          "state": "ACTIVE",
+          "sessionId": "screen-session-2",
+          "callerTimedOut": false,
+          "obtainedAt": "2026-12-27T13:16:44.310Z"
+        },
+        "stopCalls": 2
+      }
+    },
+    {
+      "label": "并发 stop 底层失败：两个调用者都拒绝 SCREEN_STOP_FAILED",
+      "pass": true,
+      "detail": {
+        "r1": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_STOP_FAILED",
+          "message": "ScreenCapturer.stop() failed: simulated underlying stop failure",
+          "underlyingName": "Error",
+          "underlyingMessage": "simulated underlying stop failure",
+          "details": {
+            "sessionId": "screen-session-1",
+            "previousState": "ACTIVE",
+            "referenceRetained": true
+          }
+        },
+        "r2": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_STOP_FAILED",
+          "message": "ScreenCapturer.stop() failed: simulated underlying stop failure",
+          "underlyingName": "Error",
+          "underlyingMessage": "simulated underlying stop failure",
+          "details": {
+            "sessionId": "screen-session-1",
+            "previousState": "ACTIVE",
+            "referenceRetained": true
+          }
+        },
+        "stopCalls": 1
+      }
+    },
+    {
+      "label": "失败后状态 ERROR、保留 capturer 引用、stopInProgress=false",
+      "pass": true,
+      "detail": {
+        "state": "ERROR",
+        "isAuthorized": false,
+        "hasCapturer": true,
+        "requestPending": false,
+        "sessionId": "screen-session-1",
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_STOP_FAILED",
+          "message": "ScreenCapturer.stop() failed: simulated underlying stop failure",
+          "underlyingName": "Error",
+          "underlyingMessage": "simulated underlying stop failure",
+          "details": {
+            "sessionId": "screen-session-1",
+            "previousState": "ACTIVE",
+            "referenceRetained": true
+          }
+        },
+        "lastStateChangeTime": "2026-12-27T13:16:44.324Z",
+        "callerTimedOut": false,
+        "stopInProgress": false,
+        "frameBusy": false,
+        "frameBusyKind": null
+      }
+    },
+    {
+      "label": "失败计数一致：stopAttempt=2/stopFailure=2/stopSuccess=0/underlying=1",
+      "pass": true,
+      "detail": {
+        "state": "ERROR",
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_STOP_FAILED",
+          "message": "ScreenCapturer.stop() failed: simulated underlying stop failure",
+          "underlyingName": "Error",
+          "underlyingMessage": "simulated underlying stop failure",
+          "details": {
+            "sessionId": "screen-session-1",
+            "previousState": "ACTIVE",
+            "referenceRetained": true
+          }
+        },
+        "permissionRequestCount": 1,
+        "permissionSuccessCount": 1,
+        "permissionDeniedCount": 0,
+        "permissionTimeoutCount": 0,
+        "duplicateRequestRejectCount": 0,
+        "lateResolveCount": 0,
+        "lateRejectCount": 0,
+        "lateCapturerStopAttemptCount": 0,
+        "lateCapturerStopSuccessCount": 0,
+        "activeCapturerSessionCount": 1,
+        "stopAttemptCount": 2,
+        "stopSuccessCount": 0,
+        "stopFailureCount": 2,
+        "stopUnderlyingCallCount": 1,
+        "stopConcurrentJoinCount": 1,
+        "captureRequestCount": 0,
+        "captureSuccessCount": 0,
+        "captureFailureCount": 0,
+        "frameStream": {
+          "clockSource": "process.hrtime.bigint",
+          "presentedFrameCount": 0,
+          "deliveredFrameCount": 0,
+          "consumeRequestCount": 0,
+          "consumeSuccessCount": 0,
+          "consumeFailureCount": 0,
+          "consumerBusyRejectCount": 0,
+          "handlerAsyncRejectCount": 0,
+          "handlerErrorCount": 0,
+          "frameTimeoutCount": 0,
+          "nextImageErrorCount": 0,
+          "nextImageSettledAfterStopCount": 0,
+          "frameBusy": false,
+          "frameBusyKind": null,
+          "lastFrame": null
+        },
+        "dialogObservedCount": 1,
+        "dialogAcceptedCount": 1,
+        "dialogRejectedCount": 0,
+        "dialogClickAttemptCount": 1,
+        "dialogClickSuccessCount": 1,
+        "pollErrorCount": 0,
+        "internalErrorCount": 0,
+        "lastDialog": {
+          "at": "2026-12-27T13:16:44.312Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        },
+        "lastClick": {
+          "at": "2026-12-27T13:16:44.312Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        },
+        "lastLateResolve": null
+      }
+    },
+    {
+      "label": "ERROR 后重试 stop 成功清理旧 capturer 回 IDLE",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-1",
+        "state": "IDLE"
+      }
+    },
+    {
+      "label": "nextImage pending 时 stop 成功回 IDLE",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-1",
+        "state": "IDLE"
+      }
+    },
+    {
+      "label": "stop 后 pending nextImage 的 consume 被拒 SESSION_CHANGED/pending 标记，不调用 handler",
+      "pass": true,
+      "detail": {
+        "err": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_SESSION_CHANGED",
+          "message": "Screen session stopped/changed while waiting for nextImage(); caller timeout and session stop both occurred",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "IDLE",
+            "sessionId": null,
+            "stopInProgress": false,
+            "timeoutMs": 120,
+            "waitedMs": 119.83090001344681,
+            "underlyingNextImagePending": true
+          }
+        },
+        "handlerCalls": 0
+      }
+    },
+    {
+      "label": "底层 nextImage 仍 pending 时诊断如实反映（frameBusy 已释放，无假装取消）",
+      "pass": true,
+      "detail": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 0,
+        "deliveredFrameCount": 0,
+        "consumeRequestCount": 1,
+        "consumeSuccessCount": 0,
+        "consumeFailureCount": 1,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 1,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": null
+      }
+    },
+    {
+      "label": "stop 后晚到的 nextImage Image 被丢弃不调用 handler，nextImageSettledAfterStopCount=1",
+      "pass": true,
+      "detail": {
+        "handlerCalls": 0,
+        "diag": {
+          "clockSource": "process.hrtime.bigint",
+          "presentedFrameCount": 0,
+          "deliveredFrameCount": 0,
+          "consumeRequestCount": 1,
+          "consumeSuccessCount": 0,
+          "consumeFailureCount": 1,
+          "consumerBusyRejectCount": 0,
+          "handlerAsyncRejectCount": 0,
+          "handlerErrorCount": 0,
+          "frameTimeoutCount": 1,
+          "nextImageErrorCount": 0,
+          "nextImageSettledAfterStopCount": 1,
+          "frameBusy": false,
+          "frameBusyKind": null,
+          "lastFrame": null
+        }
+      }
+    },
+    {
+      "label": "旧 nextImage 晚到后新会话可正常消费（frameSequence 继续但 sessionId 为新会话）",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "frameSequence": 1,
+        "sessionId": "screen-session-2",
+        "frameArrivalTime": "2026-12-27T13:16:44.470Z",
+        "frameArrivalMonotonicMs": 124613402.7139,
+        "frameIntervalMs": null,
+        "getFrameWaitMs": 0.062000006437301636,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 0.4042000025510788,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+        "errorCount": 1,
+        "clockSource": "process.hrtime.bigint"
+      }
+    },
+    {
+      "label": "迟到 resolve 用例：调用方先超时 AUTH_PENDING",
+      "pass": true,
+      "detail": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_TIMEOUT",
+        "message": "requestPermission caller timed out after 20ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "timeoutMs": 20,
+          "timeoutAt": "2026-12-27T13:16:44.494Z",
+          "sessionId": "screen-session-1",
+          "state": "AUTH_PENDING",
+          "underlyingPending": true,
+          "callerTimedOut": true,
+          "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+        }
+      }
+    },
+    {
+      "label": "迟到 resolve：Provider 进入 ACTIVE 并等待首帧",
+      "pass": true,
+      "detail": {
+        "state": "ACTIVE",
+        "isAuthorized": true,
+        "hasCapturer": true,
+        "requestPending": false,
+        "sessionId": "screen-session-1",
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_PERMISSION_TIMEOUT",
+          "message": "requestPermission caller timed out after 20ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "timeoutMs": 20,
+            "timeoutAt": "2026-12-27T13:16:44.494Z",
+            "sessionId": "screen-session-1",
+            "state": "AUTH_PENDING",
+            "underlyingPending": true,
+            "callerTimedOut": true,
+            "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+          }
+        },
+        "lastStateChangeTime": "2026-12-27T13:16:44.495Z",
+        "callerTimedOut": true,
+        "stopInProgress": false,
+        "frameBusy": false,
+        "frameBusyKind": null
+      }
+    },
+    {
+      "label": "迟到首帧等待期间外部 stop 启动并调用 capturer.stop（当前 1 次）",
+      "pass": true,
+      "detail": {
+        "stopCalls": 1,
+        "status": {
+          "state": "ACTIVE",
+          "isAuthorized": true,
+          "hasCapturer": true,
+          "requestPending": false,
+          "sessionId": "screen-session-1",
+          "lastError": {
+            "name": "ScreenProviderError",
+            "code": "SCREEN_PERMISSION_TIMEOUT",
+            "message": "requestPermission caller timed out after 20ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+            "underlyingName": null,
+            "underlyingMessage": null,
+            "details": {
+              "timeoutMs": 20,
+              "timeoutAt": "2026-12-27T13:16:44.494Z",
+              "sessionId": "screen-session-1",
+              "state": "AUTH_PENDING",
+              "underlyingPending": true,
+              "callerTimedOut": true,
+              "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+            }
+          },
+          "lastStateChangeTime": "2026-12-27T13:16:44.495Z",
+          "callerTimedOut": true,
+          "stopInProgress": true,
+          "frameBusy": false,
+          "frameBusyKind": null
+        }
+      }
+    },
+    {
+      "label": "首帧等待结束后迟到清理加入外部 stop，不重复调用 capturer.stop",
+      "pass": true,
+      "detail": {
+        "stopCalls": 1
+      }
+    },
+    {
+      "label": "外部 stop 成功回 IDLE，迟到标记 externalStopJoined=true 且 late stop 尝试计数=0",
+      "pass": true,
+      "detail": {
+        "externalResult": {
+          "ok": true,
+          "alreadyStopped": false,
+          "stoppedSessionId": "screen-session-1",
+          "state": "IDLE"
+        },
+        "stopCalls": 1,
+        "late": {
+          "at": "2026-12-27T13:16:44.494Z",
+          "sessionId": "screen-session-1",
+          "capturerCtor": "Object",
+          "firstFrameWait": {
+            "attempted": true,
+            "timedOut": false,
+            "error": null,
+            "elapsedMs": 17.09019999206066
+          },
+          "stopAttempted": false,
+          "stopSucceeded": false,
+          "error": null,
+          "note": "external_cleanup_during_late_first_frame_wait",
+          "externalStopJoined": true,
+          "externalStopSucceeded": true
+        }
+      }
+    },
+    {
+      "label": "全程没有 unhandledRejection",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

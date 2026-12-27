@@ -1,0 +1,2388 @@
+{
+  "test": "t3_slow_consumer",
+  "startedAt": "2026-12-27T13:21:20.430Z",
+  "finishedAt": "2026-12-27T13:21:28.146Z",
+  "durationMs": 7716,
+  "steps": [
+    {
+      "t": "2026-12-27T13:21:20.450Z",
+      "ms": 20,
+      "step": "script_start",
+      "data": {
+        "note": "T3 同步 handler 快组/慢组（忙等 220ms 非 sleep 模拟生产者），观察等待、间隔、内存和队列"
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:21.928Z",
+      "ms": 1498,
+      "step": "foreground",
+      "data": {
+        "needed": false,
+        "beforePkg": "org.botjs.app",
+        "beforeAct": "org.botjs.app.feature.workspace.MainActivity",
+        "afterPkg": "org.botjs.app"
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:22.029Z",
+      "ms": 1599,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:22.039Z",
+      "ms": 1609,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:22.092Z",
+      "ms": 1662,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:22.817Z",
+      "ms": 2387,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-27T13:21:22.817Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:22.837Z",
+      "ms": 2407,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-27T13:21:22.824Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.208Z",
+      "ms": 2778,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.229Z",
+      "ms": 2799,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.423Z",
+      "ms": 2993,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "waitMs": 156.18923199991696,
+          "handlerDurationMs": 0.41926600004080683,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.465Z",
+      "ms": 3035,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 2,
+          "sessionId": "screen-session-1",
+          "waitMs": 34.64829399995506,
+          "handlerDurationMs": 0.10566400003153831,
+          "frameIntervalMs": 43.33791400003247,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.535Z",
+      "ms": 3105,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 3,
+          "sessionId": "screen-session-1",
+          "waitMs": 57.428155999979936,
+          "handlerDurationMs": 0.0336710000410676,
+          "frameIntervalMs": 70.63200700003654,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.564Z",
+      "ms": 3134,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 4,
+          "sessionId": "screen-session-1",
+          "waitMs": 15.61230399995111,
+          "handlerDurationMs": 0.6953789999242872,
+          "frameIntervalMs": 27.023268999997526,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.604Z",
+      "ms": 3174,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 5,
+          "sessionId": "screen-session-1",
+          "waitMs": 24.036973000038415,
+          "handlerDurationMs": 0.07440699997823685,
+          "frameIntervalMs": 41.7100779999746,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.609Z",
+      "ms": 3180,
+      "step": "group_progress",
+      "data": {
+        "label": "fast_handler",
+        "count": 5,
+        "last": {
+          "seq": 5,
+          "sessionId": "screen-session-1",
+          "waitMs": 24.036973000038415,
+          "handlerMs": 0.07440699997823685,
+          "intervalMs": 41.7100779999746,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:23.603Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        "mem": {
+          "rss": 442101760,
+          "heapTotal": 19656704,
+          "heapUsed": 8787392,
+          "external": 2066271,
+          "arrayBuffers": 66943
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.669Z",
+      "ms": 3239,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 6,
+          "sessionId": "screen-session-1",
+          "waitMs": 52.05818299995735,
+          "handlerDurationMs": 0.0524100000038743,
+          "frameIntervalMs": 64.35043099999893,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.727Z",
+      "ms": 3297,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 7,
+          "sessionId": "screen-session-1",
+          "waitMs": 47.1216429999331,
+          "handlerDurationMs": 0.03965399996377528,
+          "frameIntervalMs": 58.65653499995824,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.800Z",
+      "ms": 3370,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 8,
+          "sessionId": "screen-session-1",
+          "waitMs": 66.83649500005413,
+          "handlerDurationMs": 0.03873200004454702,
+          "frameIntervalMs": 72.61141200002749,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.871Z",
+      "ms": 3441,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 9,
+          "sessionId": "screen-session-1",
+          "waitMs": 61.77292699995451,
+          "handlerDurationMs": 0.030636999988928437,
+          "frameIntervalMs": 71.15452700003516,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.929Z",
+      "ms": 3499,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 10,
+          "sessionId": "screen-session-1",
+          "waitMs": 51.8553640000755,
+          "handlerDurationMs": 0.031365000060759485,
+          "frameIntervalMs": 58.52807100000791,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.938Z",
+      "ms": 3508,
+      "step": "group_progress",
+      "data": {
+        "label": "fast_handler",
+        "count": 10,
+        "last": {
+          "seq": 10,
+          "sessionId": "screen-session-1",
+          "waitMs": 51.8553640000755,
+          "handlerMs": 0.031365000060759485,
+          "intervalMs": 58.52807100000791,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:23.929Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        "mem": {
+          "rss": 442159104,
+          "heapTotal": 19656704,
+          "heapUsed": 9211544,
+          "external": 2132324,
+          "arrayBuffers": 132996
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:23.993Z",
+      "ms": 3563,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 11,
+          "sessionId": "screen-session-1",
+          "waitMs": 47.47764699999243,
+          "handlerDurationMs": 0.06274600001052022,
+          "frameIntervalMs": 63.227988999919035,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:24.066Z",
+      "ms": 3636,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 12,
+          "sessionId": "screen-session-1",
+          "waitMs": 67.716022000066,
+          "handlerDurationMs": 0.047602000064216554,
+          "frameIntervalMs": 74.04487700003665,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:24.137Z",
+      "ms": 3707,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 13,
+          "sessionId": "screen-session-1",
+          "waitMs": 64.98369000002276,
+          "handlerDurationMs": 0.014933999977074564,
+          "frameIntervalMs": 70.83120200003032,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:24.192Z",
+      "ms": 3762,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 14,
+          "sessionId": "screen-session-1",
+          "waitMs": 50.66937899996992,
+          "handlerDurationMs": 0.02931499993428588,
+          "frameIntervalMs": 55.1227469999576,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:24.264Z",
+      "ms": 3834,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 15,
+          "sessionId": "screen-session-1",
+          "waitMs": 67.07687300001271,
+          "handlerDurationMs": 0.012751000002026558,
+          "frameIntervalMs": 71.9314289999893,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:24.267Z",
+      "ms": 3837,
+      "step": "group_progress",
+      "data": {
+        "label": "fast_handler",
+        "count": 15,
+        "last": {
+          "seq": 15,
+          "sessionId": "screen-session-1",
+          "waitMs": 67.07687300001271,
+          "handlerMs": 0.012751000002026558,
+          "intervalMs": 71.9314289999893,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:24.264Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        "mem": {
+          "rss": 442511360,
+          "heapTotal": 19656704,
+          "heapUsed": 9651504,
+          "external": 2208724,
+          "arrayBuffers": 209396
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:24.283Z",
+      "ms": 3853,
+      "step": "group_done",
+      "data": {
+        "label": "fast_handler",
+        "stats": {
+          "getFrameWaitMs": {
+            "count": 15,
+            "min": 15.612,
+            "avg": 57.699,
+            "p50": 52.058,
+            "p95": 156.189,
+            "max": 156.189,
+            "sum": 865.483
+          },
+          "handlerDurationMs": {
+            "count": 15,
+            "min": 0.013,
+            "avg": 0.113,
+            "p50": 0.04,
+            "p95": 0.695,
+            "max": 0.695,
+            "sum": 1.689
+          },
+          "frameIntervalMs": {
+            "count": 14,
+            "min": 27.023,
+            "avg": 60.226,
+            "p50": 63.228,
+            "p95": 74.045,
+            "max": 74.045,
+            "sum": 843.162
+          },
+          "allDroppedCountUnknownNull": true
+        },
+        "errors": 0
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:24.555Z",
+      "ms": 4125,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 16,
+          "sessionId": "screen-session-1",
+          "waitMs": 44.5181749999756,
+          "handlerDurationMs": 221.42342200002167,
+          "frameIntervalMs": 69.2549959999742,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:24.811Z",
+      "ms": 4381,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 17,
+          "sessionId": "screen-session-1",
+          "waitMs": 27.81294800003525,
+          "handlerDurationMs": 220.13393400004134,
+          "frameIntervalMs": 257.32966899999883,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:25.123Z",
+      "ms": 4693,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 18,
+          "sessionId": "screen-session-1",
+          "waitMs": 16.576985000050627,
+          "handlerDurationMs": 289.8644970000023,
+          "frameIntervalMs": 241.3103130001109,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:25.366Z",
+      "ms": 4936,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 19,
+          "sessionId": "screen-session-1",
+          "waitMs": 14.585467000026256,
+          "handlerDurationMs": 220.28665599995293,
+          "frameIntervalMs": 313.7342879999196,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:25.615Z",
+      "ms": 5185,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 20,
+          "sessionId": "screen-session-1",
+          "waitMs": 15.917742000077851,
+          "handlerDurationMs": 220.19270000001416,
+          "frameIntervalMs": 247.16765499999747,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:25.625Z",
+      "ms": 5195,
+      "step": "group_progress",
+      "data": {
+        "label": "slow_handler_busy_220ms",
+        "count": 5,
+        "last": {
+          "seq": 20,
+          "sessionId": "screen-session-1",
+          "waitMs": 15.917742000077851,
+          "handlerMs": 220.19270000001416,
+          "intervalMs": 247.16765499999747,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:25.393Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        "mem": {
+          "rss": 459390976,
+          "heapTotal": 28045312,
+          "heapUsed": 12348848,
+          "external": 2070594,
+          "arrayBuffers": 71270
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:25.870Z",
+      "ms": 5440,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 21,
+          "sessionId": "screen-session-1",
+          "waitMs": 16.481763000017963,
+          "handlerDurationMs": 220.07944899995346,
+          "frameIntervalMs": 251.7351150000468,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:26.109Z",
+      "ms": 5679,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 22,
+          "sessionId": "screen-session-1",
+          "waitMs": 14.368940999964252,
+          "handlerDurationMs": 220.05758000002243,
+          "frameIntervalMs": 243.65355599997565,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:26.353Z",
+      "ms": 5923,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 23,
+          "sessionId": "screen-session-1",
+          "waitMs": 15.227968999999575,
+          "handlerDurationMs": 220.29122200002894,
+          "frameIntervalMs": 243.9509750000434,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:26.602Z",
+      "ms": 6172,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 24,
+          "sessionId": "screen-session-1",
+          "waitMs": 19.79205200006254,
+          "handlerDurationMs": 220.06166800006758,
+          "frameIntervalMs": 249.56345399993006,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:26.843Z",
+      "ms": 6413,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 25,
+          "sessionId": "screen-session-1",
+          "waitMs": 12.726138999918476,
+          "handlerDurationMs": 220.41209300002083,
+          "frameIntervalMs": 240.84338400000706,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:26.849Z",
+      "ms": 6419,
+      "step": "group_progress",
+      "data": {
+        "label": "slow_handler_busy_220ms",
+        "count": 10,
+        "last": {
+          "seq": 25,
+          "sessionId": "screen-session-1",
+          "waitMs": 12.726138999918476,
+          "handlerMs": 220.41209300002083,
+          "intervalMs": 240.84338400000706,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:26.622Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        "mem": {
+          "rss": 459481088,
+          "heapTotal": 28045312,
+          "heapUsed": 16629872,
+          "external": 2073698,
+          "arrayBuffers": 74374
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:27.091Z",
+      "ms": 6661,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 26,
+          "sessionId": "screen-session-1",
+          "waitMs": 15.00838599994313,
+          "handlerDurationMs": 220.08489000005648,
+          "frameIntervalMs": 247.95429400005378,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:27.340Z",
+      "ms": 6910,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 27,
+          "sessionId": "screen-session-1",
+          "waitMs": 24.53418600000441,
+          "handlerDurationMs": 220.15229699993506,
+          "frameIntervalMs": 248.75010099995416,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:27.587Z",
+      "ms": 7157,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 28,
+          "sessionId": "screen-session-1",
+          "waitMs": 13.507503000088036,
+          "handlerDurationMs": 220.14283100003377,
+          "frameIntervalMs": 247.33542899996974,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:27.839Z",
+      "ms": 7409,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 29,
+          "sessionId": "screen-session-1",
+          "waitMs": 21.598008999950252,
+          "handlerDurationMs": 220.13579800003208,
+          "frameIntervalMs": 250.60085300006904,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:28.086Z",
+      "ms": 7656,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 30,
+          "sessionId": "screen-session-1",
+          "waitMs": 16.30535699997563,
+          "handlerDurationMs": 220.12532200000715,
+          "frameIntervalMs": 247.92581499996595,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:28.092Z",
+      "ms": 7662,
+      "step": "group_progress",
+      "data": {
+        "label": "slow_handler_busy_220ms",
+        "count": 15,
+        "last": {
+          "seq": 30,
+          "sessionId": "screen-session-1",
+          "waitMs": 16.30535699997563,
+          "handlerMs": 220.12532200000715,
+          "intervalMs": 247.92581499996595,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:27.865Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        "mem": {
+          "rss": 459821056,
+          "heapTotal": 28045312,
+          "heapUsed": 12740632,
+          "external": 2084995,
+          "arrayBuffers": 85671
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:28.099Z",
+      "ms": 7669,
+      "step": "group_done",
+      "data": {
+        "label": "slow_handler_busy_220ms",
+        "stats": {
+          "getFrameWaitMs": {
+            "count": 15,
+            "min": 12.726,
+            "avg": 19.264,
+            "p50": 16.305,
+            "p95": 44.518,
+            "max": 44.518,
+            "sum": 288.962
+          },
+          "handlerDurationMs": {
+            "count": 15,
+            "min": 220.058,
+            "avg": 224.896,
+            "p50": 220.143,
+            "p95": 289.864,
+            "max": 289.864,
+            "sum": 3373.444
+          },
+          "frameIntervalMs": {
+            "count": 15,
+            "min": 69.255,
+            "avg": 240.074,
+            "p50": 247.926,
+            "p95": 313.734,
+            "max": 313.734,
+            "sum": 3601.11
+          },
+          "allDroppedCountUnknownNull": true
+        },
+        "errors": 0
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:28.117Z",
+      "ms": 7687,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:28.128Z",
+      "ms": 7698,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-1",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:28.157Z",
+      "ms": 7727,
+      "step": "test_finished_summary",
+      "data": {
+        "pass": true,
+        "conditions": {
+          "authOk": true,
+          "fastAllFrames": true,
+          "slowAllFrames": true,
+          "fastHandlerFast": true,
+          "slowHandlerActuallySlow": true,
+          "slowIntervalLargerThanFast": true,
+          "waitsBoundedAfterSlowHandler": true,
+          "noQueueAndBoundedLastFrame": true,
+          "noDroppedCountFabrication": true,
+          "sequenceContinuous": true,
+          "diagDeliveredMatches": true,
+          "stopOk": true,
+          "memoryPeakRecorded": true
+        },
+        "fastStats": {
+          "getFrameWaitMs": {
+            "count": 15,
+            "min": 15.612,
+            "avg": 57.699,
+            "p50": 52.058,
+            "p95": 156.189,
+            "max": 156.189,
+            "sum": 865.483
+          },
+          "handlerDurationMs": {
+            "count": 15,
+            "min": 0.013,
+            "avg": 0.113,
+            "p50": 0.04,
+            "p95": 0.695,
+            "max": 0.695,
+            "sum": 1.689
+          },
+          "frameIntervalMs": {
+            "count": 14,
+            "min": 27.023,
+            "avg": 60.226,
+            "p50": 63.228,
+            "p95": 74.045,
+            "max": 74.045,
+            "sum": 843.162
+          },
+          "allDroppedCountUnknownNull": true
+        },
+        "slowStats": {
+          "getFrameWaitMs": {
+            "count": 15,
+            "min": 12.726,
+            "avg": 19.264,
+            "p50": 16.305,
+            "p95": 44.518,
+            "max": 44.518,
+            "sum": 288.962
+          },
+          "handlerDurationMs": {
+            "count": 15,
+            "min": 220.058,
+            "avg": 224.896,
+            "p50": 220.143,
+            "p95": 289.864,
+            "max": 289.864,
+            "sum": 3373.444
+          },
+          "frameIntervalMs": {
+            "count": 15,
+            "min": 69.255,
+            "avg": 240.074,
+            "p50": 247.926,
+            "p95": 313.734,
+            "max": 313.734,
+            "sum": 3601.11
+          },
+          "allDroppedCountUnknownNull": true
+        },
+        "memory": {
+          "fast": {
+            "before": {
+              "rss": 422211584,
+              "heapTotal": 17821696,
+              "heapUsed": 12684088,
+              "external": 2565701,
+              "arrayBuffers": 81419
+            },
+            "after": {
+              "rss": 442511360,
+              "heapTotal": 19656704,
+              "heapUsed": 9734720,
+              "external": 2223368,
+              "arrayBuffers": 224040
+            },
+            "maxRss": 442511360,
+            "maxHeapUsed": 12684088,
+            "maxExternal": 2565701,
+            "maxArrayBuffers": 224040
+          },
+          "slow": {
+            "before": {
+              "rss": 442609664,
+              "heapTotal": 19656704,
+              "heapUsed": 9833496,
+              "external": 2238950,
+              "arrayBuffers": 239622
+            },
+            "after": {
+              "rss": 459821056,
+              "heapTotal": 28045312,
+              "heapUsed": 12888152,
+              "external": 2109885,
+              "arrayBuffers": 110561
+            },
+            "maxRss": 459862016,
+            "maxHeapUsed": 16776624,
+            "maxExternal": 2255001,
+            "maxArrayBuffers": 239622
+          }
+        },
+        "queueAudit": {
+          "providerOwnKeys": [
+            "_logger",
+            "_moduleOverrides",
+            "_defaultTimeoutMs",
+            "_frameTimeoutMs",
+            "_pollIntervalMs",
+            "_clickTimeoutMs",
+            "_autoClick",
+            "_state",
+            "_lastStateChangeTime",
+            "_lastError",
+            "_session",
+            "_capturer",
+            "_sessionId",
+            "_nextSessionNumber",
+            "_stopOperation",
+            "_frameBusy",
+            "_frameSequence",
+            "_clockSource",
+            "_frameStream",
+            "_diag",
+            "_lastDialog",
+            "_lastClick",
+            "_lastLateResolve"
+          ],
+          "queueLikeKeys": [],
+          "diagArrays": [],
+          "frameStreamArrays": [],
+          "noQueue": true,
+          "providerActivelyDroppedFrames": 0,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider 不维护待消费队列；慢 handler 期间底层 ScreenCapturer 可能自行覆盖最新帧，但其不暴露源帧序号，无法计数为 dropped；Provider 自身没有主动丢帧逻辑。",
+          "retainedImageReferencesInTest": 0
+        }
+      }
+    }
+  ],
+  "deviceInfo": {
+    "ok": true,
+    "screen": {
+      "width": 720,
+      "height": 1280,
+      "orientation": "portrait",
+      "aspectRatio": 0.5625,
+      "density": 2,
+      "densityDpi": 320,
+      "scaledDensity": 2,
+      "rotationDegrees": null,
+      "rotationNote": "Bot.js device module does not expose rotation degrees; orientation is derived from width/height"
+    },
+    "device": {
+      "brand": "Samsung",
+      "model": "SM-A5260",
+      "productName": "a52xq",
+      "device": "a52xq",
+      "board": "SM-A5260",
+      "androidRelease": "12",
+      "sdkInt": 32,
+      "sdkName": "unknown"
+    },
+    "missing": [
+      "screen.rotationDegrees"
+    ],
+    "errors": []
+  },
+  "providerOptions": null,
+  "statuses": {
+    "active": {
+      "state": "ACTIVE",
+      "isAuthorized": true,
+      "hasCapturer": true,
+      "requestPending": false,
+      "sessionId": "screen-session-1",
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:21:23.208Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "afterSlow": {
+      "state": "ACTIVE",
+      "isAuthorized": true,
+      "hasCapturer": true,
+      "requestPending": false,
+      "sessionId": "screen-session-1",
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:21:23.208Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "afterStop": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:21:28.117Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:21:28.117Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    }
+  },
+  "diagnostics": {
+    "afterSlow": {
+      "state": "ACTIVE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 1,
+      "stopAttemptCount": 0,
+      "stopSuccessCount": 0,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 0,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 30,
+        "deliveredFrameCount": 30,
+        "consumeRequestCount": 30,
+        "consumeSuccessCount": 30,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 30,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:21:27.865Z",
+          "frameArrivalMonotonicMs": 726226.251512,
+          "frameIntervalMs": 247.92581499996595,
+          "getFrameWaitMs": 16.30535699997563,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 220.12532200000715,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:21:22.817Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:21:22.824Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "afterStop": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 30,
+        "deliveredFrameCount": 30,
+        "consumeRequestCount": 30,
+        "consumeSuccessCount": 30,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 30,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:21:27.865Z",
+          "frameArrivalMonotonicMs": 726226.251512,
+          "frameIntervalMs": 247.92581499996595,
+          "getFrameWaitMs": 16.30535699997563,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 220.12532200000715,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:21:22.817Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:21:22.824Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 30,
+        "deliveredFrameCount": 30,
+        "consumeRequestCount": 30,
+        "consumeSuccessCount": 30,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 30,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:21:27.865Z",
+          "frameArrivalMonotonicMs": 726226.251512,
+          "frameIntervalMs": 247.92581499996595,
+          "getFrameWaitMs": 16.30535699997563,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 220.12532200000715,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:21:22.817Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:21:22.824Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    }
+  },
+  "errors": [],
+  "summary": {
+    "pass": true,
+    "conditions": {
+      "authOk": true,
+      "fastAllFrames": true,
+      "slowAllFrames": true,
+      "fastHandlerFast": true,
+      "slowHandlerActuallySlow": true,
+      "slowIntervalLargerThanFast": true,
+      "waitsBoundedAfterSlowHandler": true,
+      "noQueueAndBoundedLastFrame": true,
+      "noDroppedCountFabrication": true,
+      "sequenceContinuous": true,
+      "diagDeliveredMatches": true,
+      "stopOk": true,
+      "memoryPeakRecorded": true
+    },
+    "fastStats": {
+      "getFrameWaitMs": {
+        "count": 15,
+        "min": 15.612,
+        "avg": 57.699,
+        "p50": 52.058,
+        "p95": 156.189,
+        "max": 156.189,
+        "sum": 865.483
+      },
+      "handlerDurationMs": {
+        "count": 15,
+        "min": 0.013,
+        "avg": 0.113,
+        "p50": 0.04,
+        "p95": 0.695,
+        "max": 0.695,
+        "sum": 1.689
+      },
+      "frameIntervalMs": {
+        "count": 14,
+        "min": 27.023,
+        "avg": 60.226,
+        "p50": 63.228,
+        "p95": 74.045,
+        "max": 74.045,
+        "sum": 843.162
+      },
+      "allDroppedCountUnknownNull": true
+    },
+    "slowStats": {
+      "getFrameWaitMs": {
+        "count": 15,
+        "min": 12.726,
+        "avg": 19.264,
+        "p50": 16.305,
+        "p95": 44.518,
+        "max": 44.518,
+        "sum": 288.962
+      },
+      "handlerDurationMs": {
+        "count": 15,
+        "min": 220.058,
+        "avg": 224.896,
+        "p50": 220.143,
+        "p95": 289.864,
+        "max": 289.864,
+        "sum": 3373.444
+      },
+      "frameIntervalMs": {
+        "count": 15,
+        "min": 69.255,
+        "avg": 240.074,
+        "p50": 247.926,
+        "p95": 313.734,
+        "max": 313.734,
+        "sum": 3601.11
+      },
+      "allDroppedCountUnknownNull": true
+    },
+    "memory": {
+      "fast": {
+        "before": {
+          "rss": 422211584,
+          "heapTotal": 17821696,
+          "heapUsed": 12684088,
+          "external": 2565701,
+          "arrayBuffers": 81419
+        },
+        "after": {
+          "rss": 442511360,
+          "heapTotal": 19656704,
+          "heapUsed": 9734720,
+          "external": 2223368,
+          "arrayBuffers": 224040
+        },
+        "maxRss": 442511360,
+        "maxHeapUsed": 12684088,
+        "maxExternal": 2565701,
+        "maxArrayBuffers": 224040
+      },
+      "slow": {
+        "before": {
+          "rss": 442609664,
+          "heapTotal": 19656704,
+          "heapUsed": 9833496,
+          "external": 2238950,
+          "arrayBuffers": 239622
+        },
+        "after": {
+          "rss": 459821056,
+          "heapTotal": 28045312,
+          "heapUsed": 12888152,
+          "external": 2109885,
+          "arrayBuffers": 110561
+        },
+        "maxRss": 459862016,
+        "maxHeapUsed": 16776624,
+        "maxExternal": 2255001,
+        "maxArrayBuffers": 239622
+      }
+    },
+    "queueAudit": {
+      "providerOwnKeys": [
+        "_logger",
+        "_moduleOverrides",
+        "_defaultTimeoutMs",
+        "_frameTimeoutMs",
+        "_pollIntervalMs",
+        "_clickTimeoutMs",
+        "_autoClick",
+        "_state",
+        "_lastStateChangeTime",
+        "_lastError",
+        "_session",
+        "_capturer",
+        "_sessionId",
+        "_nextSessionNumber",
+        "_stopOperation",
+        "_frameBusy",
+        "_frameSequence",
+        "_clockSource",
+        "_frameStream",
+        "_diag",
+        "_lastDialog",
+        "_lastClick",
+        "_lastLateResolve"
+      ],
+      "queueLikeKeys": [],
+      "diagArrays": [],
+      "frameStreamArrays": [],
+      "noQueue": true,
+      "providerActivelyDroppedFrames": 0,
+      "droppedFrameCountKnown": false,
+      "droppedFrameCountNote": "Provider 不维护待消费队列；慢 handler 期间底层 ScreenCapturer 可能自行覆盖最新帧，但其不暴露源帧序号，无法计数为 dropped；Provider 自身没有主动丢帧逻辑。",
+      "retainedImageReferencesInTest": 0
+    }
+  },
+  "requestResult": {
+    "ok": true,
+    "state": "ACTIVE",
+    "sessionId": "screen-session-1",
+    "elapsedMs": 1312,
+    "raw": {
+      "ok": true,
+      "state": "ACTIVE",
+      "sessionId": "screen-session-1",
+      "callerTimedOut": false,
+      "obtainedAt": "2026-12-27T13:21:23.246Z"
+    }
+  },
+  "groups": {
+    "fast": {
+      "label": "fast_handler",
+      "requested": 15,
+      "frames": [
+        {
+          "seq": 1,
+          "sessionId": "screen-session-1",
+          "waitMs": 156.18923199991696,
+          "handlerMs": 0.41926600004080683,
+          "intervalMs": null,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:23.421Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 2,
+          "sessionId": "screen-session-1",
+          "waitMs": 34.64829399995506,
+          "handlerMs": 0.10566400003153831,
+          "intervalMs": 43.33791400003247,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:23.464Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 3,
+          "sessionId": "screen-session-1",
+          "waitMs": 57.428155999979936,
+          "handlerMs": 0.0336710000410676,
+          "intervalMs": 70.63200700003654,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:23.535Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 4,
+          "sessionId": "screen-session-1",
+          "waitMs": 15.61230399995111,
+          "handlerMs": 0.6953789999242872,
+          "intervalMs": 27.023268999997526,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:23.562Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 5,
+          "sessionId": "screen-session-1",
+          "waitMs": 24.036973000038415,
+          "handlerMs": 0.07440699997823685,
+          "intervalMs": 41.7100779999746,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:23.603Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 6,
+          "sessionId": "screen-session-1",
+          "waitMs": 52.05818299995735,
+          "handlerMs": 0.0524100000038743,
+          "intervalMs": 64.35043099999893,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:23.668Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 7,
+          "sessionId": "screen-session-1",
+          "waitMs": 47.1216429999331,
+          "handlerMs": 0.03965399996377528,
+          "intervalMs": 58.65653499995824,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:23.726Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 8,
+          "sessionId": "screen-session-1",
+          "waitMs": 66.83649500005413,
+          "handlerMs": 0.03873200004454702,
+          "intervalMs": 72.61141200002749,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:23.799Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 9,
+          "sessionId": "screen-session-1",
+          "waitMs": 61.77292699995451,
+          "handlerMs": 0.030636999988928437,
+          "intervalMs": 71.15452700003516,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:23.870Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 10,
+          "sessionId": "screen-session-1",
+          "waitMs": 51.8553640000755,
+          "handlerMs": 0.031365000060759485,
+          "intervalMs": 58.52807100000791,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:23.929Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 11,
+          "sessionId": "screen-session-1",
+          "waitMs": 47.47764699999243,
+          "handlerMs": 0.06274600001052022,
+          "intervalMs": 63.227988999919035,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:23.992Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 12,
+          "sessionId": "screen-session-1",
+          "waitMs": 67.716022000066,
+          "handlerMs": 0.047602000064216554,
+          "intervalMs": 74.04487700003665,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:24.066Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 13,
+          "sessionId": "screen-session-1",
+          "waitMs": 64.98369000002276,
+          "handlerMs": 0.014933999977074564,
+          "intervalMs": 70.83120200003032,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:24.137Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 14,
+          "sessionId": "screen-session-1",
+          "waitMs": 50.66937899996992,
+          "handlerMs": 0.02931499993428588,
+          "intervalMs": 55.1227469999576,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:24.192Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 15,
+          "sessionId": "screen-session-1",
+          "waitMs": 67.07687300001271,
+          "handlerMs": 0.012751000002026558,
+          "intervalMs": 71.9314289999893,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:24.264Z",
+          "droppedKnown": false,
+          "dropped": null
+        }
+      ],
+      "errors": [],
+      "memBefore": {
+        "rss": 422211584,
+        "heapTotal": 17821696,
+        "heapUsed": 12684088,
+        "external": 2565701,
+        "arrayBuffers": 81419
+      },
+      "memAfter": {
+        "rss": 442511360,
+        "heapTotal": 19656704,
+        "heapUsed": 9734720,
+        "external": 2223368,
+        "arrayBuffers": 224040
+      },
+      "memSamples": [
+        {
+          "afterSeq": 1,
+          "rss": 434212864,
+          "heapUsed": 11022960,
+          "external": 2084471,
+          "arrayBuffers": 38813
+        },
+        {
+          "afterSeq": 2,
+          "rss": 438181888,
+          "heapUsed": 11069648,
+          "external": 2090797,
+          "arrayBuffers": 45139
+        },
+        {
+          "afterSeq": 3,
+          "rss": 442228736,
+          "heapUsed": 8687736,
+          "external": 2051264,
+          "arrayBuffers": 51936
+        },
+        {
+          "afterSeq": 4,
+          "rss": 442040320,
+          "heapUsed": 8740048,
+          "external": 2058532,
+          "arrayBuffers": 59204
+        },
+        {
+          "afterSeq": 5,
+          "rss": 442101760,
+          "heapUsed": 8787392,
+          "external": 2066271,
+          "arrayBuffers": 66943
+        },
+        {
+          "afterSeq": 6,
+          "rss": 442163200,
+          "heapUsed": 8913152,
+          "external": 2083675,
+          "arrayBuffers": 84347
+        },
+        {
+          "afterSeq": 7,
+          "rss": 442232832,
+          "heapUsed": 8980288,
+          "external": 2093082,
+          "arrayBuffers": 93754
+        },
+        {
+          "afterSeq": 8,
+          "rss": 442269696,
+          "heapUsed": 9048776,
+          "external": 2102960,
+          "arrayBuffers": 103632
+        },
+        {
+          "afterSeq": 9,
+          "rss": 442359808,
+          "heapUsed": 9120912,
+          "external": 2113310,
+          "arrayBuffers": 113982
+        },
+        {
+          "afterSeq": 10,
+          "rss": 442159104,
+          "heapUsed": 9211544,
+          "external": 2132324,
+          "arrayBuffers": 132996
+        },
+        {
+          "afterSeq": 11,
+          "rss": 442253312,
+          "heapUsed": 9345080,
+          "external": 2155903,
+          "arrayBuffers": 156575
+        },
+        {
+          "afterSeq": 12,
+          "rss": 442327040,
+          "heapUsed": 9418896,
+          "external": 2168400,
+          "arrayBuffers": 169072
+        },
+        {
+          "afterSeq": 13,
+          "rss": 442380288,
+          "heapUsed": 9499104,
+          "external": 2181370,
+          "arrayBuffers": 182042
+        },
+        {
+          "afterSeq": 14,
+          "rss": 442462208,
+          "heapUsed": 9574808,
+          "external": 2194811,
+          "arrayBuffers": 195483
+        },
+        {
+          "afterSeq": 15,
+          "rss": 442511360,
+          "heapUsed": 9651504,
+          "external": 2208724,
+          "arrayBuffers": 209396
+        }
+      ],
+      "maxRss": 442511360,
+      "maxHeapUsed": 12684088,
+      "maxExternal": 2565701,
+      "maxArrayBuffers": 224040,
+      "stats": {
+        "getFrameWaitMs": {
+          "count": 15,
+          "min": 15.612,
+          "avg": 57.699,
+          "p50": 52.058,
+          "p95": 156.189,
+          "max": 156.189,
+          "sum": 865.483
+        },
+        "handlerDurationMs": {
+          "count": 15,
+          "min": 0.013,
+          "avg": 0.113,
+          "p50": 0.04,
+          "p95": 0.695,
+          "max": 0.695,
+          "sum": 1.689
+        },
+        "frameIntervalMs": {
+          "count": 14,
+          "min": 27.023,
+          "avg": 60.226,
+          "p50": 63.228,
+          "p95": 74.045,
+          "max": 74.045,
+          "sum": 843.162
+        },
+        "allDroppedCountUnknownNull": true
+      }
+    },
+    "slow": {
+      "label": "slow_handler_busy_220ms",
+      "requested": 15,
+      "frames": [
+        {
+          "seq": 16,
+          "sessionId": "screen-session-1",
+          "waitMs": 44.5181749999756,
+          "handlerMs": 221.42342200002167,
+          "intervalMs": 69.2549959999742,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:24.333Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 17,
+          "sessionId": "screen-session-1",
+          "waitMs": 27.81294800003525,
+          "handlerMs": 220.13393400004134,
+          "intervalMs": 257.32966899999883,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:24.591Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 18,
+          "sessionId": "screen-session-1",
+          "waitMs": 16.576985000050627,
+          "handlerMs": 289.8644970000023,
+          "intervalMs": 241.3103130001109,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:24.832Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 19,
+          "sessionId": "screen-session-1",
+          "waitMs": 14.585467000026256,
+          "handlerMs": 220.28665599995293,
+          "intervalMs": 313.7342879999196,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:25.146Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 20,
+          "sessionId": "screen-session-1",
+          "waitMs": 15.917742000077851,
+          "handlerMs": 220.19270000001416,
+          "intervalMs": 247.16765499999747,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:25.393Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 21,
+          "sessionId": "screen-session-1",
+          "waitMs": 16.481763000017963,
+          "handlerMs": 220.07944899995346,
+          "intervalMs": 251.7351150000468,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:25.644Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 22,
+          "sessionId": "screen-session-1",
+          "waitMs": 14.368940999964252,
+          "handlerMs": 220.05758000002243,
+          "intervalMs": 243.65355599997565,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:25.888Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 23,
+          "sessionId": "screen-session-1",
+          "waitMs": 15.227968999999575,
+          "handlerMs": 220.29122200002894,
+          "intervalMs": 243.9509750000434,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:26.132Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 24,
+          "sessionId": "screen-session-1",
+          "waitMs": 19.79205200006254,
+          "handlerMs": 220.06166800006758,
+          "intervalMs": 249.56345399993006,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:26.382Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 25,
+          "sessionId": "screen-session-1",
+          "waitMs": 12.726138999918476,
+          "handlerMs": 220.41209300002083,
+          "intervalMs": 240.84338400000706,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:26.622Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 26,
+          "sessionId": "screen-session-1",
+          "waitMs": 15.00838599994313,
+          "handlerMs": 220.08489000005648,
+          "intervalMs": 247.95429400005378,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:26.870Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 27,
+          "sessionId": "screen-session-1",
+          "waitMs": 24.53418600000441,
+          "handlerMs": 220.15229699993506,
+          "intervalMs": 248.75010099995416,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:27.119Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 28,
+          "sessionId": "screen-session-1",
+          "waitMs": 13.507503000088036,
+          "handlerMs": 220.14283100003377,
+          "intervalMs": 247.33542899996974,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:27.367Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 29,
+          "sessionId": "screen-session-1",
+          "waitMs": 21.598008999950252,
+          "handlerMs": 220.13579800003208,
+          "intervalMs": 250.60085300006904,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:27.617Z",
+          "droppedKnown": false,
+          "dropped": null
+        },
+        {
+          "seq": 30,
+          "sessionId": "screen-session-1",
+          "waitMs": 16.30535699997563,
+          "handlerMs": 220.12532200000715,
+          "intervalMs": 247.92581499996595,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:27.865Z",
+          "droppedKnown": false,
+          "dropped": null
+        }
+      ],
+      "errors": [],
+      "memBefore": {
+        "rss": 442609664,
+        "heapTotal": 19656704,
+        "heapUsed": 9833496,
+        "external": 2238950,
+        "arrayBuffers": 239622
+      },
+      "memAfter": {
+        "rss": 459821056,
+        "heapTotal": 28045312,
+        "heapUsed": 12888152,
+        "external": 2109885,
+        "arrayBuffers": 110561
+      },
+      "memSamples": [
+        {
+          "afterSeq": 16,
+          "rss": 454393856,
+          "heapUsed": 16497048,
+          "external": 2255001,
+          "arrayBuffers": 69382
+        },
+        {
+          "afterSeq": 17,
+          "rss": 459116544,
+          "heapUsed": 13899392,
+          "external": 2069178,
+          "arrayBuffers": 69854
+        },
+        {
+          "afterSeq": 18,
+          "rss": 459456512,
+          "heapUsed": 9728864,
+          "external": 2069649,
+          "arrayBuffers": 70325
+        },
+        {
+          "afterSeq": 19,
+          "rss": 459530240,
+          "heapUsed": 14294576,
+          "external": 2070121,
+          "arrayBuffers": 70797
+        },
+        {
+          "afterSeq": 20,
+          "rss": 459390976,
+          "heapUsed": 12348848,
+          "external": 2070594,
+          "arrayBuffers": 71270
+        },
+        {
+          "afterSeq": 21,
+          "rss": 459415552,
+          "heapUsed": 9043928,
+          "external": 2071808,
+          "arrayBuffers": 72484
+        },
+        {
+          "afterSeq": 22,
+          "rss": 459485184,
+          "heapUsed": 15973144,
+          "external": 2072281,
+          "arrayBuffers": 72957
+        },
+        {
+          "afterSeq": 23,
+          "rss": 459579392,
+          "heapUsed": 13142480,
+          "external": 2072753,
+          "arrayBuffers": 73429
+        },
+        {
+          "afterSeq": 24,
+          "rss": 459591680,
+          "heapUsed": 10087776,
+          "external": 2073225,
+          "arrayBuffers": 73901
+        },
+        {
+          "afterSeq": 25,
+          "rss": 459481088,
+          "heapUsed": 16629872,
+          "external": 2073698,
+          "arrayBuffers": 74374
+        },
+        {
+          "afterSeq": 26,
+          "rss": 459640832,
+          "heapUsed": 14671424,
+          "external": 2074913,
+          "arrayBuffers": 75589
+        },
+        {
+          "afterSeq": 27,
+          "rss": 459759616,
+          "heapUsed": 10759800,
+          "external": 2075385,
+          "arrayBuffers": 76061
+        },
+        {
+          "afterSeq": 28,
+          "rss": 459862016,
+          "heapUsed": 16776624,
+          "external": 2084050,
+          "arrayBuffers": 84726
+        },
+        {
+          "afterSeq": 29,
+          "rss": 459706368,
+          "heapUsed": 15518616,
+          "external": 2084523,
+          "arrayBuffers": 85199
+        },
+        {
+          "afterSeq": 30,
+          "rss": 459821056,
+          "heapUsed": 12740632,
+          "external": 2084995,
+          "arrayBuffers": 85671
+        }
+      ],
+      "maxRss": 459862016,
+      "maxHeapUsed": 16776624,
+      "maxExternal": 2255001,
+      "maxArrayBuffers": 239622,
+      "stats": {
+        "getFrameWaitMs": {
+          "count": 15,
+          "min": 12.726,
+          "avg": 19.264,
+          "p50": 16.305,
+          "p95": 44.518,
+          "max": 44.518,
+          "sum": 288.962
+        },
+        "handlerDurationMs": {
+          "count": 15,
+          "min": 220.058,
+          "avg": 224.896,
+          "p50": 220.143,
+          "p95": 289.864,
+          "max": 289.864,
+          "sum": 3373.444
+        },
+        "frameIntervalMs": {
+          "count": 15,
+          "min": 69.255,
+          "avg": 240.074,
+          "p50": 247.926,
+          "p95": 313.734,
+          "max": 313.734,
+          "sum": 3601.11
+        },
+        "allDroppedCountUnknownNull": true
+      }
+    }
+  },
+  "stopResult": {
+    "ok": true,
+    "alreadyStopped": false,
+    "stoppedSessionId": "screen-session-1",
+    "state": "IDLE"
+  },
+  "queueAudit": {
+    "providerOwnKeys": [
+      "_logger",
+      "_moduleOverrides",
+      "_defaultTimeoutMs",
+      "_frameTimeoutMs",
+      "_pollIntervalMs",
+      "_clickTimeoutMs",
+      "_autoClick",
+      "_state",
+      "_lastStateChangeTime",
+      "_lastError",
+      "_session",
+      "_capturer",
+      "_sessionId",
+      "_nextSessionNumber",
+      "_stopOperation",
+      "_frameBusy",
+      "_frameSequence",
+      "_clockSource",
+      "_frameStream",
+      "_diag",
+      "_lastDialog",
+      "_lastClick",
+      "_lastLateResolve"
+    ],
+    "queueLikeKeys": [],
+    "diagArrays": [],
+    "frameStreamArrays": [],
+    "noQueue": true,
+    "providerActivelyDroppedFrames": 0,
+    "droppedFrameCountKnown": false,
+    "droppedFrameCountNote": "Provider 不维护待消费队列；慢 handler 期间底层 ScreenCapturer 可能自行覆盖最新帧，但其不暴露源帧序号，无法计数为 dropped；Provider 自身没有主动丢帧逻辑。",
+    "retainedImageReferencesInTest": 0
+  },
+  "conditions": {
+    "authOk": true,
+    "fastAllFrames": true,
+    "slowAllFrames": true,
+    "fastHandlerFast": true,
+    "slowHandlerActuallySlow": true,
+    "slowIntervalLargerThanFast": true,
+    "waitsBoundedAfterSlowHandler": true,
+    "noQueueAndBoundedLastFrame": true,
+    "noDroppedCountFabrication": true,
+    "sequenceContinuous": true,
+    "diagDeliveredMatches": true,
+    "stopOk": true,
+    "memoryPeakRecorded": true
+  },
+  "finalMemory": {
+    "rss": 441389056,
+    "heapTotal": 28045312,
+    "heapUsed": 13583448,
+    "external": 2232835,
+    "arrayBuffers": 233511
+  }
+}

@@ -1,0 +1,1233 @@
+{
+  "test": "t6_concurrent_stop",
+  "startedAt": "2026-12-27T13:25:19.905Z",
+  "finishedAt": "2026-12-27T13:25:24.795Z",
+  "durationMs": 4890,
+  "steps": [
+    {
+      "t": "2026-12-27T13:25:19.910Z",
+      "ms": 5,
+      "step": "script_start",
+      "data": {
+        "note": "T6 同步发起 3 个 stop()，包装 capturer.stop 只计数不改行为，验证同一会话真实调用 1 次"
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:21.017Z",
+      "ms": 1113,
+      "step": "foreground",
+      "data": {
+        "needed": false,
+        "beforePkg": "org.botjs.app",
+        "beforeAct": "org.botjs.app.feature.workspace.MainActivity",
+        "afterPkg": "org.botjs.app"
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:21.144Z",
+      "ms": 1239,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:21.153Z",
+      "ms": 1248,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:21.199Z",
+      "ms": 1294,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:22.340Z",
+      "ms": 2435,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-27T13:25:22.339Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:22.359Z",
+      "ms": 2454,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-27T13:25:22.348Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:22.828Z",
+      "ms": 2923,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:22.852Z",
+      "ms": 2947,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:22.946Z",
+      "ms": 3041,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] stop_join_inflight",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "previousState": "ACTIVE",
+          "operationKind": "normal",
+          "operationStartedAt": "2026-12-27T13:25:22.888Z"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:22.955Z",
+      "ms": 3050,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] stop_join_inflight",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "previousState": "ACTIVE",
+          "operationKind": "normal",
+          "operationStartedAt": "2026-12-27T13:25:22.888Z"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:22.970Z",
+      "ms": 3065,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:22.986Z",
+      "ms": 3081,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-1",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:23.023Z",
+      "ms": 3118,
+      "step": "concurrent_stop_done",
+      "data": {
+        "statusAfterFirstCall": {
+          "state": "ACTIVE",
+          "isAuthorized": true,
+          "hasCapturer": true,
+          "requestPending": false,
+          "sessionId": "screen-session-1",
+          "lastError": null,
+          "lastStateChangeTime": "2026-12-27T13:25:22.828Z",
+          "callerTimedOut": false,
+          "stopInProgress": true,
+          "frameBusy": false,
+          "frameBusyKind": null
+        },
+        "totalStopMs": 134,
+        "settled": [
+          {
+            "status": "fulfilled",
+            "value": {
+              "ok": true,
+              "alreadyStopped": false,
+              "stoppedSessionId": "screen-session-1",
+              "state": "IDLE"
+            }
+          },
+          {
+            "status": "fulfilled",
+            "value": {
+              "ok": true,
+              "alreadyStopped": false,
+              "stoppedSessionId": "screen-session-1",
+              "state": "IDLE"
+            }
+          },
+          {
+            "status": "fulfilled",
+            "value": {
+              "ok": true,
+              "alreadyStopped": false,
+              "stoppedSessionId": "screen-session-1",
+              "state": "IDLE"
+            }
+          }
+        ],
+        "observedCapturerStopCalls": {
+          "calls": 1,
+          "callTimes": [
+            1798377922888
+          ],
+          "results": [
+            "returned"
+          ]
+        },
+        "diag": {
+          "state": "IDLE",
+          "lastError": null,
+          "permissionRequestCount": 1,
+          "permissionSuccessCount": 1,
+          "permissionDeniedCount": 0,
+          "permissionTimeoutCount": 0,
+          "duplicateRequestRejectCount": 0,
+          "lateResolveCount": 0,
+          "lateRejectCount": 0,
+          "lateCapturerStopAttemptCount": 0,
+          "lateCapturerStopSuccessCount": 0,
+          "activeCapturerSessionCount": 0,
+          "stopAttemptCount": 3,
+          "stopSuccessCount": 3,
+          "stopFailureCount": 0,
+          "stopUnderlyingCallCount": 1,
+          "stopConcurrentJoinCount": 2,
+          "captureRequestCount": 0,
+          "captureSuccessCount": 0,
+          "captureFailureCount": 0,
+          "frameStream": {
+            "clockSource": "process.hrtime.bigint",
+            "presentedFrameCount": 0,
+            "deliveredFrameCount": 0,
+            "consumeRequestCount": 0,
+            "consumeSuccessCount": 0,
+            "consumeFailureCount": 0,
+            "consumerBusyRejectCount": 0,
+            "handlerAsyncRejectCount": 0,
+            "handlerErrorCount": 0,
+            "frameTimeoutCount": 0,
+            "nextImageErrorCount": 0,
+            "nextImageSettledAfterStopCount": 0,
+            "frameBusy": false,
+            "frameBusyKind": null,
+            "lastFrame": null
+          },
+          "dialogObservedCount": 1,
+          "dialogAcceptedCount": 1,
+          "dialogRejectedCount": 0,
+          "dialogClickAttemptCount": 1,
+          "dialogClickSuccessCount": 1,
+          "pollErrorCount": 0,
+          "internalErrorCount": 0,
+          "lastDialog": {
+            "at": "2026-12-27T13:25:22.339Z",
+            "ok": true,
+            "reasons": {
+              "activityOk": true,
+              "titleIdentityOk": true,
+              "textOk": true,
+              "classOk": true,
+              "pkgOk": true,
+              "shortIdOk": true,
+              "clickableOk": true,
+              "boundsOk": true,
+              "screenKnown": true,
+              "cancelOk": true
+            },
+            "pkg": "com.android.systemui",
+            "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+            "titleText": "要开始使用Bot.js录制或投射内容吗？",
+            "buttonText": "立即开始",
+            "buttonBounds": [
+              486,
+              783,
+              646,
+              879
+            ]
+          },
+          "lastClick": {
+            "at": "2026-12-27T13:25:22.348Z",
+            "sessionId": "screen-session-1",
+            "target": "button1/立即开始",
+            "attempted": true,
+            "result": true,
+            "error": null
+          },
+          "lastLateResolve": null
+        },
+        "afterStopStatus": {
+          "state": "IDLE",
+          "isAuthorized": false,
+          "hasCapturer": false,
+          "requestPending": false,
+          "sessionId": null,
+          "lastError": null,
+          "lastStateChangeTime": "2026-12-27T13:25:22.970Z",
+          "callerTimedOut": false,
+          "stopInProgress": false,
+          "frameBusy": false,
+          "frameBusyKind": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:23.075Z",
+      "ms": 3170,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-2",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:23.160Z",
+      "ms": 3255,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-2",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:23.236Z",
+      "ms": 3331,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-2",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:24.155Z",
+      "ms": 4250,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-27T13:25:24.155Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:24.205Z",
+      "ms": 4300,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-27T13:25:24.173Z",
+          "sessionId": "screen-session-2",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:24.302Z",
+      "ms": 4397,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-2",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:24.330Z",
+      "ms": 4425,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-2",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:24.669Z",
+      "ms": 4764,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:24.703Z",
+      "ms": 4798,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-2",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:24.824Z",
+      "ms": 4919,
+      "step": "test_finished_summary",
+      "data": {
+        "pass": true,
+        "conditions": {
+          "authOk": true,
+          "allThreeSucceededConsistently": true,
+          "oneRealCapturerStopCall": true,
+          "diagUnderlyingOne": true,
+          "diagAttemptsAndSuccesses": true,
+          "diagConcurrentJoinsTwo": true,
+          "noCapturerAfterStop": true,
+          "statusShowedStopInProgress": true,
+          "newSessionDifferentId": true,
+          "newSessionFrameOk": true,
+          "newSessionOneStopCall": true,
+          "newSessionIdle": true,
+          "finalDiagTwoUnderlyingTotal": true
+        },
+        "firstSessionStopCalls": 1,
+        "secondSessionStopCalls": 1,
+        "concurrentStopResults": [
+          {
+            "status": "fulfilled",
+            "value": {
+              "ok": true,
+              "alreadyStopped": false,
+              "stoppedSessionId": "screen-session-1",
+              "state": "IDLE"
+            }
+          },
+          {
+            "status": "fulfilled",
+            "value": {
+              "ok": true,
+              "alreadyStopped": false,
+              "stoppedSessionId": "screen-session-1",
+              "state": "IDLE"
+            }
+          },
+          {
+            "status": "fulfilled",
+            "value": {
+              "ok": true,
+              "alreadyStopped": false,
+              "stoppedSessionId": "screen-session-1",
+              "state": "IDLE"
+            }
+          }
+        ],
+        "stopTotalMs": 134
+      }
+    }
+  ],
+  "deviceInfo": null,
+  "providerOptions": null,
+  "statuses": {
+    "active": {
+      "state": "ACTIVE",
+      "isAuthorized": true,
+      "hasCapturer": true,
+      "requestPending": false,
+      "sessionId": "screen-session-1",
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:25:22.828Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "afterConcurrentStop": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:25:22.970Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "active2": {
+      "state": "ACTIVE",
+      "isAuthorized": true,
+      "hasCapturer": true,
+      "requestPending": false,
+      "sessionId": "screen-session-2",
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:25:24.302Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "afterStop2": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:25:24.668Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:25:24.668Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    }
+  },
+  "diagnostics": {
+    "afterConcurrentStop": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 3,
+      "stopSuccessCount": 3,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 2,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 0,
+        "deliveredFrameCount": 0,
+        "consumeRequestCount": 0,
+        "consumeSuccessCount": 0,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": null
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:25:22.339Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:25:22.348Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "final": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 2,
+      "permissionSuccessCount": 2,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 4,
+      "stopSuccessCount": 4,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 2,
+      "stopConcurrentJoinCount": 2,
+      "captureRequestCount": 1,
+      "captureSuccessCount": 1,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 0,
+        "deliveredFrameCount": 0,
+        "consumeRequestCount": 0,
+        "consumeSuccessCount": 0,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": null
+      },
+      "dialogObservedCount": 2,
+      "dialogAcceptedCount": 2,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 2,
+      "dialogClickSuccessCount": 2,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:25:24.155Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:25:24.173Z",
+        "sessionId": "screen-session-2",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 2,
+      "permissionSuccessCount": 2,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 4,
+      "stopSuccessCount": 4,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 2,
+      "stopConcurrentJoinCount": 2,
+      "captureRequestCount": 1,
+      "captureSuccessCount": 1,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 0,
+        "deliveredFrameCount": 0,
+        "consumeRequestCount": 0,
+        "consumeSuccessCount": 0,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": null
+      },
+      "dialogObservedCount": 2,
+      "dialogAcceptedCount": 2,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 2,
+      "dialogClickSuccessCount": 2,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:25:24.155Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:25:24.173Z",
+        "sessionId": "screen-session-2",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    }
+  },
+  "errors": [],
+  "summary": {
+    "pass": true,
+    "conditions": {
+      "authOk": true,
+      "allThreeSucceededConsistently": true,
+      "oneRealCapturerStopCall": true,
+      "diagUnderlyingOne": true,
+      "diagAttemptsAndSuccesses": true,
+      "diagConcurrentJoinsTwo": true,
+      "noCapturerAfterStop": true,
+      "statusShowedStopInProgress": true,
+      "newSessionDifferentId": true,
+      "newSessionFrameOk": true,
+      "newSessionOneStopCall": true,
+      "newSessionIdle": true,
+      "finalDiagTwoUnderlyingTotal": true
+    },
+    "firstSessionStopCalls": 1,
+    "secondSessionStopCalls": 1,
+    "concurrentStopResults": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "ok": true,
+          "alreadyStopped": false,
+          "stoppedSessionId": "screen-session-1",
+          "state": "IDLE"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "ok": true,
+          "alreadyStopped": false,
+          "stoppedSessionId": "screen-session-1",
+          "state": "IDLE"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "ok": true,
+          "alreadyStopped": false,
+          "stoppedSessionId": "screen-session-1",
+          "state": "IDLE"
+        }
+      }
+    ],
+    "stopTotalMs": 134
+  },
+  "requestResult": {
+    "ok": true,
+    "state": "ACTIVE",
+    "sessionId": "screen-session-1",
+    "elapsedMs": 1854,
+    "raw": {
+      "ok": true,
+      "state": "ACTIVE",
+      "sessionId": "screen-session-1",
+      "callerTimedOut": false,
+      "obtainedAt": "2026-12-27T13:25:22.879Z"
+    }
+  },
+  "concurrentStop": {
+    "statusAfterFirstCall": {
+      "state": "ACTIVE",
+      "isAuthorized": true,
+      "hasCapturer": true,
+      "requestPending": false,
+      "sessionId": "screen-session-1",
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:25:22.828Z",
+      "callerTimedOut": false,
+      "stopInProgress": true,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "totalStopMs": 134,
+    "settled": [
+      {
+        "status": "fulfilled",
+        "value": {
+          "ok": true,
+          "alreadyStopped": false,
+          "stoppedSessionId": "screen-session-1",
+          "state": "IDLE"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "ok": true,
+          "alreadyStopped": false,
+          "stoppedSessionId": "screen-session-1",
+          "state": "IDLE"
+        }
+      },
+      {
+        "status": "fulfilled",
+        "value": {
+          "ok": true,
+          "alreadyStopped": false,
+          "stoppedSessionId": "screen-session-1",
+          "state": "IDLE"
+        }
+      }
+    ],
+    "observedCapturerStopCalls": {
+      "calls": 1,
+      "callTimes": [
+        1798377922888
+      ],
+      "results": [
+        "returned"
+      ]
+    },
+    "diag": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 3,
+      "stopSuccessCount": 3,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 2,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 0,
+        "deliveredFrameCount": 0,
+        "consumeRequestCount": 0,
+        "consumeSuccessCount": 0,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": null
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:25:22.339Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:25:22.348Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "afterStopStatus": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:25:22.970Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    }
+  },
+  "secondSession": {
+    "request": {
+      "ok": true,
+      "state": "ACTIVE",
+      "sessionId": "screen-session-2"
+    },
+    "frameWidth": 720,
+    "frameHeight": 1280,
+    "frameWidthAfterStop": 0,
+    "frameHeightAfterStop": 0,
+    "observedCapturerStopCalls": {
+      "calls": 1,
+      "callTimes": [
+        1798377924626
+      ],
+      "results": [
+        "returned"
+      ]
+    },
+    "stopResult": {
+      "ok": true,
+      "alreadyStopped": false,
+      "stoppedSessionId": "screen-session-2",
+      "state": "IDLE"
+    },
+    "statusAfterStop": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:25:24.668Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "diag": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 2,
+      "permissionSuccessCount": 2,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 4,
+      "stopSuccessCount": 4,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 2,
+      "stopConcurrentJoinCount": 2,
+      "captureRequestCount": 1,
+      "captureSuccessCount": 1,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 0,
+        "deliveredFrameCount": 0,
+        "consumeRequestCount": 0,
+        "consumeSuccessCount": 0,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": null
+      },
+      "dialogObservedCount": 2,
+      "dialogAcceptedCount": 2,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 2,
+      "dialogClickSuccessCount": 2,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:25:24.155Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:25:24.173Z",
+        "sessionId": "screen-session-2",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    }
+  },
+  "conditions": {
+    "authOk": true,
+    "allThreeSucceededConsistently": true,
+    "oneRealCapturerStopCall": true,
+    "diagUnderlyingOne": true,
+    "diagAttemptsAndSuccesses": true,
+    "diagConcurrentJoinsTwo": true,
+    "noCapturerAfterStop": true,
+    "statusShowedStopInProgress": true,
+    "newSessionDifferentId": true,
+    "newSessionFrameOk": true,
+    "newSessionOneStopCall": true,
+    "newSessionIdle": true,
+    "finalDiagTwoUnderlyingTotal": true
+  },
+  "finalMemory": {
+    "rss": 503439360,
+    "heapTotal": 19394560,
+    "heapUsed": 9599120,
+    "external": 2228669,
+    "arrayBuffers": 159225
+  }
+}

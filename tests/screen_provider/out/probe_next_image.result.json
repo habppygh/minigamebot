@@ -1,0 +1,565 @@
+{
+  "probe": "next_image",
+  "startedAt": "2026-12-27T13:11:18.977Z",
+  "finishedAt": "2026-12-27T13:11:24.550Z",
+  "steps": [
+    {
+      "t": "2026-12-27T13:11:19.936Z",
+      "step": "foreground",
+      "data": {
+        "needed": false,
+        "beforePkg": "org.botjs.app",
+        "beforeAct": "org.botjs.app.feature.workspace.MainActivity",
+        "afterPkg": "org.botjs.app"
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:20.135Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:20.142Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:20.195Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:21.076Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-27T13:11:21.075Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:21.097Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-27T13:11:21.080Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:21.452Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:21.462Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:21.466Z",
+      "step": "request_resolved",
+      "data": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-1",
+        "callerTimedOut": false,
+        "obtainedAt": "2026-12-27T13:11:21.465Z"
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:21.478Z",
+      "step": "nextImage_raw",
+      "data": {
+        "syncErr": null,
+        "rawType": "object",
+        "rawThenable": true,
+        "callMs": 2,
+        "rawJsonSafe": {
+          "isNull": false,
+          "type": "object",
+          "ctor": "Promise",
+          "thenable": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:21.753Z",
+      "step": "nextImage_first",
+      "data": {
+        "settled": "resolved",
+        "elapsedMs": 267,
+        "error": null,
+        "image": {
+          "isNull": false,
+          "type": "object",
+          "ctor": "Image",
+          "thenable": false,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:22.527Z",
+      "step": "nextImage_sequence",
+      "data": [
+        {
+          "index": 0,
+          "settled": "resolved",
+          "waitMs": 33,
+          "error": null,
+          "image": {
+            "isNull": false,
+            "type": "object",
+            "ctor": "Image",
+            "thenable": false,
+            "width": 720,
+            "height": 1280
+          },
+          "sameAsPrev": false,
+          "sameCtor": false
+        },
+        {
+          "index": 1,
+          "settled": "resolved",
+          "waitMs": 65,
+          "error": null,
+          "image": {
+            "isNull": false,
+            "type": "object",
+            "ctor": "Image",
+            "thenable": false,
+            "width": 720,
+            "height": 1280
+          },
+          "sameAsPrev": false,
+          "sameCtor": true
+        },
+        {
+          "index": 2,
+          "settled": "resolved",
+          "waitMs": 66,
+          "error": null,
+          "image": {
+            "isNull": false,
+            "type": "object",
+            "ctor": "Image",
+            "thenable": false,
+            "width": 720,
+            "height": 1280
+          },
+          "sameAsPrev": false,
+          "sameCtor": true
+        },
+        {
+          "index": 3,
+          "settled": "resolved",
+          "waitMs": 63,
+          "error": null,
+          "image": {
+            "isNull": false,
+            "type": "object",
+            "ctor": "Image",
+            "thenable": false,
+            "width": 720,
+            "height": 1280
+          },
+          "sameAsPrev": false,
+          "sameCtor": true
+        },
+        {
+          "index": 4,
+          "settled": "resolved",
+          "waitMs": 69,
+          "error": null,
+          "image": {
+            "isNull": false,
+            "type": "object",
+            "ctor": "Image",
+            "thenable": false,
+            "width": 720,
+            "height": 1280
+          },
+          "sameAsPrev": false,
+          "sameCtor": true
+        },
+        {
+          "index": 5,
+          "settled": "resolved",
+          "waitMs": 62,
+          "error": null,
+          "image": {
+            "isNull": false,
+            "type": "object",
+            "ctor": "Image",
+            "thenable": false,
+            "width": 720,
+            "height": 1280
+          },
+          "sameAsPrev": false,
+          "sameCtor": true
+        },
+        {
+          "index": 6,
+          "settled": "resolved",
+          "waitMs": 67,
+          "error": null,
+          "image": {
+            "isNull": false,
+            "type": "object",
+            "ctor": "Image",
+            "thenable": false,
+            "width": 720,
+            "height": 1280
+          },
+          "sameAsPrev": false,
+          "sameCtor": true
+        },
+        {
+          "index": 7,
+          "settled": "resolved",
+          "waitMs": 68,
+          "error": null,
+          "image": {
+            "isNull": false,
+            "type": "object",
+            "ctor": "Image",
+            "thenable": false,
+            "width": 720,
+            "height": 1280
+          },
+          "sameAsPrev": false,
+          "sameCtor": true
+        },
+        {
+          "index": 8,
+          "settled": "resolved",
+          "waitMs": 59,
+          "error": null,
+          "image": {
+            "isNull": false,
+            "type": "object",
+            "ctor": "Image",
+            "thenable": false,
+            "width": 720,
+            "height": 1280
+          },
+          "sameAsPrev": false,
+          "sameCtor": true
+        },
+        {
+          "index": 9,
+          "settled": "resolved",
+          "waitMs": 61,
+          "error": null,
+          "image": {
+            "isNull": false,
+            "type": "object",
+            "ctor": "Image",
+            "thenable": false,
+            "width": 720,
+            "height": 1280
+          },
+          "sameAsPrev": false,
+          "sameCtor": true
+        },
+        {
+          "index": 10,
+          "settled": "resolved",
+          "waitMs": 63,
+          "error": null,
+          "image": {
+            "isNull": false,
+            "type": "object",
+            "ctor": "Image",
+            "thenable": false,
+            "width": 720,
+            "height": 1280
+          },
+          "sameAsPrev": false,
+          "sameCtor": true
+        },
+        {
+          "index": 11,
+          "settled": "resolved",
+          "waitMs": 70,
+          "error": null,
+          "image": {
+            "isNull": false,
+            "type": "object",
+            "ctor": "Image",
+            "thenable": false,
+            "width": 720,
+            "height": 1280
+          },
+          "sameAsPrev": false,
+          "sameCtor": true
+        }
+      ]
+    },
+    {
+      "t": "2026-12-27T13:11:22.535Z",
+      "step": "pending_nextImage_started",
+      "data": {
+        "syncErr": null,
+        "thenable": true
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:22.695Z",
+      "step": "pending_nextImage_after150ms",
+      "data": {
+        "settled": "resolved",
+        "atMs": 67,
+        "image": {
+          "isNull": false,
+          "type": "object",
+          "ctor": "Image",
+          "thenable": false,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:22.702Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:22.717Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-1",
+          "previousState": "ACTIVE"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:22.721Z",
+      "step": "stop_resolved",
+      "data": {
+        "stopRes": {
+          "ok": true,
+          "alreadyStopped": false,
+          "stoppedSessionId": "screen-session-1",
+          "state": "IDLE"
+        },
+        "stopMs": 23,
+        "pendingAtStop": {
+          "settled": "resolved",
+          "atMs": 67,
+          "image": {
+            "isNull": false,
+            "type": "object",
+            "ctor": "Image",
+            "thenable": false,
+            "width": 720,
+            "height": 1280
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:23.028Z",
+      "step": "pending_nextImage_after_stop300ms",
+      "data": {
+        "settled": "resolved",
+        "atMs": 67,
+        "image": {
+          "isNull": false,
+          "type": "object",
+          "ctor": "Image",
+          "thenable": false,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:24.535Z",
+      "step": "pending_nextImage_after_stop1800ms",
+      "data": {
+        "settled": "resolved",
+        "atMs": 67,
+        "image": {
+          "isNull": false,
+          "type": "object",
+          "ctor": "Image",
+          "thenable": false,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:24.539Z",
+      "step": "final_status",
+      "data": {
+        "state": "IDLE",
+        "isAuthorized": false,
+        "hasCapturer": false,
+        "requestPending": false,
+        "sessionId": null,
+        "lastError": null,
+        "lastStateChangeTime": "2026-12-27T13:11:22.702Z",
+        "callerTimedOut": false
+      }
+    },
+    {
+      "t": "2026-12-27T13:11:24.546Z",
+      "step": "final_diag",
+      "data": {
+        "state": "IDLE",
+        "lastError": null,
+        "permissionRequestCount": 1,
+        "permissionSuccessCount": 1,
+        "permissionDeniedCount": 0,
+        "permissionTimeoutCount": 0,
+        "duplicateRequestRejectCount": 0,
+        "lateResolveCount": 0,
+        "lateRejectCount": 0,
+        "lateCapturerStopAttemptCount": 0,
+        "lateCapturerStopSuccessCount": 0,
+        "activeCapturerSessionCount": 0,
+        "stopAttemptCount": 1,
+        "stopSuccessCount": 1,
+        "stopFailureCount": 0,
+        "captureRequestCount": 0,
+        "captureSuccessCount": 0,
+        "captureFailureCount": 0,
+        "dialogObservedCount": 1,
+        "dialogAcceptedCount": 1,
+        "dialogRejectedCount": 0,
+        "dialogClickAttemptCount": 1,
+        "dialogClickSuccessCount": 1,
+        "pollErrorCount": 0,
+        "internalErrorCount": 0,
+        "lastDialog": {
+          "at": "2026-12-27T13:11:21.075Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        },
+        "lastClick": {
+          "at": "2026-12-27T13:11:21.080Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        },
+        "lastLateResolve": null
+      }
+    }
+  ],
+  "summary": {
+    "ok": true,
+    "pendingAfterStop1800ms": "resolved"
+  }
+}

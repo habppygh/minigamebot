@@ -1,0 +1,864 @@
+{
+  "test": "t5_stop_during_wait",
+  "startedAt": "2026-12-27T13:21:53.052Z",
+  "finishedAt": "2026-12-27T13:21:57.542Z",
+  "durationMs": 4490,
+  "steps": [
+    {
+      "t": "2026-12-27T13:21:53.064Z",
+      "ms": 12,
+      "step": "script_start",
+      "data": {
+        "note": "T5 在同一 tick 启动 consumeNextFrame(nextImage) 与 stop()，真实覆盖 nextImage pending 期间 stop"
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:53.959Z",
+      "ms": 907,
+      "step": "foreground",
+      "data": {
+        "needed": false,
+        "beforePkg": "org.botjs.app",
+        "beforeAct": "org.botjs.app.feature.workspace.MainActivity",
+        "afterPkg": "org.botjs.app"
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:54.055Z",
+      "ms": 1003,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:54.065Z",
+      "ms": 1013,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:54.112Z",
+      "ms": 1060,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:54.996Z",
+      "ms": 1944,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-27T13:21:54.996Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:55.018Z",
+      "ms": 1966,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-27T13:21:54.999Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:55.438Z",
+      "ms": 2386,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:55.449Z",
+      "ms": 2397,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:55.472Z",
+      "ms": 2420,
+      "step": "stop_started",
+      "data": {
+        "statusDuringStop": {
+          "state": "ACTIVE",
+          "isAuthorized": true,
+          "hasCapturer": true,
+          "requestPending": false,
+          "sessionId": "screen-session-1",
+          "lastError": null,
+          "lastStateChangeTime": "2026-12-27T13:21:55.438Z",
+          "callerTimedOut": false,
+          "stopInProgress": true,
+          "frameBusy": true,
+          "frameBusyKind": "consumeNextFrame"
+        },
+        "sinceConsumeStartMs": 8
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:55.478Z",
+      "ms": 2426,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:55.485Z",
+      "ms": 2433,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-1",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:56.671Z",
+      "ms": 3619,
+      "step": "provider_warn",
+      "data": {
+        "message": "[screen-provider] consumeNextFrame_failed",
+        "extra": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_SESSION_CHANGED",
+          "message": "Screen session stopped/changed while waiting for nextImage(); caller timeout and session stop both occurred",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "IDLE",
+            "sessionId": null,
+            "stopInProgress": false,
+            "timeoutMs": 1200,
+            "waitedMs": 1205.204713000101,
+            "underlyingNextImagePending": true
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:56.686Z",
+      "ms": 3634,
+      "step": "consume_settled",
+      "data": {
+        "rejected": true,
+        "code": "SCREEN_SESSION_CHANGED",
+        "details": {
+          "state": "IDLE",
+          "sessionId": null,
+          "stopInProgress": false,
+          "timeoutMs": 1200,
+          "waitedMs": 1205.204713000101,
+          "underlyingNextImagePending": true
+        },
+        "consumeElapsedMs": 1228,
+        "stopElapsedMs": 63
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:57.503Z",
+      "ms": 4451,
+      "step": "provider_warn",
+      "data": {
+        "message": "[screen-provider] getFrame_failed",
+        "extra": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_NOT_AUTHORIZED",
+          "message": "getFrame requires an ACTIVE session (current state=IDLE)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "IDLE",
+            "isAuthorized": false,
+            "hasCapturer": false,
+            "sessionId": null
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:57.520Z",
+      "ms": 4468,
+      "step": "provider_warn",
+      "data": {
+        "message": "[screen-provider] consumeNextFrame_failed",
+        "extra": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_NOT_AUTHORIZED",
+          "message": "consumeNextFrame requires an ACTIVE session (current state=IDLE)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "IDLE",
+            "sessionId": null,
+            "requestPending": false
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:57.550Z",
+      "ms": 4498,
+      "step": "test_finished_summary",
+      "data": {
+        "pass": true,
+        "conditions": {
+          "authOk": true,
+          "stopResultOk": true,
+          "statusDuringStopInProgress": true,
+          "consumeReturnedSessionChanged": true,
+          "handlerNeverCalled": true,
+          "noFrameDelivered": true,
+          "underlyingBehaviorRecordedHonestly": true,
+          "settleObservationRecorded": true,
+          "getAfterStopRejected": true,
+          "consumeAfterStopRejected": true,
+          "finalIdleNoCapturer": true,
+          "diagNoOldSession": true
+        },
+        "observed": {
+          "statusDuringStop": {
+            "state": "ACTIVE",
+            "isAuthorized": true,
+            "hasCapturer": true,
+            "requestPending": false,
+            "sessionId": "screen-session-1",
+            "lastError": null,
+            "lastStateChangeTime": "2026-12-27T13:21:55.438Z",
+            "callerTimedOut": false,
+            "stopInProgress": true,
+            "frameBusy": true,
+            "frameBusyKind": "consumeNextFrame"
+          },
+          "stopResult": {
+            "ok": true,
+            "alreadyStopped": false,
+            "stoppedSessionId": "screen-session-1",
+            "state": "IDLE"
+          },
+          "stopElapsedMs": 63,
+          "consumeRejected": true,
+          "consumeCode": "SCREEN_SESSION_CHANGED",
+          "consumeDetails": {
+            "state": "IDLE",
+            "sessionId": null,
+            "stopInProgress": false,
+            "timeoutMs": 1200,
+            "waitedMs": 1205.204713000101,
+            "underlyingNextImagePending": true
+          },
+          "consumeElapsedMs": 1228,
+          "handlerCalls": 0,
+          "underlyingNextImageSettledAfterStopObserved": false,
+          "settledObservedAtMsAfterStopReturned": null,
+          "nextImageSettledAfterStopCount": 0,
+          "frameStreamDiag": {
+            "clockSource": "process.hrtime.bigint",
+            "presentedFrameCount": 0,
+            "deliveredFrameCount": 0,
+            "consumeRequestCount": 1,
+            "consumeSuccessCount": 0,
+            "consumeFailureCount": 1,
+            "consumerBusyRejectCount": 0,
+            "handlerAsyncRejectCount": 0,
+            "handlerErrorCount": 0,
+            "frameTimeoutCount": 1,
+            "nextImageErrorCount": 0,
+            "nextImageSettledAfterStopCount": 0,
+            "frameBusy": false,
+            "frameBusyKind": null,
+            "lastFrame": null
+          },
+          "finalStatus": {
+            "state": "IDLE",
+            "isAuthorized": false,
+            "hasCapturer": false,
+            "requestPending": false,
+            "sessionId": null,
+            "lastError": {
+              "name": "ScreenProviderError",
+              "code": "SCREEN_SESSION_CHANGED",
+              "message": "Screen session stopped/changed while waiting for nextImage(); caller timeout and session stop both occurred",
+              "underlyingName": null,
+              "underlyingMessage": null,
+              "details": {
+                "state": "IDLE",
+                "sessionId": null,
+                "stopInProgress": false,
+                "timeoutMs": 1200,
+                "waitedMs": 1205.204713000101,
+                "underlyingNextImagePending": true
+              }
+            },
+            "lastStateChangeTime": "2026-12-27T13:21:55.478Z",
+            "callerTimedOut": false,
+            "stopInProgress": false,
+            "frameBusy": false,
+            "frameBusyKind": null
+          },
+          "note": "若底层 nextImage Promise 在 stop 后仍 pending，Provider 通过调用方超时返回 SESSION_CHANGED 并在诊断中保留 underlyingNextImagePending=true；不宣称底层取消成功。"
+        }
+      }
+    }
+  ],
+  "deviceInfo": null,
+  "providerOptions": null,
+  "statuses": {
+    "active": {
+      "state": "ACTIVE",
+      "isAuthorized": true,
+      "hasCapturer": true,
+      "requestPending": false,
+      "sessionId": "screen-session-1",
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:21:55.438Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "afterStop": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:21:55.478Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_NOT_AUTHORIZED",
+        "message": "consumeNextFrame requires an ACTIVE session (current state=IDLE)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "IDLE",
+          "sessionId": null,
+          "requestPending": false
+        }
+      },
+      "lastStateChangeTime": "2026-12-27T13:21:55.478Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    }
+  },
+  "diagnostics": {
+    "afterObserve": {
+      "state": "IDLE",
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_SESSION_CHANGED",
+        "message": "Screen session stopped/changed while waiting for nextImage(); caller timeout and session stop both occurred",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "IDLE",
+          "sessionId": null,
+          "stopInProgress": false,
+          "timeoutMs": 1200,
+          "waitedMs": 1205.204713000101,
+          "underlyingNextImagePending": true
+        }
+      },
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 0,
+        "deliveredFrameCount": 0,
+        "consumeRequestCount": 1,
+        "consumeSuccessCount": 0,
+        "consumeFailureCount": 1,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 1,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": null
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:21:54.996Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:21:54.999Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_NOT_AUTHORIZED",
+        "message": "consumeNextFrame requires an ACTIVE session (current state=IDLE)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "IDLE",
+          "sessionId": null,
+          "requestPending": false
+        }
+      },
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 1,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 1,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 0,
+        "deliveredFrameCount": 0,
+        "consumeRequestCount": 2,
+        "consumeSuccessCount": 0,
+        "consumeFailureCount": 2,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 1,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": null
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:21:54.996Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:21:54.999Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    }
+  },
+  "errors": [],
+  "summary": {
+    "pass": true,
+    "conditions": {
+      "authOk": true,
+      "stopResultOk": true,
+      "statusDuringStopInProgress": true,
+      "consumeReturnedSessionChanged": true,
+      "handlerNeverCalled": true,
+      "noFrameDelivered": true,
+      "underlyingBehaviorRecordedHonestly": true,
+      "settleObservationRecorded": true,
+      "getAfterStopRejected": true,
+      "consumeAfterStopRejected": true,
+      "finalIdleNoCapturer": true,
+      "diagNoOldSession": true
+    },
+    "observed": {
+      "statusDuringStop": {
+        "state": "ACTIVE",
+        "isAuthorized": true,
+        "hasCapturer": true,
+        "requestPending": false,
+        "sessionId": "screen-session-1",
+        "lastError": null,
+        "lastStateChangeTime": "2026-12-27T13:21:55.438Z",
+        "callerTimedOut": false,
+        "stopInProgress": true,
+        "frameBusy": true,
+        "frameBusyKind": "consumeNextFrame"
+      },
+      "stopResult": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-1",
+        "state": "IDLE"
+      },
+      "stopElapsedMs": 63,
+      "consumeRejected": true,
+      "consumeCode": "SCREEN_SESSION_CHANGED",
+      "consumeDetails": {
+        "state": "IDLE",
+        "sessionId": null,
+        "stopInProgress": false,
+        "timeoutMs": 1200,
+        "waitedMs": 1205.204713000101,
+        "underlyingNextImagePending": true
+      },
+      "consumeElapsedMs": 1228,
+      "handlerCalls": 0,
+      "underlyingNextImageSettledAfterStopObserved": false,
+      "settledObservedAtMsAfterStopReturned": null,
+      "nextImageSettledAfterStopCount": 0,
+      "frameStreamDiag": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 0,
+        "deliveredFrameCount": 0,
+        "consumeRequestCount": 1,
+        "consumeSuccessCount": 0,
+        "consumeFailureCount": 1,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 1,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": null
+      },
+      "finalStatus": {
+        "state": "IDLE",
+        "isAuthorized": false,
+        "hasCapturer": false,
+        "requestPending": false,
+        "sessionId": null,
+        "lastError": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_SESSION_CHANGED",
+          "message": "Screen session stopped/changed while waiting for nextImage(); caller timeout and session stop both occurred",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "IDLE",
+            "sessionId": null,
+            "stopInProgress": false,
+            "timeoutMs": 1200,
+            "waitedMs": 1205.204713000101,
+            "underlyingNextImagePending": true
+          }
+        },
+        "lastStateChangeTime": "2026-12-27T13:21:55.478Z",
+        "callerTimedOut": false,
+        "stopInProgress": false,
+        "frameBusy": false,
+        "frameBusyKind": null
+      },
+      "note": "若底层 nextImage Promise 在 stop 后仍 pending，Provider 通过调用方超时返回 SESSION_CHANGED 并在诊断中保留 underlyingNextImagePending=true；不宣称底层取消成功。"
+    }
+  },
+  "requestResult": {
+    "ok": true,
+    "state": "ACTIVE",
+    "sessionId": "screen-session-1",
+    "elapsedMs": 1490,
+    "raw": {
+      "ok": true,
+      "state": "ACTIVE",
+      "sessionId": "screen-session-1",
+      "callerTimedOut": false,
+      "obtainedAt": "2026-12-27T13:21:55.455Z"
+    }
+  },
+  "getAfterStop": {
+    "rejected": true,
+    "code": "SCREEN_NOT_AUTHORIZED",
+    "details": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "sessionId": null
+    }
+  },
+  "consumeAfterStop": {
+    "rejected": true,
+    "code": "SCREEN_NOT_AUTHORIZED",
+    "details": {
+      "state": "IDLE",
+      "sessionId": null,
+      "requestPending": false
+    }
+  },
+  "observed": {
+    "statusDuringStop": {
+      "state": "ACTIVE",
+      "isAuthorized": true,
+      "hasCapturer": true,
+      "requestPending": false,
+      "sessionId": "screen-session-1",
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:21:55.438Z",
+      "callerTimedOut": false,
+      "stopInProgress": true,
+      "frameBusy": true,
+      "frameBusyKind": "consumeNextFrame"
+    },
+    "stopResult": {
+      "ok": true,
+      "alreadyStopped": false,
+      "stoppedSessionId": "screen-session-1",
+      "state": "IDLE"
+    },
+    "stopElapsedMs": 63,
+    "consumeRejected": true,
+    "consumeCode": "SCREEN_SESSION_CHANGED",
+    "consumeDetails": {
+      "state": "IDLE",
+      "sessionId": null,
+      "stopInProgress": false,
+      "timeoutMs": 1200,
+      "waitedMs": 1205.204713000101,
+      "underlyingNextImagePending": true
+    },
+    "consumeElapsedMs": 1228,
+    "handlerCalls": 0,
+    "underlyingNextImageSettledAfterStopObserved": false,
+    "settledObservedAtMsAfterStopReturned": null,
+    "nextImageSettledAfterStopCount": 0,
+    "frameStreamDiag": {
+      "clockSource": "process.hrtime.bigint",
+      "presentedFrameCount": 0,
+      "deliveredFrameCount": 0,
+      "consumeRequestCount": 1,
+      "consumeSuccessCount": 0,
+      "consumeFailureCount": 1,
+      "consumerBusyRejectCount": 0,
+      "handlerAsyncRejectCount": 0,
+      "handlerErrorCount": 0,
+      "frameTimeoutCount": 1,
+      "nextImageErrorCount": 0,
+      "nextImageSettledAfterStopCount": 0,
+      "frameBusy": false,
+      "frameBusyKind": null,
+      "lastFrame": null
+    },
+    "finalStatus": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_SESSION_CHANGED",
+        "message": "Screen session stopped/changed while waiting for nextImage(); caller timeout and session stop both occurred",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "IDLE",
+          "sessionId": null,
+          "stopInProgress": false,
+          "timeoutMs": 1200,
+          "waitedMs": 1205.204713000101,
+          "underlyingNextImagePending": true
+        }
+      },
+      "lastStateChangeTime": "2026-12-27T13:21:55.478Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "note": "若底层 nextImage Promise 在 stop 后仍 pending，Provider 通过调用方超时返回 SESSION_CHANGED 并在诊断中保留 underlyingNextImagePending=true；不宣称底层取消成功。"
+  },
+  "conditions": {
+    "authOk": true,
+    "stopResultOk": true,
+    "statusDuringStopInProgress": true,
+    "consumeReturnedSessionChanged": true,
+    "handlerNeverCalled": true,
+    "noFrameDelivered": true,
+    "underlyingBehaviorRecordedHonestly": true,
+    "settleObservationRecorded": true,
+    "getAfterStopRejected": true,
+    "consumeAfterStopRejected": true,
+    "finalIdleNoCapturer": true,
+    "diagNoOldSession": true
+  },
+  "finalMemory": {
+    "rss": 458231808,
+    "heapTotal": 19132416,
+    "heapUsed": 9292816,
+    "external": 2491359,
+    "arrayBuffers": 70728
+  }
+}

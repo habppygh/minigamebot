@@ -1,0 +1,856 @@
+{
+  "test": "t7_old_image_after_stop",
+  "startedAt": "2026-12-27T13:25:33.512Z",
+  "finishedAt": "2026-12-27T13:25:37.417Z",
+  "durationMs": 3905,
+  "steps": [
+    {
+      "t": "2026-12-27T13:25:33.522Z",
+      "ms": 10,
+      "step": "script_start",
+      "data": {
+        "note": "T7 故意在测试中保存借用 Image 引用，stop 后探测读取行为；这是契约违约测试，不是正式用法"
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:34.625Z",
+      "ms": 1113,
+      "step": "foreground",
+      "data": {
+        "needed": false,
+        "beforePkg": "org.botjs.app",
+        "beforeAct": "org.botjs.app.feature.workspace.MainActivity",
+        "afterPkg": "org.botjs.app"
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:34.765Z",
+      "ms": 1253,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:34.773Z",
+      "ms": 1261,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:34.828Z",
+      "ms": 1316,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:36.104Z",
+      "ms": 2592,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-27T13:25:36.104Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:36.129Z",
+      "ms": 2617,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-27T13:25:36.119Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:36.875Z",
+      "ms": 3363,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:36.932Z",
+      "ms": 3420,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:37.195Z",
+      "ms": 3683,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "waitMs": 189.71898199990392,
+          "handlerDurationMs": 0.36846699996385723,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:37.230Z",
+      "ms": 3718,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:37.273Z",
+      "ms": 3761,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-1",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:37.377Z",
+      "ms": 3865,
+      "step": "provider_warn",
+      "data": {
+        "message": "[screen-provider] getFrame_failed",
+        "extra": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_NOT_AUTHORIZED",
+          "message": "getFrame requires an ACTIVE session (current state=IDLE)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "IDLE",
+            "isAuthorized": false,
+            "hasCapturer": false,
+            "sessionId": null
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:37.400Z",
+      "ms": 3888,
+      "step": "provider_warn",
+      "data": {
+        "message": "[screen-provider] consumeNextFrame_failed",
+        "extra": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_NOT_AUTHORIZED",
+          "message": "consumeNextFrame requires an ACTIVE session (current state=IDLE)",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "IDLE",
+            "sessionId": null,
+            "requestPending": false
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:25:37.433Z",
+      "ms": 3921,
+      "step": "test_finished_summary",
+      "data": {
+        "pass": true,
+        "conditions": {
+          "authOk": true,
+          "inHandlerReadable": true,
+          "stopOk": true,
+          "postStopReadBehaviorRecorded": true,
+          "writeAttemptRecorded": true,
+          "noReleaseClaim": true,
+          "providerRefusesGetFrame": true,
+          "providerRefusesConsume": true,
+          "deliveredCountUnchanged": true,
+          "finalIdle": true
+        },
+        "oldImageReadableViaWidthAfterStop": true,
+        "oldImageWritableToPngAfterStop": false,
+        "widthRead": {
+          "label": "oldImg.width",
+          "ok": true,
+          "value": 0,
+          "error": null
+        },
+        "heightRead": {
+          "label": "oldImg.height",
+          "ok": true,
+          "value": 0,
+          "error": null
+        },
+        "writeRead": {
+          "label": "image.writeImageSync(oldImg, tempPng, 100)",
+          "ok": false,
+          "value": null,
+          "error": {
+            "name": "string",
+            "code": null,
+            "message": "Mat::CvtColor - OpenCV Error: (!_src.empty()) in cvtColor, in file /build/master_pack-android/opencv/modules/imgproc/src/color.cpp, line 182, status -215",
+            "underlyingName": null,
+            "underlyingMessage": null,
+            "details": null,
+            "causeName": null,
+            "causeMessage": null
+          }
+        },
+        "note": "T7 重点验证 Provider 不再交付旧会话 Image；旧 Image 失效/可读行为仅记录，不等同资源释放证明。"
+      }
+    }
+  ],
+  "deviceInfo": null,
+  "providerOptions": null,
+  "statuses": {
+    "active": {
+      "state": "ACTIVE",
+      "isAuthorized": true,
+      "hasCapturer": true,
+      "requestPending": false,
+      "sessionId": "screen-session-1",
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:25:36.875Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "afterStop": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:25:37.229Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "final": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_NOT_AUTHORIZED",
+        "message": "consumeNextFrame requires an ACTIVE session (current state=IDLE)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "IDLE",
+          "sessionId": null,
+          "requestPending": false
+        }
+      },
+      "lastStateChangeTime": "2026-12-27T13:25:37.229Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_NOT_AUTHORIZED",
+        "message": "consumeNextFrame requires an ACTIVE session (current state=IDLE)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "IDLE",
+          "sessionId": null,
+          "requestPending": false
+        }
+      },
+      "lastStateChangeTime": "2026-12-27T13:25:37.229Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    }
+  },
+  "diagnostics": {
+    "afterStop": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 1,
+        "deliveredFrameCount": 1,
+        "consumeRequestCount": 1,
+        "consumeSuccessCount": 1,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:25:37.189Z",
+          "frameArrivalMonotonicMs": 975550.611974,
+          "frameIntervalMs": null,
+          "getFrameWaitMs": 189.71898199990392,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 0.36846699996385723,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:25:36.104Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:25:36.119Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "final": {
+      "state": "IDLE",
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_NOT_AUTHORIZED",
+        "message": "consumeNextFrame requires an ACTIVE session (current state=IDLE)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "IDLE",
+          "sessionId": null,
+          "requestPending": false
+        }
+      },
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 1,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 1,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 1,
+        "deliveredFrameCount": 1,
+        "consumeRequestCount": 2,
+        "consumeSuccessCount": 1,
+        "consumeFailureCount": 1,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:25:37.189Z",
+          "frameArrivalMonotonicMs": 975550.611974,
+          "frameIntervalMs": null,
+          "getFrameWaitMs": 189.71898199990392,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 0.36846699996385723,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:25:36.104Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:25:36.119Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_NOT_AUTHORIZED",
+        "message": "consumeNextFrame requires an ACTIVE session (current state=IDLE)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "IDLE",
+          "sessionId": null,
+          "requestPending": false
+        }
+      },
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 1,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 1,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 1,
+        "deliveredFrameCount": 1,
+        "consumeRequestCount": 2,
+        "consumeSuccessCount": 1,
+        "consumeFailureCount": 1,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:25:37.189Z",
+          "frameArrivalMonotonicMs": 975550.611974,
+          "frameIntervalMs": null,
+          "getFrameWaitMs": 189.71898199990392,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 0.36846699996385723,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:25:36.104Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:25:36.119Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    }
+  },
+  "errors": [],
+  "summary": {
+    "pass": true,
+    "conditions": {
+      "authOk": true,
+      "inHandlerReadable": true,
+      "stopOk": true,
+      "postStopReadBehaviorRecorded": true,
+      "writeAttemptRecorded": true,
+      "noReleaseClaim": true,
+      "providerRefusesGetFrame": true,
+      "providerRefusesConsume": true,
+      "deliveredCountUnchanged": true,
+      "finalIdle": true
+    },
+    "oldImageReadableViaWidthAfterStop": true,
+    "oldImageWritableToPngAfterStop": false,
+    "widthRead": {
+      "label": "oldImg.width",
+      "ok": true,
+      "value": 0,
+      "error": null
+    },
+    "heightRead": {
+      "label": "oldImg.height",
+      "ok": true,
+      "value": 0,
+      "error": null
+    },
+    "writeRead": {
+      "label": "image.writeImageSync(oldImg, tempPng, 100)",
+      "ok": false,
+      "value": null,
+      "error": {
+        "name": "string",
+        "code": null,
+        "message": "Mat::CvtColor - OpenCV Error: (!_src.empty()) in cvtColor, in file /build/master_pack-android/opencv/modules/imgproc/src/color.cpp, line 182, status -215",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": null,
+        "causeName": null,
+        "causeMessage": null
+      }
+    },
+    "note": "T7 重点验证 Provider 不再交付旧会话 Image；旧 Image 失效/可读行为仅记录，不等同资源释放证明。"
+  },
+  "requestResult": {
+    "ok": true,
+    "state": "ACTIVE",
+    "sessionId": "screen-session-1",
+    "elapsedMs": 2350,
+    "raw": {
+      "ok": true,
+      "state": "ACTIVE",
+      "sessionId": "screen-session-1",
+      "callerTimedOut": false,
+      "obtainedAt": "2026-12-27T13:25:36.992Z"
+    }
+  },
+  "inHandler": {
+    "width": 720,
+    "height": 1280,
+    "ownKeys": [
+      "_onRecycledCallbacks",
+      "_mat"
+    ],
+    "protoKeys": []
+  },
+  "firstFrame": {
+    "seq": 1,
+    "sessionId": "screen-session-1",
+    "waitMs": 189.71898199990392,
+    "handlerMs": 0.36846699996385723,
+    "intervalMs": null,
+    "w": 720,
+    "h": 1280,
+    "arrival": "2026-12-27T13:25:37.189Z",
+    "droppedKnown": false,
+    "dropped": null
+  },
+  "oldImageAfterStop": {
+    "widthRead": {
+      "label": "oldImg.width",
+      "ok": true,
+      "value": 0,
+      "error": null
+    },
+    "heightRead": {
+      "label": "oldImg.height",
+      "ok": true,
+      "value": 0,
+      "error": null
+    },
+    "matRead": {
+      "label": "oldImg.mat",
+      "ok": true,
+      "value": "object",
+      "error": null
+    },
+    "c4matRead": {
+      "label": "oldImg.c4mat",
+      "ok": true,
+      "value": "object",
+      "error": null
+    },
+    "writeRead": {
+      "label": "image.writeImageSync(oldImg, tempPng, 100)",
+      "ok": false,
+      "value": null,
+      "error": {
+        "name": "string",
+        "code": null,
+        "message": "Mat::CvtColor - OpenCV Error: (!_src.empty()) in cvtColor, in file /build/master_pack-android/opencv/modules/imgproc/src/color.cpp, line 182, status -215",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": null,
+        "causeName": null,
+        "causeMessage": null
+      }
+    },
+    "writeSha8": null,
+    "recycleFnType": {
+      "label": "typeof oldImg.recycle",
+      "ok": true,
+      "value": "function",
+      "error": null
+    },
+    "note": "stop 后旧 Image 可能仍可读或返回陈旧数据/抛错；无论哪种都只是一次行为观察，不能证明原生 Image/Mat/Bitmap 已释放。Provider 不再对外交付旧会话 Image。"
+  },
+  "providerAfterStop": {
+    "getFrame": {
+      "rejected": true,
+      "code": "SCREEN_NOT_AUTHORIZED",
+      "details": {
+        "state": "IDLE",
+        "isAuthorized": false,
+        "hasCapturer": false,
+        "sessionId": null
+      }
+    },
+    "consumeNextFrame": {
+      "rejected": true,
+      "code": "SCREEN_NOT_AUTHORIZED",
+      "details": {
+        "state": "IDLE",
+        "sessionId": null,
+        "requestPending": false
+      }
+    },
+    "extraHandlerCalls": 0
+  },
+  "observation": {
+    "oldImageReadableViaWidthAfterStop": true,
+    "oldImageWritableToPngAfterStop": false,
+    "oldImageRecycleCallable": true,
+    "resourceReleaseNotProven": true,
+    "readBehaviorRecorded": true
+  },
+  "conditions": {
+    "authOk": true,
+    "inHandlerReadable": true,
+    "stopOk": true,
+    "postStopReadBehaviorRecorded": true,
+    "writeAttemptRecorded": true,
+    "noReleaseClaim": true,
+    "providerRefusesGetFrame": true,
+    "providerRefusesConsume": true,
+    "deliveredCountUnchanged": true,
+    "finalIdle": true
+  },
+  "finalMemory": {
+    "rss": 499621888,
+    "heapTotal": 17559552,
+    "heapUsed": 13016304,
+    "external": 2527352,
+    "arrayBuffers": 111385
+  }
+}

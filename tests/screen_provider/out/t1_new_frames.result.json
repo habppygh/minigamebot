@@ -1,0 +1,3838 @@
+{
+  "test": "t1_new_frames",
+  "startedAt": "2026-12-27T13:20:52.388Z",
+  "finishedAt": "2026-12-27T13:21:01.491Z",
+  "durationMs": 9103,
+  "steps": [
+    {
+      "t": "2026-12-27T13:20:52.404Z",
+      "ms": 17,
+      "step": "script_start",
+      "data": {
+        "note": "T1 单次授权 consumeNextFrame 连续获取 100 张新帧；不逐帧 PNG/哈希"
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:53.343Z",
+      "ms": 955,
+      "step": "foreground",
+      "data": {
+        "needed": false,
+        "beforePkg": "org.botjs.app",
+        "beforeAct": "org.botjs.app.feature.workspace.MainActivity",
+        "afterPkg": "org.botjs.app"
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:53.431Z",
+      "ms": 1043,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:53.438Z",
+      "ms": 1050,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:53.487Z",
+      "ms": 1099,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:54.226Z",
+      "ms": 1838,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-27T13:20:54.226Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:54.245Z",
+      "ms": 1857,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-27T13:20:54.231Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:54.662Z",
+      "ms": 2274,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:54.682Z",
+      "ms": 2294,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:54.693Z",
+      "ms": 2305,
+      "step": "authorized",
+      "data": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-1",
+        "elapsedMs": 1343,
+        "raw": {
+          "ok": true,
+          "state": "ACTIVE",
+          "sessionId": "screen-session-1",
+          "callerTimedOut": false,
+          "obtainedAt": "2026-12-27T13:20:54.692Z"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:54.869Z",
+      "ms": 2481,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "waitMs": 131.88209700002335,
+          "handlerDurationMs": 0.35216799995396286,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:54.897Z",
+      "ms": 2509,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 2,
+          "sessionId": "screen-session-1",
+          "waitMs": 18.229223999893293,
+          "handlerDurationMs": 0.12625900004059076,
+          "frameIntervalMs": 32.29455899994355,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:54.941Z",
+      "ms": 2553,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 3,
+          "sessionId": "screen-session-1",
+          "waitMs": 35.503523000050336,
+          "handlerDurationMs": 0.050949000054970384,
+          "frameIntervalMs": 45.72454500000458,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:54.993Z",
+      "ms": 2605,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 4,
+          "sessionId": "screen-session-1",
+          "waitMs": 46.14957000000868,
+          "handlerDurationMs": 0.1368129999609664,
+          "frameIntervalMs": 52.51034899998922,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.069Z",
+      "ms": 2681,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 5,
+          "sessionId": "screen-session-1",
+          "waitMs": 70.86237499990966,
+          "handlerDurationMs": 0.07239999994635582,
+          "frameIntervalMs": 75.33241700008512,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.132Z",
+      "ms": 2744,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 6,
+          "sessionId": "screen-session-1",
+          "waitMs": 58.08467400004156,
+          "handlerDurationMs": 0.06128799996804446,
+          "frameIntervalMs": 62.74847999995109,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.192Z",
+      "ms": 2804,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 7,
+          "sessionId": "screen-session-1",
+          "waitMs": 54.81130199995823,
+          "handlerDurationMs": 0.060013000038452446,
+          "frameIntervalMs": 60.73678499995731,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.261Z",
+      "ms": 2873,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 8,
+          "sessionId": "screen-session-1",
+          "waitMs": 63.88397799991071,
+          "handlerDurationMs": 0.17755599995143712,
+          "frameIntervalMs": 67.96545300004072,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.327Z",
+      "ms": 2939,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 9,
+          "sessionId": "screen-session-1",
+          "waitMs": 60.0424790000543,
+          "handlerDurationMs": 0.11323100002482533,
+          "frameIntervalMs": 67.3484040000476,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.399Z",
+      "ms": 3011,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 10,
+          "sessionId": "screen-session-1",
+          "waitMs": 65.8481829999946,
+          "handlerDurationMs": 0.0694260000018403,
+          "frameIntervalMs": 71.37280599994119,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.403Z",
+      "ms": 3015,
+      "step": "frames_progress",
+      "data": {
+        "count": 10,
+        "last": {
+          "seq": 10,
+          "sessionId": "screen-session-1",
+          "waitMs": 65.8481829999946,
+          "handlerMs": 0.0694260000018403,
+          "intervalMs": 71.37280599994119,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:20:55.398Z",
+          "droppedKnown": false,
+          "dropped": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.459Z",
+      "ms": 3071,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 11,
+          "sessionId": "screen-session-1",
+          "waitMs": 51.48390200000722,
+          "handlerDurationMs": 0.026542000006884336,
+          "frameIntervalMs": 60.67244999995455,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.529Z",
+      "ms": 3141,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 12,
+          "sessionId": "screen-session-1",
+          "waitMs": 65.34683499997482,
+          "handlerDurationMs": 0.022518000099807978,
+          "frameIntervalMs": 69.02698100009002,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.591Z",
+      "ms": 3204,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 13,
+          "sessionId": "screen-session-1",
+          "waitMs": 58.34680100006517,
+          "handlerDurationMs": 0.04789899999741465,
+          "frameIntervalMs": 62.74990799999796,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.664Z",
+      "ms": 3276,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 14,
+          "sessionId": "screen-session-1",
+          "waitMs": 67.36462500004563,
+          "handlerDurationMs": 0.025162999983876944,
+          "frameIntervalMs": 72.92273200000636,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.735Z",
+      "ms": 3347,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 15,
+          "sessionId": "screen-session-1",
+          "waitMs": 65.52022399997804,
+          "handlerDurationMs": 0.022785000037401915,
+          "frameIntervalMs": 70.8399779999163,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.793Z",
+      "ms": 3405,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 16,
+          "sessionId": "screen-session-1",
+          "waitMs": 53.289713999954984,
+          "handlerDurationMs": 0.009584000101312995,
+          "frameIntervalMs": 58.29517400008626,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.865Z",
+      "ms": 3477,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 17,
+          "sessionId": "screen-session-1",
+          "waitMs": 69.11501299997326,
+          "handlerDurationMs": 0.028781000059098005,
+          "frameIntervalMs": 72.38125999993645,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.935Z",
+      "ms": 3547,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 18,
+          "sessionId": "screen-session-1",
+          "waitMs": 66.01160500000697,
+          "handlerDurationMs": 0.037958000088110566,
+          "frameIntervalMs": 69.71815099997912,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:55.993Z",
+      "ms": 3605,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 19,
+          "sessionId": "screen-session-1",
+          "waitMs": 52.72973699995782,
+          "handlerDurationMs": 0.020407999982126057,
+          "frameIntervalMs": 57.42452500003856,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.059Z",
+      "ms": 3671,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 20,
+          "sessionId": "screen-session-1",
+          "waitMs": 62.610671999980696,
+          "handlerDurationMs": 0.04704799992032349,
+          "frameIntervalMs": 66.4352540000109,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.062Z",
+      "ms": 3674,
+      "step": "frames_progress",
+      "data": {
+        "count": 20,
+        "last": {
+          "seq": 20,
+          "sessionId": "screen-session-1",
+          "waitMs": 62.610671999980696,
+          "handlerMs": 0.04704799992032349,
+          "intervalMs": 66.4352540000109,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:20:56.059Z",
+          "droppedKnown": false,
+          "dropped": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.129Z",
+      "ms": 3741,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 21,
+          "sessionId": "screen-session-1",
+          "waitMs": 63.646461999975145,
+          "handlerDurationMs": 0.048190000001341105,
+          "frameIntervalMs": 70.36974700004794,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.193Z",
+      "ms": 3805,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 22,
+          "sessionId": "screen-session-1",
+          "waitMs": 59.70982899994124,
+          "handlerDurationMs": 0.023320000036619604,
+          "frameIntervalMs": 63.75620899989735,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.260Z",
+      "ms": 3872,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 23,
+          "sessionId": "screen-session-1",
+          "waitMs": 60.02855799999088,
+          "handlerDurationMs": 0.057195000001229346,
+          "frameIntervalMs": 66.30621700000484,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.326Z",
+      "ms": 3938,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 24,
+          "sessionId": "screen-session-1",
+          "waitMs": 61.625471999985166,
+          "handlerDurationMs": 0.0376300000352785,
+          "frameIntervalMs": 66.60551600006875,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.396Z",
+      "ms": 4008,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 25,
+          "sessionId": "screen-session-1",
+          "waitMs": 63.78513999993447,
+          "handlerDurationMs": 0.08893600001465529,
+          "frameIntervalMs": 70.20386100001633,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.460Z",
+      "ms": 4072,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 26,
+          "sessionId": "screen-session-1",
+          "waitMs": 59.9444600000279,
+          "handlerDurationMs": 0.03631900006439537,
+          "frameIntervalMs": 63.92445799999405,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.527Z",
+      "ms": 4139,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 27,
+          "sessionId": "screen-session-1",
+          "waitMs": 58.865886999992654,
+          "handlerDurationMs": 0.05861199996434152,
+          "frameIntervalMs": 66.67488199996296,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.604Z",
+      "ms": 4216,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 28,
+          "sessionId": "screen-session-1",
+          "waitMs": 72.81858200009447,
+          "handlerDurationMs": 0.029521999997086823,
+          "frameIntervalMs": 76.72367800003849,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.661Z",
+      "ms": 4273,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 29,
+          "sessionId": "screen-session-1",
+          "waitMs": 46.6296999999322,
+          "handlerDurationMs": 0.07355400000233203,
+          "frameIntervalMs": 56.17631499993149,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.733Z",
+      "ms": 4345,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 30,
+          "sessionId": "screen-session-1",
+          "waitMs": 67.56463600008283,
+          "handlerDurationMs": 0.042659000027924776,
+          "frameIntervalMs": 73.02952800004277,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.736Z",
+      "ms": 4348,
+      "step": "frames_progress",
+      "data": {
+        "count": 30,
+        "last": {
+          "seq": 30,
+          "sessionId": "screen-session-1",
+          "waitMs": 67.56463600008283,
+          "handlerMs": 0.042659000027924776,
+          "intervalMs": 73.02952800004277,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:20:56.732Z",
+          "droppedKnown": false,
+          "dropped": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.791Z",
+      "ms": 4403,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 31,
+          "sessionId": "screen-session-1",
+          "waitMs": 52.32693000009749,
+          "handlerDurationMs": 0.02522900002077222,
+          "frameIntervalMs": 58.822466999990866,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.859Z",
+      "ms": 4471,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 32,
+          "sessionId": "screen-session-1",
+          "waitMs": 64.60836000007112,
+          "handlerDurationMs": 0.1466329999966547,
+          "frameIntervalMs": 67.67336300003808,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.928Z",
+      "ms": 4540,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 33,
+          "sessionId": "screen-session-1",
+          "waitMs": 64.58350900001824,
+          "handlerDurationMs": 0.22557200002484024,
+          "frameIntervalMs": 68.61947899998631,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:56.995Z",
+      "ms": 4607,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 34,
+          "sessionId": "screen-session-1",
+          "waitMs": 61.19528999994509,
+          "handlerDurationMs": 0.04085099999792874,
+          "frameIntervalMs": 65.58369799994398,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.062Z",
+      "ms": 4674,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 35,
+          "sessionId": "screen-session-1",
+          "waitMs": 60.47925000009127,
+          "handlerDurationMs": 0.03748900000937283,
+          "frameIntervalMs": 67.5264990000287,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.134Z",
+      "ms": 4746,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 36,
+          "sessionId": "screen-session-1",
+          "waitMs": 63.32279300002847,
+          "handlerDurationMs": 0.04835399996954948,
+          "frameIntervalMs": 72.63439000002109,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.198Z",
+      "ms": 4810,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 37,
+          "sessionId": "screen-session-1",
+          "waitMs": 53.05534099997021,
+          "handlerDurationMs": 0.07858199998736382,
+          "frameIntervalMs": 64.0855309999315,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.267Z",
+      "ms": 4879,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 38,
+          "sessionId": "screen-session-1",
+          "waitMs": 64.11207799997646,
+          "handlerDurationMs": 0.03099400002975017,
+          "frameIntervalMs": 69.37845499999821,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.329Z",
+      "ms": 4941,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 39,
+          "sessionId": "screen-session-1",
+          "waitMs": 56.64231499994639,
+          "handlerDurationMs": 0.021328000002540648,
+          "frameIntervalMs": 62.12114900001325,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.398Z",
+      "ms": 5010,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 40,
+          "sessionId": "screen-session-1",
+          "waitMs": 62.515698999981396,
+          "handlerDurationMs": 0.010297999950125813,
+          "frameIntervalMs": 68.64139800006524,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.414Z",
+      "ms": 5026,
+      "step": "frames_progress",
+      "data": {
+        "count": 40,
+        "last": {
+          "seq": 40,
+          "sessionId": "screen-session-1",
+          "waitMs": 62.515698999981396,
+          "handlerMs": 0.010297999950125813,
+          "intervalMs": 68.64139800006524,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:20:57.397Z",
+          "droppedKnown": false,
+          "dropped": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.467Z",
+      "ms": 5079,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 41,
+          "sessionId": "screen-session-1",
+          "waitMs": 49.24232600000687,
+          "handlerDurationMs": 0.017325000022538006,
+          "frameIntervalMs": 68.98749899992254,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.527Z",
+      "ms": 5139,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 42,
+          "sessionId": "screen-session-1",
+          "waitMs": 55.78783799998928,
+          "handlerDurationMs": 0.017471999977715313,
+          "frameIntervalMs": 60.381934000062756,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.597Z",
+      "ms": 5209,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 43,
+          "sessionId": "screen-session-1",
+          "waitMs": 60.76295200001914,
+          "handlerDurationMs": 0.00953999999910593,
+          "frameIntervalMs": 69.50798799993936,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.663Z",
+      "ms": 5275,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 44,
+          "sessionId": "screen-session-1",
+          "waitMs": 51.523388000088744,
+          "handlerDurationMs": 0.040859000058844686,
+          "frameIntervalMs": 66.76579900004435,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.729Z",
+      "ms": 5341,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 45,
+          "sessionId": "screen-session-1",
+          "waitMs": 62.233341000042856,
+          "handlerDurationMs": 0.010020999936386943,
+          "frameIntervalMs": 65.89630100002978,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.799Z",
+      "ms": 5411,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 46,
+          "sessionId": "screen-session-1",
+          "waitMs": 61.53438399999868,
+          "handlerDurationMs": 0.019989999942481518,
+          "frameIntervalMs": 68.97648399998434,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.862Z",
+      "ms": 5474,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 47,
+          "sessionId": "screen-session-1",
+          "waitMs": 56.40356400003657,
+          "handlerDurationMs": 0.04362899996340275,
+          "frameIntervalMs": 63.30817500001285,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:57.930Z",
+      "ms": 5542,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 48,
+          "sessionId": "screen-session-1",
+          "waitMs": 61.921210999949835,
+          "handlerDurationMs": 0.013463999959640205,
+          "frameIntervalMs": 68.6390759999631,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.000Z",
+      "ms": 5612,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 49,
+          "sessionId": "screen-session-1",
+          "waitMs": 66.27997599996161,
+          "handlerDurationMs": 0.012854000087827444,
+          "frameIntervalMs": 70.27739199995995,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.063Z",
+      "ms": 5675,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 50,
+          "sessionId": "screen-session-1",
+          "waitMs": 58.355164999957196,
+          "handlerDurationMs": 0.01811099995393306,
+          "frameIntervalMs": 62.31230600003619,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.067Z",
+      "ms": 5679,
+      "step": "frames_progress",
+      "data": {
+        "count": 50,
+        "last": {
+          "seq": 50,
+          "sessionId": "screen-session-1",
+          "waitMs": 58.355164999957196,
+          "handlerMs": 0.01811099995393306,
+          "intervalMs": 62.31230600003619,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:20:58.063Z",
+          "droppedKnown": false,
+          "dropped": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.129Z",
+      "ms": 5741,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 51,
+          "sessionId": "screen-session-1",
+          "waitMs": 57.298393000033684,
+          "handlerDurationMs": 0.013151000021025538,
+          "frameIntervalMs": 66.61479999998119,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.196Z",
+      "ms": 5808,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 52,
+          "sessionId": "screen-session-1",
+          "waitMs": 59.753752999939024,
+          "handlerDurationMs": 0.015370000037364662,
+          "frameIntervalMs": 66.26707400009036,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.259Z",
+      "ms": 5871,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 53,
+          "sessionId": "screen-session-1",
+          "waitMs": 60.097956000012346,
+          "handlerDurationMs": 0.014849000028334558,
+          "frameIntervalMs": 63.61260199989192,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.327Z",
+      "ms": 5939,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 54,
+          "sessionId": "screen-session-1",
+          "waitMs": 62.583611999987625,
+          "handlerDurationMs": 0.008391999988816679,
+          "frameIntervalMs": 67.87829500006046,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.393Z",
+      "ms": 6005,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 55,
+          "sessionId": "screen-session-1",
+          "waitMs": 60.076900999993086,
+          "handlerDurationMs": 0.02183600002899766,
+          "frameIntervalMs": 66.34104900003877,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.466Z",
+      "ms": 6078,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 56,
+          "sessionId": "screen-session-1",
+          "waitMs": 68.03504400001839,
+          "handlerDurationMs": 0.015084999962709844,
+          "frameIntervalMs": 72.12186299997848,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.524Z",
+      "ms": 6136,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 57,
+          "sessionId": "screen-session-1",
+          "waitMs": 55.219260000041686,
+          "handlerDurationMs": 0.007263000006787479,
+          "frameIntervalMs": 58.72337499994319,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.603Z",
+      "ms": 6215,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 58,
+          "sessionId": "screen-session-1",
+          "waitMs": 71.30399499996565,
+          "handlerDurationMs": 0.013130999985150993,
+          "frameIntervalMs": 78.83782600006089,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.664Z",
+      "ms": 6276,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 59,
+          "sessionId": "screen-session-1",
+          "waitMs": 56.532906000036746,
+          "handlerDurationMs": 0.01247499999590218,
+          "frameIntervalMs": 60.75379799993243,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.730Z",
+      "ms": 6342,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 60,
+          "sessionId": "screen-session-1",
+          "waitMs": 62.449982000049204,
+          "handlerDurationMs": 0.012639999971725047,
+          "frameIntervalMs": 66.31953300000168,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.735Z",
+      "ms": 6347,
+      "step": "frames_progress",
+      "data": {
+        "count": 60,
+        "last": {
+          "seq": 60,
+          "sessionId": "screen-session-1",
+          "waitMs": 62.449982000049204,
+          "handlerMs": 0.012639999971725047,
+          "intervalMs": 66.31953300000168,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:20:58.730Z",
+          "droppedKnown": false,
+          "dropped": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.801Z",
+      "ms": 6413,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 61,
+          "sessionId": "screen-session-1",
+          "waitMs": 62.229682000004686,
+          "handlerDurationMs": 0.011513000004924834,
+          "frameIntervalMs": 70.59733800007962,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.860Z",
+      "ms": 6472,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 62,
+          "sessionId": "screen-session-1",
+          "waitMs": 54.942960000014864,
+          "handlerDurationMs": 0.013804999995045364,
+          "frameIntervalMs": 59.584007999976166,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.932Z",
+      "ms": 6544,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 63,
+          "sessionId": "screen-session-1",
+          "waitMs": 67.48893599992152,
+          "handlerDurationMs": 0.008282000082544982,
+          "frameIntervalMs": 71.33388599997852,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:58.994Z",
+      "ms": 6606,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 64,
+          "sessionId": "screen-session-1",
+          "waitMs": 56.81662599998526,
+          "handlerDurationMs": 0.010989000089466572,
+          "frameIntervalMs": 61.70011900004465,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.066Z",
+      "ms": 6678,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 65,
+          "sessionId": "screen-session-1",
+          "waitMs": 67.33476800005883,
+          "handlerDurationMs": 0.009470999939367175,
+          "frameIntervalMs": 72.25787799991667,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.130Z",
+      "ms": 6742,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 66,
+          "sessionId": "screen-session-1",
+          "waitMs": 60.230265000020154,
+          "handlerDurationMs": 0.013727999990805984,
+          "frameIntervalMs": 64.69545500003733,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.197Z",
+      "ms": 6809,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 67,
+          "sessionId": "screen-session-1",
+          "waitMs": 62.573982000001706,
+          "handlerDurationMs": 0.00825700000859797,
+          "frameIntervalMs": 66.54611999995541,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.258Z",
+      "ms": 6871,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 68,
+          "sessionId": "screen-session-1",
+          "waitMs": 58.46209100005217,
+          "handlerDurationMs": 0.007504999986849725,
+          "frameIntervalMs": 61.64933500008192,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.332Z",
+      "ms": 6944,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 69,
+          "sessionId": "screen-session-1",
+          "waitMs": 66.2910489999922,
+          "handlerDurationMs": 0.011885000043548644,
+          "frameIntervalMs": 73.89876799995545,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.394Z",
+      "ms": 7006,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 70,
+          "sessionId": "screen-session-1",
+          "waitMs": 56.22133199998643,
+          "handlerDurationMs": 0.009184999973513186,
+          "frameIntervalMs": 61.693015999975614,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.397Z",
+      "ms": 7009,
+      "step": "frames_progress",
+      "data": {
+        "count": 70,
+        "last": {
+          "seq": 70,
+          "sessionId": "screen-session-1",
+          "waitMs": 56.22133199998643,
+          "handlerMs": 0.009184999973513186,
+          "intervalMs": 61.693015999975614,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:20:59.394Z",
+          "droppedKnown": false,
+          "dropped": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.465Z",
+      "ms": 7077,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 71,
+          "sessionId": "screen-session-1",
+          "waitMs": 63.10340499994345,
+          "handlerDurationMs": 0.013879999984055758,
+          "frameIntervalMs": 70.4097630000906,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.525Z",
+      "ms": 7137,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 72,
+          "sessionId": "screen-session-1",
+          "waitMs": 56.810966999968514,
+          "handlerDurationMs": 0.009060999960638583,
+          "frameIntervalMs": 59.99534399993718,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.595Z",
+      "ms": 7207,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 73,
+          "sessionId": "screen-session-1",
+          "waitMs": 65.07659199996851,
+          "handlerDurationMs": 0.005031000007875264,
+          "frameIntervalMs": 70.45276000001468,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.663Z",
+      "ms": 7275,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 74,
+          "sessionId": "screen-session-1",
+          "waitMs": 62.35030199994799,
+          "handlerDurationMs": 0.003789000096730888,
+          "frameIntervalMs": 67.80120800004806,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.722Z",
+      "ms": 7334,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 75,
+          "sessionId": "screen-session-1",
+          "waitMs": 55.934507000027224,
+          "handlerDurationMs": 0.010627000010572374,
+          "frameIntervalMs": 59.50320399994962,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.794Z",
+      "ms": 7406,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 76,
+          "sessionId": "screen-session-1",
+          "waitMs": 66.89788099995349,
+          "handlerDurationMs": 0.00756199995521456,
+          "frameIntervalMs": 71.34685800003354,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.862Z",
+      "ms": 7474,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 77,
+          "sessionId": "screen-session-1",
+          "waitMs": 64.05981899995822,
+          "handlerDurationMs": 0.005207999958656728,
+          "frameIntervalMs": 68.58655899995938,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.925Z",
+      "ms": 7537,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 78,
+          "sessionId": "screen-session-1",
+          "waitMs": 57.305213999934494,
+          "handlerDurationMs": 0.004300999920815229,
+          "frameIntervalMs": 62.83726800000295,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:59.990Z",
+      "ms": 7602,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 79,
+          "sessionId": "screen-session-1",
+          "waitMs": 61.17235200002324,
+          "handlerDurationMs": 0.009018999990075827,
+          "frameIntervalMs": 64.16783099994063,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.062Z",
+      "ms": 7674,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 80,
+          "sessionId": "screen-session-1",
+          "waitMs": 67.28788099996746,
+          "handlerDurationMs": 0.010589999961666763,
+          "frameIntervalMs": 73.1264600000577,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.066Z",
+      "ms": 7678,
+      "step": "frames_progress",
+      "data": {
+        "count": 80,
+        "last": {
+          "seq": 80,
+          "sessionId": "screen-session-1",
+          "waitMs": 67.28788099996746,
+          "handlerMs": 0.010589999961666763,
+          "intervalMs": 73.1264600000577,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:00.062Z",
+          "droppedKnown": false,
+          "dropped": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.130Z",
+      "ms": 7742,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 81,
+          "sessionId": "screen-session-1",
+          "waitMs": 60.87955700000748,
+          "handlerDurationMs": 0.009578000055626035,
+          "frameIntervalMs": 67.50433000002522,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.196Z",
+      "ms": 7808,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 82,
+          "sessionId": "screen-session-1",
+          "waitMs": 60.7403789999662,
+          "handlerDurationMs": 0.004941000021062791,
+          "frameIntervalMs": 66.3554460000014,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.260Z",
+      "ms": 7872,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 83,
+          "sessionId": "screen-session-1",
+          "waitMs": 57.760991999995895,
+          "handlerDurationMs": 0.008444000035524368,
+          "frameIntervalMs": 64.22207499993965,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.326Z",
+      "ms": 7938,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 84,
+          "sessionId": "screen-session-1",
+          "waitMs": 62.032946999999695,
+          "handlerDurationMs": 0.003857000032439828,
+          "frameIntervalMs": 65.74945900007151,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.390Z",
+      "ms": 8002,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 85,
+          "sessionId": "screen-session-1",
+          "waitMs": 59.37893999996595,
+          "handlerDurationMs": 0.004427999956533313,
+          "frameIntervalMs": 63.44185999990441,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.479Z",
+      "ms": 8091,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 86,
+          "sessionId": "screen-session-1",
+          "waitMs": 85.55824600008782,
+          "handlerDurationMs": 0.004170999978668988,
+          "frameIntervalMs": 89.11342800001148,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.526Z",
+      "ms": 8139,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 87,
+          "sessionId": "screen-session-1",
+          "waitMs": 37.793281999998726,
+          "handlerDurationMs": 0.003911999985575676,
+          "frameIntervalMs": 47.72426600009203,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.594Z",
+      "ms": 8206,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 88,
+          "sessionId": "screen-session-1",
+          "waitMs": 64.91500200005248,
+          "handlerDurationMs": 0.0038889999268576503,
+          "frameIntervalMs": 67.70538999990094,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.657Z",
+      "ms": 8269,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 89,
+          "sessionId": "screen-session-1",
+          "waitMs": 59.14685399993323,
+          "handlerDurationMs": 0.003951000049710274,
+          "frameIntervalMs": 63.03660000010859,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.728Z",
+      "ms": 8340,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 90,
+          "sessionId": "screen-session-1",
+          "waitMs": 64.91370599996299,
+          "handlerDurationMs": 0.005211999989114702,
+          "frameIntervalMs": 70.89442199992482,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.733Z",
+      "ms": 8345,
+      "step": "frames_progress",
+      "data": {
+        "count": 90,
+        "last": {
+          "seq": 90,
+          "sessionId": "screen-session-1",
+          "waitMs": 64.91370599996299,
+          "handlerMs": 0.005211999989114702,
+          "intervalMs": 70.89442199992482,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:00.728Z",
+          "droppedKnown": false,
+          "dropped": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.792Z",
+      "ms": 8404,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 91,
+          "sessionId": "screen-session-1",
+          "waitMs": 54.182555999956094,
+          "handlerDurationMs": 0.0065009999088943005,
+          "frameIntervalMs": 64.02905700006522,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.860Z",
+      "ms": 8472,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 92,
+          "sessionId": "screen-session-1",
+          "waitMs": 64.61557600006927,
+          "handlerDurationMs": 0.007798000006005168,
+          "frameIntervalMs": 67.98208300000988,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:00.926Z",
+      "ms": 8538,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 93,
+          "sessionId": "screen-session-1",
+          "waitMs": 62.00978199997917,
+          "handlerDurationMs": 0.005245999898761511,
+          "frameIntervalMs": 65.62702599994373,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:01.012Z",
+      "ms": 8624,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 94,
+          "sessionId": "screen-session-1",
+          "waitMs": 81.20367900002748,
+          "handlerDurationMs": 0.05844100005924702,
+          "frameIntervalMs": 86.29574299999513,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:01.059Z",
+      "ms": 8671,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 95,
+          "sessionId": "screen-session-1",
+          "waitMs": 36.15348300000187,
+          "handlerDurationMs": 0.03575699997600168,
+          "frameIntervalMs": 46.9765990000451,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:01.125Z",
+      "ms": 8737,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 96,
+          "sessionId": "screen-session-1",
+          "waitMs": 61.80677300004754,
+          "handlerDurationMs": 0.047103999997489154,
+          "frameIntervalMs": 66.06848099990748,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:01.196Z",
+      "ms": 8808,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 97,
+          "sessionId": "screen-session-1",
+          "waitMs": 63.38570099999197,
+          "handlerDurationMs": 0.04688100004568696,
+          "frameIntervalMs": 70.94546700001229,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:01.259Z",
+      "ms": 8871,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 98,
+          "sessionId": "screen-session-1",
+          "waitMs": 56.561526000034064,
+          "handlerDurationMs": 0.02386399998795241,
+          "frameIntervalMs": 63.10099700000137,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:01.332Z",
+      "ms": 8944,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 99,
+          "sessionId": "screen-session-1",
+          "waitMs": 68.04267099988647,
+          "handlerDurationMs": 0.031506999977864325,
+          "frameIntervalMs": 72.84472500008997,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:01.395Z",
+      "ms": 9007,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 100,
+          "sessionId": "screen-session-1",
+          "waitMs": 56.36835300002713,
+          "handlerDurationMs": 0.05142500007059425,
+          "frameIntervalMs": 62.5674149999395,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:01.401Z",
+      "ms": 9013,
+      "step": "frames_progress",
+      "data": {
+        "count": 100,
+        "last": {
+          "seq": 100,
+          "sessionId": "screen-session-1",
+          "waitMs": 56.36835300002713,
+          "handlerMs": 0.05142500007059425,
+          "intervalMs": 62.5674149999395,
+          "w": 720,
+          "h": 1280,
+          "arrival": "2026-12-27T13:21:01.394Z",
+          "droppedKnown": false,
+          "dropped": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:01.432Z",
+      "ms": 9044,
+      "step": "loop_done",
+      "data": {
+        "targetFrames": 100,
+        "frameCount": 100,
+        "handlerCalls": 100,
+        "imageRefsRetainedAfterHandler": false,
+        "loopMs": 6683,
+        "getFrameWaitMs": {
+          "count": 100,
+          "min": 18.229,
+          "avg": 60.82,
+          "p50": 61.172,
+          "p95": 70.862,
+          "max": 131.882,
+          "sum": 6082.013
+        },
+        "frameIntervalMs": {
+          "count": 99,
+          "min": 32.295,
+          "avg": 65.982,
+          "p50": 66.546,
+          "p95": 75.332,
+          "max": 89.113,
+          "sum": 6532.248
+        },
+        "handlerDurationMs": {
+          "count": 100,
+          "min": 0.004,
+          "avg": 0.036,
+          "p50": 0.017,
+          "p95": 0.126,
+          "max": 0.352,
+          "sum": 3.558
+        },
+        "note": "连续 100 张 new frame 仅代表 ScreenCapturer.nextImage() 交付频率；不声明 15/30/60 FPS。"
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:01.455Z",
+      "ms": 9067,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:01.463Z",
+      "ms": 9075,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-1",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:21:01.498Z",
+      "ms": 9110,
+      "step": "test_finished_summary",
+      "data": {
+        "pass": true,
+        "conditions": {
+          "authOk": true,
+          "frameCountAtLeast100": true,
+          "allHandlersRan": true,
+          "sequenceStrictlyIncremented": true,
+          "allSameSession": true,
+          "dimensionsValid": true,
+          "intervalsRecorded": true,
+          "waitsRecorded": true,
+          "noFrameErrors": true,
+          "noImageRetained": true,
+          "stopOk": true,
+          "diagFramesMatch": true,
+          "diagLifecycle": true,
+          "clockSourceStrict": true
+        },
+        "frameCount": 100,
+        "durationMs": 6683,
+        "stats": {
+          "targetFrames": 100,
+          "frameCount": 100,
+          "handlerCalls": 100,
+          "imageRefsRetainedAfterHandler": false,
+          "loopMs": 6683,
+          "getFrameWaitMs": {
+            "count": 100,
+            "min": 18.229,
+            "avg": 60.82,
+            "p50": 61.172,
+            "p95": 70.862,
+            "max": 131.882,
+            "sum": 6082.013
+          },
+          "frameIntervalMs": {
+            "count": 99,
+            "min": 32.295,
+            "avg": 65.982,
+            "p50": 66.546,
+            "p95": 75.332,
+            "max": 89.113,
+            "sum": 6532.248
+          },
+          "handlerDurationMs": {
+            "count": 100,
+            "min": 0.004,
+            "avg": 0.036,
+            "p50": 0.017,
+            "p95": 0.126,
+            "max": 0.352,
+            "sum": 3.558
+          },
+          "note": "连续 100 张 new frame 仅代表 ScreenCapturer.nextImage() 交付频率；不声明 15/30/60 FPS。"
+        },
+        "stopState": "IDLE",
+        "note": "T1 PASS 还需要宿主确认 MCP engines list count=0 且 logcat 无 FatalError/正常退出；设备脚本自身仅证明 stop() 回 IDLE。"
+      }
+    }
+  ],
+  "deviceInfo": {
+    "ok": true,
+    "screen": {
+      "width": 720,
+      "height": 1280,
+      "orientation": "portrait",
+      "aspectRatio": 0.5625,
+      "density": 2,
+      "densityDpi": 320,
+      "scaledDensity": 2,
+      "rotationDegrees": null,
+      "rotationNote": "Bot.js device module does not expose rotation degrees; orientation is derived from width/height"
+    },
+    "device": {
+      "brand": "Samsung",
+      "model": "SM-A5260",
+      "productName": "a52xq",
+      "device": "a52xq",
+      "board": "SM-A5260",
+      "androidRelease": "12",
+      "sdkInt": 32,
+      "sdkName": "unknown"
+    },
+    "missing": [
+      "screen.rotationDegrees"
+    ],
+    "errors": []
+  },
+  "providerOptions": null,
+  "statuses": {
+    "initial": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:20:53.349Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "active": {
+      "state": "ACTIVE",
+      "isAuthorized": true,
+      "hasCapturer": true,
+      "requestPending": false,
+      "sessionId": "screen-session-1",
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:20:54.662Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "afterStop": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:21:01.455Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:21:01.455Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    }
+  },
+  "diagnostics": {
+    "final": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 100,
+        "deliveredFrameCount": 100,
+        "consumeRequestCount": 100,
+        "consumeSuccessCount": 100,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 100,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:21:01.394Z",
+          "frameArrivalMonotonicMs": 699755.563416,
+          "frameIntervalMs": 62.5674149999395,
+          "getFrameWaitMs": 56.36835300002713,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 0.05142500007059425,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:20:54.226Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:20:54.231Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 100,
+        "deliveredFrameCount": 100,
+        "consumeRequestCount": 100,
+        "consumeSuccessCount": 100,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 100,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:21:01.394Z",
+          "frameArrivalMonotonicMs": 699755.563416,
+          "frameIntervalMs": 62.5674149999395,
+          "getFrameWaitMs": 56.36835300002713,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 0.05142500007059425,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:20:54.226Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:20:54.231Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    }
+  },
+  "errors": [],
+  "summary": {
+    "pass": true,
+    "conditions": {
+      "authOk": true,
+      "frameCountAtLeast100": true,
+      "allHandlersRan": true,
+      "sequenceStrictlyIncremented": true,
+      "allSameSession": true,
+      "dimensionsValid": true,
+      "intervalsRecorded": true,
+      "waitsRecorded": true,
+      "noFrameErrors": true,
+      "noImageRetained": true,
+      "stopOk": true,
+      "diagFramesMatch": true,
+      "diagLifecycle": true,
+      "clockSourceStrict": true
+    },
+    "frameCount": 100,
+    "durationMs": 6683,
+    "stats": {
+      "targetFrames": 100,
+      "frameCount": 100,
+      "handlerCalls": 100,
+      "imageRefsRetainedAfterHandler": false,
+      "loopMs": 6683,
+      "getFrameWaitMs": {
+        "count": 100,
+        "min": 18.229,
+        "avg": 60.82,
+        "p50": 61.172,
+        "p95": 70.862,
+        "max": 131.882,
+        "sum": 6082.013
+      },
+      "frameIntervalMs": {
+        "count": 99,
+        "min": 32.295,
+        "avg": 65.982,
+        "p50": 66.546,
+        "p95": 75.332,
+        "max": 89.113,
+        "sum": 6532.248
+      },
+      "handlerDurationMs": {
+        "count": 100,
+        "min": 0.004,
+        "avg": 0.036,
+        "p50": 0.017,
+        "p95": 0.126,
+        "max": 0.352,
+        "sum": 3.558
+      },
+      "note": "连续 100 张 new frame 仅代表 ScreenCapturer.nextImage() 交付频率；不声明 15/30/60 FPS。"
+    },
+    "stopState": "IDLE",
+    "note": "T1 PASS 还需要宿主确认 MCP engines list count=0 且 logcat 无 FatalError/正常退出；设备脚本自身仅证明 stop() 回 IDLE。"
+  },
+  "requestResult": {
+    "ok": true,
+    "state": "ACTIVE",
+    "sessionId": "screen-session-1",
+    "elapsedMs": 1343,
+    "raw": {
+      "ok": true,
+      "state": "ACTIVE",
+      "sessionId": "screen-session-1",
+      "callerTimedOut": false,
+      "obtainedAt": "2026-12-27T13:20:54.692Z"
+    }
+  },
+  "frames": [
+    {
+      "seq": 1,
+      "sessionId": "screen-session-1",
+      "waitMs": 131.88209700002335,
+      "handlerMs": 0.35216799995396286,
+      "intervalMs": null,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:54.862Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 2,
+      "sessionId": "screen-session-1",
+      "waitMs": 18.229223999893293,
+      "handlerMs": 0.12625900004059076,
+      "intervalMs": 32.29455899994355,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:54.894Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 3,
+      "sessionId": "screen-session-1",
+      "waitMs": 35.503523000050336,
+      "handlerMs": 0.050949000054970384,
+      "intervalMs": 45.72454500000458,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:54.940Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 4,
+      "sessionId": "screen-session-1",
+      "waitMs": 46.14957000000868,
+      "handlerMs": 0.1368129999609664,
+      "intervalMs": 52.51034899998922,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:54.993Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 5,
+      "sessionId": "screen-session-1",
+      "waitMs": 70.86237499990966,
+      "handlerMs": 0.07239999994635582,
+      "intervalMs": 75.33241700008512,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.068Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 6,
+      "sessionId": "screen-session-1",
+      "waitMs": 58.08467400004156,
+      "handlerMs": 0.06128799996804446,
+      "intervalMs": 62.74847999995109,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.131Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 7,
+      "sessionId": "screen-session-1",
+      "waitMs": 54.81130199995823,
+      "handlerMs": 0.060013000038452446,
+      "intervalMs": 60.73678499995731,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.191Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 8,
+      "sessionId": "screen-session-1",
+      "waitMs": 63.88397799991071,
+      "handlerMs": 0.17755599995143712,
+      "intervalMs": 67.96545300004072,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.259Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 9,
+      "sessionId": "screen-session-1",
+      "waitMs": 60.0424790000543,
+      "handlerMs": 0.11323100002482533,
+      "intervalMs": 67.3484040000476,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.327Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 10,
+      "sessionId": "screen-session-1",
+      "waitMs": 65.8481829999946,
+      "handlerMs": 0.0694260000018403,
+      "intervalMs": 71.37280599994119,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.398Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 11,
+      "sessionId": "screen-session-1",
+      "waitMs": 51.48390200000722,
+      "handlerMs": 0.026542000006884336,
+      "intervalMs": 60.67244999995455,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.459Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 12,
+      "sessionId": "screen-session-1",
+      "waitMs": 65.34683499997482,
+      "handlerMs": 0.022518000099807978,
+      "intervalMs": 69.02698100009002,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.528Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 13,
+      "sessionId": "screen-session-1",
+      "waitMs": 58.34680100006517,
+      "handlerMs": 0.04789899999741465,
+      "intervalMs": 62.74990799999796,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.591Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 14,
+      "sessionId": "screen-session-1",
+      "waitMs": 67.36462500004563,
+      "handlerMs": 0.025162999983876944,
+      "intervalMs": 72.92273200000636,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.663Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 15,
+      "sessionId": "screen-session-1",
+      "waitMs": 65.52022399997804,
+      "handlerMs": 0.022785000037401915,
+      "intervalMs": 70.8399779999163,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.734Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 16,
+      "sessionId": "screen-session-1",
+      "waitMs": 53.289713999954984,
+      "handlerMs": 0.009584000101312995,
+      "intervalMs": 58.29517400008626,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.793Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 17,
+      "sessionId": "screen-session-1",
+      "waitMs": 69.11501299997326,
+      "handlerMs": 0.028781000059098005,
+      "intervalMs": 72.38125999993645,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.865Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 18,
+      "sessionId": "screen-session-1",
+      "waitMs": 66.01160500000697,
+      "handlerMs": 0.037958000088110566,
+      "intervalMs": 69.71815099997912,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.935Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 19,
+      "sessionId": "screen-session-1",
+      "waitMs": 52.72973699995782,
+      "handlerMs": 0.020407999982126057,
+      "intervalMs": 57.42452500003856,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:55.992Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 20,
+      "sessionId": "screen-session-1",
+      "waitMs": 62.610671999980696,
+      "handlerMs": 0.04704799992032349,
+      "intervalMs": 66.4352540000109,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.059Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 21,
+      "sessionId": "screen-session-1",
+      "waitMs": 63.646461999975145,
+      "handlerMs": 0.048190000001341105,
+      "intervalMs": 70.36974700004794,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.129Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 22,
+      "sessionId": "screen-session-1",
+      "waitMs": 59.70982899994124,
+      "handlerMs": 0.023320000036619604,
+      "intervalMs": 63.75620899989735,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.193Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 23,
+      "sessionId": "screen-session-1",
+      "waitMs": 60.02855799999088,
+      "handlerMs": 0.057195000001229346,
+      "intervalMs": 66.30621700000484,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.259Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 24,
+      "sessionId": "screen-session-1",
+      "waitMs": 61.625471999985166,
+      "handlerMs": 0.0376300000352785,
+      "intervalMs": 66.60551600006875,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.326Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 25,
+      "sessionId": "screen-session-1",
+      "waitMs": 63.78513999993447,
+      "handlerMs": 0.08893600001465529,
+      "intervalMs": 70.20386100001633,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.396Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 26,
+      "sessionId": "screen-session-1",
+      "waitMs": 59.9444600000279,
+      "handlerMs": 0.03631900006439537,
+      "intervalMs": 63.92445799999405,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.460Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 27,
+      "sessionId": "screen-session-1",
+      "waitMs": 58.865886999992654,
+      "handlerMs": 0.05861199996434152,
+      "intervalMs": 66.67488199996296,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.526Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 28,
+      "sessionId": "screen-session-1",
+      "waitMs": 72.81858200009447,
+      "handlerMs": 0.029521999997086823,
+      "intervalMs": 76.72367800003849,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.603Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 29,
+      "sessionId": "screen-session-1",
+      "waitMs": 46.6296999999322,
+      "handlerMs": 0.07355400000233203,
+      "intervalMs": 56.17631499993149,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.659Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 30,
+      "sessionId": "screen-session-1",
+      "waitMs": 67.56463600008283,
+      "handlerMs": 0.042659000027924776,
+      "intervalMs": 73.02952800004277,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.732Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 31,
+      "sessionId": "screen-session-1",
+      "waitMs": 52.32693000009749,
+      "handlerMs": 0.02522900002077222,
+      "intervalMs": 58.822466999990866,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.791Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 32,
+      "sessionId": "screen-session-1",
+      "waitMs": 64.60836000007112,
+      "handlerMs": 0.1466329999966547,
+      "intervalMs": 67.67336300003808,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.859Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 33,
+      "sessionId": "screen-session-1",
+      "waitMs": 64.58350900001824,
+      "handlerMs": 0.22557200002484024,
+      "intervalMs": 68.61947899998631,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.928Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 34,
+      "sessionId": "screen-session-1",
+      "waitMs": 61.19528999994509,
+      "handlerMs": 0.04085099999792874,
+      "intervalMs": 65.58369799994398,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:56.993Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 35,
+      "sessionId": "screen-session-1",
+      "waitMs": 60.47925000009127,
+      "handlerMs": 0.03748900000937283,
+      "intervalMs": 67.5264990000287,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:57.061Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 36,
+      "sessionId": "screen-session-1",
+      "waitMs": 63.32279300002847,
+      "handlerMs": 0.04835399996954948,
+      "intervalMs": 72.63439000002109,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:57.133Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 37,
+      "sessionId": "screen-session-1",
+      "waitMs": 53.05534099997021,
+      "handlerMs": 0.07858199998736382,
+      "intervalMs": 64.0855309999315,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:57.197Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 38,
+      "sessionId": "screen-session-1",
+      "waitMs": 64.11207799997646,
+      "handlerMs": 0.03099400002975017,
+      "intervalMs": 69.37845499999821,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:57.267Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 39,
+      "sessionId": "screen-session-1",
+      "waitMs": 56.64231499994639,
+      "handlerMs": 0.021328000002540648,
+      "intervalMs": 62.12114900001325,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:57.329Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 40,
+      "sessionId": "screen-session-1",
+      "waitMs": 62.515698999981396,
+      "handlerMs": 0.010297999950125813,
+      "intervalMs": 68.64139800006524,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:57.397Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 41,
+      "sessionId": "screen-session-1",
+      "waitMs": 49.24232600000687,
+      "handlerMs": 0.017325000022538006,
+      "intervalMs": 68.98749899992254,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:57.466Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 42,
+      "sessionId": "screen-session-1",
+      "waitMs": 55.78783799998928,
+      "handlerMs": 0.017471999977715313,
+      "intervalMs": 60.381934000062756,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:57.527Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 43,
+      "sessionId": "screen-session-1",
+      "waitMs": 60.76295200001914,
+      "handlerMs": 0.00953999999910593,
+      "intervalMs": 69.50798799993936,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:57.596Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 44,
+      "sessionId": "screen-session-1",
+      "waitMs": 51.523388000088744,
+      "handlerMs": 0.040859000058844686,
+      "intervalMs": 66.76579900004435,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:57.663Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 45,
+      "sessionId": "screen-session-1",
+      "waitMs": 62.233341000042856,
+      "handlerMs": 0.010020999936386943,
+      "intervalMs": 65.89630100002978,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:57.729Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 46,
+      "sessionId": "screen-session-1",
+      "waitMs": 61.53438399999868,
+      "handlerMs": 0.019989999942481518,
+      "intervalMs": 68.97648399998434,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:57.798Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 47,
+      "sessionId": "screen-session-1",
+      "waitMs": 56.40356400003657,
+      "handlerMs": 0.04362899996340275,
+      "intervalMs": 63.30817500001285,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:57.861Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 48,
+      "sessionId": "screen-session-1",
+      "waitMs": 61.921210999949835,
+      "handlerMs": 0.013463999959640205,
+      "intervalMs": 68.6390759999631,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:57.930Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 49,
+      "sessionId": "screen-session-1",
+      "waitMs": 66.27997599996161,
+      "handlerMs": 0.012854000087827444,
+      "intervalMs": 70.27739199995995,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.000Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 50,
+      "sessionId": "screen-session-1",
+      "waitMs": 58.355164999957196,
+      "handlerMs": 0.01811099995393306,
+      "intervalMs": 62.31230600003619,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.063Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 51,
+      "sessionId": "screen-session-1",
+      "waitMs": 57.298393000033684,
+      "handlerMs": 0.013151000021025538,
+      "intervalMs": 66.61479999998119,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.129Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 52,
+      "sessionId": "screen-session-1",
+      "waitMs": 59.753752999939024,
+      "handlerMs": 0.015370000037364662,
+      "intervalMs": 66.26707400009036,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.195Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 53,
+      "sessionId": "screen-session-1",
+      "waitMs": 60.097956000012346,
+      "handlerMs": 0.014849000028334558,
+      "intervalMs": 63.61260199989192,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.259Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 54,
+      "sessionId": "screen-session-1",
+      "waitMs": 62.583611999987625,
+      "handlerMs": 0.008391999988816679,
+      "intervalMs": 67.87829500006046,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.327Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 55,
+      "sessionId": "screen-session-1",
+      "waitMs": 60.076900999993086,
+      "handlerMs": 0.02183600002899766,
+      "intervalMs": 66.34104900003877,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.393Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 56,
+      "sessionId": "screen-session-1",
+      "waitMs": 68.03504400001839,
+      "handlerMs": 0.015084999962709844,
+      "intervalMs": 72.12186299997848,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.465Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 57,
+      "sessionId": "screen-session-1",
+      "waitMs": 55.219260000041686,
+      "handlerMs": 0.007263000006787479,
+      "intervalMs": 58.72337499994319,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.524Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 58,
+      "sessionId": "screen-session-1",
+      "waitMs": 71.30399499996565,
+      "handlerMs": 0.013130999985150993,
+      "intervalMs": 78.83782600006089,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.603Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 59,
+      "sessionId": "screen-session-1",
+      "waitMs": 56.532906000036746,
+      "handlerMs": 0.01247499999590218,
+      "intervalMs": 60.75379799993243,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.664Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 60,
+      "sessionId": "screen-session-1",
+      "waitMs": 62.449982000049204,
+      "handlerMs": 0.012639999971725047,
+      "intervalMs": 66.31953300000168,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.730Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 61,
+      "sessionId": "screen-session-1",
+      "waitMs": 62.229682000004686,
+      "handlerMs": 0.011513000004924834,
+      "intervalMs": 70.59733800007962,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.801Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 62,
+      "sessionId": "screen-session-1",
+      "waitMs": 54.942960000014864,
+      "handlerMs": 0.013804999995045364,
+      "intervalMs": 59.584007999976166,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.860Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 63,
+      "sessionId": "screen-session-1",
+      "waitMs": 67.48893599992152,
+      "handlerMs": 0.008282000082544982,
+      "intervalMs": 71.33388599997852,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.931Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 64,
+      "sessionId": "screen-session-1",
+      "waitMs": 56.81662599998526,
+      "handlerMs": 0.010989000089466572,
+      "intervalMs": 61.70011900004465,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:58.993Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 65,
+      "sessionId": "screen-session-1",
+      "waitMs": 67.33476800005883,
+      "handlerMs": 0.009470999939367175,
+      "intervalMs": 72.25787799991667,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.065Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 66,
+      "sessionId": "screen-session-1",
+      "waitMs": 60.230265000020154,
+      "handlerMs": 0.013727999990805984,
+      "intervalMs": 64.69545500003733,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.130Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 67,
+      "sessionId": "screen-session-1",
+      "waitMs": 62.573982000001706,
+      "handlerMs": 0.00825700000859797,
+      "intervalMs": 66.54611999995541,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.197Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 68,
+      "sessionId": "screen-session-1",
+      "waitMs": 58.46209100005217,
+      "handlerMs": 0.007504999986849725,
+      "intervalMs": 61.64933500008192,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.258Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 69,
+      "sessionId": "screen-session-1",
+      "waitMs": 66.2910489999922,
+      "handlerMs": 0.011885000043548644,
+      "intervalMs": 73.89876799995545,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.332Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 70,
+      "sessionId": "screen-session-1",
+      "waitMs": 56.22133199998643,
+      "handlerMs": 0.009184999973513186,
+      "intervalMs": 61.693015999975614,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.394Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 71,
+      "sessionId": "screen-session-1",
+      "waitMs": 63.10340499994345,
+      "handlerMs": 0.013879999984055758,
+      "intervalMs": 70.4097630000906,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.464Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 72,
+      "sessionId": "screen-session-1",
+      "waitMs": 56.810966999968514,
+      "handlerMs": 0.009060999960638583,
+      "intervalMs": 59.99534399993718,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.524Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 73,
+      "sessionId": "screen-session-1",
+      "waitMs": 65.07659199996851,
+      "handlerMs": 0.005031000007875264,
+      "intervalMs": 70.45276000001468,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.595Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 74,
+      "sessionId": "screen-session-1",
+      "waitMs": 62.35030199994799,
+      "handlerMs": 0.003789000096730888,
+      "intervalMs": 67.80120800004806,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.663Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 75,
+      "sessionId": "screen-session-1",
+      "waitMs": 55.934507000027224,
+      "handlerMs": 0.010627000010572374,
+      "intervalMs": 59.50320399994962,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.722Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 76,
+      "sessionId": "screen-session-1",
+      "waitMs": 66.89788099995349,
+      "handlerMs": 0.00756199995521456,
+      "intervalMs": 71.34685800003354,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.793Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 77,
+      "sessionId": "screen-session-1",
+      "waitMs": 64.05981899995822,
+      "handlerMs": 0.005207999958656728,
+      "intervalMs": 68.58655899995938,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.862Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 78,
+      "sessionId": "screen-session-1",
+      "waitMs": 57.305213999934494,
+      "handlerMs": 0.004300999920815229,
+      "intervalMs": 62.83726800000295,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.925Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 79,
+      "sessionId": "screen-session-1",
+      "waitMs": 61.17235200002324,
+      "handlerMs": 0.009018999990075827,
+      "intervalMs": 64.16783099994063,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:59.989Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 80,
+      "sessionId": "screen-session-1",
+      "waitMs": 67.28788099996746,
+      "handlerMs": 0.010589999961666763,
+      "intervalMs": 73.1264600000577,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:00.062Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 81,
+      "sessionId": "screen-session-1",
+      "waitMs": 60.87955700000748,
+      "handlerMs": 0.009578000055626035,
+      "intervalMs": 67.50433000002522,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:00.130Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 82,
+      "sessionId": "screen-session-1",
+      "waitMs": 60.7403789999662,
+      "handlerMs": 0.004941000021062791,
+      "intervalMs": 66.3554460000014,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:00.196Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 83,
+      "sessionId": "screen-session-1",
+      "waitMs": 57.760991999995895,
+      "handlerMs": 0.008444000035524368,
+      "intervalMs": 64.22207499993965,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:00.260Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 84,
+      "sessionId": "screen-session-1",
+      "waitMs": 62.032946999999695,
+      "handlerMs": 0.003857000032439828,
+      "intervalMs": 65.74945900007151,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:00.326Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 85,
+      "sessionId": "screen-session-1",
+      "waitMs": 59.37893999996595,
+      "handlerMs": 0.004427999956533313,
+      "intervalMs": 63.44185999990441,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:00.389Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 86,
+      "sessionId": "screen-session-1",
+      "waitMs": 85.55824600008782,
+      "handlerMs": 0.004170999978668988,
+      "intervalMs": 89.11342800001148,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:00.479Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 87,
+      "sessionId": "screen-session-1",
+      "waitMs": 37.793281999998726,
+      "handlerMs": 0.003911999985575676,
+      "intervalMs": 47.72426600009203,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:00.526Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 88,
+      "sessionId": "screen-session-1",
+      "waitMs": 64.91500200005248,
+      "handlerMs": 0.0038889999268576503,
+      "intervalMs": 67.70538999990094,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:00.594Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 89,
+      "sessionId": "screen-session-1",
+      "waitMs": 59.14685399993323,
+      "handlerMs": 0.003951000049710274,
+      "intervalMs": 63.03660000010859,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:00.657Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 90,
+      "sessionId": "screen-session-1",
+      "waitMs": 64.91370599996299,
+      "handlerMs": 0.005211999989114702,
+      "intervalMs": 70.89442199992482,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:00.728Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 91,
+      "sessionId": "screen-session-1",
+      "waitMs": 54.182555999956094,
+      "handlerMs": 0.0065009999088943005,
+      "intervalMs": 64.02905700006522,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:00.792Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 92,
+      "sessionId": "screen-session-1",
+      "waitMs": 64.61557600006927,
+      "handlerMs": 0.007798000006005168,
+      "intervalMs": 67.98208300000988,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:00.860Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 93,
+      "sessionId": "screen-session-1",
+      "waitMs": 62.00978199997917,
+      "handlerMs": 0.005245999898761511,
+      "intervalMs": 65.62702599994373,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:00.926Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 94,
+      "sessionId": "screen-session-1",
+      "waitMs": 81.20367900002748,
+      "handlerMs": 0.05844100005924702,
+      "intervalMs": 86.29574299999513,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:01.012Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 95,
+      "sessionId": "screen-session-1",
+      "waitMs": 36.15348300000187,
+      "handlerMs": 0.03575699997600168,
+      "intervalMs": 46.9765990000451,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:01.059Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 96,
+      "sessionId": "screen-session-1",
+      "waitMs": 61.80677300004754,
+      "handlerMs": 0.047103999997489154,
+      "intervalMs": 66.06848099990748,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:01.125Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 97,
+      "sessionId": "screen-session-1",
+      "waitMs": 63.38570099999197,
+      "handlerMs": 0.04688100004568696,
+      "intervalMs": 70.94546700001229,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:01.196Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 98,
+      "sessionId": "screen-session-1",
+      "waitMs": 56.561526000034064,
+      "handlerMs": 0.02386399998795241,
+      "intervalMs": 63.10099700000137,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:01.259Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 99,
+      "sessionId": "screen-session-1",
+      "waitMs": 68.04267099988647,
+      "handlerMs": 0.031506999977864325,
+      "intervalMs": 72.84472500008997,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:01.332Z",
+      "droppedKnown": false,
+      "dropped": null
+    },
+    {
+      "seq": 100,
+      "sessionId": "screen-session-1",
+      "waitMs": 56.36835300002713,
+      "handlerMs": 0.05142500007059425,
+      "intervalMs": 62.5674149999395,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:21:01.394Z",
+      "droppedKnown": false,
+      "dropped": null
+    }
+  ],
+  "frameErrors": [],
+  "memoryBefore": {
+    "rss": 383467520,
+    "heapTotal": 17559552,
+    "heapUsed": 12797944,
+    "external": 2500921,
+    "arrayBuffers": 84391
+  },
+  "memoryAfterLoop": {
+    "rss": 416579584,
+    "heapTotal": 28307456,
+    "heapUsed": 9970512,
+    "external": 5582017,
+    "arrayBuffers": 286209
+  },
+  "stats": {
+    "targetFrames": 100,
+    "frameCount": 100,
+    "handlerCalls": 100,
+    "imageRefsRetainedAfterHandler": false,
+    "loopMs": 6683,
+    "getFrameWaitMs": {
+      "count": 100,
+      "min": 18.229,
+      "avg": 60.82,
+      "p50": 61.172,
+      "p95": 70.862,
+      "max": 131.882,
+      "sum": 6082.013
+    },
+    "frameIntervalMs": {
+      "count": 99,
+      "min": 32.295,
+      "avg": 65.982,
+      "p50": 66.546,
+      "p95": 75.332,
+      "max": 89.113,
+      "sum": 6532.248
+    },
+    "handlerDurationMs": {
+      "count": 100,
+      "min": 0.004,
+      "avg": 0.036,
+      "p50": 0.017,
+      "p95": 0.126,
+      "max": 0.352,
+      "sum": 3.558
+    },
+    "note": "连续 100 张 new frame 仅代表 ScreenCapturer.nextImage() 交付频率；不声明 15/30/60 FPS。"
+  },
+  "stopResult": {
+    "ok": true,
+    "alreadyStopped": false,
+    "stoppedSessionId": "screen-session-1",
+    "state": "IDLE"
+  },
+  "memoryFinal": {
+    "rss": 403103744,
+    "heapTotal": 28880896,
+    "heapUsed": 11309832,
+    "external": 5867320,
+    "arrayBuffers": 571512
+  },
+  "conditions": {
+    "authOk": true,
+    "frameCountAtLeast100": true,
+    "allHandlersRan": true,
+    "sequenceStrictlyIncremented": true,
+    "allSameSession": true,
+    "dimensionsValid": true,
+    "intervalsRecorded": true,
+    "waitsRecorded": true,
+    "noFrameErrors": true,
+    "noImageRetained": true,
+    "stopOk": true,
+    "diagFramesMatch": true,
+    "diagLifecycle": true,
+    "clockSourceStrict": true
+  },
+  "finalMemory": {
+    "rss": 403275776,
+    "heapTotal": 28880896,
+    "heapUsed": 11358712,
+    "external": 5867320,
+    "arrayBuffers": 571512
+  }
+}

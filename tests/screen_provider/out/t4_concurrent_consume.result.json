@@ -1,0 +1,871 @@
+{
+  "test": "t4_concurrent_consume",
+  "startedAt": "2026-12-27T13:20:36.523Z",
+  "finishedAt": "2026-12-27T13:20:39.663Z",
+  "durationMs": 3140,
+  "steps": [
+    {
+      "t": "2026-12-27T13:20:36.532Z",
+      "ms": 9,
+      "step": "script_start",
+      "data": {
+        "note": "T4 同一 tick 双消费 + handler 内部重入消费；单消费者立即拒绝 BUSY"
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:37.851Z",
+      "ms": 1328,
+      "step": "foreground",
+      "data": {
+        "needed": false,
+        "beforePkg": "org.botjs.app",
+        "beforeAct": "org.botjs.app.feature.workspace.MainActivity",
+        "afterPkg": "org.botjs.app"
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:37.942Z",
+      "ms": 1419,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:37.948Z",
+      "ms": 1425,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:38.018Z",
+      "ms": 1495,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:38.805Z",
+      "ms": 2283,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-27T13:20:38.805Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:38.830Z",
+      "ms": 2307,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-27T13:20:38.812Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:39.392Z",
+      "ms": 2870,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:39.399Z",
+      "ms": 2876,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:39.463Z",
+      "ms": 2940,
+      "step": "provider_warn",
+      "data": {
+        "message": "[screen-provider] consumeNextFrame_failed",
+        "extra": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_CONSUMER_BUSY",
+          "message": "Another frame operation is already in progress on this ScreenProvider (kind=consumeNextFrame); single-consumer policy rejects concurrent consumption",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "ACTIVE",
+            "sessionId": "screen-session-1",
+            "busyKind": "consumeNextFrame",
+            "busySince": "2026-12-27T13:20:39.438Z"
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:39.551Z",
+      "ms": 3028,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "waitMs": 97.49331799999345,
+          "handlerDurationMs": 0.540982999955304,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:39.557Z",
+      "ms": 3034,
+      "step": "scenarioA",
+      "data": {
+        "secondRejected": true,
+        "code": "SCREEN_CONSUMER_BUSY",
+        "details": {
+          "state": "ACTIVE",
+          "sessionId": "screen-session-1",
+          "busyKind": "consumeNextFrame",
+          "busySince": "2026-12-27T13:20:39.438Z"
+        },
+        "firstSeq": 1
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:39.595Z",
+      "ms": 3072,
+      "step": "provider_warn",
+      "data": {
+        "message": "[screen-provider] consumeNextFrame_failed",
+        "extra": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_CONSUMER_BUSY",
+          "message": "Another frame operation is already in progress on this ScreenProvider (kind=consumeNextFrame); single-consumer policy rejects concurrent consumption",
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "details": {
+            "state": "ACTIVE",
+            "sessionId": "screen-session-1",
+            "busyKind": "consumeNextFrame",
+            "busySince": "2026-12-27T13:20:39.563Z"
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:39.609Z",
+      "ms": 3086,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 2,
+          "sessionId": "screen-session-1",
+          "waitMs": 29.159458000096492,
+          "handlerDurationMs": 14.33638799993787,
+          "frameIntervalMs": 53.412438999977894,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:39.619Z",
+      "ms": 3096,
+      "step": "scenarioB",
+      "data": {
+        "reentrantRejected": true,
+        "code": "SCREEN_CONSUMER_BUSY",
+        "outerSeq": 2
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:39.637Z",
+      "ms": 3114,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:39.652Z",
+      "ms": 3129,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-1",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:20:39.684Z",
+      "ms": 3161,
+      "step": "test_finished_summary",
+      "data": {
+        "pass": true,
+        "conditions": {
+          "authOk": true,
+          "secondRejectedBusy": true,
+          "reentrantRejectedBusy": true,
+          "onlyTwoHandlersExecuted": true,
+          "onlyTwoNextImageCalls": true,
+          "sequenceTwoFrames": true,
+          "busyRejectCountTwo": true,
+          "deliveredTwo": true,
+          "noDuplicateDelivery": true,
+          "stopOk": true
+        },
+        "observed": {
+          "capturerNextImageCalls": 2,
+          "handlerCalls": 2,
+          "handlerLog": [
+            {
+              "which": "first",
+              "width": 720,
+              "height": 1280
+            },
+            {
+              "which": "outer",
+              "width": 720,
+              "height": 1280
+            }
+          ],
+          "frameStreamDiag": {
+            "clockSource": "process.hrtime.bigint",
+            "presentedFrameCount": 2,
+            "deliveredFrameCount": 2,
+            "consumeRequestCount": 4,
+            "consumeSuccessCount": 2,
+            "consumeFailureCount": 2,
+            "consumerBusyRejectCount": 2,
+            "handlerAsyncRejectCount": 0,
+            "handlerErrorCount": 0,
+            "frameTimeoutCount": 0,
+            "nextImageErrorCount": 0,
+            "nextImageSettledAfterStopCount": 0,
+            "frameBusy": false,
+            "frameBusyKind": null,
+            "lastFrame": {
+              "ok": true,
+              "frameSequence": 2,
+              "sessionId": "screen-session-1",
+              "frameArrivalTime": "2026-12-27T13:20:39.593Z",
+              "frameArrivalMonotonicMs": 677954.059338,
+              "frameIntervalMs": 53.412438999977894,
+              "getFrameWaitMs": 29.159458000096492,
+              "imageWidth": 720,
+              "imageHeight": 1280,
+              "handlerDurationMs": 14.33638799993787,
+              "droppedFrameCount": null,
+              "droppedFrameCountKnown": false,
+              "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+              "errorCount": 2,
+              "clockSource": "process.hrtime.bigint"
+            }
+          },
+          "note": "并发请求在调用 nextImage 之前被 SCREEN_CONSUMER_BUSY 拒绝；只有 2 次真实新帧交付 2 个同步 handler。"
+        }
+      }
+    }
+  ],
+  "deviceInfo": null,
+  "providerOptions": null,
+  "statuses": {
+    "active": {
+      "state": "ACTIVE",
+      "isAuthorized": true,
+      "hasCapturer": true,
+      "requestPending": false,
+      "sessionId": "screen-session-1",
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:20:39.392Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "afterStop": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_CONSUMER_BUSY",
+        "message": "Another frame operation is already in progress on this ScreenProvider (kind=consumeNextFrame); single-consumer policy rejects concurrent consumption",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "ACTIVE",
+          "sessionId": "screen-session-1",
+          "busyKind": "consumeNextFrame",
+          "busySince": "2026-12-27T13:20:39.563Z"
+        }
+      },
+      "lastStateChangeTime": "2026-12-27T13:20:39.637Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_CONSUMER_BUSY",
+        "message": "Another frame operation is already in progress on this ScreenProvider (kind=consumeNextFrame); single-consumer policy rejects concurrent consumption",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "ACTIVE",
+          "sessionId": "screen-session-1",
+          "busyKind": "consumeNextFrame",
+          "busySince": "2026-12-27T13:20:39.563Z"
+        }
+      },
+      "lastStateChangeTime": "2026-12-27T13:20:39.637Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    }
+  },
+  "diagnostics": {
+    "afterConcurrent": {
+      "state": "ACTIVE",
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_CONSUMER_BUSY",
+        "message": "Another frame operation is already in progress on this ScreenProvider (kind=consumeNextFrame); single-consumer policy rejects concurrent consumption",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "ACTIVE",
+          "sessionId": "screen-session-1",
+          "busyKind": "consumeNextFrame",
+          "busySince": "2026-12-27T13:20:39.563Z"
+        }
+      },
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 1,
+      "stopAttemptCount": 0,
+      "stopSuccessCount": 0,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 0,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 2,
+        "deliveredFrameCount": 2,
+        "consumeRequestCount": 4,
+        "consumeSuccessCount": 2,
+        "consumeFailureCount": 2,
+        "consumerBusyRejectCount": 2,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 2,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:20:39.593Z",
+          "frameArrivalMonotonicMs": 677954.059338,
+          "frameIntervalMs": 53.412438999977894,
+          "getFrameWaitMs": 29.159458000096492,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 14.33638799993787,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 2,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:20:38.805Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:20:38.812Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_CONSUMER_BUSY",
+        "message": "Another frame operation is already in progress on this ScreenProvider (kind=consumeNextFrame); single-consumer policy rejects concurrent consumption",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "ACTIVE",
+          "sessionId": "screen-session-1",
+          "busyKind": "consumeNextFrame",
+          "busySince": "2026-12-27T13:20:39.563Z"
+        }
+      },
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 2,
+        "deliveredFrameCount": 2,
+        "consumeRequestCount": 4,
+        "consumeSuccessCount": 2,
+        "consumeFailureCount": 2,
+        "consumerBusyRejectCount": 2,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 2,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:20:39.593Z",
+          "frameArrivalMonotonicMs": 677954.059338,
+          "frameIntervalMs": 53.412438999977894,
+          "getFrameWaitMs": 29.159458000096492,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 14.33638799993787,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 2,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:20:38.805Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:20:38.812Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    }
+  },
+  "errors": [],
+  "summary": {
+    "pass": true,
+    "conditions": {
+      "authOk": true,
+      "secondRejectedBusy": true,
+      "reentrantRejectedBusy": true,
+      "onlyTwoHandlersExecuted": true,
+      "onlyTwoNextImageCalls": true,
+      "sequenceTwoFrames": true,
+      "busyRejectCountTwo": true,
+      "deliveredTwo": true,
+      "noDuplicateDelivery": true,
+      "stopOk": true
+    },
+    "observed": {
+      "capturerNextImageCalls": 2,
+      "handlerCalls": 2,
+      "handlerLog": [
+        {
+          "which": "first",
+          "width": 720,
+          "height": 1280
+        },
+        {
+          "which": "outer",
+          "width": 720,
+          "height": 1280
+        }
+      ],
+      "frameStreamDiag": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 2,
+        "deliveredFrameCount": 2,
+        "consumeRequestCount": 4,
+        "consumeSuccessCount": 2,
+        "consumeFailureCount": 2,
+        "consumerBusyRejectCount": 2,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 2,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:20:39.593Z",
+          "frameArrivalMonotonicMs": 677954.059338,
+          "frameIntervalMs": 53.412438999977894,
+          "getFrameWaitMs": 29.159458000096492,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 14.33638799993787,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 2,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "note": "并发请求在调用 nextImage 之前被 SCREEN_CONSUMER_BUSY 拒绝；只有 2 次真实新帧交付 2 个同步 handler。"
+    }
+  },
+  "requestResult": {
+    "ok": true,
+    "state": "ACTIVE",
+    "sessionId": "screen-session-1",
+    "elapsedMs": 1557,
+    "raw": {
+      "ok": true,
+      "state": "ACTIVE",
+      "sessionId": "screen-session-1",
+      "callerTimedOut": false,
+      "obtainedAt": "2026-12-27T13:20:39.414Z"
+    }
+  },
+  "stopResult": {
+    "ok": true,
+    "alreadyStopped": false,
+    "stoppedSessionId": "screen-session-1",
+    "state": "IDLE"
+  },
+  "scenarioA": {
+    "secondResult": {
+      "rejected": true,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_CONSUMER_BUSY",
+        "message": "Another frame operation is already in progress on this ScreenProvider (kind=consumeNextFrame); single-consumer policy rejects concurrent consumption",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "ACTIVE",
+          "sessionId": "screen-session-1",
+          "busyKind": "consumeNextFrame",
+          "busySince": "2026-12-27T13:20:39.438Z"
+        },
+        "causeName": null,
+        "causeMessage": null,
+        "stack": "ScreenProviderError: Another frame operation is already in progress on this ScreenProvider (kind=consumeNextFrame); single-consumer policy rejects concurrent consumption\n    at ScreenProvider._failConsume (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:1337:15)\n    at ScreenProvider.consumeNextFrame (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:779:12)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/t4_concurrent_consume.node.js:40:36)"
+      },
+      "rawCode": "SCREEN_CONSUMER_BUSY",
+      "rawDetails": {
+        "state": "ACTIVE",
+        "sessionId": "screen-session-1",
+        "busyKind": "consumeNextFrame",
+        "busySince": "2026-12-27T13:20:39.438Z"
+      }
+    },
+    "firstFrame": {
+      "seq": 1,
+      "sessionId": "screen-session-1",
+      "waitMs": 97.49331799999345,
+      "handlerMs": 0.540982999955304,
+      "intervalMs": null,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:39.540Z",
+      "droppedKnown": false,
+      "dropped": null
+    }
+  },
+  "scenarioB": {
+    "reentrantResult": {
+      "rejected": true,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_CONSUMER_BUSY",
+        "message": "Another frame operation is already in progress on this ScreenProvider (kind=consumeNextFrame); single-consumer policy rejects concurrent consumption",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "state": "ACTIVE",
+          "sessionId": "screen-session-1",
+          "busyKind": "consumeNextFrame",
+          "busySince": "2026-12-27T13:20:39.563Z"
+        },
+        "causeName": null,
+        "causeMessage": null,
+        "stack": "ScreenProviderError: Another frame operation is already in progress on this ScreenProvider (kind=consumeNextFrame); single-consumer policy rejects concurrent consumption\n    at ScreenProvider._failConsume (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:1337:15)\n    at ScreenProvider.consumeNextFrame (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:779:12)\n    at provider.consumeNextFrame.timeoutMs (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/t4_concurrent_consume.node.js:55:35)\n    at ScreenProvider.consumeNextFrame (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:896:25)\n    at async main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/t4_concurrent_consume.node.js:52:24)"
+      },
+      "rawCode": "SCREEN_CONSUMER_BUSY",
+      "rawDetails": {
+        "state": "ACTIVE",
+        "sessionId": "screen-session-1",
+        "busyKind": "consumeNextFrame",
+        "busySince": "2026-12-27T13:20:39.563Z"
+      }
+    },
+    "outerFrame": {
+      "seq": 2,
+      "sessionId": "screen-session-1",
+      "waitMs": 29.159458000096492,
+      "handlerMs": 14.33638799993787,
+      "intervalMs": 53.412438999977894,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:20:39.593Z",
+      "droppedKnown": false,
+      "dropped": null
+    }
+  },
+  "observed": {
+    "capturerNextImageCalls": 2,
+    "handlerCalls": 2,
+    "handlerLog": [
+      {
+        "which": "first",
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "which": "outer",
+        "width": 720,
+        "height": 1280
+      }
+    ],
+    "frameStreamDiag": {
+      "clockSource": "process.hrtime.bigint",
+      "presentedFrameCount": 2,
+      "deliveredFrameCount": 2,
+      "consumeRequestCount": 4,
+      "consumeSuccessCount": 2,
+      "consumeFailureCount": 2,
+      "consumerBusyRejectCount": 2,
+      "handlerAsyncRejectCount": 0,
+      "handlerErrorCount": 0,
+      "frameTimeoutCount": 0,
+      "nextImageErrorCount": 0,
+      "nextImageSettledAfterStopCount": 0,
+      "frameBusy": false,
+      "frameBusyKind": null,
+      "lastFrame": {
+        "ok": true,
+        "frameSequence": 2,
+        "sessionId": "screen-session-1",
+        "frameArrivalTime": "2026-12-27T13:20:39.593Z",
+        "frameArrivalMonotonicMs": 677954.059338,
+        "frameIntervalMs": 53.412438999977894,
+        "getFrameWaitMs": 29.159458000096492,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 14.33638799993787,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+        "errorCount": 2,
+        "clockSource": "process.hrtime.bigint"
+      }
+    },
+    "note": "并发请求在调用 nextImage 之前被 SCREEN_CONSUMER_BUSY 拒绝；只有 2 次真实新帧交付 2 个同步 handler。"
+  },
+  "conditions": {
+    "authOk": true,
+    "secondRejectedBusy": true,
+    "reentrantRejectedBusy": true,
+    "onlyTwoHandlersExecuted": true,
+    "onlyTwoNextImageCalls": true,
+    "sequenceTwoFrames": true,
+    "busyRejectCountTwo": true,
+    "deliveredTwo": true,
+    "noDuplicateDelivery": true,
+    "stopOk": true
+  },
+  "finalMemory": {
+    "rss": 384421888,
+    "heapTotal": 17559552,
+    "heapUsed": 13011640,
+    "external": 2546109,
+    "arrayBuffers": 136365
+  }
+}

@@ -1,0 +1,867 @@
+{
+  "probe": "capturer_api_1",
+  "startedAt": "2026-12-27T13:10:33.835Z",
+  "finishedAt": "2026-12-27T13:10:39.829Z",
+  "steps": [
+    {
+      "t": "2026-12-27T13:10:33.836Z",
+      "step": "monotonic_check",
+      "data": {
+        "hrtimeBigint": "function",
+        "hrtime": "function",
+        "performanceNow": "function",
+        "dateNow": "function",
+        "nodeVersion": "v16.14.0",
+        "platform": "android",
+        "arch": "arm64"
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:34.281Z",
+      "step": "device_info",
+      "data": {
+        "ok": true,
+        "screen": {
+          "width": 720,
+          "height": 1280,
+          "orientation": "portrait",
+          "aspectRatio": 0.5625,
+          "density": 2,
+          "densityDpi": 320,
+          "scaledDensity": 2,
+          "rotationDegrees": null,
+          "rotationNote": "Bot.js device module does not expose rotation degrees; orientation is derived from width/height"
+        },
+        "device": {
+          "brand": "Samsung",
+          "model": "SM-A5260",
+          "productName": "a52xq",
+          "device": "a52xq",
+          "board": "SM-A5260",
+          "androidRelease": "12",
+          "sdkInt": 32,
+          "sdkName": "unknown"
+        },
+        "missing": [
+          "screen.rotationDegrees"
+        ],
+        "errors": []
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:36.092Z",
+      "step": "foreground",
+      "data": {
+        "needed": false,
+        "beforePkg": "org.botjs.app",
+        "beforeAct": "org.botjs.app.feature.workspace.MainActivity",
+        "afterPkg": "org.botjs.app"
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:36.318Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:36.340Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:36.411Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:37.659Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-27T13:10:37.659Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:37.706Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-27T13:10:37.675Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:38.455Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:38.496Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:38.512Z",
+      "step": "request_resolved",
+      "data": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-1",
+        "callerTimedOut": false,
+        "obtainedAt": "2026-12-27T13:10:38.509Z"
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:38.558Z",
+      "step": "capturer_api",
+      "data": {
+        "capturerType": "object:ScreenCapturer",
+        "members": [
+          {
+            "level": 0,
+            "name": "_events",
+            "type": "object",
+            "desc": ""
+          },
+          {
+            "level": 0,
+            "name": "_eventsCount",
+            "type": "number",
+            "desc": ""
+          },
+          {
+            "level": 0,
+            "name": "_maxListeners",
+            "type": "undefined",
+            "desc": ""
+          },
+          {
+            "level": 0,
+            "name": "_imageOutdated",
+            "type": "boolean",
+            "desc": ""
+          },
+          {
+            "level": 0,
+            "name": "_orientation",
+            "type": "number",
+            "desc": ""
+          },
+          {
+            "level": 0,
+            "name": "imageAvailable",
+            "type": "object",
+            "desc": ""
+          },
+          {
+            "level": 0,
+            "name": "onExit",
+            "type": "function",
+            "desc": "fn/arity=0"
+          },
+          {
+            "level": 0,
+            "name": "options",
+            "type": "object",
+            "desc": ""
+          },
+          {
+            "level": 0,
+            "name": "mediaProjection",
+            "type": "object",
+            "desc": ""
+          },
+          {
+            "level": 1,
+            "name": "latestImage",
+            "type": "function",
+            "desc": "fn/arity=0"
+          },
+          {
+            "level": 1,
+            "name": "latestImageOrNull",
+            "type": "function",
+            "desc": "fn/arity=0"
+          },
+          {
+            "level": 1,
+            "name": "nextImage",
+            "type": "function",
+            "desc": "fn/arity=0"
+          },
+          {
+            "level": 1,
+            "name": "awaitForImageAvailable",
+            "type": "function",
+            "desc": "fn/arity=0"
+          },
+          {
+            "level": 1,
+            "name": "stop",
+            "type": "function",
+            "desc": "fn/arity=0"
+          },
+          {
+            "level": 1,
+            "name": "refreshVirtualDisplay",
+            "type": "function",
+            "desc": "fn/arity=1"
+          },
+          {
+            "level": 1,
+            "name": "initVirtualDisplay",
+            "type": "function",
+            "desc": "fn/arity=1"
+          },
+          {
+            "level": 1,
+            "name": "getVirtualDisplayConfig",
+            "type": "function",
+            "desc": "fn/arity=1"
+          },
+          {
+            "level": 1,
+            "name": "getOrientationAwareMetrics",
+            "type": "function",
+            "desc": "fn/arity=2"
+          },
+          {
+            "level": 2,
+            "name": "setMaxListeners",
+            "type": "function",
+            "desc": "fn/arity=1"
+          },
+          {
+            "level": 2,
+            "name": "getMaxListeners",
+            "type": "function",
+            "desc": "fn/arity=0"
+          },
+          {
+            "level": 2,
+            "name": "emit",
+            "type": "function",
+            "desc": "fn/arity=1"
+          },
+          {
+            "level": 2,
+            "name": "addListener",
+            "type": "function",
+            "desc": "fn/arity=2"
+          },
+          {
+            "level": 2,
+            "name": "on",
+            "type": "function",
+            "desc": "fn/arity=2"
+          },
+          {
+            "level": 2,
+            "name": "prependListener",
+            "type": "function",
+            "desc": "fn/arity=2"
+          },
+          {
+            "level": 2,
+            "name": "once",
+            "type": "function",
+            "desc": "fn/arity=2"
+          },
+          {
+            "level": 2,
+            "name": "prependOnceListener",
+            "type": "function",
+            "desc": "fn/arity=2"
+          },
+          {
+            "level": 2,
+            "name": "removeListener",
+            "type": "function",
+            "desc": "fn/arity=2"
+          },
+          {
+            "level": 2,
+            "name": "off",
+            "type": "function",
+            "desc": "fn/arity=2"
+          },
+          {
+            "level": 2,
+            "name": "removeAllListeners",
+            "type": "function",
+            "desc": "fn/arity=1"
+          },
+          {
+            "level": 2,
+            "name": "listeners",
+            "type": "function",
+            "desc": "fn/arity=1"
+          },
+          {
+            "level": 2,
+            "name": "rawListeners",
+            "type": "function",
+            "desc": "fn/arity=1"
+          },
+          {
+            "level": 2,
+            "name": "listenerCount",
+            "type": "function",
+            "desc": "fn/arity=1"
+          },
+          {
+            "level": 2,
+            "name": "eventNames",
+            "type": "function",
+            "desc": "fn/arity=0"
+          }
+        ],
+        "nextImageType": "function",
+        "latestImageOrNullType": "function",
+        "awaitForImageAvailableType": "function",
+        "stopType": "function"
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:39.392Z",
+      "step": "latest_samples",
+      "data": [
+        {
+          "isNull": true,
+          "sameAsPrev": true,
+          "type": "null",
+          "width": null,
+          "height": null,
+          "keys": null,
+          "protoMethods": null,
+          "error": null,
+          "index": 0,
+          "ms": 15
+        },
+        {
+          "isNull": false,
+          "sameAsPrev": false,
+          "type": "object:Image",
+          "width": 720,
+          "height": 1280,
+          "keys": [
+            "_onRecycledCallbacks",
+            "_mat"
+          ],
+          "protoMethods": [
+            "constructor",
+            "mat",
+            "c4mat",
+            "width",
+            "height",
+            "pixel",
+            "clip",
+            "clipSync",
+            "resize",
+            "resizeSync",
+            "scale",
+            "scaleSync",
+            "rotate",
+            "rotateSync",
+            "grayscale",
+            "grayscaleSync",
+            "copy",
+            "copySync",
+            "toBitmap",
+            "detectAndComputeFeatures",
+            "recycle",
+            "convertToTargetColor"
+          ],
+          "error": null,
+          "index": 1,
+          "ms": 51
+        },
+        {
+          "isNull": false,
+          "sameAsPrev": false,
+          "type": "object:Image",
+          "width": 720,
+          "height": 1280,
+          "keys": [
+            "_onRecycledCallbacks",
+            "_mat"
+          ],
+          "protoMethods": [
+            "constructor",
+            "mat",
+            "c4mat",
+            "width",
+            "height",
+            "pixel",
+            "clip",
+            "clipSync",
+            "resize",
+            "resizeSync",
+            "scale",
+            "scaleSync",
+            "rotate",
+            "rotateSync",
+            "grayscale",
+            "grayscaleSync",
+            "copy",
+            "copySync",
+            "toBitmap",
+            "detectAndComputeFeatures",
+            "recycle",
+            "convertToTargetColor"
+          ],
+          "error": null,
+          "index": 2,
+          "ms": 15
+        },
+        {
+          "isNull": false,
+          "sameAsPrev": false,
+          "type": "object:Image",
+          "width": 720,
+          "height": 1280,
+          "keys": [
+            "_onRecycledCallbacks",
+            "_mat"
+          ],
+          "protoMethods": [
+            "constructor",
+            "mat",
+            "c4mat",
+            "width",
+            "height",
+            "pixel",
+            "clip",
+            "clipSync",
+            "resize",
+            "resizeSync",
+            "scale",
+            "scaleSync",
+            "rotate",
+            "rotateSync",
+            "grayscale",
+            "grayscaleSync",
+            "copy",
+            "copySync",
+            "toBitmap",
+            "detectAndComputeFeatures",
+            "recycle",
+            "convertToTargetColor"
+          ],
+          "error": null,
+          "index": 3,
+          "ms": 17
+        },
+        {
+          "isNull": false,
+          "sameAsPrev": false,
+          "type": "object:Image",
+          "width": 720,
+          "height": 1280,
+          "keys": [
+            "_onRecycledCallbacks",
+            "_mat"
+          ],
+          "protoMethods": [
+            "constructor",
+            "mat",
+            "c4mat",
+            "width",
+            "height",
+            "pixel",
+            "clip",
+            "clipSync",
+            "resize",
+            "resizeSync",
+            "scale",
+            "scaleSync",
+            "rotate",
+            "rotateSync",
+            "grayscale",
+            "grayscaleSync",
+            "copy",
+            "copySync",
+            "toBitmap",
+            "detectAndComputeFeatures",
+            "recycle",
+            "convertToTargetColor"
+          ],
+          "error": null,
+          "index": 4,
+          "ms": 24
+        },
+        {
+          "isNull": false,
+          "sameAsPrev": false,
+          "type": "object:Image",
+          "width": 720,
+          "height": 1280,
+          "keys": [
+            "_onRecycledCallbacks",
+            "_mat"
+          ],
+          "protoMethods": [
+            "constructor",
+            "mat",
+            "c4mat",
+            "width",
+            "height",
+            "pixel",
+            "clip",
+            "clipSync",
+            "resize",
+            "resizeSync",
+            "scale",
+            "scaleSync",
+            "rotate",
+            "rotateSync",
+            "grayscale",
+            "grayscaleSync",
+            "copy",
+            "copySync",
+            "toBitmap",
+            "detectAndComputeFeatures",
+            "recycle",
+            "convertToTargetColor"
+          ],
+          "error": null,
+          "index": 5,
+          "ms": 20
+        }
+      ]
+    },
+    {
+      "t": "2026-12-27T13:10:39.694Z",
+      "step": "wait_samples",
+      "data": [
+        {
+          "index": 0,
+          "wait": {
+            "settled": "resolved",
+            "elapsedMs": 3,
+            "valueType": "undefined",
+            "error": null,
+            "threw": null
+          },
+          "imageAfter": {
+            "isNull": false,
+            "sameAsPrev": true,
+            "type": "object:Image",
+            "width": 720,
+            "height": 1280,
+            "keys": [
+              "_onRecycledCallbacks",
+              "_mat"
+            ],
+            "protoMethods": [
+              "constructor",
+              "mat",
+              "c4mat",
+              "width",
+              "height",
+              "pixel",
+              "clip",
+              "clipSync",
+              "resize",
+              "resizeSync",
+              "scale",
+              "scaleSync",
+              "rotate",
+              "rotateSync",
+              "grayscale",
+              "grayscaleSync",
+              "copy",
+              "copySync",
+              "toBitmap",
+              "detectAndComputeFeatures",
+              "recycle",
+              "convertToTargetColor"
+            ],
+            "error": null
+          },
+          "imageAfterErr": null
+        },
+        {
+          "index": 1,
+          "wait": {
+            "settled": "resolved",
+            "elapsedMs": 1,
+            "valueType": "undefined",
+            "error": null,
+            "threw": null
+          },
+          "imageAfter": {
+            "isNull": false,
+            "sameAsPrev": false,
+            "type": "object:Image",
+            "width": 720,
+            "height": 1280,
+            "keys": [
+              "_onRecycledCallbacks",
+              "_mat"
+            ],
+            "protoMethods": [
+              "constructor",
+              "mat",
+              "c4mat",
+              "width",
+              "height",
+              "pixel",
+              "clip",
+              "clipSync",
+              "resize",
+              "resizeSync",
+              "scale",
+              "scaleSync",
+              "rotate",
+              "rotateSync",
+              "grayscale",
+              "grayscaleSync",
+              "copy",
+              "copySync",
+              "toBitmap",
+              "detectAndComputeFeatures",
+              "recycle",
+              "convertToTargetColor"
+            ],
+            "error": null
+          },
+          "imageAfterErr": null
+        }
+      ]
+    },
+    {
+      "t": "2026-12-27T13:10:39.727Z",
+      "step": "latest_after_wait",
+      "data": {
+        "isNull": false,
+        "sameAsPrev": false,
+        "type": "object:Image",
+        "width": 720,
+        "height": 1280,
+        "keys": [
+          "_onRecycledCallbacks",
+          "_mat"
+        ],
+        "protoMethods": [
+          "constructor",
+          "mat",
+          "c4mat",
+          "width",
+          "height",
+          "pixel",
+          "clip",
+          "clipSync",
+          "resize",
+          "resizeSync",
+          "scale",
+          "scaleSync",
+          "rotate",
+          "rotateSync",
+          "grayscale",
+          "grayscaleSync",
+          "copy",
+          "copySync",
+          "toBitmap",
+          "detectAndComputeFeatures",
+          "recycle",
+          "convertToTargetColor"
+        ],
+        "error": null
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:39.751Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:39.779Z",
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-1",
+          "previousState": "ACTIVE"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:39.792Z",
+      "step": "stop_resolved",
+      "data": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-1",
+        "state": "IDLE"
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:39.799Z",
+      "step": "final_status",
+      "data": {
+        "state": "IDLE",
+        "isAuthorized": false,
+        "hasCapturer": false,
+        "requestPending": false,
+        "sessionId": null,
+        "lastError": null,
+        "lastStateChangeTime": "2026-12-27T13:10:39.751Z",
+        "callerTimedOut": false
+      }
+    },
+    {
+      "t": "2026-12-27T13:10:39.819Z",
+      "step": "final_diag",
+      "data": {
+        "state": "IDLE",
+        "lastError": null,
+        "permissionRequestCount": 1,
+        "permissionSuccessCount": 1,
+        "permissionDeniedCount": 0,
+        "permissionTimeoutCount": 0,
+        "duplicateRequestRejectCount": 0,
+        "lateResolveCount": 0,
+        "lateRejectCount": 0,
+        "lateCapturerStopAttemptCount": 0,
+        "lateCapturerStopSuccessCount": 0,
+        "activeCapturerSessionCount": 0,
+        "stopAttemptCount": 1,
+        "stopSuccessCount": 1,
+        "stopFailureCount": 0,
+        "captureRequestCount": 0,
+        "captureSuccessCount": 0,
+        "captureFailureCount": 0,
+        "dialogObservedCount": 1,
+        "dialogAcceptedCount": 1,
+        "dialogRejectedCount": 0,
+        "dialogClickAttemptCount": 1,
+        "dialogClickSuccessCount": 1,
+        "pollErrorCount": 0,
+        "internalErrorCount": 0,
+        "lastDialog": {
+          "at": "2026-12-27T13:10:37.659Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        },
+        "lastClick": {
+          "at": "2026-12-27T13:10:37.675Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        },
+        "lastLateResolve": null
+      }
+    }
+  ],
+  "summary": {
+    "ok": true,
+    "note": "probe complete"
+  }
+}

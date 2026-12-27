@@ -1,0 +1,1216 @@
+{
+  "test": "t2_static_content",
+  "startedAt": "2026-12-27T13:24:23.298Z",
+  "finishedAt": "2026-12-27T13:24:27.555Z",
+  "durationMs": 4257,
+  "steps": [
+    {
+      "t": "2026-12-27T13:24:23.316Z",
+      "ms": 19,
+      "step": "script_start",
+      "data": {
+        "note": "T2 排除顶部 MCP 浮层动画区域，对静止画面做像素网格指纹；不逐帧写 PNG"
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:24.519Z",
+      "ms": 1221,
+      "step": "foreground",
+      "data": {
+        "needed": false,
+        "beforePkg": "org.botjs.app",
+        "beforeAct": "org.botjs.app.feature.workspace.MainActivity",
+        "afterPkg": "org.botjs.app"
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:24.707Z",
+      "ms": 1409,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:24.738Z",
+      "ms": 1440,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:24.800Z",
+      "ms": 1502,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:25.866Z",
+      "ms": 2568,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-27T13:24:25.866Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:25.903Z",
+      "ms": 2605,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-27T13:24:25.878Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:26.319Z",
+      "ms": 3021,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:26.375Z",
+      "ms": 3077,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:26.994Z",
+      "ms": 3696,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "waitMs": 398.53087599994615,
+          "handlerDurationMs": 121.42115800001193,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.006Z",
+      "ms": 3708,
+      "step": "frame_fingerprinted",
+      "data": {
+        "seq": 1,
+        "sessionId": "screen-session-1",
+        "waitMs": 398.53087599994615,
+        "handlerMs": 121.42115800001193,
+        "intervalMs": null,
+        "w": 720,
+        "h": 1280,
+        "arrival": "2026-12-27T13:24:26.831Z",
+        "droppedKnown": false,
+        "dropped": null,
+        "pixelSha8": "677eaae7",
+        "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+        "sampleCount": 96,
+        "pixelOk": true,
+        "region": {
+          "xStart": 21,
+          "xEnd": 718,
+          "yStart": 384,
+          "yEnd": 1278,
+          "cols": 8,
+          "rows": 12
+        },
+        "pixelError": null
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.075Z",
+      "ms": 3777,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 2,
+          "sessionId": "screen-session-1",
+          "waitMs": 17.177904999931343,
+          "handlerDurationMs": 42.39390699996147,
+          "frameIntervalMs": 200.19351499993354,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.085Z",
+      "ms": 3787,
+      "step": "frame_fingerprinted",
+      "data": {
+        "seq": 2,
+        "sessionId": "screen-session-1",
+        "waitMs": 17.177904999931343,
+        "handlerMs": 42.39390699996147,
+        "intervalMs": 200.19351499993354,
+        "w": 720,
+        "h": 1280,
+        "arrival": "2026-12-27T13:24:27.032Z",
+        "droppedKnown": false,
+        "dropped": null,
+        "pixelSha8": "677eaae7",
+        "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+        "sampleCount": 96,
+        "pixelOk": true,
+        "region": {
+          "xStart": 21,
+          "xEnd": 718,
+          "yStart": 384,
+          "yEnd": 1278,
+          "cols": 8,
+          "rows": 12
+        },
+        "pixelError": null
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.145Z",
+      "ms": 3847,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 3,
+          "sessionId": "screen-session-1",
+          "waitMs": 22.724663999979384,
+          "handlerDurationMs": 28.627961000078358,
+          "frameIntervalMs": 84.6057570000412,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.149Z",
+      "ms": 3851,
+      "step": "frame_fingerprinted",
+      "data": {
+        "seq": 3,
+        "sessionId": "screen-session-1",
+        "waitMs": 22.724663999979384,
+        "handlerMs": 28.627961000078358,
+        "intervalMs": 84.6057570000412,
+        "w": 720,
+        "h": 1280,
+        "arrival": "2026-12-27T13:24:27.116Z",
+        "droppedKnown": false,
+        "dropped": null,
+        "pixelSha8": "677eaae7",
+        "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+        "sampleCount": 96,
+        "pixelOk": true,
+        "region": {
+          "xStart": 21,
+          "xEnd": 718,
+          "yStart": 384,
+          "yEnd": 1278,
+          "cols": 8,
+          "rows": 12
+        },
+        "pixelError": null
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.214Z",
+      "ms": 3916,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 4,
+          "sessionId": "screen-session-1",
+          "waitMs": 41.098754000035115,
+          "handlerDurationMs": 15.05801799998153,
+          "frameIntervalMs": 81.91869299998507,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.221Z",
+      "ms": 3923,
+      "step": "frame_fingerprinted",
+      "data": {
+        "seq": 4,
+        "sessionId": "screen-session-1",
+        "waitMs": 41.098754000035115,
+        "handlerMs": 15.05801799998153,
+        "intervalMs": 81.91869299998507,
+        "w": 720,
+        "h": 1280,
+        "arrival": "2026-12-27T13:24:27.198Z",
+        "droppedKnown": false,
+        "dropped": null,
+        "pixelSha8": "677eaae7",
+        "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+        "sampleCount": 96,
+        "pixelOk": true,
+        "region": {
+          "xStart": 21,
+          "xEnd": 718,
+          "yStart": 384,
+          "yEnd": 1278,
+          "cols": 8,
+          "rows": 12
+        },
+        "pixelError": null
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.283Z",
+      "ms": 3985,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 5,
+          "sessionId": "screen-session-1",
+          "waitMs": 35.19858700002078,
+          "handlerDurationMs": 7.6482880000257865,
+          "frameIntervalMs": 77.01184599997941,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.297Z",
+      "ms": 3999,
+      "step": "frame_fingerprinted",
+      "data": {
+        "seq": 5,
+        "sessionId": "screen-session-1",
+        "waitMs": 35.19858700002078,
+        "handlerMs": 7.6482880000257865,
+        "intervalMs": 77.01184599997941,
+        "w": 720,
+        "h": 1280,
+        "arrival": "2026-12-27T13:24:27.275Z",
+        "droppedKnown": false,
+        "dropped": null,
+        "pixelSha8": "677eaae7",
+        "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+        "sampleCount": 96,
+        "pixelOk": true,
+        "region": {
+          "xStart": 21,
+          "xEnd": 718,
+          "yStart": 384,
+          "yEnd": 1278,
+          "cols": 8,
+          "rows": 12
+        },
+        "pixelError": null
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.338Z",
+      "ms": 4040,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 6,
+          "sessionId": "screen-session-1",
+          "waitMs": 23.14603199996054,
+          "handlerDurationMs": 10.936807000078261,
+          "frameIntervalMs": 51.15203500003554,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.346Z",
+      "ms": 4048,
+      "step": "frame_fingerprinted",
+      "data": {
+        "seq": 6,
+        "sessionId": "screen-session-1",
+        "waitMs": 23.14603199996054,
+        "handlerMs": 10.936807000078261,
+        "intervalMs": 51.15203500003554,
+        "w": 720,
+        "h": 1280,
+        "arrival": "2026-12-27T13:24:27.326Z",
+        "droppedKnown": false,
+        "dropped": null,
+        "pixelSha8": "677eaae7",
+        "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+        "sampleCount": 96,
+        "pixelOk": true,
+        "region": {
+          "xStart": 21,
+          "xEnd": 718,
+          "yStart": 384,
+          "yEnd": 1278,
+          "cols": 8,
+          "rows": 12
+        },
+        "pixelError": null
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.396Z",
+      "ms": 4098,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 7,
+          "sessionId": "screen-session-1",
+          "waitMs": 19.08554100000765,
+          "handlerDurationMs": 23.287280999938957,
+          "frameIntervalMs": 45.588205999927595,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.400Z",
+      "ms": 4103,
+      "step": "frame_fingerprinted",
+      "data": {
+        "seq": 7,
+        "sessionId": "screen-session-1",
+        "waitMs": 19.08554100000765,
+        "handlerMs": 23.287280999938957,
+        "intervalMs": 45.588205999927595,
+        "w": 720,
+        "h": 1280,
+        "arrival": "2026-12-27T13:24:27.372Z",
+        "droppedKnown": false,
+        "dropped": null,
+        "pixelSha8": "677eaae7",
+        "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+        "sampleCount": 96,
+        "pixelOk": true,
+        "region": {
+          "xStart": 21,
+          "xEnd": 718,
+          "yStart": 384,
+          "yEnd": 1278,
+          "cols": 8,
+          "rows": 12
+        },
+        "pixelError": null
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.479Z",
+      "ms": 4181,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 8,
+          "sessionId": "screen-session-1",
+          "waitMs": 55.72997300000861,
+          "handlerDurationMs": 15.977696000016294,
+          "frameIntervalMs": 90.24536300008185,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.491Z",
+      "ms": 4193,
+      "step": "frame_fingerprinted",
+      "data": {
+        "seq": 8,
+        "sessionId": "screen-session-1",
+        "waitMs": 55.72997300000861,
+        "handlerMs": 15.977696000016294,
+        "intervalMs": 90.24536300008185,
+        "w": 720,
+        "h": 1280,
+        "arrival": "2026-12-27T13:24:27.462Z",
+        "droppedKnown": false,
+        "dropped": null,
+        "pixelSha8": "677eaae7",
+        "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+        "sampleCount": 96,
+        "pixelOk": true,
+        "region": {
+          "xStart": 21,
+          "xEnd": 718,
+          "yStart": 384,
+          "yEnd": 1278,
+          "cols": 8,
+          "rows": 12
+        },
+        "pixelError": null
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.538Z",
+      "ms": 4240,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.543Z",
+      "ms": 4245,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-1",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T13:24:27.568Z",
+      "ms": 4270,
+      "step": "test_finished_summary",
+      "data": {
+        "pass": true,
+        "conditions": {
+          "authOk": true,
+          "countOk": true,
+          "seqStrict": true,
+          "allFingerprintsOk": true,
+          "contentRepeated": true,
+          "sameSession": true,
+          "diagDelivered": true,
+          "stopOk": true
+        },
+        "uniquePixelFingerprintCount": 1,
+        "frameSequence": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "pixelSha8Values": [
+          "677eaae7",
+          "677eaae7",
+          "677eaae7",
+          "677eaae7",
+          "677eaae7",
+          "677eaae7",
+          "677eaae7",
+          "677eaae7"
+        ],
+        "frameIntervalMs": {
+          "count": 7,
+          "min": 45.588,
+          "avg": 90.102,
+          "p50": 81.919,
+          "p95": 200.194,
+          "max": 200.194,
+          "sum": 630.715
+        },
+        "handlerDurationMs": {
+          "count": 8,
+          "min": 7.648,
+          "avg": 33.169,
+          "p50": 15.978,
+          "p95": 121.421,
+          "max": 121.421,
+          "sum": 265.351
+        },
+        "note": "整屏 PNG SHA 会受顶部 MCP 浮层动画干扰；本测试用排除浮层后的像素网格指纹验证静止内容重复。"
+      }
+    }
+  ],
+  "deviceInfo": {
+    "ok": true,
+    "screen": {
+      "width": 720,
+      "height": 1280,
+      "orientation": "portrait",
+      "aspectRatio": 0.5625,
+      "density": 2,
+      "densityDpi": 320,
+      "scaledDensity": 2,
+      "rotationDegrees": null,
+      "rotationNote": "Bot.js device module does not expose rotation degrees; orientation is derived from width/height"
+    },
+    "device": {
+      "brand": "Samsung",
+      "model": "SM-A5260",
+      "productName": "a52xq",
+      "device": "a52xq",
+      "board": "SM-A5260",
+      "androidRelease": "12",
+      "sdkInt": 32,
+      "sdkName": "unknown"
+    },
+    "missing": [
+      "screen.rotationDegrees"
+    ],
+    "errors": []
+  },
+  "providerOptions": null,
+  "statuses": {
+    "active": {
+      "state": "ACTIVE",
+      "isAuthorized": true,
+      "hasCapturer": true,
+      "requestPending": false,
+      "sessionId": "screen-session-1",
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:24:26.319Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "afterStop": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:24:27.538Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-27T13:24:27.538Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    }
+  },
+  "diagnostics": {
+    "final": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 8,
+        "deliveredFrameCount": 8,
+        "consumeRequestCount": 8,
+        "consumeSuccessCount": 8,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 8,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:24:27.462Z",
+          "frameArrivalMonotonicMs": 905823.336384,
+          "frameIntervalMs": 90.24536300008185,
+          "getFrameWaitMs": 55.72997300000861,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 15.977696000016294,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:24:25.866Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:24:25.878Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 8,
+        "deliveredFrameCount": 8,
+        "consumeRequestCount": 8,
+        "consumeSuccessCount": 8,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 8,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-27T13:24:27.462Z",
+          "frameArrivalMonotonicMs": 905823.336384,
+          "frameIntervalMs": 90.24536300008185,
+          "getFrameWaitMs": 55.72997300000861,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 15.977696000016294,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-27T13:24:25.866Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-27T13:24:25.878Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    }
+  },
+  "errors": [],
+  "summary": {
+    "pass": true,
+    "conditions": {
+      "authOk": true,
+      "countOk": true,
+      "seqStrict": true,
+      "allFingerprintsOk": true,
+      "contentRepeated": true,
+      "sameSession": true,
+      "diagDelivered": true,
+      "stopOk": true
+    },
+    "uniquePixelFingerprintCount": 1,
+    "frameSequence": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "pixelSha8Values": [
+      "677eaae7",
+      "677eaae7",
+      "677eaae7",
+      "677eaae7",
+      "677eaae7",
+      "677eaae7",
+      "677eaae7",
+      "677eaae7"
+    ],
+    "frameIntervalMs": {
+      "count": 7,
+      "min": 45.588,
+      "avg": 90.102,
+      "p50": 81.919,
+      "p95": 200.194,
+      "max": 200.194,
+      "sum": 630.715
+    },
+    "handlerDurationMs": {
+      "count": 8,
+      "min": 7.648,
+      "avg": 33.169,
+      "p50": 15.978,
+      "p95": 121.421,
+      "max": 121.421,
+      "sum": 265.351
+    },
+    "note": "整屏 PNG SHA 会受顶部 MCP 浮层动画干扰；本测试用排除浮层后的像素网格指纹验证静止内容重复。"
+  },
+  "requestResult": {
+    "ok": true,
+    "state": "ACTIVE",
+    "sessionId": "screen-session-1",
+    "elapsedMs": 1887,
+    "raw": {
+      "ok": true,
+      "state": "ACTIVE",
+      "sessionId": "screen-session-1",
+      "callerTimedOut": false,
+      "obtainedAt": "2026-12-27T13:24:26.418Z"
+    }
+  },
+  "frames": [
+    {
+      "seq": 1,
+      "sessionId": "screen-session-1",
+      "waitMs": 398.53087599994615,
+      "handlerMs": 121.42115800001193,
+      "intervalMs": null,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:24:26.831Z",
+      "droppedKnown": false,
+      "dropped": null,
+      "pixelSha8": "677eaae7",
+      "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+      "sampleCount": 96,
+      "pixelOk": true,
+      "region": {
+        "xStart": 21,
+        "xEnd": 718,
+        "yStart": 384,
+        "yEnd": 1278,
+        "cols": 8,
+        "rows": 12
+      },
+      "pixelError": null
+    },
+    {
+      "seq": 2,
+      "sessionId": "screen-session-1",
+      "waitMs": 17.177904999931343,
+      "handlerMs": 42.39390699996147,
+      "intervalMs": 200.19351499993354,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:24:27.032Z",
+      "droppedKnown": false,
+      "dropped": null,
+      "pixelSha8": "677eaae7",
+      "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+      "sampleCount": 96,
+      "pixelOk": true,
+      "region": {
+        "xStart": 21,
+        "xEnd": 718,
+        "yStart": 384,
+        "yEnd": 1278,
+        "cols": 8,
+        "rows": 12
+      },
+      "pixelError": null
+    },
+    {
+      "seq": 3,
+      "sessionId": "screen-session-1",
+      "waitMs": 22.724663999979384,
+      "handlerMs": 28.627961000078358,
+      "intervalMs": 84.6057570000412,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:24:27.116Z",
+      "droppedKnown": false,
+      "dropped": null,
+      "pixelSha8": "677eaae7",
+      "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+      "sampleCount": 96,
+      "pixelOk": true,
+      "region": {
+        "xStart": 21,
+        "xEnd": 718,
+        "yStart": 384,
+        "yEnd": 1278,
+        "cols": 8,
+        "rows": 12
+      },
+      "pixelError": null
+    },
+    {
+      "seq": 4,
+      "sessionId": "screen-session-1",
+      "waitMs": 41.098754000035115,
+      "handlerMs": 15.05801799998153,
+      "intervalMs": 81.91869299998507,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:24:27.198Z",
+      "droppedKnown": false,
+      "dropped": null,
+      "pixelSha8": "677eaae7",
+      "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+      "sampleCount": 96,
+      "pixelOk": true,
+      "region": {
+        "xStart": 21,
+        "xEnd": 718,
+        "yStart": 384,
+        "yEnd": 1278,
+        "cols": 8,
+        "rows": 12
+      },
+      "pixelError": null
+    },
+    {
+      "seq": 5,
+      "sessionId": "screen-session-1",
+      "waitMs": 35.19858700002078,
+      "handlerMs": 7.6482880000257865,
+      "intervalMs": 77.01184599997941,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:24:27.275Z",
+      "droppedKnown": false,
+      "dropped": null,
+      "pixelSha8": "677eaae7",
+      "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+      "sampleCount": 96,
+      "pixelOk": true,
+      "region": {
+        "xStart": 21,
+        "xEnd": 718,
+        "yStart": 384,
+        "yEnd": 1278,
+        "cols": 8,
+        "rows": 12
+      },
+      "pixelError": null
+    },
+    {
+      "seq": 6,
+      "sessionId": "screen-session-1",
+      "waitMs": 23.14603199996054,
+      "handlerMs": 10.936807000078261,
+      "intervalMs": 51.15203500003554,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:24:27.326Z",
+      "droppedKnown": false,
+      "dropped": null,
+      "pixelSha8": "677eaae7",
+      "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+      "sampleCount": 96,
+      "pixelOk": true,
+      "region": {
+        "xStart": 21,
+        "xEnd": 718,
+        "yStart": 384,
+        "yEnd": 1278,
+        "cols": 8,
+        "rows": 12
+      },
+      "pixelError": null
+    },
+    {
+      "seq": 7,
+      "sessionId": "screen-session-1",
+      "waitMs": 19.08554100000765,
+      "handlerMs": 23.287280999938957,
+      "intervalMs": 45.588205999927595,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:24:27.372Z",
+      "droppedKnown": false,
+      "dropped": null,
+      "pixelSha8": "677eaae7",
+      "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+      "sampleCount": 96,
+      "pixelOk": true,
+      "region": {
+        "xStart": 21,
+        "xEnd": 718,
+        "yStart": 384,
+        "yEnd": 1278,
+        "cols": 8,
+        "rows": 12
+      },
+      "pixelError": null
+    },
+    {
+      "seq": 8,
+      "sessionId": "screen-session-1",
+      "waitMs": 55.72997300000861,
+      "handlerMs": 15.977696000016294,
+      "intervalMs": 90.24536300008185,
+      "w": 720,
+      "h": 1280,
+      "arrival": "2026-12-27T13:24:27.462Z",
+      "droppedKnown": false,
+      "dropped": null,
+      "pixelSha8": "677eaae7",
+      "pixelSha256": "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153",
+      "sampleCount": 96,
+      "pixelOk": true,
+      "region": {
+        "xStart": 21,
+        "xEnd": 718,
+        "yStart": 384,
+        "yEnd": 1278,
+        "cols": 8,
+        "rows": 12
+      },
+      "pixelError": null
+    }
+  ],
+  "stats": {
+    "frameCount": 8,
+    "uniquePixelFingerprintCount": 1,
+    "uniquePixelFingerprint": [
+      "677eaae7204c054bf26b9dda60316f7ea5b0faba3caa25dd727447f405362153"
+    ],
+    "frameSequence": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "frameIntervalMs": {
+      "count": 7,
+      "min": 45.588,
+      "avg": 90.102,
+      "p50": 81.919,
+      "p95": 200.194,
+      "max": 200.194,
+      "sum": 630.715
+    },
+    "getFrameWaitMs": {
+      "count": 8,
+      "min": 17.178,
+      "avg": 76.587,
+      "p50": 23.146,
+      "p95": 398.531,
+      "max": 398.531,
+      "sum": 612.692
+    },
+    "handlerDurationMs": {
+      "count": 8,
+      "min": 7.648,
+      "avg": 33.169,
+      "p50": 15.978,
+      "p95": 121.421,
+      "max": 121.421,
+      "sum": 265.351
+    },
+    "regionExcluded": "y < 30% 高度的顶部区域（含 Bot.js MCP 浮层动态进度指示与状态栏），其余画面做 8x12 像素网格采样",
+    "note": "内容像素指纹相同仍得到连续递增 frameSequence；frameSequence 计数的是 nextImage() 新帧事件，不是 SHA 变化次数。"
+  },
+  "stopResult": {
+    "ok": true,
+    "alreadyStopped": false,
+    "stoppedSessionId": "screen-session-1",
+    "state": "IDLE"
+  },
+  "conditions": {
+    "authOk": true,
+    "countOk": true,
+    "seqStrict": true,
+    "allFingerprintsOk": true,
+    "contentRepeated": true,
+    "sameSession": true,
+    "diagDelivered": true,
+    "stopOk": true
+  },
+  "finalMemory": {
+    "rss": 458080256,
+    "heapTotal": 20713472,
+    "heapUsed": 10793376,
+    "external": 2192175,
+    "arrayBuffers": 258423
+  }
+}

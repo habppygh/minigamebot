@@ -1,16 +1,21 @@
 'use strict';
 
 /**
- * MiniGameBot - platform/screen-provider.js  (Phase 2B.1: Formal Screen Provider)
+ * MiniGameBot - platform/screen-provider.js
+ *   Phase 2B.1: Formal Screen Provider
+ *   Phase 2B.2: Frame Stream, Timing & Resource Management
  *
- * 基于 Phase 2A / 2A.1 已验证的 Node.js 第二代 API：
+ * 基于 Phase 2A / 2A.1 / 2B.1 已验证的 Node.js 第二代 API：
  *   - media_projection.requestScreenCapture() 发起系统授权
  *   - accessibility 读取系统授权弹窗并按严格约束点击“立即开始”
- *   - ScreenCapturer.latestImageOrNull() / awaitForImageAvailable() 读取图像
+ *   - ScreenCapturer.latestImageOrNull() / awaitForImageAvailable() 读取“当前可用图像”
+ *   - ScreenCapturer.nextImage() 等待“下一张真实新帧”（Phase 2B.2 实测：返回 Promise<Image>）
  *   - ScreenCapturer.stop() 结束会话
  *
  * 对外工厂：createScreenProvider(options) -> Provider 实例
- * 实例方法：requestPermission(options) / getFrame(options) / stop() / getStatus() / getDiagnostics()
+ * 实例方法：
+ *   requestPermission(options) / getFrame(options) / consumeNextFrame(handler, options)
+ *   / stop() / getStatus() / getDiagnostics()
  *
  * 重要设计：
  * 1) 状态机：IDLE -> REQUESTING -> AUTH_PENDING -> ACTIVE / DENIED / ERROR（见 STATES）
@@ -18,18 +23,24 @@
  *    - requestPermission({ timeoutMs }) 超时只拒绝调用方等待，状态保持 AUTH_PENDING，底层 Promise 继续观察；
  *    - 底层仍 pending 时重复请求返回 SCREEN_REQUEST_PENDING（BUSY）；
  *    - 底层迟到 resolve：进入 ACTIVE 短暂接管 capturer；先等待一次首帧可用（有 frameTimeoutMs 上限，
- *      用于规避 Bot.js 在刚 resolve 时立刻 stop 导致引擎不退出的运行时问题），再调用真实 capturer.stop()，
- *      成功清理后回 IDLE；
+ *      用于规避 Bot.js 1.0.4 在刚 resolve 时立刻 stop 导致引擎不退出的运行时问题），再调用真实 capturer.stop()，
+ *      成功清理后回 IDLE；这是已观察的 Bot.js 运行时规避，不是 Android MediaProjection 通用规范；
  *    - 底层迟到 reject：记录真实原因，清理后进入 DENIED；
  *    - 不假设存在底层取消 API，不使用 stopAll / 杀引擎 / process.exit()。
- * 3) Image 所有权：getFrame() 返回的是 ScreenCapturer 管理的真实 Image 借用引用（不是副本）：
- *    - Provider 不拥有返回给调用方的图像所有权；真实所有权在 ScreenCapturer / 原生层；
- *    - 借用引用只保证在“同一帧未被下一帧替换且会话未 stop”期间可用；
- *    - 下一个新帧到来、或 stop() 之后，旧 Image 可能被 recycle / 失效，禁止继续读取；
- *    - 调用方不得跨异步任务长期持有 Image；如需保留画面，立即用已验证的 image.writeImageSync() 落盘。
- *    - 本轮不提供内存中的独立 Image 副本（未验证可靠复制 API）。
- * 4) 与帧率无关：本模块没有任何 15/30/60 FPS 的固定等待或定时假设；
- *    pollIntervalMs 只是“授权弹窗探测间隔”，frameTimeoutMs 只是“等待首帧可用的调用方超时”。
+ * 3) Image 所有权（借用契约）：
+ *    - getFrame() 返回 ScreenCapturer 管理的真实 Image 借用引用（不是副本）；调用方负责严格控制使用时机；
+ *    - consumeNextFrame(handler) 在同一调用内把借用 Image 交给同步 handler；handler 返回后不再保证可读；
+ *      若 handler 返回 Promise/thenable，Provider 拒绝并报 SCREEN_HANDLER_ASYNC；
+ *    - Provider 无法从语言层面阻止调用方把 Image 保存到外部变量；这属于契约违约，Provider 不承担该引用生命周期；
+ *    - 借用引用只保证在“同一帧未被下一帧替换且会话未 stop”期间可用；下一新帧或 stop() 后可能 recycle/失效；
+ *    - 本轮不提供未验证的内存 Image 副本；需要保留画面请立即用已验证的 image.writeImageSync() 落盘。
+ * 4) 帧流（Phase 2B.2）：单 Provider、单消费者、有界、最新帧优先：
+ *    - consumeNextFrame() 优先使用 ScreenCapturer.nextImage() 等待真实新帧；只有真实新帧交付 handler 才递增 frameSequence；
+ *    - 不建立无上限帧队列；慢消费者期间不积累旧 Image；下一位消费者等待下一张新帧（不重放旧 latestImage）；
+ *    - 同一 Provider 同一时刻只允许一个帧操作（getFrame/consumeNextFrame），并发请求立即拒绝 SCREEN_CONSUMER_BUSY；
+ *    - droppedFrameCount 仅在能真实判断时记录；底层不提供源帧序号时记为 null，不把 seq 跳号当作 Android 丢帧。
+ * 5) 帧率无关：本模块没有任何 15/30/60 FPS 的固定等待或定时假设；
+ *    pollIntervalMs 只是“授权弹窗探测间隔”，frameTimeoutMs 只是“等待帧的调用方超时”。
  */
 
 const STATES = Object.freeze({
@@ -58,6 +69,9 @@ const ERROR_CODES = Object.freeze({
   FRAME_UNAVAILABLE: 'SCREEN_FRAME_UNAVAILABLE',
   FRAME_INVALID: 'SCREEN_FRAME_INVALID',
   SESSION_CHANGED: 'SCREEN_SESSION_CHANGED',
+  CONSUMER_BUSY: 'SCREEN_CONSUMER_BUSY',
+  HANDLER_ASYNC: 'SCREEN_HANDLER_ASYNC',
+  HANDLER_ERROR: 'SCREEN_HANDLER_ERROR',
   INTERNAL_ERROR: 'SCREEN_INTERNAL_ERROR'
 });
 
@@ -106,6 +120,30 @@ function errName(e) {
 
 function isoNow() {
   return new Date().toISOString();
+}
+
+/**
+ * 单调时钟（毫秒）。优先 process.hrtime.bigint()（当前 Bot.js Node 16.14.0 实测存在），
+ * 其次 process.hrtime()，最后才退化到 Date.now()（非严格单调，会通过 clockSource 暴露）。
+ */
+const CLOCK_SOURCE = (typeof process !== 'undefined' && process.hrtime && typeof process.hrtime.bigint === 'function')
+  ? 'process.hrtime.bigint'
+  : ((typeof process !== 'undefined' && typeof process.hrtime === 'function') ? 'process.hrtime' : 'Date.now(fallback-nonstrict)');
+
+function monotonicNowMs() {
+  try {
+    if (typeof process.hrtime.bigint === 'function') {
+      const ns = process.hrtime.bigint();
+      return Number(ns / 1000000n) + Number(ns % 1000000n) / 1e6;
+    }
+  } catch (_) {}
+  try {
+    if (typeof process.hrtime === 'function') {
+      const t = process.hrtime();
+      return t[0] * 1000 + t[1] / 1e6;
+    }
+  } catch (_) {}
+  return Date.now();
 }
 
 function cloneSafe(value) {
@@ -273,6 +311,26 @@ class ScreenProvider {
     this._sessionId = null;
     this._nextSessionNumber = 1;
 
+    // Phase 2B.2：并发 stop 单飞操作 { session, capturer, sessionId, previousState, promise, kind }
+    this._stopOperation = null;
+    // Phase 2B.2：单帧/单消费者占用标记 { kind, sessionId, startedAt }
+    this._frameBusy = null;
+    // Phase 2B.2：仅对真实交付给 handler 的新帧递增
+    this._frameSequence = 0;
+    this._clockSource = CLOCK_SOURCE;
+    this._frameStream = {
+      consumeRequestCount: 0,
+      consumeSuccessCount: 0,
+      consumeFailureCount: 0,
+      consumerBusyRejectCount: 0,
+      handlerAsyncRejectCount: 0,
+      handlerErrorCount: 0,
+      frameTimeoutCount: 0,
+      nextImageErrorCount: 0,
+      nextImageSettledAfterStopCount: 0,
+      lastFrame: null
+    };
+
     // 固定字段计数器：只增计数与最近一条摘要，不保存无界数组
     this._diag = {
       permissionRequestCount: 0,
@@ -292,6 +350,8 @@ class ScreenProvider {
       stopAttemptCount: 0,
       stopSuccessCount: 0,
       stopFailureCount: 0,
+      stopUnderlyingCallCount: 0,
+      stopConcurrentJoinCount: 0,
       captureRequestCount: 0,
       captureSuccessCount: 0,
       captureFailureCount: 0,
@@ -523,6 +583,14 @@ class ScreenProvider {
 
     this._diag.captureRequestCount++;
 
+    if (this._frameBusy && this._frameBusy.sessionId === this._sessionId) {
+      this._failFrame(ERROR_CODES.CONSUMER_BUSY, 'Another frame operation is already in progress on this ScreenProvider (kind=' + this._frameBusy.kind + ')', {
+        state: this._state,
+        sessionId: this._sessionId,
+        busyKind: this._frameBusy.kind
+      });
+    }
+
     if (this._state !== STATES.ACTIVE) {
       const code = (this._state === STATES.REQUESTING || this._state === STATES.AUTH_PENDING)
         ? ERROR_CODES.AUTH_PENDING
@@ -545,6 +613,13 @@ class ScreenProvider {
         hasCapturer: !!this._capturer
       });
     }
+    if (this._stopOperation) {
+      this._failFrame(ERROR_CODES.SESSION_CHANGED, 'Screen session stop is in progress; refusing to read capturer', {
+        state: this._state,
+        sessionId: session.id,
+        stopInProgress: true
+      });
+    }
     if (typeof capturer.latestImageOrNull !== 'function') {
       this._transition(STATES.ERROR, 'capturer_missing_latestImageOrNull');
       this._failFrame(ERROR_CODES.INVALID_CAPTURER, 'Active ScreenCapturer has no latestImageOrNull() method', {
@@ -552,6 +627,9 @@ class ScreenProvider {
       });
     }
 
+    const busyToken = { kind: 'getFrame', sessionId: session.id, startedAt: isoNow() };
+    this._frameBusy = busyToken;
+    try {
     let img = null;
     try {
       img = capturer.latestImageOrNull();
@@ -577,10 +655,11 @@ class ScreenProvider {
         }, e);
       }
       // await 期间可能发生 stop() / 会话切换：必须重新校验，绝不读取旧 capturer
-      if (this._state !== STATES.ACTIVE || this._session !== session || this._capturer !== capturer) {
-        this._failFrame(ERROR_CODES.SESSION_CHANGED, 'Screen session changed while waiting for an image; refusing to use stale capturer', {
+      if (!this._isSessionUsable(session, capturer)) {
+        this._failFrame(ERROR_CODES.SESSION_CHANGED, 'Screen session changed or stop started while waiting for an image; refusing to use stale capturer', {
           state: this._state,
           sessionId: this._sessionId,
+          stopInProgress: !!this._stopOperation,
           waitedMs: timeoutMs
         });
       }
@@ -605,11 +684,12 @@ class ScreenProvider {
       }
     }
 
-    // 返回前再次核对会话未变（防止等待/读取期间 stop()）
-    if (this._state !== STATES.ACTIVE || this._session !== session || this._capturer !== capturer) {
-      this._failFrame(ERROR_CODES.SESSION_CHANGED, 'Screen session stopped or changed before image could be returned', {
+    // 返回前再次核对会话未变（防止等待/读取期间 stop() 或另一帧操作介入）
+    if (!this._isSessionUsable(session, capturer)) {
+      this._failFrame(ERROR_CODES.SESSION_CHANGED, 'Screen session stopped/changed or stop started before image could be returned', {
         state: this._state,
-        sessionId: this._sessionId
+        sessionId: this._sessionId,
+        stopInProgress: !!this._stopOperation
       });
     }
 
@@ -631,13 +711,261 @@ class ScreenProvider {
 
     this._diag.captureSuccessCount++;
     return img;
+    } finally {
+      if (this._frameBusy === busyToken) this._frameBusy = null;
+    }
   }
 
   /**
-   * 结束当前 capturer 会话。重复调用安全。
-   * 成功返回冻结的 { ok:true, alreadyStopped:boolean, stoppedSessionId:string|null, state:'IDLE' }。
-   * AUTH_PENDING 时无法取消底层请求：reject SCREEN_STOP_BLOCKED_PENDING_AUTH，状态不变。
-   * capturer.stop() 失败：reject SCREEN_STOP_FAILED，保留引用并进入 ERROR，等待重试 stop() 实际清理后再恢复。
+   * Phase 2B.2：同步消费下一张真实新帧。
+   * - 通过 ScreenCapturer.nextImage() 等待下一张新帧（不是重放 latestImageOrNull 旧帧）；
+   * - 在调用期间把借用 Image 交给 handler；handler 必须同步完成消费；
+   * - handler 返回 Promise/thenable 时拒绝 SCREEN_HANDLER_ASYNC；
+   * - 单 Provider 单消费者：同一时刻只允许一个帧操作，并发请求立即拒绝 SCREEN_CONSUMER_BUSY；
+   * - 不建立无上限队列；慢消费者期间不保留旧 Image，下一次调用等待下一张新帧。
+   * 注意：语言层面无法阻止调用方把 img 保存到外部变量；这是契约限制，Provider 不承担该引用。
+   * @param {(img:object)=>*} handler 同步消费函数
+   * @param {object} [callOptions]
+   * @param {number} [callOptions.timeoutMs] 等待新帧的调用方超时
+   * @returns {Promise<object>} 冻结的帧统计摘要
+   */
+  async consumeNextFrame(handler, callOptions) {
+    const opts = isPlainObject(callOptions) ? callOptions : {};
+    let timeoutMs;
+    try {
+      if (typeof handler !== 'function') {
+        throw new ScreenProviderError(ERROR_CODES.INVALID_ARGUMENT, 'consumeNextFrame requires a synchronous handler function', {
+          details: { argument: 'handler', gotType: typeof handler }
+        });
+      }
+      timeoutMs = opts.timeoutMs === undefined ? this._frameTimeoutMs : validatePositiveNumber(opts.timeoutMs, 'timeoutMs');
+    } catch (e) {
+      if (!(e instanceof ScreenProviderError)) {
+        e = new ScreenProviderError(ERROR_CODES.INVALID_ARGUMENT, 'Invalid consumeNextFrame arguments: ' + errMessage(e), { cause: e });
+      }
+      this._lastError = summarizeError(e);
+      throw e;
+    }
+    this._frameStream.consumeRequestCount++;
+
+    if (this._state !== STATES.ACTIVE) {
+      const code = (this._state === STATES.REQUESTING || this._state === STATES.AUTH_PENDING)
+        ? ERROR_CODES.AUTH_PENDING
+        : (this._state === STATES.ERROR ? ERROR_CODES.ERROR_STATE : ERROR_CODES.NOT_AUTHORIZED);
+      this._failConsume(code, 'consumeNextFrame requires an ACTIVE session (current state=' + this._state + ')', {
+        state: this._state,
+        sessionId: this._sessionId,
+        requestPending: this._isRequestPending()
+      });
+    }
+    const session = this._session;
+    const capturer = this._capturer;
+    if (!session || !capturer || session.id !== this._sessionId) {
+      this._failConsume(ERROR_CODES.INTERNAL_ERROR, 'ACTIVE state is missing a consistent capturer/session reference', {
+        state: this._state,
+        sessionId: this._sessionId,
+        hasCapturer: !!this._capturer
+      });
+    }
+    if (this._stopOperation) {
+      this._failConsume(ERROR_CODES.SESSION_CHANGED, 'Screen session stop is in progress; refusing to consume a frame from capturer', {
+        state: this._state,
+        sessionId: session.id,
+        stopInProgress: true
+      });
+    }
+    if (this._frameBusy && this._frameBusy.sessionId === this._sessionId) {
+      this._frameStream.consumerBusyRejectCount++;
+      this._failConsume(ERROR_CODES.CONSUMER_BUSY, 'Another frame operation is already in progress on this ScreenProvider (kind=' + this._frameBusy.kind + '); single-consumer policy rejects concurrent consumption', {
+        state: this._state,
+        sessionId: session.id,
+        busyKind: this._frameBusy.kind,
+        busySince: this._frameBusy.startedAt || null
+      });
+    }
+    if (typeof capturer.nextImage !== 'function') {
+      this._failConsume(ERROR_CODES.INVALID_CAPTURER, 'Active ScreenCapturer has no nextImage() method; cannot guarantee a new frame', {
+        sessionId: session.id
+      });
+    }
+
+    const busyToken = { kind: 'consumeNextFrame', sessionId: session.id, startedAt: isoNow() };
+    this._frameBusy = busyToken;
+    let waitOutcome = null;
+    try {
+      const waitStartMono = monotonicNowMs();
+      try {
+        const nextImagePromise = this._acquireNextImage(session, capturer);
+        waitOutcome = await awaitWithTimeout(nextImagePromise, timeoutMs);
+      } catch (e) {
+        if (!this._isSessionUsable(session, capturer)) {
+          this._failConsume(ERROR_CODES.SESSION_CHANGED, 'Screen session stopped/changed while waiting for nextImage(): ' + errMessage(e), {
+            state: this._state,
+            sessionId: this._sessionId,
+            stopInProgress: !!this._stopOperation,
+            underlyingNextImagePending: !!session.nextImageInFlight
+          }, e);
+        }
+        this._frameStream.nextImageErrorCount++;
+        this._failConsume(ERROR_CODES.FRAME_UNAVAILABLE, 'ScreenCapturer.nextImage() wait failed: ' + errMessage(e), {
+          sessionId: session.id,
+          underlyingNextImagePending: !!session.nextImageInFlight
+        }, e);
+      }
+      const waitMs = monotonicNowMs() - waitStartMono;
+
+      if (waitOutcome && waitOutcome.timedOut) {
+        this._frameStream.frameTimeoutCount++;
+        if (!this._isSessionUsable(session, capturer)) {
+          this._failConsume(ERROR_CODES.SESSION_CHANGED, 'Screen session stopped/changed while waiting for nextImage(); caller timeout and session stop both occurred', {
+            state: this._state,
+            sessionId: this._sessionId,
+            stopInProgress: !!this._stopOperation,
+            timeoutMs: timeoutMs,
+            waitedMs: waitMs,
+            underlyingNextImagePending: !!session.nextImageInFlight
+          });
+        }
+        this._failConsume(ERROR_CODES.FRAME_TIMEOUT, 'consumeNextFrame timed out after ' + timeoutMs + 'ms waiting for nextImage()', {
+          timeoutMs: timeoutMs,
+          sessionId: session.id,
+          waitedMs: waitMs,
+          underlyingNextImagePending: !!session.nextImageInFlight,
+          note: 'Caller timeout does not cancel the underlying nextImage() promise; it stays tracked and its late Image will not be delivered after stop.'
+        });
+      }
+
+      const outcome = waitOutcome ? waitOutcome.value : null;
+      if (!outcome || outcome.ok !== true) {
+        const cause = outcome ? outcome.error : null;
+        if (!this._isSessionUsable(session, capturer)) {
+          this._failConsume(ERROR_CODES.SESSION_CHANGED, 'Screen session stopped/changed while nextImage() was pending (underlying nextImage ' + (outcome && outcome.ok === false ? 'rejected' : 'failed') + ')', {
+            state: this._state,
+            sessionId: this._sessionId,
+            stopInProgress: !!this._stopOperation,
+            underlyingNextImageError: cause ? summarizeError(cause) : null
+          }, cause);
+        }
+        this._frameStream.nextImageErrorCount++;
+        this._failConsume(ERROR_CODES.FRAME_UNAVAILABLE, 'ScreenCapturer.nextImage() failed: ' + errMessage(cause), {
+          sessionId: session.id
+        }, cause);
+      }
+
+      const img = outcome.value;
+      if (!this._isSessionUsable(session, capturer)) {
+        this._failConsume(ERROR_CODES.SESSION_CHANGED, 'Screen session stopped/changed before next frame could be delivered; image discarded without invoking handler', {
+          state: this._state,
+          sessionId: this._sessionId,
+          stopInProgress: !!this._stopOperation
+        });
+      }
+      if (!img) {
+        this._failConsume(ERROR_CODES.FRAME_INVALID, 'ScreenCapturer.nextImage() resolved with a null/undefined image', { sessionId: session.id });
+      }
+      let w;
+      let h;
+      try {
+        w = img.width;
+        h = img.height;
+      } catch (e) {
+        this._failConsume(ERROR_CODES.FRAME_INVALID, 'Image width/height are unreadable: ' + errMessage(e), { sessionId: session.id }, e);
+      }
+      if (typeof w !== 'number' || typeof h !== 'number' || !Number.isFinite(w) || !Number.isFinite(h) || w <= 0 || h <= 0) {
+        this._failConsume(ERROR_CODES.FRAME_INVALID, 'New frame has invalid dimensions: ' + String(w) + 'x' + String(h), {
+          sessionId: session.id,
+          width: w === undefined ? null : w,
+          height: h === undefined ? null : h
+        });
+      }
+
+      // 真实新帧即将交付 handler：递增帧序号并记录相邻交付帧间隔（单调时钟）
+      const arrivalMono = monotonicNowMs();
+      const arrivalIso = isoNow();
+      const frameSequence = ++this._frameSequence;
+      const frameIntervalMs = (session.lastFrameArrivalMono === null || session.lastFrameArrivalMono === undefined)
+        ? null
+        : (arrivalMono - session.lastFrameArrivalMono);
+      session.lastFrameArrivalMono = arrivalMono;
+
+      const handlerStartMono = monotonicNowMs();
+      let handlerReturn;
+      let handlerThrew = null;
+      let handlerDidThrow = false;
+      try {
+        handlerReturn = handler(img);
+      } catch (e) {
+        handlerDidThrow = true;
+        handlerThrew = e;
+      }
+      const handlerDurationMs = monotonicNowMs() - handlerStartMono;
+
+      if (handlerDidThrow) {
+        this._frameStream.handlerErrorCount++;
+        this._failConsume(ERROR_CODES.HANDLER_ERROR, 'consumeNextFrame handler threw synchronously: ' + errMessage(handlerThrew), {
+          frameSequence: frameSequence,
+          sessionId: session.id,
+          imageWidth: w,
+          imageHeight: h,
+          handlerDurationMs: handlerDurationMs
+        }, handlerThrew);
+      }
+      if (handlerReturn !== null && (typeof handlerReturn === 'object' || typeof handlerReturn === 'function') &&
+          typeof handlerReturn.then === 'function') {
+        this._frameStream.handlerAsyncRejectCount++;
+        // 异步 handler 已经开始执行并可能持有借用 Image；这里只阻止其 Promise 造成 unhandledRejection，无法收回 Image
+        try { Promise.resolve(handlerReturn).catch(function () {}); } catch (_) {}
+        this._failConsume(ERROR_CODES.HANDLER_ASYNC, 'consumeNextFrame handler returned a Promise/thenable; the handler must consume the borrowed Image synchronously and return a non-thenable value', {
+          frameSequence: frameSequence,
+          sessionId: session.id,
+          imageWidth: w,
+          imageHeight: h,
+          handlerDurationMs: handlerDurationMs,
+          contractViolation: true,
+          note: 'Provider cannot revoke a borrowed Image retained by an async handler; frame is not counted as successfully consumed.'
+        });
+      }
+
+      const frame = deepFreeze({
+        ok: true,
+        frameSequence: frameSequence,
+        sessionId: session.id,
+        frameArrivalTime: arrivalIso,
+        frameArrivalMonotonicMs: arrivalMono,
+        frameIntervalMs: frameIntervalMs,
+        getFrameWaitMs: waitMs,
+        imageWidth: w,
+        imageHeight: h,
+        handlerDurationMs: handlerDurationMs,
+        droppedFrameCount: null,
+        droppedFrameCountKnown: false,
+        droppedFrameCountNote: 'Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.',
+        errorCount: this._frameStream.consumeFailureCount,
+        clockSource: this._clockSource
+      });
+      this._frameStream.consumeSuccessCount++;
+      this._frameStream.lastFrame = cloneSafe(frame);
+      this._log('debug', 'frame_consumed', {
+        frameSequence: frameSequence,
+        sessionId: session.id,
+        waitMs: waitMs,
+        handlerDurationMs: handlerDurationMs,
+        frameIntervalMs: frameIntervalMs,
+        width: w,
+        height: h
+      });
+      return frame;
+    } finally {
+      if (this._frameBusy === busyToken) this._frameBusy = null;
+    }
+  }
+
+  /**
+   * 结束当前 capturer 会话。重复调用与并发调用安全。
+   * - 同一会话同一时刻只允许一个真实 capturer.stop()；并发调用者等待同一个操作及其一致结果；
+   * - 成功返回冻结的 { ok:true, alreadyStopped:boolean, stoppedSessionId:string|null, state:'IDLE' }；
+   * - AUTH_PENDING 时无法取消底层请求：reject SCREEN_STOP_BLOCKED_PENDING_AUTH，状态不变；
+   * - capturer.stop() 失败：reject SCREEN_STOP_FAILED，保留引用并进入 ERROR，等待重试 stop() 实际清理后再恢复。
    */
   async stop() {
     const prev = this._state;
@@ -697,35 +1025,91 @@ class ScreenProvider {
         throw broken;
       }
 
-      this._diag.stopAttemptCount++;
-      try {
-        if (typeof capturer.stop !== 'function') {
-          throw new TypeError('capturer.stop is not a function');
+      // ---- Phase 2B.2：并发 stop 单飞保护 ----
+      // 同一会话同一时刻只允许一个真实 capturer.stop()。并发调用者等待同一个操作结果，
+      // 不重复调用 capturer.stop()，也不会提前清空引用或互相覆盖状态。
+      if (this._stopOperation) {
+        const existingOp = this._stopOperation;
+        if (existingOp.capturer === capturer && existingOp.sessionId === sessionId && existingOp.session === this._session) {
+          this._diag.stopAttemptCount++;
+          this._diag.stopConcurrentJoinCount++;
+          this._log('info', 'stop_join_inflight', { sessionId: sessionId, previousState: prev, operationKind: existingOp.kind || 'normal', operationStartedAt: existingOp.startedAt || null });
+          return Promise.resolve(existingOp.promise).then((joinedRes) => {
+            this._diag.stopSuccessCount++;
+            return joinedRes;
+          }, (joinedErr) => {
+            this._diag.stopFailureCount++;
+            throw joinedErr;
+          });
         }
-        // 真实调用 ScreenCapturer.stop()（同步实现也用 Promise.resolve 兼容）
-        await Promise.resolve(capturer.stop());
-        if (this._session) this._stopPolling(this._session);
-        this._capturer = null;
-        this._session = null;
-        this._sessionId = null;
-        this._diag.stopSuccessCount++;
-        this._transition(STATES.IDLE, 'stop_succeeded');
-        this._log('info', 'capturer_stopped', { stoppedSessionId: sessionId, previousState: prev });
-        return deepFreeze({ ok: true, alreadyStopped: false, stoppedSessionId: sessionId, state: STATES.IDLE });
-      } catch (e) {
+        this._diag.stopAttemptCount++;
         this._diag.stopFailureCount++;
-        const stopErr = new ScreenProviderError(
-          ERROR_CODES.STOP_FAILED,
-          'ScreenCapturer.stop() failed: ' + errMessage(e),
-          { cause: e, details: { sessionId: sessionId, previousState: prev, referenceRetained: true } }
+        const conflict = new ScreenProviderError(
+          ERROR_CODES.INTERNAL_ERROR,
+          'stop() found an unrelated in-flight stop operation; refusing to call capturer.stop() concurrently',
+          { details: { sessionId: sessionId, operationSessionId: existingOp.sessionId || null, operationCapturerMatches: existingOp.capturer === capturer } }
         );
-        this._lastError = summarizeError(stopErr);
-        if (this._state !== STATES.ERROR) {
-          this._transition(STATES.ERROR, 'capturer_stop_failed');
-        }
-        this._log('error', 'capturer_stop_failed', { sessionId: sessionId, error: summarizeError(stopErr) });
-        throw stopErr;
+        this._lastError = summarizeError(conflict);
+        this._log('error', 'stop_conflicting_operation', summarizeError(conflict));
+        throw conflict;
       }
+
+      this._diag.stopAttemptCount++;
+      this._diag.stopUnderlyingCallCount++;
+      const op = {
+        session: this._session,
+        capturer: capturer,
+        sessionId: sessionId,
+        previousState: prev,
+        kind: 'normal',
+        startedAt: isoNow(),
+        promise: null
+      };
+      this._stopOperation = op;
+      if (this._session) this._session.stopStartedAt = op.startedAt;
+      op.promise = (async () => {
+        try {
+          if (typeof capturer.stop !== 'function') {
+            throw new TypeError('capturer.stop is not a function');
+          }
+          // 真实调用 ScreenCapturer.stop()：本操作仅执行一次（同步实现用 Promise.resolve 兼容）
+          await Promise.resolve(capturer.stop());
+          if (this._capturer === capturer && this._sessionId === sessionId) {
+            if (this._session) this._stopPolling(this._session);
+            this._capturer = null;
+            if (this._session === op.session) this._session = null;
+            this._sessionId = null;
+            if (this._state === STATES.ACTIVE || this._state === STATES.ERROR) {
+              this._transition(STATES.IDLE, 'stop_succeeded');
+            }
+            this._diag.stopSuccessCount++;
+            this._log('info', 'capturer_stopped', { stoppedSessionId: sessionId, previousState: prev, underlyingCall: true });
+            return deepFreeze({ ok: true, alreadyStopped: false, stoppedSessionId: sessionId, state: STATES.IDLE });
+          }
+          // 旧会话停止完成但 Provider 已不再持有该 capturer：不得触碰新会话状态
+          this._diag.stopSuccessCount++;
+          this._log('warn', 'stop_completed_after_session_changed', { stoppedSessionId: sessionId, currentSessionId: this._sessionId, currentState: this._state });
+          return deepFreeze({ ok: true, alreadyStopped: false, stoppedSessionId: sessionId, state: this._state, note: 'session_changed_during_stop' });
+        } catch (e) {
+          this._diag.stopFailureCount++;
+          const stopErr = new ScreenProviderError(
+            ERROR_CODES.STOP_FAILED,
+            'ScreenCapturer.stop() failed: ' + errMessage(e),
+            { cause: e, details: { sessionId: sessionId, previousState: prev, referenceRetained: true } }
+          );
+          this._lastError = summarizeError(stopErr);
+          if (this._capturer === capturer && this._sessionId === sessionId) {
+            if (this._state !== STATES.ERROR) {
+              this._transition(STATES.ERROR, 'capturer_stop_failed');
+            }
+          }
+          this._log('error', 'capturer_stop_failed', { sessionId: sessionId, error: summarizeError(stopErr), underlyingCall: true });
+          throw stopErr;
+        } finally {
+          if (this._stopOperation === op) this._stopOperation = null;
+        }
+      })();
+      return op.promise;
     }
 
     this._diag.stopAttemptCount++;
@@ -747,7 +1131,10 @@ class ScreenProvider {
       sessionId: this._sessionId || null,
       lastError: this._lastError ? cloneSafe(this._lastError) : null,
       lastStateChangeTime: this._lastStateChangeTime,
-      callerTimedOut: !!(this._session && this._session.callerTimedOut === true)
+      callerTimedOut: !!(this._session && this._session.callerTimedOut === true),
+      stopInProgress: !!this._stopOperation,
+      frameBusy: !!(this._frameBusy && this._frameBusy.sessionId === this._sessionId),
+      frameBusyKind: (this._frameBusy && this._frameBusy.sessionId === this._sessionId) ? this._frameBusy.kind : null
     });
   }
 
@@ -770,9 +1157,28 @@ class ScreenProvider {
       stopAttemptCount: d.stopAttemptCount,
       stopSuccessCount: d.stopSuccessCount,
       stopFailureCount: d.stopFailureCount,
+      stopUnderlyingCallCount: d.stopUnderlyingCallCount,
+      stopConcurrentJoinCount: d.stopConcurrentJoinCount,
       captureRequestCount: d.captureRequestCount,
       captureSuccessCount: d.captureSuccessCount,
       captureFailureCount: d.captureFailureCount,
+      frameStream: {
+        clockSource: this._clockSource,
+        presentedFrameCount: this._frameSequence,
+        deliveredFrameCount: this._frameStream.consumeSuccessCount,
+        consumeRequestCount: this._frameStream.consumeRequestCount,
+        consumeSuccessCount: this._frameStream.consumeSuccessCount,
+        consumeFailureCount: this._frameStream.consumeFailureCount,
+        consumerBusyRejectCount: this._frameStream.consumerBusyRejectCount,
+        handlerAsyncRejectCount: this._frameStream.handlerAsyncRejectCount,
+        handlerErrorCount: this._frameStream.handlerErrorCount,
+        frameTimeoutCount: this._frameStream.frameTimeoutCount,
+        nextImageErrorCount: this._frameStream.nextImageErrorCount,
+        nextImageSettledAfterStopCount: this._frameStream.nextImageSettledAfterStopCount,
+        frameBusy: !!(this._frameBusy && this._frameBusy.sessionId === this._sessionId),
+        frameBusyKind: (this._frameBusy && this._frameBusy.sessionId === this._sessionId) ? this._frameBusy.kind : null,
+        lastFrame: this._frameStream.lastFrame ? cloneSafe(this._frameStream.lastFrame) : null
+      },
       dialogObservedCount: d.dialogObservedCount,
       dialogAcceptedCount: d.dialogAcceptedCount,
       dialogRejectedCount: d.dialogRejectedCount,
@@ -852,7 +1258,11 @@ class ScreenProvider {
       dialogRejectedCounted: false,
       autoClickDisabledNoted: false,
       clickAttempted: false,
-      clickResult: null
+      clickResult: null,
+      // Phase 2B.2 帧流相关
+      stopStartedAt: null,
+      nextImageInFlight: null,
+      lastFrameArrivalMono: null
     };
   }
 
@@ -920,6 +1330,66 @@ class ScreenProvider {
     this._lastError = summarizeError(e);
     this._log('warn', 'getFrame_failed', summarizeError(e));
     throw e;
+  }
+
+  _failConsume(code, message, details, cause) {
+    this._frameStream.consumeFailureCount++;
+    const e = new ScreenProviderError(code, message, { cause: cause || null, details: details || null });
+    this._lastError = summarizeError(e);
+    this._log('warn', 'consumeNextFrame_failed', summarizeError(e));
+    throw e;
+  }
+
+  /** 当前会话是否仍可安全读取/交付帧：ACTIVE + 同一 session/capturer + 没有进行中的 stop */
+  _isSessionUsable(session, capturer) {
+    return !!(this._state === STATES.ACTIVE && session && capturer &&
+      this._session === session && this._capturer === capturer &&
+      session.id === this._sessionId && !this._stopOperation);
+  }
+
+  /**
+   * Phase 2B.2：获取下一张真实新帧的底层 Promise（每个会话同一时刻最多一个 pending nextImage）。
+   * 返回的 tracked Promise 永不 reject，结果形态 { ok:true, value, error:null } 或 { ok:false, value:null, error }。
+   * 调用方超时不会取消底层 Promise；该 Promise 继续被观察并在 settle 后清空引用；若会话已进入 stop，则不计作可交付帧。
+   */
+  _acquireNextImage(session, capturer) {
+    if (session.nextImageInFlight) {
+      this._log('debug', 'next_image_reuse_pending', { sessionId: session.id });
+      return session.nextImageInFlight;
+    }
+    let raw;
+    try {
+      raw = capturer.nextImage();
+    } catch (e) {
+      return Promise.resolve({ ok: false, value: null, error: e });
+    }
+    if (!raw || typeof raw.then !== 'function') {
+      return Promise.resolve({
+        ok: false,
+        value: null,
+        error: new TypeError('ScreenCapturer.nextImage() did not return a Promise (got ' + typeof raw + ')')
+      });
+    }
+    const self = this;
+    const tracked = Promise.resolve(raw).then(
+      function (value) { return { ok: true, value: value, error: null }; },
+      function (error) { return { ok: false, value: null, error: error }; }
+    ).then(function (outcome) {
+      if (session.nextImageInFlight === tracked) session.nextImageInFlight = null;
+      if (session.stopStartedAt) {
+        self._frameStream.nextImageSettledAfterStopCount++;
+        self._log('warn', 'next_image_settled_after_stop', {
+          sessionId: session.id,
+          settled: outcome.ok ? 'resolved' : 'rejected',
+          valuePresent: !!(outcome.ok && outcome.value !== null && outcome.value !== undefined),
+          error: outcome.ok ? null : summarizeError(outcome.error),
+          note: 'Underlying nextImage() settled after stopStartedAt; result is discarded and never delivered to a handler.'
+        });
+      }
+      return outcome;
+    });
+    session.nextImageInFlight = tracked;
+    return tracked;
   }
 
   // ------------------------------------------------------------------
@@ -1022,15 +1492,32 @@ class ScreenProvider {
         this._transition(STATES.ACTIVE, 'late_resolve_take_ownership');
         if (typeof capturer.awaitForImageAvailable === 'function') {
           late.firstFrameWait.attempted = true;
-          const fwT0 = Date.now();
+          const fwT0 = monotonicNowMs();
           try {
             const fw = await awaitWithTimeout(capturer.awaitForImageAvailable(), this._frameTimeoutMs);
             late.firstFrameWait.timedOut = !!(fw && fw.timedOut);
           } catch (fwErr) {
             late.firstFrameWait.error = summarizeError(fwErr);
           }
-          late.firstFrameWait.elapsedMs = Date.now() - fwT0;
+          late.firstFrameWait.elapsedMs = monotonicNowMs() - fwT0;
           this._log('info', 'late_resolve_first_frame_wait', { sessionId: session.id, firstFrameWait: late.firstFrameWait });
+        }
+        // 等待期间外部若已启动 stop()：加入同一个 stop 单飞操作，绝不重复调用同一 capturer.stop()
+        if (this._stopOperation) {
+          const extOp = this._stopOperation;
+          late.note = 'external_cleanup_during_late_first_frame_wait';
+          late.externalStopJoined = true;
+          let extSucceeded = false;
+          try {
+            await extOp.promise;
+            extSucceeded = true;
+          } catch (extErr) {
+            late.externalStopError = summarizeError(extErr);
+          }
+          late.externalStopSucceeded = extSucceeded;
+          this._lastLateResolve = late;
+          this._log('warn', extSucceeded ? 'late_resolve_cleanup_completed_externally' : 'late_resolve_external_stop_failed', late);
+          return;
         }
         // 等待期间外部若已通过 stop() 完成清理，则不再重复 stop
         if (this._state !== STATES.ACTIVE || this._session !== session || this._capturer !== capturer) {
@@ -1040,31 +1527,67 @@ class ScreenProvider {
           return;
         }
         this._diag.lateCapturerStopAttemptCount++;
+        this._diag.stopUnderlyingCallCount++;
         late.stopAttempted = true;
         this._log('warn', 'late_resolve_detected_stopping_capturer', { sessionId: session.id, capturerCtor: capturerCtor });
+        const lateOp = {
+          session: session,
+          capturer: capturer,
+          sessionId: session.id,
+          previousState: STATES.ACTIVE,
+          kind: 'late',
+          startedAt: isoNow(),
+          promise: null
+        };
+        this._stopOperation = lateOp;
+        session.stopStartedAt = lateOp.startedAt;
+        lateOp.promise = (async () => {
+          try {
+            await Promise.resolve(capturer.stop());
+            if (this._capturer === capturer && this._sessionId === session.id) {
+              late.stopSucceeded = true;
+              this._diag.lateCapturerStopSuccessCount++;
+              this._capturer = null;
+              session.capturer = null;
+              if (this._session === session) this._session = null;
+              this._sessionId = null;
+              this._lastLateResolve = late;
+              if (this._state === STATES.ACTIVE || this._state === STATES.ERROR) {
+                this._transition(STATES.IDLE, 'late_resolve_capturer_stopped');
+              }
+              this._log('info', 'late_resolve_cleaned', late);
+              return deepFreeze({ ok: true, alreadyStopped: false, stoppedSessionId: session.id, state: this._state });
+            }
+            // 已被其他流程清理：底层 stop 仍真实成功，但不得触碰新会话状态
+            late.stopSucceeded = true;
+            late.note = 'external_cleanup_completed_during_late_stop';
+            this._diag.lateCapturerStopSuccessCount++;
+            this._lastLateResolve = late;
+            this._log('warn', 'late_resolve_stop_completed_after_external_cleanup', late);
+            return deepFreeze({ ok: true, alreadyStopped: false, stoppedSessionId: session.id, state: this._state, note: 'external_cleanup_completed_during_late_stop' });
+          } catch (stopErr) {
+            late.error = summarizeError(stopErr);
+            this._lastLateResolve = late;
+            const stopErrWrapped = new ScreenProviderError(
+              ERROR_CODES.STOP_FAILED,
+              'Failed to stop late-resolved ScreenCapturer: ' + errMessage(stopErr),
+              { cause: stopErr, details: { sessionId: session.id, lateResolve: true, referenceRetained: true } }
+            );
+            this._lastError = summarizeError(stopErrWrapped);
+            // 保留 _capturer 引用以便调用者通过 stop() 重试真实清理；ERROR -> IDLE 必须经过成功 stop
+            if (this._capturer === capturer && this._sessionId === session.id) {
+              if (this._state !== STATES.ERROR) this._transition(STATES.ERROR, 'late_resolve_stop_failed');
+            }
+            this._log('error', 'late_resolve_stop_failed', summarizeError(stopErrWrapped));
+            throw stopErrWrapped;
+          } finally {
+            if (this._stopOperation === lateOp) this._stopOperation = null;
+          }
+        })();
         try {
-          await Promise.resolve(capturer.stop());
-          late.stopSucceeded = true;
-          this._diag.lateCapturerStopSuccessCount++;
-          this._capturer = null;
-          session.capturer = null;
-          this._session = null;
-          this._sessionId = null;
-          this._lastLateResolve = late;
-          this._transition(STATES.IDLE, 'late_resolve_capturer_stopped');
-          this._log('info', 'late_resolve_cleaned', late);
-        } catch (stopErr) {
-          late.error = summarizeError(stopErr);
-          this._lastLateResolve = late;
-          const stopErrWrapped = new ScreenProviderError(
-            ERROR_CODES.STOP_FAILED,
-            'Failed to stop late-resolved ScreenCapturer: ' + errMessage(stopErr),
-            { cause: stopErr, details: { sessionId: session.id, lateResolve: true, referenceRetained: true } }
-          );
-          this._lastError = summarizeError(stopErrWrapped);
-          // 保留 _capturer 引用以便调用者通过 stop() 重试真实清理；ERROR -> IDLE 必须经过成功 stop
-          this._transition(STATES.ERROR, 'late_resolve_stop_failed');
-          this._log('error', 'late_resolve_stop_failed', summarizeError(stopErrWrapped));
+          await lateOp.promise;
+        } catch (internalStopErr) {
+          // 失败原因已写入 late.error / _lastError / ERROR 状态；外部 stop() 并发加入者会收到同一拒绝
         }
         return;
       }
