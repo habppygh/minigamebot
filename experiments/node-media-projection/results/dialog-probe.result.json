@@ -1,0 +1,150 @@
+{
+  "test": "phase2a_dialog_probe",
+  "time": "2026-12-27T11:09:10.460Z",
+  "note": "只读探针：不点击、不发起授权",
+  "probes": [
+    {
+      "name": "title_id_only",
+      "queryKeys": [
+        "id"
+      ],
+      "id": "com.android.systemui:id/dialog_title",
+      "textType": "undefined",
+      "rawIsPromise": true,
+      "elapsedMs": 70,
+      "matched": false,
+      "snapshot": null
+    },
+    {
+      "name": "title_text_regex_only",
+      "queryKeys": [
+        "text"
+      ],
+      "textType": "RegExp",
+      "rawIsPromise": true,
+      "elapsedMs": 25,
+      "matched": true,
+      "snapshot": {
+        "className": "android.widget.TextView",
+        "packageName": "com.android.systemui",
+        "id": "dialog_title",
+        "text": "要开始使用Bot.js录制或投射内容吗？",
+        "desc": "",
+        "clickable": false,
+        "enabled": true,
+        "visibleToUser": true,
+        "bounds": [
+          98,
+          501,
+          622,
+          602
+        ],
+        "center": [
+          360,
+          551.5
+        ]
+      }
+    },
+    {
+      "name": "title_id_and_text_regex",
+      "queryKeys": [
+        "id",
+        "text"
+      ],
+      "id": "com.android.systemui:id/dialog_title",
+      "textType": "RegExp",
+      "rawIsPromise": true,
+      "elapsedMs": 24,
+      "matched": false,
+      "snapshot": null
+    },
+    {
+      "name": "title_id_and_text_string",
+      "queryKeys": [
+        "id",
+        "text"
+      ],
+      "id": "com.android.systemui:id/dialog_title",
+      "textType": "string",
+      "rawIsPromise": true,
+      "elapsedMs": 20,
+      "matched": false,
+      "snapshot": null
+    },
+    {
+      "name": "button1_id_only",
+      "queryKeys": [
+        "id"
+      ],
+      "id": "android:id/button1",
+      "textType": "undefined",
+      "rawIsPromise": true,
+      "elapsedMs": 30,
+      "matched": false,
+      "snapshot": null
+    },
+    {
+      "name": "button1_id_and_clickable",
+      "queryKeys": [
+        "id",
+        "clickable"
+      ],
+      "id": "android:id/button1",
+      "textType": "undefined",
+      "clickable": true,
+      "rawIsPromise": true,
+      "elapsedMs": 28,
+      "matched": false,
+      "snapshot": null
+    },
+    {
+      "name": "button2_id_only",
+      "queryKeys": [
+        "id"
+      ],
+      "id": "android:id/button2",
+      "textType": "undefined",
+      "rawIsPromise": true,
+      "elapsedMs": 19,
+      "matched": false,
+      "snapshot": null
+    },
+    {
+      "name": "text_立即开始",
+      "queryKeys": [
+        "text"
+      ],
+      "textType": "string",
+      "rawIsPromise": true,
+      "elapsedMs": 15,
+      "matched": true,
+      "snapshot": {
+        "className": "android.widget.Button",
+        "packageName": "com.android.systemui",
+        "id": "button1",
+        "text": "立即开始",
+        "desc": "",
+        "clickable": true,
+        "enabled": true,
+        "visibleToUser": true,
+        "bounds": [
+          486,
+          783,
+          646,
+          879
+        ],
+        "center": [
+          566,
+          831
+        ]
+      }
+    }
+  ],
+  "env": {
+    "currentPackage": "com.android.systemui",
+    "currentActivity": "com.android.systemui.media.MediaProjectionPermissionActivity"
+  },
+  "windowsErr": "TypeError: acc.windows is not a function\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/experiments/node-media-projection/dialog-probe.node.js:49:28)\n    at Object.<anonymous> (/storage/emulated/0/botjs/mcp/MiniGameBot/experiments/node-media-projection/dialog-probe.node.js:99:3)\n    at Module._compile (node:internal/modules/cjs/loader:1103:14)\n    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1155:10)\n    at Module.load (node:internal/modules/cjs/loader:981:32)\n    at Function.Module._load (node:internal/modules/cjs/loader:822:12)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:168:29)\n    at ModuleJob.run (node:internal/modules/esm/module_job:195:25)\n    at async Promise.all (index 0)\n    at async ESMLoader.import (node:internal/modules/esm/loader:337:24)",
+  "rootErr": "TypeError: acc.root is not a function\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/experiments/node-media-projection/dialog-probe.node.js:60:28)\n    at Object.<anonymous> (/storage/emulated/0/botjs/mcp/MiniGameBot/experiments/node-media-projection/dialog-probe.node.js:99:3)\n    at Module._compile (node:internal/modules/cjs/loader:1103:14)\n    at Object.Module._extensions..js (node:internal/modules/cjs/loader:1155:10)\n    at Module.load (node:internal/modules/cjs/loader:981:32)\n    at Function.Module._load (node:internal/modules/cjs/loader:822:12)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:168:29)\n    at ModuleJob.run (node:internal/modules/esm/module_job:195:25)\n    at async Promise.all (index 0)\n    at async ESMLoader.import (node:internal/modules/esm/loader:337:24)",
+  "finishedAt": "2026-12-27T11:09:11.326Z"
+}

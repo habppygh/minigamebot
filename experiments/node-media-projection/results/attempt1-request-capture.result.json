@@ -1,0 +1,129 @@
+{
+  "test": "phase2a_request_capture",
+  "time": "2026-12-27T11:07:30.855Z",
+  "note": "单次可控实验：仅调用 1 次 requestScreenCapture；授权弹窗需通过多重约束后才点击；不循环重试",
+  "cwd": "/storage/emulated/0/botjs/mcp",
+  "dirname": "/storage/emulated/0/botjs/mcp/MiniGameBot/experiments/node-media-projection",
+  "steps": [
+    {
+      "t": "2026-12-27T11:07:30.865Z",
+      "ms": 10,
+      "step": "script_start",
+      "data": {
+        "pid": 17861,
+        "node": "v16.14.0",
+        "cwd": "/storage/emulated/0/botjs/mcp",
+        "dirname": "/storage/emulated/0/botjs/mcp/MiniGameBot/experiments/node-media-projection"
+      }
+    },
+    {
+      "t": "2026-12-27T11:07:31.346Z",
+      "ms": 491,
+      "step": "modules_loaded",
+      "data": {
+        "mediaProjectionKeys": [
+          "ScreenCaptureRequestError",
+          "ImageUnavailableError",
+          "Orientation",
+          "ScreenCapturer",
+          "requestScreenCapture"
+        ],
+        "imageHasReadImageSync": true,
+        "device": {}
+      }
+    },
+    {
+      "t": "2026-12-27T11:07:31.375Z",
+      "ms": 520,
+      "step": "baseline_ui",
+      "data": {
+        "currentPackage": "org.botjs.app",
+        "currentActivity": "org.botjs.app.feature.workspace.MainActivity"
+      }
+    },
+    {
+      "t": "2026-12-27T11:07:31.412Z",
+      "ms": 558,
+      "step": "before_requestScreenCapture_call",
+      "data": {
+        "options": {
+          "orientation": 1
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T11:07:31.446Z",
+      "ms": 591,
+      "step": "after_requestScreenCapture_call",
+      "data": {
+        "returnedPromise": true
+      }
+    },
+    {
+      "t": "2026-12-27T11:08:16.473Z",
+      "ms": 45618,
+      "step": "auth_failed",
+      "data": {
+        "error": "Error: requestScreenCapture timeout after 45000ms\n    at Timeout.<anonymous> (/storage/emulated/0/botjs/mcp/MiniGameBot/experiments/node-media-projection/request-capture.node.js:70:45)\n    at listOnTimeout (node:internal/timers:559:17)\n    at processTimers (node:internal/timers:502:7)"
+      }
+    },
+    {
+      "t": "2026-12-27T11:08:16.696Z",
+      "ms": 45841,
+      "step": "script_finished",
+      "data": {
+        "requestCalled": true,
+        "requestReturnedPromise": true,
+        "authSuccess": false,
+        "dialogPoll": {
+          "iterations": 132,
+          "foundCount": 0,
+          "errors": 0
+        },
+        "clickAttempted": false,
+        "clickResult": null,
+        "capturerObtained": false,
+        "capturesRequested": 5,
+        "capturesSucceeded": 0,
+        "distinctFrameHashes": 0,
+        "allCapturesPass": false,
+        "authorizationSessionsUsed": 1,
+        "reauthorizationCount": 0,
+        "failureCategory": "A_or_B_node_cannot_initiate_or_detect_dialog",
+        "authError": "Error: requestScreenCapture timeout after 45000ms\n    at Timeout.<anonymous> (/storage/emulated/0/botjs/mcp/MiniGameBot/experiments/node-media-projection/request-capture.node.js:70:45)\n    at listOnTimeout (node:internal/timers:559:17)\n    at processTimers (node:internal/timers:502:7)",
+        "captureError": null
+      }
+    }
+  ],
+  "errors": [],
+  "captures": [],
+  "authDialog": null,
+  "click": {
+    "attempted": false,
+    "result": null
+  },
+  "summary": {
+    "requestCalled": true,
+    "requestReturnedPromise": true,
+    "authSuccess": false,
+    "dialogPoll": {
+      "iterations": 132,
+      "foundCount": 0,
+      "errors": 0
+    },
+    "clickAttempted": false,
+    "clickResult": null,
+    "capturerObtained": false,
+    "capturesRequested": 5,
+    "capturesSucceeded": 0,
+    "distinctFrameHashes": 0,
+    "allCapturesPass": false,
+    "authorizationSessionsUsed": 1,
+    "reauthorizationCount": 0,
+    "failureCategory": "A_or_B_node_cannot_initiate_or_detect_dialog",
+    "authError": "Error: requestScreenCapture timeout after 45000ms\n    at Timeout.<anonymous> (/storage/emulated/0/botjs/mcp/MiniGameBot/experiments/node-media-projection/request-capture.node.js:70:45)\n    at listOnTimeout (node:internal/timers:559:17)\n    at processTimers (node:internal/timers:502:7)",
+    "captureError": null
+  },
+  "finishedAt": "2026-12-27T11:08:16.696Z",
+  "durationMs": 45841
+}

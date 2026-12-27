@@ -1,0 +1,137 @@
+{
+  "test": "phase2a_capture_result",
+  "time": "2026-12-27T11:10:54.245Z",
+  "note": "独立校验脚本：只读取已保存 PNG，用 image.readImageSync 复读并采样校验；不截图、不点击",
+  "expectedCount": 5,
+  "expectedSize": {
+    "width": 720,
+    "height": 1280
+  },
+  "images": [
+    {
+      "index": 1,
+      "file": "results/capture-1.png",
+      "exists": true,
+      "bytes": 223985,
+      "sha256": "b57a0ebd778193b2346a15045b484fa9b279c2b35c6c7b0fcd2ad2a0748f5b72",
+      "readOk": true,
+      "width": 720,
+      "height": 1280,
+      "samplePoints": 64,
+      "distinctSampleColors": 11,
+      "nonBlackSampleRatio": 1,
+      "checks": {
+        "exists": true,
+        "readOk": true,
+        "sizeMatch": true,
+        "notEmptyFile": true,
+        "sampleNotBlank": true,
+        "sampleNonBlack": true
+      },
+      "pass": true
+    },
+    {
+      "index": 2,
+      "file": "results/capture-2.png",
+      "exists": true,
+      "bytes": 223839,
+      "sha256": "ecc49d5ddd6c6e95357fea8f743fafd1c5f9c6d8acc27f0149d469d1ce906a6b",
+      "readOk": true,
+      "width": 720,
+      "height": 1280,
+      "samplePoints": 64,
+      "distinctSampleColors": 11,
+      "nonBlackSampleRatio": 1,
+      "checks": {
+        "exists": true,
+        "readOk": true,
+        "sizeMatch": true,
+        "notEmptyFile": true,
+        "sampleNotBlank": true,
+        "sampleNonBlack": true
+      },
+      "pass": true
+    },
+    {
+      "index": 3,
+      "file": "results/capture-3.png",
+      "exists": true,
+      "bytes": 223977,
+      "sha256": "8302f83d76fb03984064f6aa9d6158d6a84416c91690668d7d79049a722496ef",
+      "readOk": true,
+      "width": 720,
+      "height": 1280,
+      "samplePoints": 64,
+      "distinctSampleColors": 11,
+      "nonBlackSampleRatio": 1,
+      "checks": {
+        "exists": true,
+        "readOk": true,
+        "sizeMatch": true,
+        "notEmptyFile": true,
+        "sampleNotBlank": true,
+        "sampleNonBlack": true
+      },
+      "pass": true
+    },
+    {
+      "index": 4,
+      "file": "results/capture-4.png",
+      "exists": true,
+      "bytes": 233768,
+      "sha256": "b7a75a26f8b4c385691cd9ffcd46edb9661c3ea1dcefbf0b04b7f135cc764240",
+      "readOk": true,
+      "width": 720,
+      "height": 1280,
+      "samplePoints": 64,
+      "distinctSampleColors": 11,
+      "nonBlackSampleRatio": 1,
+      "checks": {
+        "exists": true,
+        "readOk": true,
+        "sizeMatch": true,
+        "notEmptyFile": true,
+        "sampleNotBlank": true,
+        "sampleNonBlack": true
+      },
+      "pass": true
+    },
+    {
+      "index": 5,
+      "file": "results/capture-5.png",
+      "exists": true,
+      "bytes": 226485,
+      "sha256": "6f707cd401f07536e49b6d616bed084543de15d8ba4d19c0744523f2461cdcd9",
+      "readOk": true,
+      "width": 720,
+      "height": 1280,
+      "samplePoints": 64,
+      "distinctSampleColors": 12,
+      "nonBlackSampleRatio": 1,
+      "checks": {
+        "exists": true,
+        "readOk": true,
+        "sizeMatch": true,
+        "notEmptyFile": true,
+        "sampleNotBlank": true,
+        "sampleNonBlack": true
+      },
+      "pass": true
+    }
+  ],
+  "checks": {
+    "imageReadSyncAvailable": true,
+    "expectedFiveImages": true,
+    "allImagesPass": true,
+    "allHashesDistinct": true
+  },
+  "allPass": true,
+  "imageModule": {
+    "readImageSyncIsFunction": true,
+    "readImageIsFunction": true
+  },
+  "foundCount": 5,
+  "passCount": 5,
+  "uniqueHashCount": 5,
+  "finishedAt": "2026-12-27T11:10:54.759Z"
+}

@@ -1,0 +1,667 @@
+{
+  "test": "phase2a_inspect",
+  "time": "2026-12-27T11:00:54.151Z",
+  "note": "仅只读检查；未调用 media_projection.requestScreenCapture，未触发任何授权弹窗",
+  "env": {
+    "node": "v16.14.0",
+    "v8": "9.4.146.24-node.20",
+    "arch": "arm64",
+    "platform": "android",
+    "cwd": "/storage/emulated/0/botjs/mcp",
+    "projectRoot": "/storage/emulated/0/botjs/mcp/MiniGameBot",
+    "dirname": "/storage/emulated/0/botjs/mcp/MiniGameBot/experiments/node-media-projection",
+    "pid": 17861
+  },
+  "modules": {
+    "media_projection": {
+      "name": "media_projection",
+      "requireOk": true,
+      "exportCount": 5,
+      "exportKeys": [
+        "ScreenCaptureRequestError",
+        "ImageUnavailableError",
+        "Orientation",
+        "ScreenCapturer",
+        "requestScreenCapture"
+      ],
+      "exports": {
+        "ScreenCaptureRequestError": {
+          "type": "function",
+          "name": "ScreenCaptureRequestError",
+          "length": 1
+        },
+        "ImageUnavailableError": {
+          "type": "function",
+          "name": "ImageUnavailableError",
+          "length": 1
+        },
+        "Orientation": {
+          "type": "object",
+          "keys": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "CURRENT",
+            "AUTO",
+            "LANDSCAPE",
+            "PORTRAIT"
+          ]
+        },
+        "ScreenCapturer": {
+          "type": "function",
+          "name": "ScreenCapturer",
+          "length": 2
+        },
+        "requestScreenCapture": {
+          "type": "function",
+          "name": "requestScreenCapture",
+          "length": 2
+        }
+      }
+    },
+    "media": {
+      "name": "media",
+      "requireOk": true,
+      "exportCount": 3,
+      "exportKeys": [
+        "MediaPlayer",
+        "scanFile",
+        "playMusic"
+      ]
+    },
+    "accessibility": {
+      "name": "accessibility",
+      "requireOk": true,
+      "exportCount": 32,
+      "exportKeys": [
+        "accessibility",
+        "click",
+        "longClick",
+        "press",
+        "swipe",
+        "performGesture",
+        "performGestures",
+        "performGlobalAction",
+        "back",
+        "home",
+        "toggleRecents",
+        "openNotifications",
+        "openQuickSettings",
+        "togglePowerDialog",
+        "toggleSplitScreen",
+        "lockScreen",
+        "sendKeyCodeHeadsethook",
+        "triggerAccessibilityButton",
+        "triggerAccessibilityShortcut",
+        "showLauncherAllApps",
+        "takeScreenshot",
+        "currentPackage",
+        "currentActivity",
+        "select",
+        "clickText",
+        "inputText",
+        "setText",
+        "scrollForward",
+        "scrollBackward",
+        "nextEvent",
+        "nextEventOrNull",
+        "StrokeDescription"
+      ]
+    },
+    "ui_selector": {
+      "name": "ui_selector",
+      "requireOk": true,
+      "exportCount": 3,
+      "exportKeys": [
+        "TraversalOrder",
+        "NotFoundError",
+        "UiSelector"
+      ]
+    },
+    "ui_object": {
+      "name": "ui_object",
+      "requireOk": true,
+      "exportCount": 2,
+      "exportKeys": [
+        "UiObject",
+        "Rect"
+      ]
+    },
+    "image": {
+      "name": "image",
+      "requireOk": true,
+      "exportCount": 32,
+      "exportKeys": [
+        "FeatureDetectMethod",
+        "FeatureMatcher",
+        "ImageFeatures",
+        "ImageFeaturesImpl",
+        "Image",
+        "readImageSync",
+        "readImage",
+        "loadImage",
+        "writeImage",
+        "writeImageSync",
+        "decodeImage",
+        "decodeImageSync",
+        "encodeImage",
+        "encodeImageSync",
+        "encodeImageToBuffer",
+        "encodeImageToBufferSync",
+        "decodeImageFromBuffer",
+        "decodeImageFromBufferSync",
+        "MAX_LEVEL_AUTO",
+        "findImage",
+        "findImageInRegion",
+        "findImageSync",
+        "findImageInRegionSync",
+        "findColorSync",
+        "findColor",
+        "detectsColor",
+        "findMultiColorsSync",
+        "findMultiColors",
+        "detectsMultiColors",
+        "matchFeatures",
+        "matchTemplate",
+        "matchTemplateSync"
+      ]
+    },
+    "device": {
+      "name": "device",
+      "requireOk": true,
+      "exportCount": 4,
+      "exportKeys": [
+        "OS",
+        "BrightnessMode",
+        "Device",
+        "device"
+      ]
+    },
+    "shell": {
+      "name": "shell",
+      "requireOk": true,
+      "exportCount": 10,
+      "exportKeys": [
+        "setDefaultShellOptions",
+        "getDefaultShellOptions",
+        "createShell",
+        "exec",
+        "checkAccess",
+        "isRootAvailable",
+        "Tap",
+        "Swipe",
+        "SendKey",
+        "InputText"
+      ]
+    },
+    "work_manager": {
+      "name": "work_manager",
+      "requireOk": true,
+      "exportCount": 12,
+      "exportKeys": [
+        "addDailyTask",
+        "addWeeklyTask",
+        "addOneTimeTask",
+        "addIntentTask",
+        "addBroadcastIntentTask",
+        "addActivityIntentTask",
+        "getTimedTask",
+        "getIntentTask",
+        "removeIntentTask",
+        "removeTimedTask",
+        "queryTimedTasks",
+        "queryIntentTasks"
+      ]
+    },
+    "notification": {
+      "name": "notification",
+      "requireOk": true,
+      "exportCount": 4,
+      "exportKeys": [
+        "notify",
+        "cancel",
+        "requestListeningNotifications",
+        "goToNotificationListenerSettings"
+      ]
+    },
+    "app": {
+      "name": "app",
+      "requireOk": true,
+      "exportCount": 23,
+      "exportKeys": [
+        "packageName",
+        "makeIntent",
+        "startActivity",
+        "startService",
+        "sendBroadcast",
+        "sendEmail",
+        "launchApp",
+        "getPackageName",
+        "launch",
+        "intentToShell",
+        "parseUri",
+        "getUriForFile",
+        "getAppName",
+        "openAppSettings",
+        "uninstall",
+        "viewFile",
+        "editFile",
+        "openUrl",
+        "getInstalledApps",
+        "getInstalledPackages",
+        "getApkInfo",
+        "registerBroadcastReceiver",
+        "unregisterBroadcastReceiver"
+      ]
+    },
+    "floating_window": {
+      "name": "floating_window",
+      "requireOk": true,
+      "exportCount": 12,
+      "exportKeys": [
+        "FLAG_DIM_BEHIND",
+        "FLAG_NOT_FOCUSABLE",
+        "FLAG_NOT_TOUCHABLE",
+        "FLAG_KEEP_SCREEN_ON",
+        "FLAG_LAYOUT_IN_SCREEN",
+        "FLAG_LAYOUT_NO_LIMITS",
+        "FLAG_FULLSCREEN",
+        "FLAG_SECURE",
+        "FLAG_WATCH_OUTSIDE_TOUCH",
+        "createWindow",
+        "canDrawOverlays",
+        "manageDrawOverlays"
+      ]
+    },
+    "settings": {
+      "name": "settings",
+      "requireOk": true,
+      "exportCount": 5,
+      "exportKeys": [
+        "stableMode",
+        "enableAccessibilityServiceByRoot",
+        "stopAllOnVolumeUp",
+        "noConsoleOnLaunch",
+        "foregroundService"
+      ]
+    }
+  },
+  "mediaProjection": {
+    "exportKeys": [
+      "ScreenCaptureRequestError",
+      "ImageUnavailableError",
+      "Orientation",
+      "ScreenCapturer",
+      "requestScreenCapture"
+    ],
+    "requestScreenCapture": {
+      "type": "function",
+      "name": "requestScreenCapture",
+      "length": 2,
+      "sourceSnippet": "function requestScreenCapture(options, context) {\n    var _a;\n    $autojs.__internals.scriptService.setForeground(true);\n    const ctx = context !== null && context !== void 0 ? context : $autojs.androidContext;\n    const mergedOptions = Object.assign(Object.assign({}, options), { orientation: (_a = options === null || options === void 0 ? void 0 : options.orientation) !== null && _a !== void 0 ? _a : Orientation.AUTO });\n    return (0, lang_1.promise)((resolve, reject) => {\n        new ScreenCaptureRequester().request(ctx, $java.wrap({\n            onRequestResult: (result, data) => {\n                if (result != RESULT_OK) {\n                    reject(new ScreenCaptureRequestError(`code = ${result}`));\n                    return;\n                }\n                let screenCapturer;\n    "
+    },
+    "ScreenCapturer": {
+      "type": "function",
+      "name": "ScreenCapturer",
+      "length": 2,
+      "sourceSnippet": "class ScreenCapturer extends events_1.EventEmitter {\n    /**\n     * @internal\n     */\n    constructor(mediaProjection, options) {\n        super();\n        this._imageOutdated = false;\n        this._orientation = Orientation.CURRENT;\n        this.imageAvailable = new lang_1.Deferred();\n        this.onExit = () => {\n            this.stop();\n        };\n        this.options = options;\n        this.mediaProjection = mediaProjection;\n        this.mediaProjection.setHandler(handler_thread_1.sharedHandlerThread.handler);\n        this.mediaProjection.setImageAvailableListener($java.wrap(() => {\n            this._imageOutdated = true;\n            this.imageAvailable.resolve(true);\n            this.emit('image_available');\n        }));\n        if (options.orientation === Orientation.AUTO) {\n         "
+    },
+    "Orientation": {
+      "type": "object",
+      "keys": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "CURRENT",
+        "AUTO",
+        "LANDSCAPE",
+        "PORTRAIT"
+      ]
+    },
+    "ImageUnavailableError": {
+      "name": "ImageUnavailableError",
+      "proto": [
+        "constructor"
+      ]
+    },
+    "ScreenCaptureRequestError": {
+      "name": "ScreenCaptureRequestError",
+      "proto": [
+        "constructor"
+      ]
+    },
+    "screenCapturerMethods": [
+      "latestImage",
+      "latestImageOrNull",
+      "nextImage",
+      "awaitForImageAvailable",
+      "stop",
+      "refreshVirtualDisplay",
+      "initVirtualDisplay",
+      "getVirtualDisplayConfig",
+      "getOrientationAwareMetrics"
+    ]
+  },
+  "javaBridge": {
+    "autojsGlobalType": "object",
+    "autojsKeys": [
+      "toString",
+      "java",
+      "androidContext",
+      "application",
+      "__internals",
+      "properties",
+      "keepRunning",
+      "cancelKeepRunning",
+      "__emitter",
+      "__emit",
+      "requireAutoJsVersion",
+      "isReleaseMode"
+    ],
+    "hasInternals": true,
+    "internalsKeys": [
+      "accessibilityGlobals",
+      "applicationGlobals",
+      "ui",
+      "engineService",
+      "scriptService",
+      "imgproc",
+      "datastoreManager"
+    ],
+    "javaType": "object",
+    "javaKeys": [
+      "constructors",
+      "prototypes",
+      "_getReturnValue",
+      "addClassInitializer",
+      "findClassOrNull",
+      "_classForName",
+      "findClass",
+      "className",
+      "create",
+      "createSync",
+      "setThreadMode",
+      "setDefaultThreadMode",
+      "wrap",
+      "createValueHolder",
+      "boxBoolean",
+      "boxByte",
+      "boxChar",
+      "boxDouble",
+      "boxFloat",
+      "boxInt",
+      "boxLong",
+      "boxShort",
+      "_defineClass",
+      "_generatedClasses",
+      "_construct",
+      "getClassInfo",
+      "__callMethod",
+      "getField",
+      "setField",
+      "__createJavaObject",
+      "__makeReference",
+      "__anyThreadWrapper",
+      "__createValueHolder",
+      "__setArrayElement",
+      "__loadDex",
+      "__loadJar",
+      "__defineClass",
+      "__classForName",
+      "defineClass",
+      "loadDex"
+    ],
+    "hasAndroidContext": true,
+    "scriptServiceSetForeground": {
+      "exists": true,
+      "setForeground": "function",
+      "keys": []
+    },
+    "keepRunningType": "function",
+    "cancelKeepRunningType": "function"
+  },
+  "androidClasses": {
+    "android.media.projection.MediaProjectionManager": {
+      "checked": true,
+      "found": true,
+      "className": "function () {\n            if (classInfo.isArray) {\n                return constructJavaArray(className, classInfo, arguments, this, constructor);\n            }\n            if (arguments.length === 1 && arguments[0] === LATE_INIT) {\n                return;\n            }\n            const args = Array.prototype.slice.call(arguments);\n            if (isGenerated) {\n                args.push(this);\n            }\n            const javaObjectId = $java.__createJavaObject(className, args, THREAD_CURRENT);\n            $java.setThreadMode(this, constructor[THREAD_MODE]);\n            $java.__makeReference(this, javaObjectId);\n        }"
+    },
+    "android.media.projection.MediaProjection": {
+      "checked": true,
+      "found": true,
+      "className": "function () {\n            if (classInfo.isArray) {\n                return constructJavaArray(className, classInfo, arguments, this, constructor);\n            }\n            if (arguments.length === 1 && arguments[0] === LATE_INIT) {\n                return;\n            }\n            const args = Array.prototype.slice.call(arguments);\n            if (isGenerated) {\n                args.push(this);\n            }\n            const javaObjectId = $java.__createJavaObject(className, args, THREAD_CURRENT);\n            $java.setThreadMode(this, constructor[THREAD_MODE]);\n            $java.__makeReference(this, javaObjectId);\n        }"
+    },
+    "android.content.Intent": {
+      "checked": true,
+      "found": true,
+      "className": "function () {\n            if (classInfo.isArray) {\n                return constructJavaArray(className, classInfo, arguments, this, constructor);\n            }\n            if (arguments.length === 1 && arguments[0] === LATE_INIT) {\n                return;\n            }\n            const args = Array.prototype.slice.call(arguments);\n            if (isGenerated) {\n                args.push(this);\n            }\n            const javaObjectId = $java.__createJavaObject(className, args, THREAD_CURRENT);\n            $java.setThreadMode(this, constructor[THREAD_MODE]);\n            $java.__makeReference(this, javaObjectId);\n        }"
+    },
+    "android.app.Activity": {
+      "checked": true,
+      "found": true,
+      "className": "function () {\n            if (classInfo.isArray) {\n                return constructJavaArray(className, classInfo, arguments, this, constructor);\n            }\n            if (arguments.length === 1 && arguments[0] === LATE_INIT) {\n                return;\n            }\n            const args = Array.prototype.slice.call(arguments);\n            if (isGenerated) {\n                args.push(this);\n            }\n            const javaObjectId = $java.__createJavaObject(className, args, THREAD_CURRENT);\n            $java.setThreadMode(this, constructor[THREAD_MODE]);\n            $java.__makeReference(this, javaObjectId);\n        }"
+    },
+    "com.stardust.autojs.core.image.capture.ScreenCaptureRequester": {
+      "checked": true,
+      "found": true,
+      "className": "function () {\n            if (classInfo.isArray) {\n                return constructJavaArray(className, classInfo, arguments, this, constructor);\n            }\n            if (arguments.length === 1 && arguments[0] === LATE_INIT) {\n                return;\n            }\n            const args = Array.prototype.slice.call(arguments);\n            if (isGenerated) {\n                args.push(this);\n            }\n            const javaObjectId = $java.__createJavaObject(className, args, THREAD_CURRENT);\n            $java.setThreadMode(this, constructor[THREAD_MODE]);\n            $java.__makeReference(this, javaObjectId);\n        }"
+    },
+    "org.autojs.autojspro.v8.api.media.NativeMediaProjection": {
+      "checked": true,
+      "found": true,
+      "className": "function () {\n            if (classInfo.isArray) {\n                return constructJavaArray(className, classInfo, arguments, this, constructor);\n            }\n            if (arguments.length === 1 && arguments[0] === LATE_INIT) {\n                return;\n            }\n            const args = Array.prototype.slice.call(arguments);\n            if (isGenerated) {\n                args.push(this);\n            }\n            const javaObjectId = $java.__createJavaObject(className, args, THREAD_CURRENT);\n            $java.setThreadMode(this, constructor[THREAD_MODE]);\n            $java.__makeReference(this, javaObjectId);\n        }"
+    }
+  },
+  "accessibility": {
+    "exportCount": 32,
+    "exportKeys": [
+      "accessibility",
+      "click",
+      "longClick",
+      "press",
+      "swipe",
+      "performGesture",
+      "performGestures",
+      "performGlobalAction",
+      "back",
+      "home",
+      "toggleRecents",
+      "openNotifications",
+      "openQuickSettings",
+      "togglePowerDialog",
+      "toggleSplitScreen",
+      "lockScreen",
+      "sendKeyCodeHeadsethook",
+      "triggerAccessibilityButton",
+      "triggerAccessibilityShortcut",
+      "showLauncherAllApps",
+      "takeScreenshot",
+      "currentPackage",
+      "currentActivity",
+      "select",
+      "clickText",
+      "inputText",
+      "setText",
+      "scrollForward",
+      "scrollBackward",
+      "nextEvent",
+      "nextEventOrNull",
+      "StrokeDescription"
+    ],
+    "selectType": "function",
+    "clickType": "function",
+    "currentPackageType": "function",
+    "currentActivityType": "function",
+    "nextEventType": "function",
+    "inputTextType": "function",
+    "instanceExists": true,
+    "instanceProto": [
+      "onNewListener",
+      "onRmoveListener",
+      "accessibilityDelegate",
+      "onAccessibilityEvent",
+      "root",
+      "rootOrNull",
+      "windows",
+      "enableService",
+      "enableServiceInternal",
+      "service",
+      "enabled",
+      "goToSettings",
+      "enableKeyEvents",
+      "disableKeyEvents",
+      "requiresService",
+      "clearCache",
+      "onKeyEvent",
+      "hasSecureSettingsPermission"
+    ],
+    "eventEmitter": {
+      "on": "function",
+      "once": "function",
+      "addListener": "function",
+      "removeListener": "function"
+    },
+    "state": {
+      "enabled": true,
+      "windowsCount": 4,
+      "currentPackage": "org.botjs.app",
+      "currentActivity": "org.botjs.app.feature.workspace.MainActivity"
+    },
+    "uiSelector": {
+      "requireOk": true,
+      "exports": [
+        "TraversalOrder",
+        "NotFoundError",
+        "UiSelector"
+      ],
+      "protoMethods": [
+        "where",
+        "from",
+        "atMost",
+        "atLeast",
+        "atLeastOne",
+        "timeout",
+        "maxRetries",
+        "retryInterval",
+        "all",
+        "firstOrNull",
+        "first",
+        "findFirst",
+        "findFirstOrNull",
+        "lastOrNull",
+        "last",
+        "findLast",
+        "findLastOrNull",
+        "takeAtOrNull",
+        "takeAt",
+        "findAt",
+        "findAtOrNull",
+        "find",
+        "iterator",
+        "withFindOptions"
+      ]
+    },
+    "selectReturns": "UiSelector",
+    "uiObject": {
+      "requireOk": true,
+      "exports": [
+        "UiObject",
+        "Rect"
+      ],
+      "protoMethods": [
+        "recycle",
+        "refresh",
+        "tree"
+      ]
+    }
+  },
+  "foregroundApis": {
+    "work_manager": {
+      "requireOk": true,
+      "exportKeys": [
+        "addDailyTask",
+        "addWeeklyTask",
+        "addOneTimeTask",
+        "addIntentTask",
+        "addBroadcastIntentTask",
+        "addActivityIntentTask",
+        "getTimedTask",
+        "getIntentTask",
+        "removeIntentTask",
+        "removeTimedTask",
+        "queryTimedTasks",
+        "queryIntentTasks"
+      ]
+    },
+    "notification": {
+      "requireOk": true,
+      "exportKeys": [
+        "notify",
+        "cancel",
+        "requestListeningNotifications",
+        "goToNotificationListenerSettings"
+      ]
+    },
+    "app": {
+      "requireOk": true,
+      "exportKeys": [
+        "packageName",
+        "makeIntent",
+        "startActivity",
+        "startService",
+        "sendBroadcast",
+        "sendEmail",
+        "launchApp",
+        "getPackageName",
+        "launch",
+        "intentToShell",
+        "parseUri",
+        "getUriForFile",
+        "getAppName",
+        "openAppSettings",
+        "uninstall",
+        "viewFile",
+        "editFile",
+        "openUrl",
+        "getInstalledApps",
+        "getInstalledPackages",
+        "getApkInfo",
+        "registerBroadcastReceiver",
+        "unregisterBroadcastReceiver"
+      ]
+    },
+    "appClassInfo": {
+      "exports": [
+        "packageName",
+        "makeIntent",
+        "startActivity",
+        "startService",
+        "sendBroadcast",
+        "sendEmail",
+        "launchApp",
+        "getPackageName",
+        "launch",
+        "intentToShell",
+        "parseUri",
+        "getUriForFile",
+        "getAppName",
+        "openAppSettings",
+        "uninstall",
+        "viewFile",
+        "editFile",
+        "openUrl",
+        "getInstalledApps",
+        "getInstalledPackages",
+        "getApkInfo",
+        "registerBroadcastReceiver",
+        "unregisterBroadcastReceiver"
+      ],
+      "protoMethods": [],
+      "hasActivity": false,
+      "hasStartActivity": false,
+      "hasForeground": false
+    }
+  }
+}

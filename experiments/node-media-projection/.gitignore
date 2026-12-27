@@ -1,0 +1,6 @@
+# 真实截图可能包含设备界面信息，仅本地验证用，不提交仓库
+results/*.png
+results/*.jpg
+results/*.jpeg
+results/*.webp
+results/*.bmp

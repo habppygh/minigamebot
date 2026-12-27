@@ -1,0 +1,94 @@
+{
+  "test": "phase2a_accessibility_monitor",
+  "time": "2026-12-27T11:03:09.152Z",
+  "durationMs": 6000,
+  "note": "只读观察：未调用 requestScreenCapture，未点击任何控件",
+  "state": {
+    "initial": {
+      "enabled": true,
+      "currentPackage": "org.botjs.app",
+      "currentActivity": "org.botjs.app.feature.workspace.MainActivity"
+    },
+    "final": {
+      "enabled": true,
+      "currentPackage": "org.botjs.app",
+      "currentActivity": "org.botjs.app.feature.workspace.MainActivity"
+    }
+  },
+  "windows": [
+    {
+      "title": "",
+      "type": 3,
+      "active": false,
+      "bounds": [
+        0,
+        0,
+        720,
+        48
+      ]
+    },
+    {
+      "title": "",
+      "type": 3,
+      "active": false,
+      "bounds": [
+        153,
+        83,
+        553,
+        171
+      ]
+    },
+    {
+      "title": "",
+      "type": 3,
+      "active": false,
+      "bounds": [
+        656,
+        688,
+        740,
+        772
+      ]
+    },
+    {
+      "title": "Bot.js",
+      "type": 1,
+      "active": true,
+      "bounds": [
+        0,
+        0,
+        720,
+        1280
+      ]
+    }
+  ],
+  "events": {
+    "counts": {
+      "window_state_changed": 0,
+      "window_content_changed": 0,
+      "windows_changed": 0,
+      "view_clicked": 0,
+      "view_focused": 0
+    },
+    "recent": []
+  },
+  "nextEventProbe": {
+    "event": "window_state_changed",
+    "result": null,
+    "elapsedMs": 1218,
+    "timeoutReturnsNull": true,
+    "invalidEventError": "Error: unknown event type 'undefined', must be one of announcement,assist_reading_context,gesture_detection_end,gesture_detection_start,notification_state_changed,touch_exploration_gesture_end,touch_exploration_gesture_start,touch_interaction_end,touch_interaction_start,view_accessibility_focused,view_accessibility_focus_cleared,view_clicked,view_context_clicked,view_focused,view_hover_enter,view_hover_exit,view_long_clicked,view_scrolled,view_selected,view_text_changed,view_text_selection_changed,view_text_traversed_at_movement_granularity,windows_changed,window_content_changed,window_state_changed"
+  },
+  "selectorProbe": {
+    "rawFirstOrNullIsPromise": true,
+    "missAwaitedIsNull": true,
+    "missAwaitedValue": null,
+    "realNodesCount": 0,
+    "realNodeSample": null
+  },
+  "poll": {
+    "iterations": 5,
+    "dialogMatches": 0,
+    "samples": []
+  },
+  "errors": []
+}
