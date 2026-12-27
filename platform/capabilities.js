@@ -80,12 +80,27 @@ function accessFlag(result) {
   return false;
 }
 
+/** 加载被探测模块：优先使用测试注入的替身（值为 null/undefined 视为模块不可用），否则 require(name) */
+function loadProbeModule(name, overrides) {
+  if (overrides && Object.prototype.hasOwnProperty.call(overrides, name)) {
+    const injected = overrides[name];
+    if (injected === null || injected === undefined) {
+      throw new Error('injected: module "' + name + '" unavailable');
+    }
+    return injected;
+  }
+  // eslint-disable-next-line global-require
+  return require(name);
+}
+
 /**
  * 探测当前环境能力。
  * @param {object} [options]
  * @param {object} [options.logger]      可选 logger
  * @param {string} [options.projectRoot] 项目根目录（用于文件系统探测）
  * @param {object} [options.config]      可选 Config
+ * @param {boolean} [options.probeRoot=true] 显式 false 时跳过一切 root 探测（不调用 checkAccess / isRootAvailable / root id）
+ * @param {object} [options.modules]     仅测试用：按模块名注入替身（值为 null 表示该模块不可用）
  * @returns {Promise<object>}
  */
 async function probeCapabilities(options) {
@@ -93,6 +108,10 @@ async function probeCapabilities(options) {
   const logger = opts.logger || null;
   const projectRoot = opts.projectRoot ? path.resolve(opts.projectRoot) : path.resolve(__dirname, '..');
   const log = (msg, extra) => { if (logger && typeof logger.debug === 'function') logger.debug('[capabilities] ' + msg, extra); };
+  // probeRoot 默认允许探测；显式 false 时跳过一切 root 检查（不调用 checkAccess/isRootAvailable/root id）
+  const probeRoot = opts.probeRoot !== false;
+  // 测试可注入模块替身（仅用于测试；生产不传，按名字 require）
+  const moduleOverrides = opts.modules && typeof opts.modules === 'object' ? opts.modules : null;
 
   const report = {
     ok: true,
@@ -121,7 +140,7 @@ async function probeCapabilities(options) {
   for (const name of PROBE_MODULES) {
     try {
       // eslint-disable-next-line global-require
-      const mod = require(name);
+      const mod = loadProbeModule(name, moduleOverrides);
       const keys = mod && (typeof mod === 'object' || typeof mod === 'function') ? Object.keys(mod) : [];
       modules[name] = { ok: true, exports: mod, keys };
       caps['module_' + name] = makeEntry({
@@ -188,41 +207,56 @@ async function probeCapabilities(options) {
     });
 
     // ---------- 5. root 权限 ----------
-    let checkRoot = null;
-    let rootAvailable = null;
-    const rootProbeErrors = [];
-    try { checkRoot = await shellMod.checkAccess('root'); } catch (e) { rootProbeErrors.push('checkAccess("root"): ' + errText(e)); }
-    try { rootAvailable = await shellMod.isRootAvailable(); } catch (e) { rootProbeErrors.push('isRootAvailable(): ' + errText(e)); }
-    const grantedFlag = accessFlag(checkRoot);
-    let rootId = null;
-    let rootIdErr = null;
-    if (grantedFlag) {
-      // 只有 checkAccess('root') 已为 true 才跑 id，避免在未授权设备上弹超级用户授权框
-      try {
-        rootId = normalizeExecResult(await shellMod.exec('id', { root: true }));
-      } catch (e) {
-        rootIdErr = errText(e);
-      }
+    if (!probeRoot) {
+      // 配置禁用：不得调用 checkAccess('root') / isRootAvailable() / root 身份 id，
+      // 也不得把结果伪装成“已检测为无 root”；标记为未探测/已禁用。
+      caps.root = makeEntry({
+        moduleAvailable: null,
+        functionAvailable: null,
+        permissionGranted: null,
+        runtimeTested: null,
+        detail: 'root 探测已禁用（probeRoot=false）：未调用 checkAccess("root")、isRootAvailable() 或 root 身份 id，状态为未探测',
+        evidence: { skipped: true, reason: 'probeRoot=false', inspected: false }
+      });
+      report.notes.push('root: probeRoot=false，已跳过 root 探测（未调用 checkAccess / isRootAvailable / root exec）');
     } else {
-      report.notes.push('root: checkAccess("root") 不为 true，已跳过 root id 检查（避免触发授权弹窗）');
-    }
-    const rootRuntimeOk = !!(rootId && rootId.code === 0 && /uid=0\(root\)/.test(rootId.stdout || ''));
-    caps.root = makeEntry({
-      moduleAvailable: true,
-      functionAvailable: isFunction(shellMod.exec) && isFunction(shellMod.checkAccess),
-      permissionGranted: grantedFlag && (rootRuntimeOk || rootId === null ? true : false),
-      runtimeTested: rootRuntimeOk,
-      detail: rootRuntimeOk
-        ? '已授予 root：shell.exec("id", {root:true}) 返回 uid=0(root)'
-        : (grantedFlag ? ('checkAccess("root")=true，但 id 检查未通过: ' + (rootIdErr || (rootId && rootId.stderr) || 'unknown')) : 'root 未授权或不可用（未执行 root 命令）'),
-      evidence: {
-        checkAccessRoot: checkRoot,
-        isRootAvailable: rootAvailable,
-        idRoot: rootId,
-        idRootError: rootIdErr,
-        errors: rootProbeErrors
+      let checkRoot = null;
+      let rootAvailable = null;
+      const rootProbeErrors = [];
+      try { checkRoot = await shellMod.checkAccess('root'); } catch (e) { rootProbeErrors.push('checkAccess("root"): ' + errText(e)); }
+      try { rootAvailable = await shellMod.isRootAvailable(); } catch (e) { rootProbeErrors.push('isRootAvailable(): ' + errText(e)); }
+      const grantedFlag = accessFlag(checkRoot);
+      let rootId = null;
+      let rootIdErr = null;
+      if (grantedFlag) {
+        // 只有 checkAccess('root') 已为 true 才跑 id，避免在未授权设备上弹超级用户授权框
+        try {
+          rootId = normalizeExecResult(await shellMod.exec('id', { root: true }));
+        } catch (e) {
+          rootIdErr = errText(e);
+        }
+      } else {
+        report.notes.push('root: checkAccess("root") 不为 true，已跳过 root id 检查（避免触发授权弹窗）');
       }
-    });
+      const rootRuntimeOk = !!(rootId && rootId.code === 0 && /uid=0\(root\)/.test(rootId.stdout || ''));
+      caps.root = makeEntry({
+        moduleAvailable: true,
+        functionAvailable: isFunction(shellMod.exec) && isFunction(shellMod.checkAccess),
+        permissionGranted: grantedFlag && (rootRuntimeOk || rootId === null ? true : false),
+        runtimeTested: rootRuntimeOk,
+        detail: rootRuntimeOk
+          ? '已授予 root：shell.exec("id", {root:true}) 返回 uid=0(root)'
+          : (grantedFlag ? ('checkAccess("root")=true，但 id 检查未通过: ' + (rootIdErr || (rootId && rootId.stderr) || 'unknown')) : 'root 未授权或不可用（未执行 root 命令）'),
+        evidence: {
+          skipped: false,
+          checkAccessRoot: checkRoot,
+          isRootAvailable: rootAvailable,
+          idRoot: rootId,
+          idRootError: rootIdErr,
+          errors: rootProbeErrors
+        }
+      });
+    }
   } else {
     report.notes.push('shell 模块不可用，跳过 shell.exec 与 root 探测');
   }
@@ -263,39 +297,59 @@ async function probeCapabilities(options) {
   }
 
   // ---------- 7. image 模块（只确认可加载与关键导出存在，不做读图/匹配） ----------
+  const IMAGE_KEY_EXPORTS = ['readImageSync', 'readImage', 'findColorSync', 'findImageSync', 'matchTemplateSync'];
   const imageMod = modules.image && modules.image.ok ? modules.image.exports : null;
+  const imagePresentExports = imageMod ? IMAGE_KEY_EXPORTS.filter((k) => isFunction(imageMod[k])) : [];
+  const imageMissingExports = IMAGE_KEY_EXPORTS.filter((k) => imagePresentExports.indexOf(k) < 0);
   if (imageMod) {
-    const imageExports = ['readImageSync', 'readImage', 'findColorSync', 'findImageSync', 'matchTemplateSync'];
     caps.image_processing = makeEntry({
       moduleAvailable: true,
-      functionAvailable: imageExports.some((k) => isFunction(imageMod[k])),
+      functionAvailable: imageMissingExports.length === 0,
       runtimeTested: false,
-      detail: 'image 模块可 require；关键导出存在；本阶段不做读图/找色/找图运行测试',
-      evidence: { presentExports: imageExports.filter((k) => isFunction(imageMod[k])) }
+      detail: 'image 模块可 require；仅检查关键导出存在性：present=[' + imagePresentExports.join(', ') + '] missing=[' + (imageMissingExports.join(', ') || '无') + ']；未执行读图/找色/找图/模板匹配（runtimeTested=false）',
+      evidence: { checkedExports: IMAGE_KEY_EXPORTS, presentExports: imagePresentExports, missingExports: imageMissingExports }
+    });
+  } else {
+    caps.image_processing = makeEntry({
+      moduleAvailable: false,
+      functionAvailable: false,
+      runtimeTested: false,
+      detail: 'image 模块不可用；未检查关键导出，未执行读图/找色/找图/模板匹配',
+      evidence: { checkedExports: IMAGE_KEY_EXPORTS, presentExports: [], missingExports: IMAGE_KEY_EXPORTS }
     });
   }
 
   // ---------- 8. 截图路径前提条件（不执行截图） ----------
   const shellOk = !!caps.shell_exec && caps.shell_exec.runtimeTested === true;
-  const imageOk = !!caps.image_processing && caps.image_processing.moduleAvailable === true;
+  const imageModuleOk = !!(modules.image && modules.image.ok && imageMod);
+  const imageReadSyncOk = !!(imageMod && isFunction(imageMod.readImageSync));
   const rootPerm = !!caps.root && caps.root.permissionGranted === true && caps.root.runtimeTested === true;
   const missingChecks = [];
   if (!shellOk) missingChecks.push('shell.exec 运行检查');
-  if (!imageOk) missingChecks.push('image 模块');
-  if (!rootPerm) missingChecks.push('root 授权');
+  if (!imageModuleOk) missingChecks.push('image 模块');
+  else if (!imageReadSyncOk) missingChecks.push('image.readImageSync');
+  if (!probeRoot) missingChecks.push('root 探测（probeRoot=false，未探测）');
+  else if (!rootPerm) missingChecks.push('root 授权');
   const ready = missingChecks.length === 0;
   caps.screenshot_root_screencap = makeEntry({
-    moduleAvailable: shellOk && imageOk,
-    functionAvailable: !!(caps.shell_exec && caps.shell_exec.functionAvailable === true) && !!(caps.image_processing && caps.image_processing.functionAvailable === true),
+    moduleAvailable: shellOk && imageModuleOk,
+    functionAvailable: !!(caps.shell_exec && caps.shell_exec.functionAvailable === true) && imageReadSyncOk,
     permissionGranted: rootPerm,
     runtimeTested: false,
     detail: ready
-      ? '前提就绪：shell.exec + image 模块 + root 已授权；但本阶段不执行截图，运行时尚未验收（NOT_TESTED）'
+      ? '前提就绪：shell.exec + image 模块 + image.readImageSync + root 已授权；但本阶段不执行截图，运行时尚未验收（NOT_TESTED）'
       : ('前提不满足，缺少: ' + missingChecks.join('、')),
     evidence: {
       ready: ready,
       path: 'shell.exec("screencap -p <file>", {root:true}) -> image.readImageSync(file)',
-      checks: { shellExecRuntime: shellOk, imageModule: imageOk, rootPermission: rootPerm }
+      missingChecks: missingChecks,
+      checks: {
+        shellExecRuntime: shellOk,
+        imageModule: imageModuleOk,
+        imageReadImageSync: imageReadSyncOk,
+        rootProbeEnabled: probeRoot,
+        rootPermission: rootPerm
+      }
     }
   });
 

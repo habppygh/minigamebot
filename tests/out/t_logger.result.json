@@ -1,15 +1,15 @@
 {
   "test": "t_logger",
-  "time": "2026-12-27T06:14:58.185Z",
+  "time": "2026-12-27T10:05:40.347Z",
   "passed": 24,
   "failed": 0,
   "total": 24,
-  "durationMs": 368,
+  "durationMs": 487,
   "checks": [
     {
       "label": "formatLocalTime 格式 YYYY-MM-DD HH:mm:ss.SSS +HH:MM",
       "pass": true,
-      "detail": "2026-12-27 14:14:57.822 +08:00"
+      "detail": "2026-12-27 18:05:39.866 +08:00"
     },
     {
       "label": "LEVELS 含 debug/info/warn/error",
@@ -55,10 +55,10 @@
       "label": "文件含 4 个等级且带时间戳/等级/名字",
       "pass": true,
       "detail": [
-        "2026-12-27 14:14:57.836 +08:00 [DEBUG] [test] debug message | {\"a\":1}",
-        "2026-12-27 14:14:57.846 +08:00 [INFO ] [test] info message",
-        "2026-12-27 14:14:57.850 +08:00 [WARN ] [test] warn message | extra-string",
-        "2026-12-27 14:14:57.853 +08:00 [ERROR] [test] error message | Error: boom-error",
+        "2026-12-27 18:05:39.877 +08:00 [DEBUG] [test] debug message | {\"a\":1}",
+        "2026-12-27 18:05:39.889 +08:00 [INFO ] [test] info message",
+        "2026-12-27 18:05:39.892 +08:00 [WARN ] [test] warn message | extra-string",
+        "2026-12-27 18:05:39.894 +08:00 [ERROR] [test] error message | Error: boom-error",
         "    at /storage/emulated/0/botjs/mcp/MiniGameBot/tests/t_logger.node.js:33:33",
         "    at Object.<anonymous> (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/t_logger.node.js:101:3)"
       ]
@@ -88,7 +88,7 @@
     {
       "label": "filter.log 只含 warn/error",
       "pass": true,
-      "detail": "2026-12-27 14:14:57.886 +08:00 [WARN ] [warn-only] visible warn\n2026-12-27 14:14:57.895 +08:00 [ERROR] [warn-only] visible error"
+      "detail": "2026-12-27 18:05:39.928 +08:00 [WARN ] [warn-only] visible warn\n2026-12-27 18:05:39.938 +08:00 [ERROR] [warn-only] visible error"
     },
     {
       "label": "轮转后 rot.log 存在且 <= maxBytes(400)",
@@ -154,10 +154,10 @@
     }
   ],
   "loggerFileSample": [
-    "2026-12-27 14:14:57.836 +08:00 [DEBUG] [test] debug message | {\"a\":1}",
-    "2026-12-27 14:14:57.846 +08:00 [INFO ] [test] info message",
-    "2026-12-27 14:14:57.850 +08:00 [WARN ] [test] warn message | extra-string",
-    "2026-12-27 14:14:57.853 +08:00 [ERROR] [test] error message | Error: boom-error",
+    "2026-12-27 18:05:39.877 +08:00 [DEBUG] [test] debug message | {\"a\":1}",
+    "2026-12-27 18:05:39.889 +08:00 [INFO ] [test] info message",
+    "2026-12-27 18:05:39.892 +08:00 [WARN ] [test] warn message | extra-string",
+    "2026-12-27 18:05:39.894 +08:00 [ERROR] [test] error message | Error: boom-error",
     "    at /storage/emulated/0/botjs/mcp/MiniGameBot/tests/t_logger.node.js:33:33",
     "    at Object.<anonymous> (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/t_logger.node.js:101:3)",
     "    at Module._compile (node:internal/modules/cjs/loader:1103:14)",

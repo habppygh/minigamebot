@@ -1,10 +1,10 @@
 {
   "test": "t_utils",
-  "time": "2026-12-27T06:14:44.997Z",
+  "time": "2026-12-27T10:05:38.033Z",
   "passed": 33,
   "failed": 0,
   "total": 33,
-  "durationMs": 101,
+  "durationMs": 93,
   "checks": [
     {
       "label": "导出齐全",
@@ -116,7 +116,7 @@
       "label": "sleep(60) 实际耗时 >= 50ms",
       "pass": true,
       "detail": {
-        "dt": 69
+        "dt": 65
       }
     },
     {

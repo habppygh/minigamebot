@@ -63,13 +63,14 @@ timeoutMs = 30000
 
 预期：返回 `status=finished`，设备日志 `logs/minigamebot.log` 与启动快照 `logs/last-startup.json` 落盘。
 
-3. 运行测试：对 `tests/t_utils.node.js`、`t_config.node.js`、`t_logger.node.js`、`t_device.node.js`、`t_capabilities.node.js`、`t_main.node.js` 逐个执行 `engines.run_file`，结果写入 `tests/out/<name>.result.json`。本仓库 `tests/out/` 内为本轮设备实跑结果（6 个套件共 143 项断言全部 PASS）。
+3. 运行测试：对 `tests/t_utils.node.js`、`t_config.node.js`、`t_logger.node.js`、`t_device.node.js`、`t_capabilities.node.js`、`t_main.node.js` 逐个执行 `engines.run_file`，结果写入 `tests/out/<name>.result.json`。本仓库 `tests/out/` 内为本轮设备实跑结果（6 个套件共 168 项断言全部 PASS；含审核修正新增的 `probeRoot` 与 `image.readImageSync` 场景测试）。
 
 ## 本轮实跑结果摘要
 
-- `main.node.js`：`status=finished`（1905 ms；快照 `durationMs=1216`），`capabilities.ok=true`
+- `main.node.js`：审核修正后回归 `status=finished`（3629 ms；快照 `durationMs=2734`），`capabilities.ok=true`
 - 设备：720×1280 portrait，density 2 / 320 dpi，model SM-A5260，Android 12 / SDK 32
-- 能力：`node_runtime / filesystem / shell_exec / root / accessibility_service = RUNTIME_TESTED`；`accessibility_actions = PERMISSION_GRANTED`（未执行动作）；`image_processing = FUNCTION_AVAILABLE`（未读图）；`screenshot_root_screencap = PERMISSION_GRANTED`（前提就绪，未截图）；`media_projection = NOT_TESTED`
+- 能力：`node_runtime / filesystem / shell_exec / root / accessibility_service = RUNTIME_TESTED`；`accessibility_actions = PERMISSION_GRANTED`（未执行动作）；`image_processing = FUNCTION_AVAILABLE`（5 个关键导出齐全，未读图）；`screenshot_root_screencap = PERMISSION_GRANTED`（前提分项 `shellExecRuntime / imageModule / imageReadImageSync / rootProbeEnabled / rootPermission` 全 true，未截图）；`media_projection = NOT_TESTED`
+- 能力判断规则（审核修正）：`probeRoot=false` 时完全不调用 root 探测入口，`root = NOT_TESTED` 且四标志位 `null`；截图 `ready` 必须显式满足 `typeof image.readImageSync === 'function'`；`image_processing` 仅在 5 个关键导出全部存在时为 `FUNCTION_AVAILABLE`，始终 `runtimeTested=false`
 - 横竖屏：`classifyOrientation(720,1280)→portrait`、`classifyOrientation(1280,720)→landscape` 纯函数 PASS；实时横屏实测 NOT TESTED（MuMu 该实例 adb 旋屏不生效）
 
 完整结果、日志样例、失败记录与排障过程见 `reports/phase-1-core-skeleton.md`。
@@ -83,10 +84,12 @@ timeoutMs = 30000
 | 文件系统读写删（项目目录） | 已验证 | MuMu |
 | 设备分辨率/密度/型号读取（每次新鲜读取） | 已验证 | MuMu 720×1280 竖屏 |
 | `shell.exec('id')` 非 root | 已验证 | MuMu |
-| `shell.checkAccess('root')` / root `id` | 已验证 | 已授权 root 的 MuMu |
+| `shell.checkAccess('root')` / root `id`（仅 `probeRoot=true` 时探测） | 已验证 | 已授权 root 的 MuMu |
+| `probeRoot=false` 完全跳过 root 探测（`NOT_TESTED`，不伪装无 root） | 已验证（替身单测） | 所有环境（配置控制） |
 | 无障碍服务状态读取（enabled/windows getter） | 已验证 | 无障碍已启用的 MuMu |
 | 无障碍动作导出齐全（未实际执行动作） | 已验证（导出） | MuMu |
-| `image` 模块与关键导出存在（未读图/匹配） | 已验证（导出） | MuMu |
+| `image` 模块 5 个关键导出完整存在性检查（未读图/匹配） | 已验证（导出 + 替身单测） | MuMu |
+| 截图前提严格校验 `image.readImageSync` | 已验证（替身单测 + 真机导出齐全） | 通用 |
 | 实时横屏读取（1280×720） | 尚未独立验收（NOT TESTED，纯函数覆盖） | 待测 |
 | VMOS 兼容 | 未测试 | VMOS |
 | 云手机兼容 | 未测试 | 云手机 |

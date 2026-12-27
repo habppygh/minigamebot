@@ -1,10 +1,10 @@
 {
   "test": "t_capabilities",
-  "time": "2026-12-27T06:15:01.532Z",
-  "passed": 27,
+  "time": "2026-12-27T10:05:45.076Z",
+  "passed": 52,
   "failed": 0,
-  "total": 27,
-  "durationMs": 1394,
+  "total": 52,
+  "durationMs": 1679,
   "checks": [
     {
       "label": "normalizeExecResult({code:0,stdout:\"uid=0(root)\",stderr:\"\"})",
@@ -181,9 +181,12 @@
       "detail": {
         "ready": true,
         "path": "shell.exec(\"screencap -p <file>\", {root:true}) -> image.readImageSync(file)",
+        "missingChecks": [],
         "checks": {
           "shellExecRuntime": true,
           "imageModule": true,
+          "imageReadImageSync": true,
+          "rootProbeEnabled": true,
           "rootPermission": true
         }
       }
@@ -197,6 +200,467 @@
       "label": "report.summary 与各能力 status 一致",
       "pass": true,
       "detail": null
+    },
+    {
+      "label": "probeRoot=false：未调用 shell.checkAccess",
+      "pass": true,
+      "detail": [
+        {
+          "fn": "exec",
+          "cmd": "id",
+          "execOpts": null
+        }
+      ]
+    },
+    {
+      "label": "probeRoot=false：未调用 shell.isRootAvailable",
+      "pass": true,
+      "detail": [
+        {
+          "fn": "exec",
+          "cmd": "id",
+          "execOpts": null
+        }
+      ]
+    },
+    {
+      "label": "probeRoot=false：未执行 root 身份 id（exec 无 root:true）",
+      "pass": true,
+      "detail": [
+        {
+          "fn": "exec",
+          "cmd": "id",
+          "execOpts": null
+        }
+      ]
+    },
+    {
+      "label": "probeRoot=false：仍执行普通身份 shell.exec(\"id\") 探测 shell_exec",
+      "pass": true,
+      "detail": [
+        {
+          "fn": "exec",
+          "cmd": "id",
+          "execOpts": null
+        }
+      ]
+    },
+    {
+      "label": "probeRoot=false：root 状态明确为未探测（NOT_TESTED，permissionGranted/runtimeTested=null）",
+      "pass": true,
+      "detail": {
+        "status": "NOT_TESTED",
+        "moduleAvailable": null,
+        "functionAvailable": null,
+        "permissionGranted": null,
+        "runtimeTested": null,
+        "detail": "root 探测已禁用（probeRoot=false）：未调用 checkAccess(\"root\")、isRootAvailable() 或 root 身份 id，状态为未探测",
+        "evidence": {
+          "skipped": true,
+          "reason": "probeRoot=false",
+          "inspected": false
+        }
+      }
+    },
+    {
+      "label": "probeRoot=false：root.detail 说明已禁用，不伪装成无 root",
+      "pass": true,
+      "detail": {
+        "detail": "root 探测已禁用（probeRoot=false）：未调用 checkAccess(\"root\")、isRootAvailable() 或 root 身份 id，状态为未探测",
+        "evidence": {
+          "skipped": true,
+          "reason": "probeRoot=false",
+          "inspected": false
+        }
+      }
+    },
+    {
+      "label": "probeRoot=false：notes 记录跳过 root 探测",
+      "pass": true,
+      "detail": [
+        "root: probeRoot=false，已跳过 root 探测（未调用 checkAccess / isRootAvailable / root exec）"
+      ]
+    },
+    {
+      "label": "probeRoot=false：截图前提 ready=false 且指出 root 未探测",
+      "pass": true,
+      "detail": {
+        "ready": false,
+        "path": "shell.exec(\"screencap -p <file>\", {root:true}) -> image.readImageSync(file)",
+        "missingChecks": [
+          "root 探测（probeRoot=false，未探测）"
+        ],
+        "checks": {
+          "shellExecRuntime": true,
+          "imageModule": true,
+          "imageReadImageSync": true,
+          "rootProbeEnabled": false,
+          "rootPermission": false
+        }
+      }
+    },
+    {
+      "label": "probeRoot=true：调用了 checkAccess(\"root\") 与 isRootAvailable",
+      "pass": true,
+      "detail": [
+        {
+          "fn": "exec",
+          "cmd": "id",
+          "execOpts": null
+        },
+        {
+          "fn": "checkAccess",
+          "perm": "root"
+        },
+        {
+          "fn": "isRootAvailable"
+        },
+        {
+          "fn": "exec",
+          "cmd": "id",
+          "execOpts": {
+            "root": true
+          }
+        }
+      ]
+    },
+    {
+      "label": "probeRoot=true 且 checkAccess=true：执行了 root 身份 id",
+      "pass": true,
+      "detail": [
+        {
+          "fn": "exec",
+          "cmd": "id",
+          "execOpts": null
+        },
+        {
+          "fn": "checkAccess",
+          "perm": "root"
+        },
+        {
+          "fn": "isRootAvailable"
+        },
+        {
+          "fn": "exec",
+          "cmd": "id",
+          "execOpts": {
+            "root": true
+          }
+        }
+      ]
+    },
+    {
+      "label": "probeRoot=true 且 checkAccess=true：root = RUNTIME_TESTED",
+      "pass": true,
+      "detail": {
+        "status": "RUNTIME_TESTED",
+        "moduleAvailable": true,
+        "functionAvailable": true,
+        "permissionGranted": true,
+        "runtimeTested": true,
+        "detail": "已授予 root：shell.exec(\"id\", {root:true}) 返回 uid=0(root)",
+        "evidence": {
+          "skipped": false,
+          "checkAccessRoot": true,
+          "isRootAvailable": true,
+          "idRoot": {
+            "code": 0,
+            "stdout": "uid=0(root) gid=0(root)",
+            "stderr": "",
+            "rawType": "object"
+          },
+          "idRootError": null,
+          "errors": []
+        }
+      }
+    },
+    {
+      "label": "probeRoot=true 且 checkAccess=false：未执行 root 身份 id",
+      "pass": true,
+      "detail": [
+        {
+          "fn": "exec",
+          "cmd": "id",
+          "execOpts": null
+        },
+        {
+          "fn": "checkAccess",
+          "perm": "root"
+        },
+        {
+          "fn": "isRootAvailable"
+        }
+      ]
+    },
+    {
+      "label": "probeRoot=true 且 checkAccess=false：root 不标记为 RUNTIME_TESTED",
+      "pass": true,
+      "detail": {
+        "status": "FUNCTION_AVAILABLE",
+        "moduleAvailable": true,
+        "functionAvailable": true,
+        "permissionGranted": false,
+        "runtimeTested": false,
+        "detail": "root 未授权或不可用（未执行 root 命令）",
+        "evidence": {
+          "skipped": false,
+          "checkAccessRoot": false,
+          "isRootAvailable": false,
+          "idRoot": null,
+          "idRootError": null,
+          "errors": []
+        }
+      }
+    },
+    {
+      "label": "不传 probeRoot：默认允许探测（调用 checkAccess 且 root RUNTIME_TESTED）",
+      "pass": true,
+      "detail": {
+        "root": "RUNTIME_TESTED",
+        "calls": [
+          {
+            "fn": "exec",
+            "cmd": "id",
+            "execOpts": null
+          },
+          {
+            "fn": "checkAccess",
+            "perm": "root"
+          },
+          {
+            "fn": "isRootAvailable"
+          },
+          {
+            "fn": "exec",
+            "cmd": "id",
+            "execOpts": {
+              "root": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "label": "image 齐全：image_processing = FUNCTION_AVAILABLE 且 runtimeTested=false（未运行读图）",
+      "pass": true,
+      "detail": {
+        "status": "FUNCTION_AVAILABLE",
+        "moduleAvailable": true,
+        "functionAvailable": true,
+        "permissionGranted": null,
+        "runtimeTested": false,
+        "detail": "image 模块可 require；仅检查关键导出存在性：present=[readImageSync, readImage, findColorSync, findImageSync, matchTemplateSync] missing=[无]；未执行读图/找色/找图/模板匹配（runtimeTested=false）",
+        "evidence": {
+          "checkedExports": [
+            "readImageSync",
+            "readImage",
+            "findColorSync",
+            "findImageSync",
+            "matchTemplateSync"
+          ],
+          "presentExports": [
+            "readImageSync",
+            "readImage",
+            "findColorSync",
+            "findImageSync",
+            "matchTemplateSync"
+          ],
+          "missingExports": []
+        }
+      }
+    },
+    {
+      "label": "image 齐全：image_processing.evidence 列出 checked/present/missing（missing 为空）",
+      "pass": true,
+      "detail": {
+        "checkedExports": [
+          "readImageSync",
+          "readImage",
+          "findColorSync",
+          "findImageSync",
+          "matchTemplateSync"
+        ],
+        "presentExports": [
+          "readImageSync",
+          "readImage",
+          "findColorSync",
+          "findImageSync",
+          "matchTemplateSync"
+        ],
+        "missingExports": []
+      }
+    },
+    {
+      "label": "image 齐全且 shell/root 就绪：截图前提 ready=true 且 checks.imageReadImageSync=true",
+      "pass": true,
+      "detail": {
+        "ready": true,
+        "path": "shell.exec(\"screencap -p <file>\", {root:true}) -> image.readImageSync(file)",
+        "missingChecks": [],
+        "checks": {
+          "shellExecRuntime": true,
+          "imageModule": true,
+          "imageReadImageSync": true,
+          "rootProbeEnabled": true,
+          "rootPermission": true
+        }
+      }
+    },
+    {
+      "label": "缺 readImageSync：截图前提 ready=false",
+      "pass": true,
+      "detail": {
+        "ready": false,
+        "path": "shell.exec(\"screencap -p <file>\", {root:true}) -> image.readImageSync(file)",
+        "missingChecks": [
+          "image.readImageSync"
+        ],
+        "checks": {
+          "shellExecRuntime": true,
+          "imageModule": true,
+          "imageReadImageSync": false,
+          "rootProbeEnabled": true,
+          "rootPermission": true
+        }
+      }
+    },
+    {
+      "label": "缺 readImageSync：missingChecks 明确含 image.readImageSync",
+      "pass": true,
+      "detail": [
+        "image.readImageSync"
+      ]
+    },
+    {
+      "label": "缺 readImageSync：checks.imageReadImageSync=false 且 detail 指出缺少 image.readImageSync",
+      "pass": true,
+      "detail": "前提不满足，缺少: image.readImageSync"
+    },
+    {
+      "label": "缺 readImageSync：image_processing 不标 FUNCTION_AVAILABLE（moduleAvailable=true, functionAvailable=false）",
+      "pass": true,
+      "detail": {
+        "status": "MODULE_AVAILABLE",
+        "moduleAvailable": true,
+        "functionAvailable": false,
+        "permissionGranted": null,
+        "runtimeTested": false,
+        "detail": "image 模块可 require；仅检查关键导出存在性：present=[readImage, findColorSync, findImageSync, matchTemplateSync] missing=[readImageSync]；未执行读图/找色/找图/模板匹配（runtimeTested=false）",
+        "evidence": {
+          "checkedExports": [
+            "readImageSync",
+            "readImage",
+            "findColorSync",
+            "findImageSync",
+            "matchTemplateSync"
+          ],
+          "presentExports": [
+            "readImage",
+            "findColorSync",
+            "findImageSync",
+            "matchTemplateSync"
+          ],
+          "missingExports": [
+            "readImageSync"
+          ]
+        }
+      }
+    },
+    {
+      "label": "仅 readImageSync 存在：截图前提只依赖 imageReadImageSync → ready=true，但 image_processing 仍为 MODULE_AVAILABLE",
+      "pass": true,
+      "detail": {
+        "shot": {
+          "ready": true,
+          "path": "shell.exec(\"screencap -p <file>\", {root:true}) -> image.readImageSync(file)",
+          "missingChecks": [],
+          "checks": {
+            "shellExecRuntime": true,
+            "imageModule": true,
+            "imageReadImageSync": true,
+            "rootProbeEnabled": true,
+            "rootPermission": true
+          }
+        },
+        "img": {
+          "checkedExports": [
+            "readImageSync",
+            "readImage",
+            "findColorSync",
+            "findImageSync",
+            "matchTemplateSync"
+          ],
+          "presentExports": [
+            "readImageSync"
+          ],
+          "missingExports": [
+            "readImage",
+            "findColorSync",
+            "findImageSync",
+            "matchTemplateSync"
+          ]
+        }
+      }
+    },
+    {
+      "label": "image 模块不可用：module_image.moduleAvailable=false",
+      "pass": true,
+      "detail": {
+        "status": "NOT_TESTED",
+        "moduleAvailable": false,
+        "functionAvailable": null,
+        "permissionGranted": null,
+        "runtimeTested": null,
+        "detail": "require(\"image\") 失败: injected: module \"image\" unavailable",
+        "evidence": null
+      }
+    },
+    {
+      "label": "image 模块不可用：image_processing.moduleAvailable=false 且 detail 说明未检查",
+      "pass": true,
+      "detail": {
+        "status": "NOT_TESTED",
+        "moduleAvailable": false,
+        "functionAvailable": false,
+        "permissionGranted": null,
+        "runtimeTested": false,
+        "detail": "image 模块不可用；未检查关键导出，未执行读图/找色/找图/模板匹配",
+        "evidence": {
+          "checkedExports": [
+            "readImageSync",
+            "readImage",
+            "findColorSync",
+            "findImageSync",
+            "matchTemplateSync"
+          ],
+          "presentExports": [],
+          "missingExports": [
+            "readImageSync",
+            "readImage",
+            "findColorSync",
+            "findImageSync",
+            "matchTemplateSync"
+          ]
+        }
+      }
+    },
+    {
+      "label": "image 模块不可用：截图前提 ready=false，missingChecks 含 image 模块",
+      "pass": true,
+      "detail": {
+        "ready": false,
+        "path": "shell.exec(\"screencap -p <file>\", {root:true}) -> image.readImageSync(file)",
+        "missingChecks": [
+          "image 模块"
+        ],
+        "checks": {
+          "shellExecRuntime": true,
+          "imageModule": false,
+          "imageReadImageSync": false,
+          "rootProbeEnabled": true,
+          "rootPermission": true
+        }
+      }
     }
   ],
   "summary": {
@@ -216,6 +680,7 @@
   },
   "notes": [],
   "rootEvidence": {
+    "skipped": false,
     "checkAccessRoot": true,
     "isRootAvailable": true,
     "idRoot": {
@@ -231,5 +696,124 @@
     "enabled": true,
     "windowCount": 4,
     "errors": []
+  },
+  "imageEvidence": {
+    "checkedExports": [
+      "readImageSync",
+      "readImage",
+      "findColorSync",
+      "findImageSync",
+      "matchTemplateSync"
+    ],
+    "presentExports": [
+      "readImageSync",
+      "readImage",
+      "findColorSync",
+      "findImageSync",
+      "matchTemplateSync"
+    ],
+    "missingExports": []
+  },
+  "screenshotEvidence": {
+    "ready": true,
+    "path": "shell.exec(\"screencap -p <file>\", {root:true}) -> image.readImageSync(file)",
+    "missingChecks": [],
+    "checks": {
+      "shellExecRuntime": true,
+      "imageModule": true,
+      "imageReadImageSync": true,
+      "rootProbeEnabled": true,
+      "rootPermission": true
+    }
+  },
+  "auditFixEvidence": {
+    "probeRootFalseCalls": [
+      {
+        "fn": "exec",
+        "cmd": "id",
+        "execOpts": null
+      }
+    ],
+    "probeRootFalseRoot": {
+      "status": "NOT_TESTED",
+      "moduleAvailable": null,
+      "functionAvailable": null,
+      "permissionGranted": null,
+      "runtimeTested": null,
+      "detail": "root 探测已禁用（probeRoot=false）：未调用 checkAccess(\"root\")、isRootAvailable() 或 root 身份 id，状态为未探测",
+      "evidence": {
+        "skipped": true,
+        "reason": "probeRoot=false",
+        "inspected": false
+      }
+    },
+    "probeRootFalseShot": {
+      "ready": false,
+      "path": "shell.exec(\"screencap -p <file>\", {root:true}) -> image.readImageSync(file)",
+      "missingChecks": [
+        "root 探测（probeRoot=false，未探测）"
+      ],
+      "checks": {
+        "shellExecRuntime": true,
+        "imageModule": true,
+        "imageReadImageSync": true,
+        "rootProbeEnabled": false,
+        "rootPermission": false
+      }
+    },
+    "missingReadImageSyncShot": {
+      "ready": false,
+      "path": "shell.exec(\"screencap -p <file>\", {root:true}) -> image.readImageSync(file)",
+      "missingChecks": [
+        "image.readImageSync"
+      ],
+      "checks": {
+        "shellExecRuntime": true,
+        "imageModule": true,
+        "imageReadImageSync": false,
+        "rootProbeEnabled": true,
+        "rootPermission": true
+      }
+    },
+    "missingReadImageSyncImage": {
+      "status": "MODULE_AVAILABLE",
+      "moduleAvailable": true,
+      "functionAvailable": false,
+      "permissionGranted": null,
+      "runtimeTested": false,
+      "detail": "image 模块可 require；仅检查关键导出存在性：present=[readImage, findColorSync, findImageSync, matchTemplateSync] missing=[readImageSync]；未执行读图/找色/找图/模板匹配（runtimeTested=false）",
+      "evidence": {
+        "checkedExports": [
+          "readImageSync",
+          "readImage",
+          "findColorSync",
+          "findImageSync",
+          "matchTemplateSync"
+        ],
+        "presentExports": [
+          "readImage",
+          "findColorSync",
+          "findImageSync",
+          "matchTemplateSync"
+        ],
+        "missingExports": [
+          "readImageSync"
+        ]
+      }
+    },
+    "imageMissingShot": {
+      "ready": false,
+      "path": "shell.exec(\"screencap -p <file>\", {root:true}) -> image.readImageSync(file)",
+      "missingChecks": [
+        "image 模块"
+      ],
+      "checks": {
+        "shellExecRuntime": true,
+        "imageModule": false,
+        "imageReadImageSync": false,
+        "rootProbeEnabled": true,
+        "rootPermission": true
+      }
+    }
   }
 }

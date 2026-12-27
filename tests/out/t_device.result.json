@@ -1,10 +1,10 @@
 {
   "test": "t_device",
-  "time": "2026-12-27T06:14:59.198Z",
+  "time": "2026-12-27T10:05:41.682Z",
   "passed": 26,
   "failed": 0,
   "total": 26,
-  "durationMs": 104,
+  "durationMs": 319,
   "checks": [
     {
       "label": "classifyOrientation(720, 1280) === portrait",
@@ -77,7 +77,7 @@
       "detail": {
         "ok": true,
         "errors": [],
-        "durationMs": 82
+        "durationMs": 260
       }
     },
     {
@@ -101,7 +101,7 @@
       "detail": {
         "width": 720,
         "height": 1280,
-        "durationMs": 82
+        "durationMs": 260
       }
     },
     {
@@ -195,6 +195,6 @@
     ],
     "warnings": [],
     "errors": [],
-    "durationMs": 82
+    "durationMs": 260
   }
 }

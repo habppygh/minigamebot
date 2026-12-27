@@ -4,8 +4,8 @@
     "version": "0.1.0",
     "phase": "phase-1-core-skeleton"
   },
-  "startedAt": "2026-12-27T06:16:40.903Z",
-  "durationMs": 1216,
+  "startedAt": "2026-12-27T10:05:49.685Z",
+  "durationMs": 2734,
   "boot": {
     "projectRoot": "/storage/emulated/0/botjs/mcp/MiniGameBot",
     "dirname": "/storage/emulated/0/botjs/mcp/MiniGameBot",
@@ -24,7 +24,7 @@
   },
   "device": {
     "ok": true,
-    "capturedAt": "2026-12-27T06:16:41.111Z",
+    "capturedAt": "2026-12-27T10:05:50.290Z",
     "source": "botjs:device",
     "screen": {
       "width": 720,
@@ -55,7 +55,7 @@
   },
   "capabilities": {
     "ok": true,
-    "probedAt": "2026-12-27T06:16:41.137Z",
+    "probedAt": "2026-12-27T10:05:50.401Z",
     "platform": {
       "node": "v16.14.0",
       "v8": "9.4.146.24-node.20",
@@ -156,6 +156,7 @@
         "runtimeTested": true,
         "detail": "已授予 root：shell.exec(\"id\", {root:true}) 返回 uid=0(root)",
         "evidence": {
+          "skipped": false,
           "checkAccessRoot": true,
           "isRootAvailable": true,
           "idRoot": {
@@ -211,15 +212,23 @@
         "functionAvailable": true,
         "permissionGranted": null,
         "runtimeTested": false,
-        "detail": "image 模块可 require；关键导出存在；本阶段不做读图/找色/找图运行测试",
+        "detail": "image 模块可 require；仅检查关键导出存在性：present=[readImageSync, readImage, findColorSync, findImageSync, matchTemplateSync] missing=[无]；未执行读图/找色/找图/模板匹配（runtimeTested=false）",
         "evidence": {
+          "checkedExports": [
+            "readImageSync",
+            "readImage",
+            "findColorSync",
+            "findImageSync",
+            "matchTemplateSync"
+          ],
           "presentExports": [
             "readImageSync",
             "readImage",
             "findColorSync",
             "findImageSync",
             "matchTemplateSync"
-          ]
+          ],
+          "missingExports": []
         }
       },
       "screenshot_root_screencap": {
@@ -228,13 +237,16 @@
         "functionAvailable": true,
         "permissionGranted": true,
         "runtimeTested": false,
-        "detail": "前提就绪：shell.exec + image 模块 + root 已授权；但本阶段不执行截图，运行时尚未验收（NOT_TESTED）",
+        "detail": "前提就绪：shell.exec + image 模块 + image.readImageSync + root 已授权；但本阶段不执行截图，运行时尚未验收（NOT_TESTED）",
         "evidence": {
           "ready": true,
           "path": "shell.exec(\"screencap -p <file>\", {root:true}) -> image.readImageSync(file)",
+          "missingChecks": [],
           "checks": {
             "shellExecRuntime": true,
             "imageModule": true,
+            "imageReadImageSync": true,
+            "rootProbeEnabled": true,
             "rootPermission": true
           }
         }

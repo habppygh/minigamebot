@@ -57,5 +57,205 @@ const { probeCapabilities, LEVELS, normalizeExecResult } = require('../platform/
   s.check('media_projection = NOT_TESTED（不探测不调用）', caps.media_projection && caps.media_projection.status === 'NOT_TESTED');
   s.check('report.summary 与各能力 status 一致', names.every((n) => report.summary[n] === caps[n].status));
 
-  s.finish({ summary: report.summary, notes: report.notes, rootEvidence: caps.root && caps.root.evidence, accEvidence: caps.accessibility_service && caps.accessibility_service.evidence });
+  // ------------------------------------------------------------------
+  // 审核修正项 1：probeRoot 配置真正生效（用注入模块替身验证调用记录）
+  // ------------------------------------------------------------------
+  function makeFakeShell(opts) {
+    const o = opts || {};
+    const calls = [];
+    const shell = {
+      calls: calls,
+      exec: async (cmd, execOpts) => {
+        calls.push({ fn: 'exec', cmd: cmd, execOpts: execOpts || null });
+        if (execOpts && execOpts.root) return { code: 0, stdout: 'uid=0(root) gid=0(root)\n', stderr: '' };
+        return { code: 0, stdout: 'uid=10052(u0_a52) gid=10052\n', stderr: '' };
+      },
+      checkAccess: async (perm) => {
+        calls.push({ fn: 'checkAccess', perm: perm });
+        return o.granted !== false;
+      },
+      isRootAvailable: async () => {
+        calls.push({ fn: 'isRootAvailable' });
+        return o.granted !== false;
+      }
+    };
+    return shell;
+  }
+  function makeFakeImage(exportsList, opts) {
+    const o = opts || {};
+    const image = {};
+    exportsList.forEach(function (k) { image[k] = function () {}; });
+    if (o.readImageSync !== undefined) {
+      if (o.readImageSync === null) delete image.readImageSync;
+      else image.readImageSync = function () {};
+    }
+    return image;
+  }
+  const fakeA11y = {};
+  const fakeDevice = {};
+  const ALL_IMAGE_EXPORTS = ['readImageSync', 'readImage', 'findColorSync', 'findImageSync', 'matchTemplateSync'];
+
+  // 1a. probeRoot: false —— 禁止调用 checkAccess / isRootAvailable / root id
+  const shellOff = makeFakeShell();
+  const reportOff = await probeCapabilities({
+    projectRoot: projectRoot,
+    probeRoot: false,
+    modules: { shell: shellOff, image: makeFakeImage(ALL_IMAGE_EXPORTS), accessibility: fakeA11y, device: fakeDevice }
+  });
+  const callsOff = shellOff.calls;
+  const offCheckAccess = callsOff.filter(function (c) { return c.fn === 'checkAccess'; });
+  const offIsRoot = callsOff.filter(function (c) { return c.fn === 'isRootAvailable'; });
+  const offRootExec = callsOff.filter(function (c) { return c.fn === 'exec' && c.execOpts && c.execOpts.root === true; });
+  const offPlainExec = callsOff.filter(function (c) { return c.fn === 'exec' && !(c.execOpts && c.execOpts.root === true); });
+  s.check('probeRoot=false：未调用 shell.checkAccess', offCheckAccess.length === 0, callsOff);
+  s.check('probeRoot=false：未调用 shell.isRootAvailable', offIsRoot.length === 0, callsOff);
+  s.check('probeRoot=false：未执行 root 身份 id（exec 无 root:true）', offRootExec.length === 0, callsOff);
+  s.check('probeRoot=false：仍执行普通身份 shell.exec("id") 探测 shell_exec', offPlainExec.length === 1 && offPlainExec[0].cmd === 'id', callsOff);
+  s.check('probeRoot=false：root 状态明确为未探测（NOT_TESTED，permissionGranted/runtimeTested=null）',
+    reportOff.capabilities.root.status === 'NOT_TESTED' && reportOff.capabilities.root.permissionGranted === null && reportOff.capabilities.root.runtimeTested === null,
+    reportOff.capabilities.root);
+  s.check('probeRoot=false：root.detail 说明已禁用，不伪装成无 root',
+    /probeRoot=false/.test(reportOff.capabilities.root.detail) && reportOff.capabilities.root.evidence && reportOff.capabilities.root.evidence.skipped === true,
+    { detail: reportOff.capabilities.root.detail, evidence: reportOff.capabilities.root.evidence });
+  s.check('probeRoot=false：notes 记录跳过 root 探测', Array.isArray(reportOff.notes) && reportOff.notes.some(function (n) { return /probeRoot=false/.test(n); }), reportOff.notes);
+  s.check('probeRoot=false：截图前提 ready=false 且指出 root 未探测',
+    reportOff.capabilities.screenshot_root_screencap.evidence.ready === false &&
+    reportOff.capabilities.screenshot_root_screencap.evidence.missingChecks.some(function (m) { return /probeRoot=false/.test(m); }),
+    reportOff.capabilities.screenshot_root_screencap.evidence);
+
+  // 1b. probeRoot: true —— 保留原有逻辑；checkAccess===true 才执行 root id
+  const shellOn = makeFakeShell();
+  const reportOn = await probeCapabilities({
+    projectRoot: projectRoot,
+    probeRoot: true,
+    modules: { shell: shellOn, image: makeFakeImage(ALL_IMAGE_EXPORTS), accessibility: fakeA11y, device: fakeDevice }
+  });
+  const callsOn = shellOn.calls;
+  s.check('probeRoot=true：调用了 checkAccess("root") 与 isRootAvailable',
+    callsOn.some(function (c) { return c.fn === 'checkAccess' && c.perm === 'root'; }) &&
+    callsOn.some(function (c) { return c.fn === 'isRootAvailable'; }), callsOn);
+  s.check('probeRoot=true 且 checkAccess=true：执行了 root 身份 id',
+    callsOn.some(function (c) { return c.fn === 'exec' && c.execOpts && c.execOpts.root === true; }), callsOn);
+  s.check('probeRoot=true 且 checkAccess=true：root = RUNTIME_TESTED',
+    reportOn.capabilities.root.status === 'RUNTIME_TESTED' && reportOn.capabilities.root.runtimeTested === true, reportOn.capabilities.root);
+
+  // 1c. probeRoot=true 但 checkAccess=false：不执行 root id（原有安全原则）
+  const shellDenied = makeFakeShell({ granted: false });
+  const reportDenied = await probeCapabilities({
+    projectRoot: projectRoot,
+    probeRoot: true,
+    modules: { shell: shellDenied, image: makeFakeImage(ALL_IMAGE_EXPORTS), accessibility: fakeA11y, device: fakeDevice }
+  });
+  s.check('probeRoot=true 且 checkAccess=false：未执行 root 身份 id',
+    shellDenied.calls.filter(function (c) { return c.fn === 'exec' && c.execOpts && c.execOpts.root === true; }).length === 0, shellDenied.calls);
+  s.check('probeRoot=true 且 checkAccess=false：root 不标记为 RUNTIME_TESTED',
+    reportDenied.capabilities.root.runtimeTested === false && reportDenied.capabilities.root.permissionGranted === false && reportDenied.capabilities.root.status !== 'RUNTIME_TESTED',
+    reportDenied.capabilities.root);
+
+  // 1d. 默认参数（不传 probeRoot）：保持默认允许探测
+  const shellDefault = makeFakeShell();
+  const reportDefault = await probeCapabilities({
+    projectRoot: projectRoot,
+    modules: { shell: shellDefault, image: makeFakeImage(ALL_IMAGE_EXPORTS), accessibility: fakeA11y, device: fakeDevice }
+  });
+  s.check('不传 probeRoot：默认允许探测（调用 checkAccess 且 root RUNTIME_TESTED）',
+    shellDefault.calls.some(function (c) { return c.fn === 'checkAccess' && c.perm === 'root'; }) &&
+    reportDefault.capabilities.root.status === 'RUNTIME_TESTED',
+    { root: reportDefault.capabilities.root.status, calls: shellDefault.calls });
+
+  // ------------------------------------------------------------------
+  // 审核修正项 2：截图前提必须明确验证 image.readImageSync；image_processing 准确表达检查范围
+  // ------------------------------------------------------------------
+  // 2a. image 模块存在且五个关键导出齐全（含 readImageSync）
+  const shellImgOk = makeFakeShell();
+  const reportImgOk = await probeCapabilities({
+    projectRoot: projectRoot,
+    probeRoot: true,
+    modules: { shell: shellImgOk, image: makeFakeImage(ALL_IMAGE_EXPORTS), accessibility: fakeA11y, device: fakeDevice }
+  });
+  const imgOkCaps = reportImgOk.capabilities;
+  s.check('image 齐全：image_processing = FUNCTION_AVAILABLE 且 runtimeTested=false（未运行读图）',
+    imgOkCaps.image_processing.status === 'FUNCTION_AVAILABLE' && imgOkCaps.image_processing.runtimeTested === false,
+    imgOkCaps.image_processing);
+  s.check('image 齐全：image_processing.evidence 列出 checked/present/missing（missing 为空）',
+    imgOkCaps.image_processing.evidence.missingExports.length === 0 &&
+    imgOkCaps.image_processing.evidence.presentExports.length === 5 &&
+    imgOkCaps.image_processing.evidence.checkedExports.length === 5,
+    imgOkCaps.image_processing.evidence);
+  s.check('image 齐全且 shell/root 就绪：截图前提 ready=true 且 checks.imageReadImageSync=true',
+    imgOkCaps.screenshot_root_screencap.evidence.ready === true &&
+    imgOkCaps.screenshot_root_screencap.evidence.checks.imageReadImageSync === true &&
+    imgOkCaps.screenshot_root_screencap.runtimeTested === false,
+    imgOkCaps.screenshot_root_screencap.evidence);
+
+  // 2b. image 模块存在但缺少 readImageSync（其余 4 个导出仍在）
+  const shellImgNoRead = makeFakeShell();
+  const reportImgNoRead = await probeCapabilities({
+    projectRoot: projectRoot,
+    probeRoot: true,
+    modules: { shell: shellImgNoRead, image: makeFakeImage(ALL_IMAGE_EXPORTS, { readImageSync: null }), accessibility: fakeA11y, device: fakeDevice }
+  });
+  const noReadCaps = reportImgNoRead.capabilities;
+  s.check('缺 readImageSync：截图前提 ready=false', noReadCaps.screenshot_root_screencap.evidence.ready === false, noReadCaps.screenshot_root_screencap.evidence);
+  s.check('缺 readImageSync：missingChecks 明确含 image.readImageSync',
+    noReadCaps.screenshot_root_screencap.evidence.missingChecks.indexOf('image.readImageSync') >= 0,
+    noReadCaps.screenshot_root_screencap.evidence.missingChecks);
+  s.check('缺 readImageSync：checks.imageReadImageSync=false 且 detail 指出缺少 image.readImageSync',
+    noReadCaps.screenshot_root_screencap.evidence.checks.imageReadImageSync === false &&
+    /image\.readImageSync/.test(noReadCaps.screenshot_root_screencap.detail),
+    noReadCaps.screenshot_root_screencap.detail);
+  s.check('缺 readImageSync：image_processing 不标 FUNCTION_AVAILABLE（moduleAvailable=true, functionAvailable=false）',
+    noReadCaps.image_processing.moduleAvailable === true && noReadCaps.image_processing.functionAvailable === false &&
+    noReadCaps.image_processing.status === 'MODULE_AVAILABLE' &&
+    noReadCaps.image_processing.evidence.missingExports.indexOf('readImageSync') >= 0,
+    noReadCaps.image_processing);
+
+  // 2c. 仅有 readImageSync（其余缺失）：截图前提可 ready，但 image_processing 仍准确标为 MODULE_AVAILABLE
+  const reportImgOnlyRead = await probeCapabilities({
+    projectRoot: projectRoot,
+    probeRoot: true,
+    modules: { shell: makeFakeShell(), image: makeFakeImage(['readImageSync']), accessibility: fakeA11y, device: fakeDevice }
+  });
+  s.check('仅 readImageSync 存在：截图前提只依赖 imageReadImageSync → ready=true，但 image_processing 仍为 MODULE_AVAILABLE',
+    reportImgOnlyRead.capabilities.screenshot_root_screencap.evidence.ready === true &&
+    reportImgOnlyRead.capabilities.screenshot_root_screencap.evidence.checks.imageReadImageSync === true &&
+    reportImgOnlyRead.capabilities.image_processing.status === 'MODULE_AVAILABLE' &&
+    reportImgOnlyRead.capabilities.image_processing.evidence.missingExports.length === 4,
+    { shot: reportImgOnlyRead.capabilities.screenshot_root_screencap.evidence, img: reportImgOnlyRead.capabilities.image_processing.evidence });
+
+  // 2d. image 模块不存在（require 失败）
+  const reportImgMissing = await probeCapabilities({
+    projectRoot: projectRoot,
+    probeRoot: true,
+    modules: { shell: makeFakeShell(), image: null, accessibility: fakeA11y, device: fakeDevice }
+  });
+  const imgMissingCaps = reportImgMissing.capabilities;
+  s.check('image 模块不可用：module_image.moduleAvailable=false',
+    imgMissingCaps.module_image.moduleAvailable === false, imgMissingCaps.module_image);
+  s.check('image 模块不可用：image_processing.moduleAvailable=false 且 detail 说明未检查',
+    imgMissingCaps.image_processing.moduleAvailable === false && /image 模块不可用/.test(imgMissingCaps.image_processing.detail),
+    imgMissingCaps.image_processing);
+  s.check('image 模块不可用：截图前提 ready=false，missingChecks 含 image 模块',
+    imgMissingCaps.screenshot_root_screencap.evidence.ready === false &&
+    imgMissingCaps.screenshot_root_screencap.evidence.missingChecks.indexOf('image 模块') >= 0 &&
+    imgMissingCaps.screenshot_root_screencap.evidence.checks.imageModule === false &&
+    imgMissingCaps.screenshot_root_screencap.evidence.checks.imageReadImageSync === false,
+    imgMissingCaps.screenshot_root_screencap.evidence);
+
+  s.finish({
+    summary: report.summary,
+    notes: report.notes,
+    rootEvidence: caps.root && caps.root.evidence,
+    accEvidence: caps.accessibility_service && caps.accessibility_service.evidence,
+    imageEvidence: caps.image_processing && caps.image_processing.evidence,
+    screenshotEvidence: caps.screenshot_root_screencap && caps.screenshot_root_screencap.evidence,
+    auditFixEvidence: {
+      probeRootFalseCalls: callsOff,
+      probeRootFalseRoot: reportOff.capabilities.root,
+      probeRootFalseShot: reportOff.capabilities.screenshot_root_screencap.evidence,
+      missingReadImageSyncShot: noReadCaps.screenshot_root_screencap.evidence,
+      missingReadImageSyncImage: noReadCaps.image_processing,
+      imageMissingShot: imgMissingCaps.screenshot_root_screencap.evidence
+    }
+  });
 })();

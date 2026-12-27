@@ -1,10 +1,10 @@
 {
   "test": "t_config",
-  "time": "2026-12-27T06:14:46.107Z",
+  "time": "2026-12-27T10:05:39.011Z",
   "passed": 17,
   "failed": 0,
   "total": 17,
-  "durationMs": 72,
+  "durationMs": 57,
   "checks": [
     {
       "label": "loadConfig() 读到 config/default.json",
