@@ -1,0 +1,235 @@
+{
+  "test": "t_capabilities",
+  "time": "2026-12-27T06:15:01.532Z",
+  "passed": 27,
+  "failed": 0,
+  "total": 27,
+  "durationMs": 1394,
+  "checks": [
+    {
+      "label": "normalizeExecResult({code:0,stdout:\"uid=0(root)\",stderr:\"\"})",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "normalizeExecResult 兼容 exitCode/result 字段",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "normalizeExecResult(null) 不抛错",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "report.ok === true 且含 capabilities/summary",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "platform 信息存在（node/v8）",
+      "pass": true,
+      "detail": {
+        "node": "v16.14.0",
+        "v8": "9.4.146.24-node.20",
+        "arch": "arm64",
+        "platform": "android",
+        "pid": 17861
+      }
+    },
+    {
+      "label": "能力条目数量合理（>= 8）",
+      "pass": true,
+      "detail": [
+        "node_runtime",
+        "module_accessibility",
+        "module_image",
+        "module_shell",
+        "module_device",
+        "filesystem",
+        "shell_exec",
+        "root",
+        "accessibility_service",
+        "accessibility_actions",
+        "image_processing",
+        "screenshot_root_screencap",
+        "media_projection"
+      ]
+    },
+    {
+      "label": "所有能力 status 在 5 个合法值内",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "label": "所有能力四个标志位为 boolean|null",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "label": "status 与标志位不矛盾且每条有 detail",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "label": "node_runtime = RUNTIME_TESTED",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "filesystem = RUNTIME_TESTED",
+      "pass": true,
+      "detail": {
+        "dir": "/storage/emulated/0/botjs/mcp/MiniGameBot/logs",
+        "readBackEqual": true,
+        "deleted": true
+      }
+    },
+    {
+      "label": "module_accessibility 至少 MODULE_AVAILABLE",
+      "pass": true,
+      "detail": {
+        "status": "MODULE_AVAILABLE",
+        "detail": "require(\"accessibility\") 成功，导出 32 项；仅确认模块可加载，未据此判定功能可用"
+      }
+    },
+    {
+      "label": "module_accessibility 未谎报 runtimeTested",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "module_image 至少 MODULE_AVAILABLE",
+      "pass": true,
+      "detail": {
+        "status": "MODULE_AVAILABLE",
+        "detail": "require(\"image\") 成功，导出 32 项；仅确认模块可加载，未据此判定功能可用"
+      }
+    },
+    {
+      "label": "module_image 未谎报 runtimeTested",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "module_shell 至少 MODULE_AVAILABLE",
+      "pass": true,
+      "detail": {
+        "status": "MODULE_AVAILABLE",
+        "detail": "require(\"shell\") 成功，导出 10 项；仅确认模块可加载，未据此判定功能可用"
+      }
+    },
+    {
+      "label": "module_shell 未谎报 runtimeTested",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "module_device 至少 MODULE_AVAILABLE",
+      "pass": true,
+      "detail": {
+        "status": "MODULE_AVAILABLE",
+        "detail": "require(\"device\") 成功，导出 4 项；仅确认模块可加载，未据此判定功能可用"
+      }
+    },
+    {
+      "label": "module_device 未谎报 runtimeTested",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "shell_exec = RUNTIME_TESTED（应用身份 id 成功）",
+      "pass": true,
+      "detail": {
+        "code": 0,
+        "stdout": "uid=10052(u0_a52) gid=10052(u0_a52) groups=10052(u0_a52),1077(external_storage),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),9997(everybody),20052(u0_a52_cache),50052(all_a52) context=u:r:untrusted_app:s0:c52,c256,c512,c768",
+        "stderr": "",
+        "rawType": "object"
+      }
+    },
+    {
+      "label": "root 探测结果已记录（本机应为 RUNTIME_TESTED）",
+      "pass": true,
+      "detail": {
+        "status": "RUNTIME_TESTED",
+        "permissionGranted": true,
+        "detail": "已授予 root：shell.exec(\"id\", {root:true}) 返回 uid=0(root)"
+      }
+    },
+    {
+      "label": "accessibility_service 已连接（本机应为 RUNTIME_TESTED）",
+      "pass": true,
+      "detail": {
+        "enabled": true,
+        "windowCount": 4,
+        "errors": []
+      }
+    },
+    {
+      "label": "accessibility_actions 未跑动作：runtimeTested=false",
+      "pass": true,
+      "detail": "PERMISSION_GRANTED"
+    },
+    {
+      "label": "image_processing 未跑读图：runtimeTested=false",
+      "pass": true,
+      "detail": "FUNCTION_AVAILABLE"
+    },
+    {
+      "label": "screenshot_root_screencap：ready=true 但 runtimeTested=false（本阶段不截图）",
+      "pass": true,
+      "detail": {
+        "ready": true,
+        "path": "shell.exec(\"screencap -p <file>\", {root:true}) -> image.readImageSync(file)",
+        "checks": {
+          "shellExecRuntime": true,
+          "imageModule": true,
+          "rootPermission": true
+        }
+      }
+    },
+    {
+      "label": "media_projection = NOT_TESTED（不探测不调用）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "report.summary 与各能力 status 一致",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "summary": {
+    "node_runtime": "RUNTIME_TESTED",
+    "module_accessibility": "MODULE_AVAILABLE",
+    "module_image": "MODULE_AVAILABLE",
+    "module_shell": "MODULE_AVAILABLE",
+    "module_device": "MODULE_AVAILABLE",
+    "filesystem": "RUNTIME_TESTED",
+    "shell_exec": "RUNTIME_TESTED",
+    "root": "RUNTIME_TESTED",
+    "accessibility_service": "RUNTIME_TESTED",
+    "accessibility_actions": "PERMISSION_GRANTED",
+    "image_processing": "FUNCTION_AVAILABLE",
+    "screenshot_root_screencap": "PERMISSION_GRANTED",
+    "media_projection": "NOT_TESTED"
+  },
+  "notes": [],
+  "rootEvidence": {
+    "checkAccessRoot": true,
+    "isRootAvailable": true,
+    "idRoot": {
+      "code": 0,
+      "stdout": "uid=0(root) gid=0(root) groups=0(root) context=u:r:su:s0",
+      "stderr": "",
+      "rawType": "object"
+    },
+    "idRootError": null,
+    "errors": []
+  },
+  "accEvidence": {
+    "enabled": true,
+    "windowCount": 4,
+    "errors": []
+  }
+}

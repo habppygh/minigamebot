@@ -1,0 +1,186 @@
+{
+  "test": "t_utils",
+  "time": "2026-12-27T06:14:44.997Z",
+  "passed": 33,
+  "failed": 0,
+  "total": 33,
+  "durationMs": 101,
+  "checks": [
+    {
+      "label": "导出齐全",
+      "pass": true,
+      "detail": [
+        "sleep",
+        "isObject",
+        "isFunction",
+        "clamp",
+        "safeJoin"
+      ]
+    },
+    {
+      "label": "isObject({}) === true",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "isObject([]) === false",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "isObject(null) === false",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "isObject(\"x\") === false",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "isObject(undefined) === false",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "isObject(new Date()) === true",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "isFunction(普通函数) === true",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "isFunction(async 函数) === true",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "isFunction(1/null/{}) === false",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "clamp(-5,0,10) === 0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "clamp(5,0,10) === 5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "clamp(99,0,10) === 10",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "clamp(3,3,3) === 3（边界相等）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "clamp(value===min) === min",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "clamp(value===max) === max",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "clamp(NaN,0,1) 抛 TypeError",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "clamp(\"5\",0,10) 抛 TypeError",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "clamp(1,0,\"10\") 抛 TypeError",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "clamp(5,10,0) 抛 RangeError",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "sleep(60) 实际耗时 >= 50ms",
+      "pass": true,
+      "detail": {
+        "dt": 69
+      }
+    },
+    {
+      "label": "sleep(0) 正常 resolve",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "sleep(-1) reject TypeError",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "sleep(\"10\") reject TypeError",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "safeJoin(base,\"logs\",\"a.log\")",
+      "pass": true,
+      "detail": "/storage/emulated/0/botjs/mcp/MiniGameBot/logs/a.log"
+    },
+    {
+      "label": "safeJoin(base,\".\") === base",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "safeJoin(base,\"logs\",\"..\") === base",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "safeJoin(base,\"..\") 抛错",
+      "pass": true,
+      "detail": "safeJoin: path escapes base directory: /storage/emulated/0/botjs/mcp"
+    },
+    {
+      "label": "safeJoin(base,\"logs\",\"..\",\"..\",\"x\") 抛错",
+      "pass": true,
+      "detail": "safeJoin: path escapes base directory: /storage/emulated/0/botjs/mcp/x"
+    },
+    {
+      "label": "safeJoin(base,\"/etc/passwd\") 抛错（绝对路径 part）",
+      "pass": true,
+      "detail": "safeJoin: path escapes base directory: /etc/passwd"
+    },
+    {
+      "label": "safeJoin(base, 123) 抛 TypeError",
+      "pass": true,
+      "detail": "safeJoin(base, ...parts): every part must be a string"
+    },
+    {
+      "label": "safeJoin(\"\") 抛 TypeError",
+      "pass": true,
+      "detail": "safeJoin(base, ...parts): base must be a non-empty string"
+    },
+    {
+      "label": "safeJoin(base,\"a\\0b\") 抛错（NUL 字节）",
+      "pass": true,
+      "detail": "safeJoin: part contains a NUL byte"
+    }
+  ],
+  "node": "v16.14.0",
+  "cwd": "/storage/emulated/0/botjs/mcp",
+  "dirname": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests"
+}

@@ -1,0 +1,17 @@
+{
+  "app": {
+    "name": "MiniGameBot",
+    "version": "0.1.0",
+    "phase": "phase-1-core-skeleton"
+  },
+  "logging": {
+    "level": "debug",
+    "dir": "logs",
+    "file": "minigamebot.log",
+    "maxBytes": 262144,
+    "console": true
+  },
+  "capabilities": {
+    "probeRoot": true
+  }
+}

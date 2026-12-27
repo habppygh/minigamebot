@@ -1,0 +1,32 @@
+{
+  "test": "manual_landscape_probe",
+  "time": "2026-12-27T06:15:49.927Z",
+  "screen": {
+    "width": 720,
+    "height": 1280,
+    "orientation": "portrait",
+    "aspectRatio": 0.5625,
+    "density": 2,
+    "densityDpi": 320,
+    "scaledDensity": 2,
+    "rotationDegrees": null,
+    "rotationNote": "Bot.js device module does not expose rotation degrees; orientation is derived from width/height"
+  },
+  "device": {
+    "brand": "Samsung",
+    "model": "SM-A5260",
+    "productName": "a52xq",
+    "device": "a52xq",
+    "board": "SM-A5260",
+    "androidRelease": "12",
+    "sdkInt": 32,
+    "sdkName": "unknown"
+  },
+  "ok": true,
+  "missing": [
+    "screen.rotationDegrees"
+  ],
+  "warnings": [],
+  "errors": [],
+  "node": "v16.14.0"
+}

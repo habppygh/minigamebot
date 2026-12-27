@@ -1,0 +1,200 @@
+{
+  "test": "t_device",
+  "time": "2026-12-27T06:14:59.198Z",
+  "passed": 26,
+  "failed": 0,
+  "total": 26,
+  "durationMs": 104,
+  "checks": [
+    {
+      "label": "classifyOrientation(720, 1280) === portrait",
+      "pass": true,
+      "detail": "portrait"
+    },
+    {
+      "label": "classifyOrientation(1280, 720) === landscape",
+      "pass": true,
+      "detail": "landscape"
+    },
+    {
+      "label": "classifyOrientation(1080, 1920) === portrait",
+      "pass": true,
+      "detail": "portrait"
+    },
+    {
+      "label": "classifyOrientation(1920, 1080) === landscape",
+      "pass": true,
+      "detail": "landscape"
+    },
+    {
+      "label": "classifyOrientation(720, 720) === unknown",
+      "pass": true,
+      "detail": "unknown"
+    },
+    {
+      "label": "classifyOrientation(0, 720) === unknown",
+      "pass": true,
+      "detail": "unknown"
+    },
+    {
+      "label": "classifyOrientation(-1, 720) === unknown",
+      "pass": true,
+      "detail": "unknown"
+    },
+    {
+      "label": "classifyOrientation(720, 1280) === unknown",
+      "pass": true,
+      "detail": "unknown"
+    },
+    {
+      "label": "classifyOrientation(null, null) === unknown",
+      "pass": true,
+      "detail": "unknown"
+    },
+    {
+      "label": "classifyOrientation(undefined, 720) === unknown",
+      "pass": true,
+      "detail": "unknown"
+    },
+    {
+      "label": "classifyOrientation(NaN, 720) === unknown",
+      "pass": true,
+      "detail": "unknown"
+    },
+    {
+      "label": "classifyOrientation(Infinity, 720) === unknown",
+      "pass": true,
+      "detail": "unknown"
+    },
+    {
+      "label": "ORIENTATION 常量齐全",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "readDeviceInfo() 返回对象且 ok===true",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "errors": [],
+        "durationMs": 82
+      }
+    },
+    {
+      "label": "两次调用返回不同对象（非缓存引用）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "每次调用都带新的 capturedAt",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "source === botjs:device",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "screen.width/height 为正数（不写死）",
+      "pass": true,
+      "detail": {
+        "width": 720,
+        "height": 1280,
+        "durationMs": 82
+      }
+    },
+    {
+      "label": "screen.orientation 与 classifyOrientation(width,height) 一致",
+      "pass": true,
+      "detail": {
+        "orientation": "portrait",
+        "width": 720,
+        "height": 1280
+      }
+    },
+    {
+      "label": "当前实测分辨率/方向已记录（720x1280 portrait 或 1280x720 landscape）",
+      "pass": true,
+      "detail": {
+        "width": 720,
+        "height": 1280,
+        "orientation": "portrait"
+      }
+    },
+    {
+      "label": "aspectRatio 与宽高一致",
+      "pass": true,
+      "detail": 0.5625
+    },
+    {
+      "label": "density / densityDpi 为数值",
+      "pass": true,
+      "detail": {
+        "density": 2,
+        "densityDpi": 320
+      }
+    },
+    {
+      "label": "rotationDegrees 为 null 且注明原因（不伪造）",
+      "pass": true,
+      "detail": "Bot.js device module does not expose rotation degrees; orientation is derived from width/height"
+    },
+    {
+      "label": "device.model/brand 已读到",
+      "pass": true,
+      "detail": {
+        "brand": "Samsung",
+        "model": "SM-A5260"
+      }
+    },
+    {
+      "label": "sdkInt/androidRelease 为数值/字符串",
+      "pass": true,
+      "detail": {
+        "androidRelease": "12",
+        "sdkInt": 32
+      }
+    },
+    {
+      "label": "missing/warnings/errors 为数组",
+      "pass": true,
+      "detail": {
+        "missing": [
+          "screen.rotationDegrees"
+        ],
+        "warnings": []
+      }
+    }
+  ],
+  "cwd": "/storage/emulated/0/botjs/mcp",
+  "measured": {
+    "screen": {
+      "width": 720,
+      "height": 1280,
+      "orientation": "portrait",
+      "aspectRatio": 0.5625,
+      "density": 2,
+      "densityDpi": 320,
+      "scaledDensity": 2,
+      "rotationDegrees": null,
+      "rotationNote": "Bot.js device module does not expose rotation degrees; orientation is derived from width/height"
+    },
+    "device": {
+      "brand": "Samsung",
+      "model": "SM-A5260",
+      "productName": "a52xq",
+      "device": "a52xq",
+      "board": "SM-A5260",
+      "androidRelease": "12",
+      "sdkInt": 32,
+      "sdkName": "unknown"
+    },
+    "missing": [
+      "screen.rotationDegrees"
+    ],
+    "warnings": [],
+    "errors": [],
+    "durationMs": 82
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "test": "t_config",
+  "time": "2026-12-27T06:14:46.107Z",
+  "passed": 17,
+  "failed": 0,
+  "total": 17,
+  "durationMs": 72,
+  "checks": [
+    {
+      "label": "loadConfig() 读到 config/default.json",
+      "pass": true,
+      "detail": "/storage/emulated/0/botjs/mcp/MiniGameBot/config/default.json"
+    },
+    {
+      "label": "projectRoot 基于 __dirname 而非 cwd",
+      "pass": true,
+      "detail": {
+        "projectRoot": "/storage/emulated/0/botjs/mcp/MiniGameBot",
+        "cwd": "/storage/emulated/0/botjs/mcp"
+      }
+    },
+    {
+      "label": "get(\"app.name\") === MiniGameBot",
+      "pass": true,
+      "detail": "MiniGameBot"
+    },
+    {
+      "label": "get(\"logging.level\") === debug",
+      "pass": true,
+      "detail": "debug"
+    },
+    {
+      "label": "get(\"logging.maxBytes\") 是正数",
+      "pass": true,
+      "detail": 262144
+    },
+    {
+      "label": "get 缺失键返回默认值",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "get 缺失键且无默认值返回 undefined",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "get 深层缺失键返回默认值",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "has() 正确",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "all() 返回深拷贝（改它不影响 Config）",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "get(\"\") 抛 TypeError",
+      "pass": true,
+      "detail": "Config.get(keyPath, defaultValue): keyPath must be a non-empty string"
+    },
+    {
+      "label": "配置缺失抛 CONFIG_NOT_FOUND 且 message 含路径",
+      "pass": true,
+      "detail": "Config file not found or unreadable: /storage/emulated/0/botjs/mcp/MiniGameBot/config/__no_such_config__.json (ENOENT: no such file or directory, open '/storage/emulated/0/botjs/mcp/MiniGameBot/config/__no_such_config__.json')"
+    },
+    {
+      "label": "非法 JSON 抛 CONFIG_PARSE_ERROR 且 message 含路径",
+      "pass": true,
+      "detail": "Config file is not valid JSON: /storage/emulated/0/botjs/mcp/MiniGameBot/logs/.bad-json-17861.json (Unexpected end of JSON input)"
+    },
+    {
+      "label": "根为数组抛 CONFIG_INVALID_ROOT",
+      "pass": true,
+      "detail": "Config root must be a JSON object: /storage/emulated/0/botjs/mcp/MiniGameBot/logs/.bad-json-17861.json"
+    },
+    {
+      "label": "resolveProjectPath 相对路径",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "resolveProjectPath 绝对路径原样",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "resolveProjectPath 禁止逃出项目根目录",
+      "pass": true,
+      "detail": "safeJoin: path escapes base directory: /storage/emulated/0/botjs/mcp/outside.txt"
+    }
+  ],
+  "cwd": "/storage/emulated/0/botjs/mcp",
+  "projectRoot": "/storage/emulated/0/botjs/mcp/MiniGameBot"
+}

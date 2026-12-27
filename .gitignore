@@ -1,0 +1,11 @@
+# 运行时日志（每次运行自动生成，不入库，保留在设备 logs/ 与本报告样例中）
+logs/*.log
+logs/*.log.1
+logs/*.log.*
+logs/.fs-probe-*
+
+# 临时文件
+*.tmp
+.DS_Store
+Thumbs.db
+node_modules/
