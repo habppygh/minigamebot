@@ -1,0 +1,805 @@
+{
+  "test": "phase2a1_reauthorize_after_stop",
+  "time": "2026-12-27T11:29:08.367Z",
+  "note": "测试 E：停止后重新申请授权的双会话生命周期验证",
+  "steps": [
+    {
+      "t": "2026-12-27T11:29:08.375Z",
+      "ms": 10,
+      "step": "script_start",
+      "data": {
+        "pid": 17861,
+        "node": "v16.14.0"
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:09.067Z",
+      "ms": 702,
+      "step": "modules_loaded",
+      "data": {
+        "device": {
+          "screenWidth": 720,
+          "screenHeight": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:09.094Z",
+      "ms": 729,
+      "step": "session1_before_requestScreenCapture",
+      "data": {
+        "requestAtMs": 725
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:09.125Z",
+      "ms": 760,
+      "step": "session1_after_requestScreenCapture",
+      "data": {
+        "isPromise": true
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:09.717Z",
+      "ms": 1352,
+      "step": "session1_dialog_detected",
+      "data": {
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "title": {
+          "className": "android.widget.TextView",
+          "packageName": "com.android.systemui",
+          "id": "dialog_title",
+          "text": "要开始使用Bot.js录制或投射内容吗？",
+          "desc": "",
+          "clickable": false,
+          "enabled": true,
+          "bounds": [
+            98,
+            501,
+            622,
+            602
+          ],
+          "center": [
+            360,
+            551.5
+          ]
+        },
+        "button": {
+          "className": "android.widget.Button",
+          "packageName": "com.android.systemui",
+          "id": "button1",
+          "text": "立即开始",
+          "desc": "",
+          "clickable": true,
+          "enabled": true,
+          "bounds": [
+            486,
+            783,
+            646,
+            879
+          ],
+          "center": [
+            566,
+            831
+          ]
+        },
+        "cancel": {
+          "className": "android.widget.Button",
+          "packageName": "com.android.systemui",
+          "id": "button2",
+          "text": "取消",
+          "desc": "",
+          "clickable": true,
+          "enabled": true,
+          "bounds": [
+            358,
+            783,
+            486,
+            879
+          ],
+          "center": [
+            422,
+            831
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:09.729Z",
+      "ms": 1364,
+      "step": "session1_after_click",
+      "data": {
+        "target": "button1/立即开始",
+        "ret": true
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:09.877Z",
+      "ms": 1512,
+      "step": "session1_request_resolved",
+      "data": {
+        "resolvedAtMs": 1512,
+        "capturerCtor": "ScreenCapturer"
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:10.247Z",
+      "ms": 1882,
+      "step": "session1_frame_saved",
+      "data": {
+        "session": "session1",
+        "index": 1,
+        "trigger": null,
+        "width": 720,
+        "height": 1280,
+        "bytes": 224717,
+        "sha8": "e7d75149",
+        "waitTimeout": false,
+        "rereadOk": true,
+        "readError": null,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:10.315Z",
+      "ms": 1950,
+      "step": "session1_screen_change",
+      "data": {
+        "index": 2,
+        "trigger": {
+          "action": "openQuickSettings",
+          "ret": true,
+          "ok": true,
+          "ms": 3
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:10.626Z",
+      "ms": 2261,
+      "step": "session1_frame_saved",
+      "data": {
+        "session": "session1",
+        "index": 2,
+        "trigger": {
+          "action": "openQuickSettings",
+          "ret": true,
+          "ok": true,
+          "ms": 3
+        },
+        "width": 720,
+        "height": 1280,
+        "bytes": 225802,
+        "sha8": "851e3f4c",
+        "waitTimeout": false,
+        "rereadOk": true,
+        "readError": null,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:10.706Z",
+      "ms": 2341,
+      "step": "session1_screen_change",
+      "data": {
+        "index": 3,
+        "trigger": {
+          "action": "back",
+          "ret": true,
+          "ok": true,
+          "ms": 9
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:10.974Z",
+      "ms": 2609,
+      "step": "session1_frame_saved",
+      "data": {
+        "session": "session1",
+        "index": 3,
+        "trigger": {
+          "action": "back",
+          "ret": true,
+          "ok": true,
+          "ms": 9
+        },
+        "width": 720,
+        "height": 1280,
+        "bytes": 50173,
+        "sha8": "d4a28c5a",
+        "waitTimeout": false,
+        "rereadOk": true,
+        "readError": null,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:11.047Z",
+      "ms": 2682,
+      "step": "session1_cleanup_back",
+      "data": {
+        "ret": true
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:11.460Z",
+      "ms": 3095,
+      "step": "session1_stopped",
+      "data": {
+        "stopAtMs": 3095
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:11.465Z",
+      "ms": 3100,
+      "step": "session1_post_stop_probe",
+      "data": {
+        "returnedNull": true,
+        "returnedType": "null"
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:12.076Z",
+      "ms": 3711,
+      "step": "between_sessions",
+      "data": {
+        "currentPackage": "org.botjs.app",
+        "gapMs": 600,
+        "session1Stopped": true,
+        "session1StopAtMs": 3095
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:12.085Z",
+      "ms": 3720,
+      "step": "session2_before_requestScreenCapture",
+      "data": {
+        "requestAtMs": 3713
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:12.099Z",
+      "ms": 3734,
+      "step": "session2_after_requestScreenCapture",
+      "data": {
+        "isPromise": true
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:12.665Z",
+      "ms": 4300,
+      "step": "session2_dialog_detected",
+      "data": {
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "title": {
+          "className": "android.widget.TextView",
+          "packageName": "com.android.systemui",
+          "id": "dialog_title",
+          "text": "要开始使用Bot.js录制或投射内容吗？",
+          "desc": "",
+          "clickable": false,
+          "enabled": true,
+          "bounds": [
+            98,
+            501,
+            622,
+            602
+          ],
+          "center": [
+            360,
+            551.5
+          ]
+        },
+        "button": {
+          "className": "android.widget.Button",
+          "packageName": "com.android.systemui",
+          "id": "button1",
+          "text": "立即开始",
+          "desc": "",
+          "clickable": true,
+          "enabled": true,
+          "bounds": [
+            486,
+            783,
+            646,
+            879
+          ],
+          "center": [
+            566,
+            831
+          ]
+        },
+        "cancel": {
+          "className": "android.widget.Button",
+          "packageName": "com.android.systemui",
+          "id": "button2",
+          "text": "取消",
+          "desc": "",
+          "clickable": true,
+          "enabled": true,
+          "bounds": [
+            358,
+            783,
+            486,
+            879
+          ],
+          "center": [
+            422,
+            831
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:12.677Z",
+      "ms": 4312,
+      "step": "session2_after_click",
+      "data": {
+        "target": "button1/立即开始",
+        "ret": true
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:12.734Z",
+      "ms": 4369,
+      "step": "session2_request_resolved",
+      "data": {
+        "resolvedAtMs": 4369,
+        "capturerCtor": "ScreenCapturer"
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:13.085Z",
+      "ms": 4720,
+      "step": "session2_frame_saved",
+      "data": {
+        "session": "session2",
+        "index": 1,
+        "trigger": null,
+        "width": 720,
+        "height": 1280,
+        "bytes": 225803,
+        "sha8": "c6f2ff4e",
+        "waitTimeout": false,
+        "rereadOk": true,
+        "readError": null,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:13.152Z",
+      "ms": 4787,
+      "step": "session2_screen_change",
+      "data": {
+        "index": 2,
+        "trigger": {
+          "action": "openQuickSettings",
+          "ret": true,
+          "ok": true,
+          "ms": 1
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:13.450Z",
+      "ms": 5085,
+      "step": "session2_frame_saved",
+      "data": {
+        "session": "session2",
+        "index": 2,
+        "trigger": {
+          "action": "openQuickSettings",
+          "ret": true,
+          "ok": true,
+          "ms": 1
+        },
+        "width": 720,
+        "height": 1280,
+        "bytes": 225802,
+        "sha8": "851e3f4c",
+        "waitTimeout": false,
+        "rereadOk": true,
+        "readError": null,
+        "pass": true
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:13.578Z",
+      "ms": 5213,
+      "step": "session2_cleanup_back",
+      "data": {
+        "ret": true
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:13.996Z",
+      "ms": 5631,
+      "step": "session2_stopped",
+      "data": {
+        "stopAtMs": 5631
+      }
+    },
+    {
+      "t": "2026-12-27T11:29:14.003Z",
+      "ms": 5638,
+      "step": "script_finished",
+      "data": {
+        "session1Authorized": true,
+        "session1FramesPassed": 3,
+        "session1Stopped": true,
+        "session1PostStopProbe": {
+          "returnedNull": true,
+          "returnedType": "null"
+        },
+        "session2Requested": true,
+        "session2DialogDetected": true,
+        "session2DialogFoundCount": 1,
+        "session2ClickAttempted": true,
+        "session2ClickResult": true,
+        "session2Authorized": true,
+        "session2FramesPassed": 2,
+        "session2Stopped": true,
+        "distinctCapturerObjects": true,
+        "stopBeforeSecondRequest": true,
+        "error1": null,
+        "error2": null,
+        "pass": true
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "label": "session1",
+      "requestCalled": true,
+      "returnedPromise": true,
+      "dialogDetected": true,
+      "dialogFoundCount": 1,
+      "dialog": {
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "title": {
+          "className": "android.widget.TextView",
+          "packageName": "com.android.systemui",
+          "id": "dialog_title",
+          "text": "要开始使用Bot.js录制或投射内容吗？",
+          "desc": "",
+          "clickable": false,
+          "enabled": true,
+          "bounds": [
+            98,
+            501,
+            622,
+            602
+          ],
+          "center": [
+            360,
+            551.5
+          ]
+        },
+        "button": {
+          "className": "android.widget.Button",
+          "packageName": "com.android.systemui",
+          "id": "button1",
+          "text": "立即开始",
+          "desc": "",
+          "clickable": true,
+          "enabled": true,
+          "bounds": [
+            486,
+            783,
+            646,
+            879
+          ],
+          "center": [
+            566,
+            831
+          ]
+        },
+        "cancel": {
+          "className": "android.widget.Button",
+          "packageName": "com.android.systemui",
+          "id": "button2",
+          "text": "取消",
+          "desc": "",
+          "clickable": true,
+          "enabled": true,
+          "bounds": [
+            358,
+            783,
+            486,
+            879
+          ],
+          "center": [
+            422,
+            831
+          ]
+        }
+      },
+      "pollIterations": 2,
+      "pollErrors": 0,
+      "clickAttempted": true,
+      "clickResult": true,
+      "clickTarget": "button1/立即开始",
+      "requestedAt": "2026-12-27T11:29:09.090Z",
+      "requestAtMs": 725,
+      "resolvedAt": "2026-12-27T11:29:09.877Z",
+      "resolvedAtMs": 1512,
+      "rejectedAt": null,
+      "rejectedAtMs": null,
+      "errorName": null,
+      "errorMessage": null,
+      "capturerCtor": "ScreenCapturer",
+      "stopAtMs": 3095,
+      "stopped": true,
+      "frames": [
+        {
+          "session": "session1",
+          "index": 1,
+          "trigger": null,
+          "width": 720,
+          "height": 1280,
+          "bytes": 224717,
+          "sha8": "e7d75149",
+          "waitTimeout": false,
+          "rereadOk": true,
+          "readError": null,
+          "pass": true
+        },
+        {
+          "session": "session1",
+          "index": 2,
+          "trigger": {
+            "action": "openQuickSettings",
+            "ret": true,
+            "ok": true,
+            "ms": 3
+          },
+          "width": 720,
+          "height": 1280,
+          "bytes": 225802,
+          "sha8": "851e3f4c",
+          "waitTimeout": false,
+          "rereadOk": true,
+          "readError": null,
+          "pass": true
+        },
+        {
+          "session": "session1",
+          "index": 3,
+          "trigger": {
+            "action": "back",
+            "ret": true,
+            "ok": true,
+            "ms": 9
+          },
+          "width": 720,
+          "height": 1280,
+          "bytes": 50173,
+          "sha8": "d4a28c5a",
+          "waitTimeout": false,
+          "rereadOk": true,
+          "readError": null,
+          "pass": true
+        }
+      ],
+      "captureError": null,
+      "framesPassed": 3,
+      "stopAt": "2026-12-27T11:29:11.460Z",
+      "postStopLatestImageProbe": {
+        "returnedNull": true,
+        "returnedType": "null"
+      }
+    },
+    {
+      "label": "session2",
+      "requestCalled": true,
+      "returnedPromise": true,
+      "dialogDetected": true,
+      "dialogFoundCount": 1,
+      "dialog": {
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "title": {
+          "className": "android.widget.TextView",
+          "packageName": "com.android.systemui",
+          "id": "dialog_title",
+          "text": "要开始使用Bot.js录制或投射内容吗？",
+          "desc": "",
+          "clickable": false,
+          "enabled": true,
+          "bounds": [
+            98,
+            501,
+            622,
+            602
+          ],
+          "center": [
+            360,
+            551.5
+          ]
+        },
+        "button": {
+          "className": "android.widget.Button",
+          "packageName": "com.android.systemui",
+          "id": "button1",
+          "text": "立即开始",
+          "desc": "",
+          "clickable": true,
+          "enabled": true,
+          "bounds": [
+            486,
+            783,
+            646,
+            879
+          ],
+          "center": [
+            566,
+            831
+          ]
+        },
+        "cancel": {
+          "className": "android.widget.Button",
+          "packageName": "com.android.systemui",
+          "id": "button2",
+          "text": "取消",
+          "desc": "",
+          "clickable": true,
+          "enabled": true,
+          "bounds": [
+            358,
+            783,
+            486,
+            879
+          ],
+          "center": [
+            422,
+            831
+          ]
+        }
+      },
+      "pollIterations": 2,
+      "pollErrors": 0,
+      "clickAttempted": true,
+      "clickResult": true,
+      "clickTarget": "button1/立即开始",
+      "requestedAt": "2026-12-27T11:29:12.078Z",
+      "requestAtMs": 3713,
+      "resolvedAt": "2026-12-27T11:29:12.734Z",
+      "resolvedAtMs": 4369,
+      "rejectedAt": null,
+      "rejectedAtMs": null,
+      "errorName": null,
+      "errorMessage": null,
+      "capturerCtor": "ScreenCapturer",
+      "stopAtMs": 5631,
+      "stopped": true,
+      "frames": [
+        {
+          "session": "session2",
+          "index": 1,
+          "trigger": null,
+          "width": 720,
+          "height": 1280,
+          "bytes": 225803,
+          "sha8": "c6f2ff4e",
+          "waitTimeout": false,
+          "rereadOk": true,
+          "readError": null,
+          "pass": true
+        },
+        {
+          "session": "session2",
+          "index": 2,
+          "trigger": {
+            "action": "openQuickSettings",
+            "ret": true,
+            "ok": true,
+            "ms": 1
+          },
+          "width": 720,
+          "height": 1280,
+          "bytes": 225802,
+          "sha8": "851e3f4c",
+          "waitTimeout": false,
+          "rereadOk": true,
+          "readError": null,
+          "pass": true
+        }
+      ],
+      "captureError": null,
+      "framesPassed": 2,
+      "stopAt": "2026-12-27T11:29:13.996Z"
+    }
+  ],
+  "device": {
+    "screenWidth": 720,
+    "screenHeight": 1280
+  },
+  "foregroundRestore": {
+    "before": "org.botjs.app",
+    "after": "org.botjs.app",
+    "skipped": true
+  },
+  "betweenSessions": {
+    "currentPackage": "org.botjs.app",
+    "gapMs": 600,
+    "session1Stopped": true,
+    "session1StopAtMs": 3095
+  },
+  "tempPngDeleted": true,
+  "summary": {
+    "session1Authorized": true,
+    "session1FramesPassed": 3,
+    "session1Stopped": true,
+    "session1PostStopProbe": {
+      "returnedNull": true,
+      "returnedType": "null"
+    },
+    "session2Requested": true,
+    "session2DialogDetected": true,
+    "session2DialogFoundCount": 1,
+    "session2ClickAttempted": true,
+    "session2ClickResult": true,
+    "session2Authorized": true,
+    "session2FramesPassed": 2,
+    "session2Stopped": true,
+    "distinctCapturerObjects": true,
+    "stopBeforeSecondRequest": true,
+    "error1": null,
+    "error2": null,
+    "pass": true
+  },
+  "finishedAt": "2026-12-27T11:29:14.003Z",
+  "durationMs": 5638
+}

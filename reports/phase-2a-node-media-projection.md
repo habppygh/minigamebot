@@ -1,5 +1,7 @@
 # MiniGameBot — Phase 2A：Node.js MediaProjection 自动授权可行性验证报告
 
+> 2026-12-27 追加：Phase 2A.1（边界与稳定性补测）结果见 **§12**。
+
 - 日期：2026-12-27
 - 实验位置：`experiments/node-media-projection/`（独立实验目录；**未修改** `main.node.js`、`core/`、`platform/`、`config/`、`tests/` 及 Phase 1 报告）
 - 运行环境：Bot.js 1.0.4 / MuMu 模拟器（`127.0.0.1:16384`）/ Android 12 / 720×1280 竖屏（density 2、320 dpi）/ Node v16.14.0、V8 9.4.146.24-node.20 / arm64
@@ -329,3 +331,199 @@
 | `experiments/node-media-projection/results/capture-1..5.png` | 5 帧真实截图；**本地保留、不入库**（`.gitignore` 排除） |
 
 **本轮结束，按要求停止：不开发 Rhino，不进入 Actions，不修改正式 Screen Provider，不开始 Phase 2B，等待架构师审核。**
+
+---
+
+## 12. Phase 2A.1：MediaProjection 边界与稳定性补测结果
+
+> 追加日期：2026-12-27。Phase 2A 已获架构师通过（10/10）；本节只记录 **Phase 2A.1** 五项边界补测，不重做 Phase 2A，不修改已通过的核心实现，不引入 Rhino，不进入 Phase 2B。
+
+### 12.1 本轮范围与约束遵守
+
+| 约束 | 执行情况 |
+|---|---|
+| 不修改 `main.node.js` / `core/` / `platform/` / `config/` / `tests/` | 遵守；正式代码零改动 |
+| 不引入 Rhino（无 Rhino main.js / Launcher / 子引擎 / 线程代码） | 遵守；实验脚本只用 Node.js 第二代 API + Node 内置模块 |
+| 不进入 Phase 2B / Actions / Vision / OCR | 遵守 |
+| 不修改 MCP 配置；不操作支付或游戏；不进行游戏点击/滑动 | 遵守 |
+| 不上传真实截图、隐私文件、Token | 遵守；新脚本的临时 PNG 仅设备本地写入并删除，`results/*.png` 仍被 `.gitignore` 排除，仓库无新增图片 |
+| 不使用第三方 npm 包 | 遵守 |
+| 不安全授权窗口不点击；不使用固定坐标；不使用 `engines.stopAll()` 清理测试 C | 遵守；五个脚本均沿用“包名 + Activity + 标题节点 + 允许按钮短 id/class/clickable/bounds + 取消按钮同行”多重约束 |
+| 本轮不打包 zip（按要求直接 GitHub 审核） | 遵守；仅 git 提交并推送 |
+
+新增实验脚本（全部位于 `experiments/node-media-projection/`，不接入正式入口）：
+
+- `no-root-capture.node.js`（测试 A）
+- `deny-capture.node.js`（测试 B）
+- `timeout-cleanup.node.js`（测试 C）
+- `stability-60-frames.node.js`（测试 D）
+- `reauthorize-after-stop.node.js`（测试 E）
+
+运行环境与本报告 §3.1 一致：MuMu（`127.0.0.1:16384`）、Android 12 / SDK 32、720×1280 竖屏、density 2、Bot.js 1.0.4、Node v16.14.0、无障碍服务已启用。
+
+### 12.2 五项测试总览
+
+| 测试 | 内容 | 设备结果 | 判定 | 关键证据 |
+|---|---|---|---|---|
+| A | 无 root 授权 + 连续 5 帧 | 5/5 帧有效，单次授权，`shellApiCalls=0`、`rootApiCalls=0`，无 root 相关源码调用 | **PASS** | `results/no-root-capture.result.json` / `.progress.log` |
+| B | 用户拒绝授权（点击“取消”） | 仅点“取消”，请求 reject 为 `ScreenCaptureRequestError: code = 0`，未取得 capturer，弹窗关闭，引擎正常 `finished` | **PASS** | `results/deny-capture.result.json` / `.progress.log` |
+| C | 授权超时与资源清理 | 脚本侧轮询/定时器清理干净、未点击任何按钮；但请求 Promise 保持 pending，Node 引擎无法自行退出；人工关闭系统弹窗后请求才 reject、引擎结束 | **FAIL（部分通过）** | `results/timeout-cleanup.result.json` / `.progress.log` / `results/timeout-cleanup.host-observation.json` |
+| D | 60 帧连续截图（同一授权会话） | 60/60 帧 PASS、单次授权、0 次等待超时、0 次 fallback，`capturer.stop()` 成功 | **PASS** | `results/stability-60-frames.result.json` / `.progress.log` |
+| E | 停止后重新申请授权 | 第一会话 3 帧并 stop；约 600ms 后第二会话再次弹出授权框、自动点击成功、取得新 capturer、2 帧有效、再次 stop；两对象不同、生命周期未混淆 | **PASS** | `results/reauthorize-after-stop.result.json` / `.progress.log` |
+
+**阶段结论：5 项中 A / B / D / E PASS；测试 C 在“超时后引擎自行安全退出”这一点上 FAIL（非弹窗识别失败，也非点击失败）。** 本轮未出现 V8 FatalError，未出现 `Empty MaybeLocal`；但测试 C 暴露的“未决授权请求会挂住 Node 引擎”是 Phase 2B 正式 Screen Provider 必须显式设计处理的边界，不能忽略。本轮到此停止，等待架构师审核。
+
+---
+
+### 12.3 测试 A：无 root 截图（PASS）
+
+脚本：`experiments/node-media-projection/no-root-capture.node.js`  
+结果：`results/no-root-capture.result.json`（15,433 B）、`results/no-root-capture.progress.log`（5,800 B）
+
+- **源码静态审计**（脚本内置计数）：`rootTrueOption=0`、`checkAccessCall=0`、`isRootAvailableCall=0`、`requireShell=0`，`staticAuditClean=true`；脚本全程没有 `require('shell')`。
+- **运行期审计**：`shellApiCalls=0`、`rootApiCalls=0`；未执行任何 shell/root 命令或 root 身份检查。
+- **无 root 画面变化方式**：无障碍全局动作 `accessibility.openQuickSettings()` 与 `accessibility.back()` 交替（共 4 次动作，全部 `ret=true`），不使用 `input keyevent` 或 `{ root: true }`。
+- **授权**：单次 `requestScreenCapture({ orientation: AUTO })`，严格约束命中（`dialog.ok=true`），点击 `button1/立即开始` 返回 `true`，`authorizationSuccess=true`、`authorizationSessionsUsed=1`。
+- **5 帧结果**（全部 720×1280、`image.readImageSync` 复读尺寸一致、`pass=true`）：
+
+| 帧 | 触发 | 尺寸 | PNG 字节 | SHA-256 前 8 位 | 复读 |
+|---|---|---|---|---|---|
+| 1 | 授权后首帧 | 720×1280 | 224,683 | `bc3de648` | 720×1280 / ok |
+| 2 | `openQuickSettings` | 720×1280 | 224,645 | `06b285f4` | 720×1280 / ok |
+| 3 | `back` | 720×1280 | 49,047 | `95fd5e48` | 720×1280 / ok |
+| 4 | `openQuickSettings` | 720×1280 | 94,727 | `6f69fa28` | 720×1280 / ok |
+| 5 | `back` | 720×1280 | 46,476 | `813bd8ff` | 720×1280 / ok |
+
+- 5 帧 SHA-256 互不相同，脚本 `durationMs=3607`；MCP `engines.run_file` 返回 `status=finished durationMs=4365`，无超时、无异常。
+- 结论：当前 MuMu 环境下，**完整授权 + 连续 5 帧读取 + PNG 保存 + 复读校验全链路不依赖 root**；本结论仅限当前设备环境，不外推到其他设备。
+
+### 12.4 测试 B：用户拒绝授权（PASS）
+
+脚本：`experiments/node-media-projection/deny-capture.node.js`  
+结果：`results/deny-capture.result.json`（8,122 B）、`results/deny-capture.progress.log`（2,620 B）
+
+- 单次 `requestScreenCapture` 发起授权；按严格约束确认真实授权弹窗（`pkg=com.android.systemui`、`act=com.android.systemui.media.MediaProjectionPermissionActivity`、标题/按钮身份全部满足）。
+- **只点击“取消”**：目标 `button2/取消`（`[358,783][486,879]`，`clickable=true`），`click()` 返回 `true`；点击前记录了允许按钮快照（`button1/立即开始`，`[486,783][646,879]`）且 `allowButtonClicked=false`、`clickTarget=button2/取消`，未误点“立即开始”。
+- **拒绝结果**：
+  - 请求状态 `rejected`，`settledAtMs=1347`；
+  - 错误构造器 `ScreenCaptureRequestError`，`errorMessage="code = 0"`，堆栈定位 `media_projection.js:372:28`；
+  - `capturerObtained=false`（未取得 ScreenCapturer）。
+- **清理与收尾**：点击取消后弹窗关闭（`dialogClosedAfterCancel=true`，标题不再可见），`currentPackage=org.botjs.app`、`currentActivity=org.botjs.app.feature.workspace.MainActivity`；轮询仅 2 次迭代、`pollFoundCount=1`、`pollErrors=0`、`pollStopped=true`；MCP `engines.run_file` 返回 `status=finished durationMs=3098`，无异常、无挂起。
+- 结论：**拒绝/取消路径可被安全识别并正确收敛**，无需关闭引擎或人工干预；错误可直接由调用方按 `ScreenCaptureRequestError` 处理。
+
+### 12.5 测试 C：授权超时与资源清理（FAIL / 部分通过）
+
+脚本：`experiments/node-media-projection/timeout-cleanup.node.js`  
+结果：`results/timeout-cleanup.result.json`（5,615 B）、`results/timeout-cleanup.progress.log`（2,509 B）、宿主侧观测 `results/timeout-cleanup.host-observation.json`
+
+**测试方式**：脚本设置 `timeoutMs=2500` 的观察窗口，`CLICK_ALLOWED=false`（即使识别到弹窗也**不点击任何按钮**），不使用 `engines.stopAll()`。
+
+**设备侧时间线**（2026-12-27，UTC 时间；本地为 UTC+8）：
+
+| 时刻（UTC） | 相对 ms | 事件 |
+|---|---|---|
+| 11:25:48.681 | 0 | 脚本开始 |
+| 11:25:49.371 | 691 | 发起 `requestScreenCapture`，返回 Promise（`isPromise=true`） |
+| 11:25:49.802 | 1,122 | 识别到真实 MediaProjection 授权弹窗，`clickAllowed=false`，**未点击** |
+| 11:25:51.889 | 3,209 | 观察窗口到点：`requestState=pending`、`pollIterations=10`、`pollFoundCount=9`、`clickAttempted=false`、`stopAllCalled=false` |
+| 11:25:52.107 | 3,427 | 轮询停止：`pollStopped=true`，`pendingDelayTimers=0`，`process._getActiveHandles` 总数 `0` |
+| 11:25:52.851 | 4,171 | 再等待后轮询迭代仍为 10（已停住）、脚本定时器 0、活动句柄 0；**系统授权窗口仍在**（`MediaProjectionPermissionActivity`，标题“要开始使用Bot.js录制或投射内容吗？”） |
+| 11:25:52.858 | 4,178 | 脚本主流程自然到达末尾（`scriptReachedEnd=true`），`requestPromiseStillPending=true`；脚本本身无异常 |
+
+**宿主侧观测（MCP `engines.run_file`）**：
+
+- 调用参数 `timeoutMs=25000`；返回 `status=running durationMs=25041`。此时脚本主流程已经结束，但**因未决的 `requestScreenCapture` Promise，Node 引擎保持 `running` 不退出**；前台仍是系统授权 Activity。
+- 为结束测试且不使用 `engines.stopAll()`，人工执行 `adb shell input keyevent 4` 关闭残留系统弹窗。
+- 人工关闭弹窗后，脚本进度日志在 `11:26:32.852`（相对 `ms=44172`）记录 `request_rejected_unexpected: ScreenCaptureRequestError, code = 0`；随后查询 `engines op=list` 返回 `{"count":0,"executions":[]}`，确认无挂起引擎、未误停其他脚本，前台回到 Bot.js。
+- 该收尾记录已落盘为 `results/timeout-cleanup.host-observation.json`（宿主机侧观测，与设备侧 JSON 配合阅读）。
+
+**分步判定**：
+
+| 检查点 | 结果 | 说明 |
+|---|---|---|
+| 短超时期间请求可发起 | PASS | 请求 Promise 正常返回 |
+| 授权弹窗可识别 | PASS | 4 次轮询命中同一真实授权窗 |
+| 不满足/不允许点击时不点击 | PASS | `clickAttempted=false`；未使用固定坐标 |
+| 超时后轮询与脚本定时器停止 | PASS | `pollStopped=true`、迭代停在 10、`pendingDelayTimers=0`、活动句柄总数 0 |
+| 超时后请求 Promise 结束 | FAIL | 仍为 `pending`，脚本无法取消底层授权请求 |
+| 超时后 Node 引擎自行退出 | FAIL | MCP 25,041 ms 返回 `status=running`，超过调用方 `timeoutMs=25000`；需人工关闭系统弹窗后才结束 |
+| 未使用 `engines.stopAll()` | PASS | `stopAllCalled=false`，未误停其他引擎 |
+| 人工关闭系统弹窗后收尾 | PASS（人工） | 请求 reject 为 `ScreenCaptureRequestError: code = 0`，引擎退出、无残留弹窗 |
+
+**失败归类**：不是“A 无法发起请求”“B 无法识别弹窗”“C 无法点击”或“D 点击后不返回”（本测试根本没点击）；属于**授权请求长期未决时，Node 引擎生命周期收尾受限**：脚本代码和定时器都能自然结束，但 Bot.js 引擎要等 Promise settle（或外部关闭系统弹窗）才退出。  
+**对 Phase 2B 的约束**：正式 Screen Provider 不能把“发起授权后悬空等待并在超时后直接弃管”当成安全清理；授权请求必须有明确终态（允许/拒绝/用户关闭弹窗），或需要架构师决定超时后如何收尾。本轮不尝试强制关闭 Android 系统弹窗，也不通过 Rhino 或 `stopAll` 绕过。
+
+（附加观察：本次人工关闭弹窗后，logcat 在 19:26:32.935 记录 `PlutoV8 : 167 Object(s) still exist in runtime`；无 FatalError，仅记录待 2B 关注。）
+
+### 12.6 测试 D：60 帧连续截图稳定性（PASS）
+
+脚本：`experiments/node-media-projection/stability-60-frames.node.js`  
+结果：`results/stability-60-frames.result.json`（55,424 B）、`results/stability-60-frames.progress.log`（14,794 B）
+
+- **授权**：单次授权，`authorizationSessionsUsed=1`，未重复申请。
+- **帧与触发**：连续获取 60 帧，60/60 PASS；非 root 触发：`openQuickSettings` 30 次 + `back` 29 次（共 59 次，全部 `ret=true`、0 次错误），首帧为授权后直接读取。脚本总耗时 `22,380 ms`；MCP 返回 `status=finished durationMs=22930`。
+- **Image 所有权与清理**：不复用上一帧 Image，不把 Image 存入长期数组（`retainedImageRefs=0`）；每帧写入同一个临时 PNG → `image.readImageSync` 复读 → 覆盖；最终删除临时 PNG（`tempPngDeleted=true`）。`capturer.stop()` 成功（`capturerStopped=true`）。
+- **性能统计（60 帧）**：
+
+| 指标 | min | avg | p95 | max |
+|---|---:|---:|---:|---:|
+| 取帧等待 `waitMs` | 9 ms | 20.5 ms | 43 ms | 46 ms |
+| 保存 PNG `saveMs` | 62 ms | 84.5 ms | 113 ms | 150 ms |
+| 复读 `readMs` | 12 ms | 17.1 ms | 26 ms | 38 ms |
+| 每帧合计 `totalMs` | 231 ms | 275.9 ms | 309 ms | 314 ms |
+
+- 帧数据：PNG 字节 `46,039–224,997`；`waitTimeouts=0`、`fallbackLatestImageCount=0`；60 帧中不同 SHA-256 前 8 位共 **17 种**（页面在几个静态画面间切换，重复哈希属正常，不要求人为制造 60 个不同画面）。所有帧宽高均为 720×1280，`readImageSync` 复读全部一致。
+- **内存采样**（Node 进程 `process.memoryUsage()`，非 Android 原生全量内存）：
+
+| 指标 | 首帧前 | 最低 | 最高（帧） | 末帧后 |
+|---|---:|---:|---:|---:|
+| RSS | 669.3 MB | 669.3 MB | 782.4 MB（第 50 帧后） | 689.4 MB |
+| heapUsed | 9.86 MB（10,343,736 B） | 7.8 MB | 11.6 MB | 7.83 MB（8,211,552 B） |
+| external | 2.21 MB | — | 6.82 MB | 6.82 MB |
+| arrayBuffers | 55.7 KB | — | 1,658 KB | 90.8 KB |
+
+- **异常与注意项**：
+  1. 60/60 帧无异常、无 V8 FatalError；但 logcat 在引擎结束时记录 `PlutoV8 : 576 Object(s) still exist in runtime`（19:27:44.607），高于 Phase 2A 5 帧结束时的 93。Node `heapUsed` 在 60 帧中保持 7.8–11.6 MB 稳定、RSS 峰值后回落，说明 Node 堆无明显增长；但该计数提示桥接/原生对象回收仍需在 Phase 2B 用更长时间（>60 帧）观察，不能仅凭 60 帧宣布无泄漏。
+  2. 第 60 帧后 `cleanup_back` 与 `restore_botjs_foreground` 读到的 `acc.currentPackage()` 仍为 `com.android.systemui`（`pkgBefore/pkgAfter` 相同）；随后 `dumpsys window` 观察到 `mCurrentFocus=null`、`mFocusedApp=null`，但 `topResumedActivity=org.botjs.app/.feature.workspace.MainActivity`，adb 截屏视觉上 Bot.js 在前台。该现象未阻挡后续测试 E 正常弹出/识别/点击授权框；作为宿主窗口焦点字段的异常观察记录，不宣称已修复或根因定位。
+
+### 12.7 测试 E：停止后重新申请授权（PASS）
+
+脚本：`experiments/node-media-projection/reauthorize-after-stop.node.js`  
+结果：`results/reauthorize-after-stop.result.json`（19,229 B）、`results/reauthorize-after-stop.progress.log`（6,351 B）
+
+**双会话生命周期记录**（`ms` 为脚本开始后的相对时间）：
+
+| 阶段 | 第一会话（session1） | 第二会话（session2） |
+|---|---|---|
+| 发起 `requestScreenCapture` | `ms=725` | `ms=3713`（第一会话 stop 于 `ms=3095`，间隔 600ms sleep 后发起） |
+| 识别授权弹窗 | 命中 1 次，约束全部满足 | **再次弹出**，命中 1 次，约束全部满足 |
+| 自动点击“立即开始” | `clickAttempted=true`，`clickResult=true` | `clickAttempted=true`，`clickResult=true` |
+| Promise resolve 为 ScreenCapturer | `ms=1512` | `ms=4369` |
+| 读取帧 | 3 帧（首帧 / `openQuickSettings` / `back`），全部 720×1280、复读 PASS | 2 帧（首帧 / `openQuickSettings`），全部 720×1280、复读 PASS |
+| 调用 `ScreenCapturer.stop()` | `ms=3095`，`stopped=true` | `ms=5631`，`stopped=true` |
+| 停止后对象状态 | `latestImageOrNull()` 返回 `null`（`returnedNull=true`，未抛异常） | — |
+
+- **对象与生命周期隔离**：`distinctCapturerObjects=true`（两次返回的 ScreenCapturer 不是同一对象）；`stopBeforeSecondRequest=true`（`3095 < 3713`）；会话间 `acc.currentPackage()=org.botjs.app`，无弹窗残留。
+- **第二会话读图明细**：帧 1 `720×1280`、225,803 B、sha8 `c6f2ff4e`；帧 2 `720×1280`、225,802 B、sha8 `851e3f4c`；`rereadOk=true`、`pass=true`。
+- 脚本 `durationMs=5638`；MCP `engines.run_file` 返回 `status=finished durationMs=6257`；设备日志 `pluto.std: process exit: 0`（19:29:14.019）；随后查询 `engines op=list` 返回 `count=0`、无残留 `MediaProjectionPermissionActivity`。
+- 结论：**Android 12 在 `ScreenCapturer.stop()` 后再次调用 `requestScreenCapture` 会重新弹出授权框**（未假设自动复用）；第二次严格约束点击成功，新旧 ScreenCapturer 对象与读图生命周期没有混淆。
+
+### 12.8 本轮证据文件与仓库状态
+
+| 文件 | 说明 |
+|---|---|
+| `experiments/node-media-projection/no-root-capture.node.js` | 测试 A 脚本 |
+| `experiments/node-media-projection/deny-capture.node.js` | 测试 B 脚本 |
+| `experiments/node-media-projection/timeout-cleanup.node.js` | 测试 C 脚本 |
+| `experiments/node-media-projection/stability-60-frames.node.js` | 测试 D 脚本 |
+| `experiments/node-media-projection/reauthorize-after-stop.node.js` | 测试 E 脚本 |
+| `experiments/node-media-projection/results/no-root-capture.result.json` / `.progress.log` | 测试 A 设备结果 |
+| `experiments/node-media-projection/results/deny-capture.result.json` / `.progress.log` | 测试 B 设备结果 |
+| `experiments/node-media-projection/results/timeout-cleanup.result.json` / `.progress.log` | 测试 C 设备结果 |
+| `experiments/node-media-projection/results/timeout-cleanup.host-observation.json` | 测试 C 宿主机侧观测（MCP running / 人工关弹窗后收尾） |
+| `experiments/node-media-projection/results/stability-60-frames.result.json` / `.progress.log` | 测试 D 设备结果（含逐帧记录与内存采样） |
+| `experiments/node-media-projection/results/reauthorize-after-stop.result.json` / `.progress.log` | 测试 E 设备结果（双会话生命周期） |
+
+- 60 帧临时 PNG 已删除；未提交任何 `results/*.png`（`.gitignore` 仍排除）。
+- 根目录 `README.md` 与实验目录 `README.md` 已同步更新到“Phase 2A 通过 + Phase 2A.1 补测结果”状态，并明确区分“实验已实测”与“正式 Screen Provider 尚未集成”；横屏/旋转、VMOS、云手机、后台/锁屏、>60 帧长时间稳定性仍为 **NOT TESTED**。
+- **本轮结束，等待架构师审核；不进入 Phase 2B，不开发 Rhino，不进入 Actions / Vision。**

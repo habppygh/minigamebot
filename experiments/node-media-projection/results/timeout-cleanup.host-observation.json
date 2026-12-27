@@ -1,0 +1,40 @@
+{
+  "test": "phase2a1_timeout_cleanup_host_observation",
+  "note": "测试 C 的宿主机侧观测（MCP engines.run_file 返回状态与人工关闭系统弹窗后的收尾），由宿主机侧记录，与设备侧 timeout-cleanup.result.json 配合阅读。",
+  "recordedAt": "2026-12-27T19:30:00+08:00",
+  "runner": {
+    "tool": "Bot.js MCP engines.run_file",
+    "script": "/storage/emulated/0/botjs/mcp/MiniGameBot/experiments/node-media-projection/timeout-cleanup.node.js",
+    "timeoutMs": 25000
+  },
+  "deviceSide": {
+    "scriptReachedEnd": true,
+    "finishedAt": "2026-12-27T11:25:52.858Z",
+    "durationMs": 4178,
+    "requestPromiseStillPending": true,
+    "residualSystemDialogVisible": true
+  },
+  "hostObserved": {
+    "runFileReturnedStatus": "running",
+    "runFileReturnedDurationMs": 25041,
+    "foregroundActivityAtReturn": "com.android.systemui.media.MediaProjectionPermissionActivity",
+    "interpretation": "脚本主流程已自然结束，但未决的 requestScreenCapture Promise 使 Node 引擎保持 running，超过 MCP timeoutMs=25000 后仍未退出。"
+  },
+  "manualIntervention": {
+    "action": "adb shell input keyevent 4",
+    "purpose": "人工关闭残留的系统 MediaProjection 授权弹窗；未调用 engines.stopAll，也未停止其他引擎",
+    "scriptLogAfterAction": {
+      "t": "2026-12-27T11:26:32.852Z",
+      "ms": 44172,
+      "step": "request_rejected_unexpected",
+      "name": "ScreenCaptureRequestError",
+      "message": "code = 0"
+    }
+  },
+  "afterManualIntervention": {
+    "enginesList": { "count": 0, "executions": [] },
+    "residualPermissionActivityCount": 0,
+    "foregroundActivity": "org.botjs.app/.feature.workspace.MainActivity (topResumedActivity)",
+    "note": "无挂起引擎，未误停其他脚本；本轮测试仅运行了该实验脚本。"
+  }
+}

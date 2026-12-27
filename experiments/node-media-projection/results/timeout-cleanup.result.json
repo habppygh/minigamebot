@@ -1,0 +1,200 @@
+{
+  "test": "phase2a1_timeout_cleanup",
+  "time": "2026-12-27T11:25:48.681Z",
+  "note": "测试 C：短超时、不点击任何按钮；检查 pollLoop / Promise / 定时器 / 残留系统弹窗 / 脚本自然退出",
+  "timeoutMs": 2500,
+  "steps": [
+    {
+      "t": "2026-12-27T11:25:48.685Z",
+      "ms": 5,
+      "step": "script_start",
+      "data": {
+        "pid": 17861,
+        "node": "v16.14.0",
+        "timeoutMs": 2500,
+        "note": "不点击任何按钮"
+      }
+    },
+    {
+      "t": "2026-12-27T11:25:49.290Z",
+      "ms": 610,
+      "step": "modules_loaded",
+      "data": {
+        "mediaProjectionKeys": [
+          "ScreenCaptureRequestError",
+          "ImageUnavailableError",
+          "Orientation",
+          "ScreenCapturer",
+          "requestScreenCapture"
+        ]
+      }
+    },
+    {
+      "t": "2026-12-27T11:25:49.337Z",
+      "ms": 657,
+      "step": "baseline_ui",
+      "data": {
+        "currentPackage": "org.botjs.app",
+        "currentActivity": "org.botjs.app.feature.workspace.MainActivity"
+      }
+    },
+    {
+      "t": "2026-12-27T11:25:49.343Z",
+      "ms": 663,
+      "step": "before_requestScreenCapture"
+    },
+    {
+      "t": "2026-12-27T11:25:49.371Z",
+      "ms": 691,
+      "step": "after_requestScreenCapture",
+      "data": {
+        "isPromise": true,
+        "jsTimeoutAppliedToPromise": false
+      }
+    },
+    {
+      "t": "2026-12-27T11:25:49.802Z",
+      "ms": 1122,
+      "step": "dialog_detected_no_click",
+      "data": {
+        "clickAllowed": false,
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "title": {
+          "text": "要开始使用Bot.js录制或投射内容吗？",
+          "id": "dialog_title",
+          "packageName": "com.android.systemui"
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T11:25:51.889Z",
+      "ms": 3209,
+      "step": "timeout_reached",
+      "data": {
+        "requestState": "pending",
+        "settled": false,
+        "pollIterations": 10,
+        "pollFoundCount": 9,
+        "clickAttempted": false,
+        "stopAllCalled": false
+      }
+    },
+    {
+      "t": "2026-12-27T11:25:52.107Z",
+      "ms": 3427,
+      "step": "poll_stopped",
+      "data": {
+        "pollSettled": true,
+        "iterationsAtStop": 10,
+        "pendingDelayTimers": 0,
+        "activeHandles": {
+          "total": 0,
+          "types": {}
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T11:25:52.851Z",
+      "ms": 4171,
+      "step": "post_timeout_observation",
+      "data": {
+        "iterationsAfterWait": 10,
+        "iterationsStable": true,
+        "requestState": "pending",
+        "requestStillPending": true,
+        "pendingDelayTimers": 0,
+        "activeHandles": {
+          "total": 0,
+          "types": {}
+        },
+        "residualDialogState": {
+          "visible": true,
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "title": {
+            "text": "要开始使用Bot.js录制或投射内容吗？",
+            "id": "dialog_title",
+            "packageName": "com.android.systemui"
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-27T11:25:52.859Z",
+      "ms": 4179,
+      "step": "script_finished",
+      "data": {
+        "requestIssued": true,
+        "pollLoopStopped": true,
+        "requestPromiseStillPending": true,
+        "pendingScriptTimersZero": true,
+        "residualSystemDialogVisible": true,
+        "clickAttempted": false,
+        "stopAllCalled": false,
+        "scriptReachedEnd": true,
+        "note": "脚本自然结束情况与 MCP engines.run_file 返回状态由宿主机侧记录（见报告 §12）"
+      }
+    }
+  ],
+  "clickAttempted": false,
+  "stopAllCalled": false,
+  "request": {
+    "called": true,
+    "returnedPromise": true,
+    "state": "pending",
+    "settled": false,
+    "settledAtMs": null,
+    "errorName": null,
+    "errorMessage": null
+  },
+  "timeoutObservation": {
+    "timeoutMs": 2500,
+    "pollStartedAtMs": 659,
+    "pollIterationsAtTimeout": 10,
+    "pollIterationsAfterWait": 10,
+    "pollStopped": true,
+    "pollFoundDialogCount": 9,
+    "pollErrors": 0,
+    "requestStateAtTimeout": "pending",
+    "requestStillPending": true,
+    "requestSettledAtMs": null,
+    "pendingDelayTimersBeforeFinish": 0,
+    "delayTimerCreatedTotal": 12,
+    "activeHandlesAfterStop": {
+      "total": 0,
+      "types": {}
+    },
+    "activeHandlesBeforeFinish": {
+      "total": 0,
+      "types": {}
+    },
+    "residualDialogStillVisible": true,
+    "residualDialogState": {
+      "visible": true,
+      "pkg": "com.android.systemui",
+      "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+      "title": {
+        "text": "要开始使用Bot.js录制或投射内容吗？",
+        "id": "dialog_title",
+        "packageName": "com.android.systemui"
+      }
+    },
+    "clickAttempted": false,
+    "stopAllCalled": false,
+    "note": "本脚本故意不点击任何按钮，也不通过 engines.stopAll 清理；残留系统弹窗需人工关闭（见报告）"
+  },
+  "summary": {
+    "requestIssued": true,
+    "pollLoopStopped": true,
+    "requestPromiseStillPending": true,
+    "pendingScriptTimersZero": true,
+    "residualSystemDialogVisible": true,
+    "clickAttempted": false,
+    "stopAllCalled": false,
+    "scriptReachedEnd": true,
+    "note": "脚本自然结束情况与 MCP engines.run_file 返回状态由宿主机侧记录（见报告 §12）"
+  },
+  "finishedAt": "2026-12-27T11:25:52.858Z",
+  "durationMs": 4178
+}
