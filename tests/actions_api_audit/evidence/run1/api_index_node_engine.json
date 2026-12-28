@@ -1,0 +1,478 @@
+{
+  "path": "assets/docs/api_index.json",
+  "file_sha256": "e41bf587424d7721a66bdb149a86b64eeeee07d7fe641a1c2d7d95b370d5e916",
+  "engines": [
+    {
+      "id": "rhino",
+      "label": "Rhino",
+      "recommended": true,
+      "executableByMcp": true,
+      "page_count": 77,
+      "pages": [
+        "ai/ai",
+        "ai/guide",
+        "ai/model",
+        "ai/tuning",
+        "app",
+        "auto/assistant",
+        "auto/automator",
+        "auto/introduction",
+        "auto/selector",
+        "auto/selector-mode-comparison",
+        "auto/uiobject",
+        "base64",
+        "canvas",
+        "colors",
+        "console",
+        "coordinatesBasedAutomation",
+        "crypto",
+        "debug",
+        "device",
+        "dialogs",
+        "draw",
+        "engines",
+        "events",
+        "excel",
+        "files",
+        "floaty",
+        "globals",
+        "hid/esp32ble",
+        "hid/esp32otg",
+        "hid/guide",
+        "hid/hid",
+        "hid/http",
+        "hid/multi",
+        "http",
+        "images",
+        "input",
+        "keys",
+        "mail/api",
+        "mail/auth-code",
+        "mail/index",
+        "media",
+        "modules",
+        "mysql",
+        "ocr",
+        "plugins/7zip",
+        "plugins/dev-core",
+        "plugins/ffmpeg",
+        "plugins/mlkit",
+        "plugins/usage",
+        "powerManager",
+        "sensors",
+        "settings",
+        "shell",
+        "shellHttp",
+        "sqlite",
+        "storages",
+        "threads",
+        "timedTasks",
+        "timers",
+        "ui/advanced",
+        "ui/api",
+        "ui/basic",
+        "ui/customWidget",
+        "ui/guide",
+        "ui/permission-guide",
+        "ui/sample",
+        "ui/webview",
+        "util",
+        "webSocket",
+        "yolo/dataset",
+        "yolo/env",
+        "yolo/export",
+        "yolo/guide",
+        "yolo/train",
+        "yolo/yolo",
+        "yolo/yolo-results",
+        "zip"
+      ]
+    },
+    {
+      "id": "node",
+      "label": "Node.js",
+      "recommended": false,
+      "executableByMcp": true,
+      "page_count": 39,
+      "pages": [
+        "accessibility",
+        "app",
+        "axios",
+        "clip_manager",
+        "color",
+        "datastore",
+        "device",
+        "dialogs",
+        "engines",
+        "floating_window",
+        "globals",
+        "image",
+        "lang",
+        "media",
+        "media_projection",
+        "notification",
+        "opencv",
+        "plugin-7zip",
+        "plugin-ffmpeg",
+        "plugin-mlkit",
+        "plugins-dev-core",
+        "plugins",
+        "power_manager",
+        "rhino",
+        "sensors",
+        "settings",
+        "shell",
+        "toast",
+        "ui",
+        "ui_activity",
+        "ui_layout",
+        "ui_object",
+        "ui_res",
+        "ui_selector",
+        "ui_util",
+        "ui_view",
+        "ui_web",
+        "work_manager",
+        "zip"
+      ]
+    }
+  ],
+  "node_engine_checks": {
+    "accessibility_page": true,
+    "shell_page": true,
+    "ui_object_page": true,
+    "ui_selector_page": true,
+    "device_page": true,
+    "input_page": false,
+    "keys_page": false,
+    "root_automator_page": false
+  },
+  "rhino_engine_checks": {
+    "input_page": true,
+    "keys_page": true,
+    "automator_page": true
+  },
+  "tool_modules": [
+    {
+      "prefix": "ui_",
+      "modules": [
+        "rhino:auto/selector",
+        "rhino:auto/uiobject",
+        "node:ui_selector",
+        "node:ui_object"
+      ]
+    },
+    {
+      "prefix": "layout",
+      "modules": [
+        "rhino:auto/selector",
+        "node:ui_selector"
+      ]
+    },
+    {
+      "prefix": "automation",
+      "modules": [
+        "rhino:auto/selector",
+        "rhino:auto/assistant",
+        "rhino:shellHttp",
+        "node:ui_selector",
+        "node:accessibility"
+      ]
+    },
+    {
+      "prefix": "assistant",
+      "modules": [
+        "rhino:auto/assistant",
+        "node:accessibility"
+      ]
+    },
+    {
+      "prefix": "input",
+      "modules": [
+        "rhino:input",
+        "node:globals"
+      ]
+    },
+    {
+      "prefix": "hid",
+      "modules": [
+        "rhino:hid/hid",
+        "rhino:hid/guide",
+        "node:accessibility"
+      ]
+    },
+    {
+      "prefix": "shell_http",
+      "modules": [
+        "rhino:shellHttp",
+        "node:shell"
+      ]
+    },
+    {
+      "prefix": "excel",
+      "modules": [
+        "rhino:excel",
+        "node:app"
+      ]
+    },
+    {
+      "prefix": "screen",
+      "modules": [
+        "rhino:device",
+        "rhino:images",
+        "node:device",
+        "node:image"
+      ]
+    },
+    {
+      "prefix": "ocr",
+      "modules": [
+        "rhino:ocr",
+        "node:image"
+      ]
+    },
+    {
+      "prefix": "opencv",
+      "modules": [
+        "rhino:images",
+        "node:opencv"
+      ]
+    },
+    {
+      "prefix": "yolo",
+      "modules": [
+        "rhino:yolo/yolo",
+        "rhino:yolo/yolo-results",
+        "node:image"
+      ]
+    },
+    {
+      "prefix": "ai",
+      "modules": [
+        "rhino:ai/ai",
+        "node:app"
+      ]
+    },
+    {
+      "prefix": "colors",
+      "modules": [
+        "rhino:colors",
+        "node:color"
+      ]
+    },
+    {
+      "prefix": "files",
+      "modules": [
+        "rhino:files",
+        "node:globals"
+      ]
+    },
+    {
+      "prefix": "http",
+      "modules": [
+        "rhino:http",
+        "node:axios"
+      ]
+    },
+    {
+      "prefix": "web_socket",
+      "modules": [
+        "rhino:webSocket",
+        "node:app"
+      ]
+    },
+    {
+      "prefix": "zip",
+      "modules": [
+        "rhino:zip",
+        "node:zip"
+      ]
+    },
+    {
+      "prefix": "mail",
+      "modules": [
+        "rhino:mail/index",
+        "rhino:mail/api",
+        "node:app"
+      ]
+    },
+    {
+      "prefix": "device",
+      "modules": [
+        "rhino:device",
+        "node:device"
+      ]
+    },
+    {
+      "prefix": "sensors",
+      "modules": [
+        "rhino:sensors",
+        "node:sensors"
+      ]
+    },
+    {
+      "prefix": "timers",
+      "modules": [
+        "rhino:timers",
+        "node:lang"
+      ]
+    },
+    {
+      "prefix": "timed_tasks",
+      "modules": [
+        "rhino:timedTasks",
+        "node:work_manager"
+      ]
+    },
+    {
+      "prefix": "storages",
+      "modules": [
+        "rhino:storages",
+        "node:datastore"
+      ]
+    },
+    {
+      "prefix": "sqlite",
+      "modules": [
+        "rhino:sqlite",
+        "node:app"
+      ]
+    },
+    {
+      "prefix": "mysql",
+      "modules": [
+        "rhino:mysql",
+        "node:app"
+      ]
+    },
+    {
+      "prefix": "media",
+      "modules": [
+        "rhino:media",
+        "node:media"
+      ]
+    },
+    {
+      "prefix": "dialogs",
+      "modules": [
+        "rhino:dialogs",
+        "node:dialogs"
+      ]
+    },
+    {
+      "prefix": "floaty",
+      "modules": [
+        "rhino:floaty",
+        "node:floating_window"
+      ]
+    },
+    {
+      "prefix": "keys",
+      "modules": [
+        "rhino:keys",
+        "node:accessibility"
+      ]
+    },
+    {
+      "prefix": "shell",
+      "modules": [
+        "rhino:shell",
+        "node:shell"
+      ]
+    },
+    {
+      "prefix": "script",
+      "modules": [
+        "rhino:globals",
+        "node:globals"
+      ]
+    },
+    {
+      "prefix": "app",
+      "modules": [
+        "rhino:app",
+        "node:app"
+      ]
+    },
+    {
+      "prefix": "accessibility",
+      "modules": [
+        "rhino:auto/selector",
+        "rhino:auto/uiobject",
+        "rhino:auto/assistant",
+        "node:accessibility",
+        "node:ui_selector"
+      ]
+    },
+    {
+      "prefix": "images",
+      "modules": [
+        "rhino:images",
+        "node:opencv",
+        "node:image"
+      ]
+    },
+    {
+      "prefix": "sql",
+      "modules": [
+        "rhino:sqlite",
+        "rhino:mysql"
+      ]
+    },
+    {
+      "prefix": "storage",
+      "modules": [
+        "rhino:storages",
+        "node:datastore"
+      ]
+    },
+    {
+      "prefix": "work_manager",
+      "modules": [
+        "rhino:timedTasks",
+        "node:work_manager"
+      ]
+    },
+    {
+      "prefix": "crypto",
+      "modules": [
+        "rhino:crypto",
+        "rhino:base64"
+      ]
+    },
+    {
+      "prefix": "console",
+      "modules": [
+        "rhino:console"
+      ]
+    },
+    {
+      "prefix": "engines",
+      "modules": [
+        "rhino:engines",
+        "node:engines"
+      ]
+    },
+    {
+      "prefix": "draw",
+      "modules": [
+        "rhino:draw",
+        "rhino:canvas"
+      ]
+    },
+    {
+      "prefix": "plugin",
+      "modules": [
+        "rhino:plugins/usage",
+        "node:plugins"
+      ]
+    },
+    {
+      "prefix": "websocket",
+      "modules": [
+        "rhino:webSocket",
+        "node:app"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_filename": "org.botjs.app-1.0.4-base.apk",
+  "package": "org.botjs.app",
+  "version_name": "1.0.4",
+  "version_code": 10004,
+  "min_sdk": 24,
+  "target_sdk": 33,
+  "size_bytes": 199859307,
+  "sha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+  "expected_sha256_phase_2b_2_3_5": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+  "hash_matches_expected": true,
+  "t1_reference": "Phase 2B.2.3.5 runtime_capabilities.json and Phase 2B.3.1 read-only T1 check; device serial emulator-5554, Android 12 / SDK 32",
+  "note": "Local audit copy only; no APK, DEX binary, screenshot, or token is copied into this repository."
+}

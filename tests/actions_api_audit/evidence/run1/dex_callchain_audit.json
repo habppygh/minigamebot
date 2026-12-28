@@ -1,0 +1,1316 @@
+{
+  "top_level_dex": [
+    {
+      "name": "classes.dex",
+      "size": 8359648,
+      "sha256": "30e0b9c4f5bb58749d7a741c2702eccaaa48f94e184ca7e7c34eb7dd2e5c012b"
+    },
+    {
+      "name": "classes2.dex",
+      "size": 9172940,
+      "sha256": "cb497b3b95b713bc8ddbca0e5f3665226dc53f9955128cd3b550ba5e471f8ecb"
+    },
+    {
+      "name": "classes3.dex",
+      "size": 7196860,
+      "sha256": "5dda933cd84c9ce11ccbf42ab5413539a30dfae81de5ecfe437f0551391d80e3"
+    },
+    {
+      "name": "classes4.dex",
+      "size": 7117016,
+      "sha256": "479e0513b4b1e2b6bac6db224b05f503fcbeb3132cfafa8f8f6d69d108ffa744"
+    },
+    {
+      "name": "classes5.dex",
+      "size": 2989020,
+      "sha256": "7426ff42846d2fab8fea68578606de95020ac2562e6b9d7f80e7044606249394"
+    },
+    {
+      "name": "classes6.dex",
+      "size": 2893736,
+      "sha256": "8fd27a1b6b6547d6a682d191eea687754444a40589dfb17bc2189e5f94e0df04"
+    },
+    {
+      "name": "classes7.dex",
+      "size": 7739272,
+      "sha256": "5833d68102e3564ff8a7cdf83e7809583f72308584b0f459aa5c0a8dcfb6c213"
+    },
+    {
+      "name": "classes8.dex",
+      "size": 6265944,
+      "sha256": "7da2ae8aa6ef7b2ce37b12349e4dfa6567864e6dff9d920d666c1f3c0d737bf1"
+    },
+    {
+      "name": "classes9.dex",
+      "size": 3534844,
+      "sha256": "53e85dfc7aa8ab618419e98f5edaaf2f66ad86417c41f00d0a1f251aaef32d45"
+    },
+    {
+      "name": "classes10.dex",
+      "size": 5144788,
+      "sha256": "6da8b26a27ab86f4a4827da28cafc06cff48e2acc2e7c46c3c466c79c40ef658"
+    },
+    {
+      "name": "classes11.dex",
+      "size": 5649104,
+      "sha256": "0b9accb530e7a4c0348c9c78ff18620870eaed2f72717abea03d699bcc0b153b"
+    },
+    {
+      "name": "classes12.dex",
+      "size": 4527464,
+      "sha256": "de0d24db043d730fd28f92ec520db09f899e741c7a07b7b89b8c3f3903f4b98f"
+    },
+    {
+      "name": "classes13.dex",
+      "size": 3455324,
+      "sha256": "c9a4b6833f0bcea200d259ce12708ab1c4827b11072c8ae209f4fb6c5da7c0b8"
+    },
+    {
+      "name": "classes14.dex",
+      "size": 2890744,
+      "sha256": "77e50a6c8d6b8a14ceb6f130f3464e500b84afdba777c987bd7b6ccabe3b92a5"
+    }
+  ],
+  "classes": [
+    {
+      "dex": "classes7.dex",
+      "dex_sha256": "5833d68102e3564ff8a7cdf83e7809583f72308584b0f459aa5c0a8dcfb6c213",
+      "class": "Lorg/autojs/autojspro/v8/api/accessibility/GestureResultCallback;",
+      "found": true,
+      "superclass": "Landroid/accessibilityservice/AccessibilityService$GestureResultCallback;",
+      "interfaces": [],
+      "method_count": 3,
+      "methods": [
+        {
+          "name": "<init>",
+          "descriptor": "(Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;)V",
+          "access": "public constructor",
+          "has_code": true,
+          "key_instructions": [
+            "invoke-direct v1, Landroid/accessibilityservice/AccessibilityService$GestureResultCallback;-><init>()V",
+            "iput-object v2, v1, Lorg/autojs/autojspro/v8/api/accessibility/GestureResultCallback;->callback Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;"
+          ]
+        },
+        {
+          "name": "onCancelled",
+          "descriptor": "(Landroid/accessibilityservice/GestureDescription;)V",
+          "access": "public",
+          "has_code": true,
+          "key_instructions": [
+            "iget-object v1, v1, Lorg/autojs/autojspro/v8/api/accessibility/GestureResultCallback;->callback Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;",
+            "invoke-interface v1, v2, Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;->onCancelled(Landroid/accessibilityservice/GestureDescription;)V"
+          ]
+        },
+        {
+          "name": "onCompleted",
+          "descriptor": "(Landroid/accessibilityservice/GestureDescription;)V",
+          "access": "public",
+          "has_code": true,
+          "key_instructions": [
+            "iget-object v1, v1, Lorg/autojs/autojspro/v8/api/accessibility/GestureResultCallback;->callback Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;",
+            "invoke-interface v1, v2, Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;->onCompleted(Landroid/accessibilityservice/GestureDescription;)V"
+          ]
+        }
+      ]
+    },
+    {
+      "dex": "classes7.dex",
+      "dex_sha256": "5833d68102e3564ff8a7cdf83e7809583f72308584b0f459aa5c0a8dcfb6c213",
+      "class": "Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;",
+      "found": true,
+      "superclass": "Ljava/lang/Object;",
+      "interfaces": [],
+      "method_count": 2,
+      "methods": [
+        {
+          "name": "onCancelled",
+          "descriptor": "(Landroid/accessibilityservice/GestureDescription;)V",
+          "access": "public abstract",
+          "has_code": false,
+          "key_instructions": []
+        },
+        {
+          "name": "onCompleted",
+          "descriptor": "(Landroid/accessibilityservice/GestureDescription;)V",
+          "access": "public abstract",
+          "has_code": false,
+          "key_instructions": []
+        }
+      ]
+    },
+    {
+      "dex": "classes6.dex",
+      "dex_sha256": "8fd27a1b6b6547d6a682d191eea687754444a40589dfb17bc2189e5f94e0df04",
+      "class": "Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper;",
+      "found": true,
+      "superclass": "Ljava/lang/Object;",
+      "interfaces": [],
+      "method_count": 3,
+      "methods": [
+        {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "access": "public static constructor",
+          "has_code": true,
+          "key_instructions": [
+            "new-instance v0, Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper;",
+            "invoke-direct v0, Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper;-><init>()V",
+            "sput-object v0, Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper;->INSTANCE Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper;"
+          ]
+        },
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "access": "private constructor",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "create",
+          "descriptor": "(Lcom/stardust/autojs/core/shell/ShellOptions;)Lorg/autojs/autojspro/v8/util/V8Promise;",
+          "access": "public static final",
+          "has_code": true,
+          "key_instructions": [
+            "new-instance v1, Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper$a;",
+            "invoke-direct v1, v3, v2, Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper$a;-><init>(Lcom/stardust/autojs/core/shell/ShellOptions; Lcom/stardust/obf/bot_u3/d;)V"
+          ]
+        }
+      ]
+    },
+    {
+      "dex": "classes6.dex",
+      "dex_sha256": "8fd27a1b6b6547d6a682d191eea687754444a40589dfb17bc2189e5f94e0df04",
+      "class": "Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper$a;",
+      "found": true,
+      "superclass": "Lcom/stardust/obf/bot_w3/i;",
+      "interfaces": [
+        "Lcom/stardust/obf/bot_c4/p;"
+      ],
+      "method_count": 4,
+      "methods": [
+        {
+          "name": "create",
+          "descriptor": "(Ljava/lang/Object; Lcom/stardust/obf/bot_u3/d;)Lcom/stardust/obf/bot_u3/d;",
+          "access": "public final",
+          "has_code": true,
+          "key_instructions": [
+            "new-instance v1, Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper$a;",
+            "iget-object v0, v0, Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper$a;->f Lcom/stardust/autojs/core/shell/ShellOptions;",
+            "invoke-direct v1, v0, v2, Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper$a;-><init>(Lcom/stardust/autojs/core/shell/ShellOptions; Lcom/stardust/obf/bot_u3/d;)V"
+          ]
+        },
+        {
+          "name": "invokeSuspend",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "access": "public final",
+          "has_code": true,
+          "key_instructions": [
+            "iget v1, v3, Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper$a;->e I",
+            "sget-object v4, Lcom/stardust/autojs/core/inputevent/RootAutomator2;->Companion Lcom/stardust/autojs/core/inputevent/RootAutomator2$Companion;",
+            "invoke-virtual v4, Lcom/stardust/autojs/core/inputevent/RootAutomator2$Companion;->getClassPathProvider()Lcom/stardust/autojs/core/inputevent/RootAutomator2$Companion$ClassPathProvider;",
+            "iput v2, v3, Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper$a;->e I",
+            "invoke-interface v4, v3, Lcom/stardust/autojs/core/inputevent/RootAutomator2$Companion$ClassPathProvider;->getAsync(Lcom/stardust/obf/bot_u3/d;)Ljava/lang/Object;",
+            "new-instance v0, Lcom/stardust/autojs/core/inputevent/RootAutomator2;",
+            "iget-object v3, v3, Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper$a;->f Lcom/stardust/autojs/core/shell/ShellOptions;",
+            "invoke-direct v0, v4, v3, Lcom/stardust/autojs/core/inputevent/RootAutomator2;-><init>(Ljava/lang/String; Lcom/stardust/autojs/core/shell/ShellOptions;)V"
+          ]
+        }
+      ]
+    },
+    {
+      "dex": "classes8.dex",
+      "dex_sha256": "7da2ae8aa6ef7b2ce37b12349e4dfa6567864e6dff9d920d666c1f3c0d737bf1",
+      "class": "Lorg/botjs/api/core/accessibility/Accessibility;",
+      "found": true,
+      "superclass": "Ljava/lang/Object;",
+      "interfaces": [],
+      "method_count": 14,
+      "methods": [
+        {
+          "name": "takeScreenshot",
+          "descriptor": "()Lcom/stardust/autojs/core/image/ImageWrapper;",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": [
+            "invoke-static Ll1;->d()Lcom/stardust/autojs/core/image/ImageWrapper;"
+          ]
+        },
+        {
+          "name": "takeScreenshot",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": [
+            "invoke-static v0, Ll1;->e(Ljava/lang/String;)Z"
+          ]
+        },
+        {
+          "name": "touchDown",
+          "descriptor": "(I I)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": [
+            "invoke-static v0, v1, Ll1;->f(I I)Z"
+          ]
+        },
+        {
+          "name": "touchDown",
+          "descriptor": "(I I I)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": [
+            "invoke-static v0, v1, Lorg/botjs/api/core/accessibility/Accessibility;->touchDown(I I)Z"
+          ]
+        },
+        {
+          "name": "touchMove",
+          "descriptor": "(I I)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": [
+            "invoke-static v0, v1, Ll1;->h(I I)Z"
+          ]
+        },
+        {
+          "name": "touchMove",
+          "descriptor": "(I I I)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": [
+            "invoke-static v0, v1, Lorg/botjs/api/core/accessibility/Accessibility;->touchMove(I I)Z"
+          ]
+        },
+        {
+          "name": "touchUp",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": [
+            "invoke-static Ll1;->j()Z"
+          ]
+        },
+        {
+          "name": "touchUp",
+          "descriptor": "(I)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": [
+            "invoke-static Ll1;->j()Z"
+          ]
+        },
+        {
+          "name": "touchUp",
+          "descriptor": "(I I)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": [
+            "invoke-static v0, v1, Ll1;->k(I I)Z"
+          ]
+        },
+        {
+          "name": "touchUp",
+          "descriptor": "(I I I)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": [
+            "invoke-static v0, v1, Lorg/botjs/api/core/accessibility/Accessibility;->touchUp(I I)Z"
+          ]
+        }
+      ]
+    },
+    {
+      "dex": "classes7.dex",
+      "dex_sha256": "5833d68102e3564ff8a7cdf83e7809583f72308584b0f459aa5c0a8dcfb6c213",
+      "class": "Lorg/botjs/api/core/input/Input;",
+      "found": true,
+      "superclass": "Ljava/lang/Object;",
+      "interfaces": [],
+      "method_count": 128,
+      "methods": [
+        {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "access": "static constructor",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "<init>",
+          "descriptor": "()V",
+          "access": "private constructor",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "A",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "B",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "C",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "D",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "E",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Ljava/lang/String;",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "F",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "G",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "H",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "I",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Ljava/lang/String;",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "J",
+          "descriptor": "(Ljava/lang/String; Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "K",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "L",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "M",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "N",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "O",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "P",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "Q",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "R",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "S",
+          "descriptor": "(Ljava/lang/String; Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "T",
+          "descriptor": "(I Lorg/botjs/api/core/input/IInputAidlService;)Ljava/lang/String;",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "U",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "a",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Ljava/lang/String;",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "access$000",
+          "descriptor": "()Ljava/lang/Object;",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "access$100",
+          "descriptor": "()Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "access$102",
+          "descriptor": "(Z)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "access$202",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Lorg/botjs/api/core/input/IInputAidlService;",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "access$300",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)V",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "access$400",
+          "descriptor": "()Landroid/content/Context;",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "access$502",
+          "descriptor": "(J)J",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "awaitService",
+          "descriptor": "(J)V",
+          "access": "private static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "b",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "backspace",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "backspace",
+          "descriptor": "(I)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "bindService",
+          "descriptor": "(Landroid/content/Context;)V",
+          "access": "public static synchronized",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "c",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "clear",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "copy",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "cut",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "d",
+          "descriptor": "(I Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "delAll",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "delete",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "delete",
+          "descriptor": "(I)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "deleteTab",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "down",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "e",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "end",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "ensureBound",
+          "descriptor": "()V",
+          "access": "private static synchronized",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "enter",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "f",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "focused",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "g",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "getCursorPosition",
+          "descriptor": "()I",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "getHint",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "getLineText",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "getSelectedText",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "getText",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "getTextAfterCursor",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "getTextAfterCursor",
+          "descriptor": "(I)Ljava/lang/String;",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "getTextBeforeCursor",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "getTextBeforeCursor",
+          "descriptor": "(I)Ljava/lang/String;",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "h",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "i",
+          "descriptor": "(I I Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "input",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "insertLineBreak",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "insertTab",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "isConnected",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "isDefault",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "isEnabled",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "isEnabled",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "isFocused",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "j",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "k",
+          "descriptor": "(I Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "keyCode",
+          "descriptor": "(I)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "l",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "left",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "lineEnd",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "lineStart",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "logThrottled",
+          "descriptor": "(Ljava/lang/String; Ljava/lang/String;)V",
+          "access": "private static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "m",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "n",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "o",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "obtain",
+          "descriptor": "(J)Lorg/botjs/api/core/input/IInputAidlService;",
+          "access": "private static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "openSettings",
+          "descriptor": "()V",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "p",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)I",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "paste",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "q",
+          "descriptor": "(I Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "r",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "redo",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "right",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "s",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "safeRunBoolean",
+          "descriptor": "(Lorg/botjs/api/core/input/Input$BooleanCall;)Z",
+          "access": "private static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "safeRunInt",
+          "descriptor": "(Lorg/botjs/api/core/input/Input$IntCall;)I",
+          "access": "private static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "safeRunString",
+          "descriptor": "(Lorg/botjs/api/core/input/Input$StringCall;)Ljava/lang/String;",
+          "access": "private static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "selectAll",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "selectDown",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "selectEnd",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "selectLeft",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "selectLineEnd",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "selectLineStart",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "selectRight",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "selectStart",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "selectUp",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "selectWordLeft",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "selectWordRight",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "setEnabled",
+          "descriptor": "(Z)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "setEnabled",
+          "descriptor": "(Z Ljava/lang/String;)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "setSelect",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "setSelection",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "setSelection",
+          "descriptor": "(I I)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "setService",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)V",
+          "access": "private static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "setText",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "showPicker",
+          "descriptor": "()V",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "start",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "switchToInputMethod",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "switchToInputMethod",
+          "descriptor": "(Ljava/lang/String;)Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "t",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Ljava/lang/String;",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "u",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "unbindService",
+          "descriptor": "(Landroid/content/Context;)V",
+          "access": "public static synchronized",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "undo",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "up",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "v",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "visible",
+          "descriptor": "()Z",
+          "access": "public static",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "w",
+          "descriptor": "(Ljava/lang/String; Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "x",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "y",
+          "descriptor": "(Lorg/botjs/api/core/input/IInputAidlService;)Z",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        },
+        {
+          "name": "z",
+          "descriptor": "(I Lorg/botjs/api/core/input/IInputAidlService;)Ljava/lang/String;",
+          "access": "public static synthetic",
+          "has_code": true,
+          "key_instructions": []
+        }
+      ]
+    }
+  ],
+  "target_definition_scan": [
+    {
+      "class": "Lcom/stardust/view/accessibility/AccessibilityService;",
+      "raw_descriptor_present_in_dex": [
+        "classes.dex",
+        "classes3.dex",
+        "classes6.dex",
+        "classes7.dex",
+        "classes8.dex"
+      ],
+      "defined_in_plaintext_dex": [],
+      "plaintext_definition_found": false
+    },
+    {
+      "class": "Lcom/stardust/autojs/core/inputevent/RootAutomator2;",
+      "raw_descriptor_present_in_dex": [
+        "classes6.dex"
+      ],
+      "defined_in_plaintext_dex": [],
+      "plaintext_definition_found": false
+    },
+    {
+      "class": "Lcom/stardust/autojs/core/inputevent/RootAutomator2$Companion;",
+      "raw_descriptor_present_in_dex": [
+        "classes6.dex"
+      ],
+      "defined_in_plaintext_dex": [],
+      "plaintext_definition_found": false
+    },
+    {
+      "class": "Lcom/stardust/autojs/core/accessibility/AccessibilityBridge;",
+      "raw_descriptor_present_in_dex": [
+        "classes6.dex",
+        "classes8.dex"
+      ],
+      "defined_in_plaintext_dex": [],
+      "plaintext_definition_found": false
+    },
+    {
+      "class": "Lcom/stardust/autojs/core/shell/Shell;",
+      "raw_descriptor_present_in_dex": [
+        "classes6.dex"
+      ],
+      "defined_in_plaintext_dex": [],
+      "plaintext_definition_found": false
+    },
+    {
+      "class": "Lorg/botjs/api/core/accessibility/Accessibility;",
+      "raw_descriptor_present_in_dex": [
+        "classes8.dex"
+      ],
+      "defined_in_plaintext_dex": [
+        "classes8.dex"
+      ],
+      "plaintext_definition_found": true
+    },
+    {
+      "class": "Lorg/botjs/api/core/input/Input;",
+      "raw_descriptor_present_in_dex": [
+        "classes7.dex"
+      ],
+      "defined_in_plaintext_dex": [
+        "classes7.dex"
+      ],
+      "plaintext_definition_found": true
+    },
+    {
+      "class": "Lorg/autojs/autojspro/v8/api/accessibility/GestureResultCallback;",
+      "raw_descriptor_present_in_dex": [
+        "classes7.dex"
+      ],
+      "defined_in_plaintext_dex": [
+        "classes7.dex"
+      ],
+      "plaintext_definition_found": true
+    },
+    {
+      "class": "Lorg/autojs/autojspro/v8/api/automator/RootAutomator2Helper;",
+      "raw_descriptor_present_in_dex": [
+        "classes6.dex"
+      ],
+      "defined_in_plaintext_dex": [
+        "classes6.dex"
+      ],
+      "plaintext_definition_found": true
+    }
+  ]
+}

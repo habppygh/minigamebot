@@ -1,0 +1,17 @@
+{
+  "phase": "Phase 2B.3.1",
+  "script": {
+    "path": "tests/actions_api_audit/audit_input_actions.py",
+    "sha256": "3f91f6064ba39dffd09bb5575595ab5d6ed33248d41555d3106bd99c0b1e9008"
+  },
+  "evidence_sha256": {
+    "api_index_node_engine.json": "65ecec45229c498050fcf986c4f51ea1d472b6962f01d3d4d49f084b95ce5c5e",
+    "api_inventory.json": "5a0c90e6411a237ed30e880939fc2352b9df40d46bb76f778873d1fff4ad48b1",
+    "apk_identity.json": "bdb576fd73b05c28c28b7c0211250387f3984789a28c4b086166a04fd804187b",
+    "dex_callchain_audit.json": "db5a0a79c1757a937fa2b6601c7b9b6efa9d8062badce431eb720ce73df973d3",
+    "source_inventory.json": "21ecba9d9470141cb0a4d263e58295ab613705d1ef7bc66eaebb55b14bbedf23",
+    "source_snippets.json": "ca509976051ecbb9d7316312a4c24b94253cf8d8cfbaa1c2d70a2f38c9d149b5",
+    "type_declarations.json": "85307a59479a7507f6d5c642472a639420fafb82971efed81cf0539d393a2b45"
+  },
+  "note": "Hashes cover static audit artifacts only; no APK/DEX binary, screenshot, personal file or token is stored here."
+}
