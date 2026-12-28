@@ -3,6 +3,9 @@
 /**
  * MiniGameBot - platform/actions.js
  * Phase 2B.3.2: Serialized Actions module (design + local implementation).
+ * Phase 2B.3.2.1: Add lifecycle state fields (underlyingSettled/cancelRequested/cancelConfirmed),
+ *   BACKEND_IDLE/BUSY/STUCK diagnostics (threshold diagnosis only, never auto-release queue),
+ *   accessibility permission/service error classification, and fixed timedOutAt.
  *
  * 设计依据（Phase 2B.3.1 静态审计）：
  *   - 首选后端为 Bot.js Node.js 公开 `accessibility` 模块；
@@ -19,7 +22,14 @@
 const DEFAULT_OPTIONS = Object.freeze({
   defaultTimeoutMs: 15000,
   maxQueueSize: 32,
-  maxHistory: 50
+  maxHistory: 50,
+  stuckThresholdMs: 30000
+});
+
+const BACKEND_STATES = Object.freeze({
+  IDLE: 'BACKEND_IDLE',
+  BUSY: 'BACKEND_BUSY',
+  STUCK: 'BACKEND_STUCK'
 });
 
 const ERROR_CODES = Object.freeze({
@@ -30,6 +40,7 @@ const ERROR_CODES = Object.freeze({
   MODULE_UNAVAILABLE: 'ACTIONS_MODULE_UNAVAILABLE',
   BACKEND_UNAVAILABLE: 'ACTIONS_BACKEND_UNAVAILABLE',
   BACKEND_ERROR: 'ACTIONS_BACKEND_ERROR',
+  PERMISSION_DENIED: 'ACTIONS_PERMISSION_DENIED',
   REJECTED: 'ACTIONS_REJECTED',
   PROTOCOL_ERROR: 'ACTIONS_PROTOCOL_ERROR',
   TIMEOUT_QUEUED: 'ACTIONS_TIMEOUT_QUEUED',
@@ -430,6 +441,7 @@ function validateFactoryOptions(options) {
   const defaultTimeoutMs = opts.defaultTimeoutMs === undefined ? DEFAULT_OPTIONS.defaultTimeoutMs : opts.defaultTimeoutMs;
   const maxQueueSize = opts.maxQueueSize === undefined ? DEFAULT_OPTIONS.maxQueueSize : opts.maxQueueSize;
   const maxHistory = opts.maxHistory === undefined ? DEFAULT_OPTIONS.maxHistory : opts.maxHistory;
+  const stuckThresholdMs = opts.stuckThresholdMs === undefined ? DEFAULT_OPTIONS.stuckThresholdMs : opts.stuckThresholdMs;
   if (typeof defaultTimeoutMs !== 'number' || !Number.isFinite(defaultTimeoutMs) || defaultTimeoutMs <= 0) {
     throw new TypeError('createActions: defaultTimeoutMs must be a positive finite number');
   }
@@ -439,7 +451,15 @@ function validateFactoryOptions(options) {
   if (typeof maxHistory !== 'number' || !Number.isInteger(maxHistory) || maxHistory <= 0) {
     throw new TypeError('createActions: maxHistory must be a positive integer');
   }
-  return { defaultTimeoutMs: defaultTimeoutMs, maxQueueSize: maxQueueSize, maxHistory: maxHistory };
+  if (typeof stuckThresholdMs !== 'number' || !Number.isFinite(stuckThresholdMs) || stuckThresholdMs <= 0) {
+    throw new TypeError('createActions: stuckThresholdMs must be a positive finite number');
+  }
+  return {
+    defaultTimeoutMs: defaultTimeoutMs,
+    maxQueueSize: maxQueueSize,
+    maxHistory: maxHistory,
+    stuckThresholdMs: stuckThresholdMs
+  };
 }
 
 /**
@@ -452,6 +472,7 @@ function validateFactoryOptions(options) {
  * @param {number} [options.defaultTimeoutMs=15000]
  * @param {number} [options.maxQueueSize=32]
  * @param {number} [options.maxHistory=50]
+ * @param {number} [options.stuckThresholdMs=30000] 诊断阈值：inFlight 且 callerTimedOut 超过该时长才标记 BACKEND_STUCK；不会自动释放队列
  */
 function createActions(options) {
   const opts = options || {};
@@ -532,15 +553,19 @@ function createActions(options) {
   }
 
   function timeoutError(entry, phase) {
+    const inFlight = phase === 'in_flight';
     const base = {
       actionId: entry.actionId,
       kind: entry.request.kind,
       phase: phase,
       timeoutMs: entry.timeoutMs,
-      backendDispatched: phase === 'in_flight',
-      underlyingPending: phase === 'in_flight',
-      queueLocked: phase === 'in_flight',
-      queueReleased: phase !== 'in_flight'
+      backendDispatched: inFlight,
+      underlyingPending: inFlight,
+      underlyingSettled: inFlight ? false : null,
+      cancelRequested: false,
+      cancelConfirmed: false,
+      queueLocked: inFlight,
+      queueReleased: !inFlight
     };
     if (phase === 'queued') {
       return new ActionsError(ERROR_CODES.TIMEOUT_QUEUED, 'action ' + entry.actionId + ' timed out while waiting in queue; removed before dispatch', { details: base });
@@ -559,7 +584,10 @@ function createActions(options) {
         actionId: entry.actionId,
         kind: entry.request.kind,
         timeoutMs: entry.timeoutMs,
-        queueWaitMs: monotonicNowMs() - entry.enqueuedAtMs
+        queueWaitMs: monotonicNowMs() - entry.enqueuedAtMs,
+        underlyingSettled: null,
+        cancelRequested: false,
+        cancelConfirmed: false
       });
       rejectEntry(entry, timeoutError(entry, 'queued'));
       pushHistory({
@@ -575,6 +603,10 @@ function createActions(options) {
         totalDurationMs: monotonicNowMs() - entry.enqueuedAtMs,
         backendDispatched: false,
         underlyingPending: false,
+        underlyingSettled: null,
+        callerTimedOut: true,
+        cancelRequested: false,
+        cancelConfirmed: false,
         screen: null,
         request: requestFingerprint(entry)
       });
@@ -582,16 +614,25 @@ function createActions(options) {
       return;
     }
     if (entry.status === 'in_flight') {
+      const timeoutMonoMs = monotonicNowMs();
       entry.callerTimedOut = true;
-      entry.timedOutAtMs = monotonicNowMs();
+      // timedOutAtMs 是实际超时发生时的 epoch 毫秒（用于 getStatus().inFlight.timedOutAt 转换）；
+      // blockedSinceMs 仍用单调时钟计算 blockedForMs，两者不要混用。
+      entry.timedOutAtMs = Date.now();
+      entry.timedOutAtIso = new Date(entry.timedOutAtMs).toISOString();
       blockedByPending = true;
-      if (blockedSinceMs === null) blockedSinceMs = entry.timedOutAtMs;
+      if (blockedSinceMs === null) blockedSinceMs = timeoutMonoMs;
       counters.timedOutInFlight += 1;
       emit('warn', 'timeout_in_flight', {
         actionId: entry.actionId,
         kind: entry.request.kind,
         timeoutMs: entry.timeoutMs,
+        timedOutAt: entry.timedOutAtIso,
         underlyingPending: true,
+        underlyingSettled: false,
+        cancelRequested: false,
+        cancelConfirmed: false,
+        queueLocked: true,
         queueReleased: false,
         queueLength: queue.length
       });
@@ -604,11 +645,17 @@ function createActions(options) {
         enqueuedAt: entry.enqueuedAtIso,
         startedAt: entry.startedAtIso,
         finishedAt: isoNow(),
+        timedOutAt: entry.timedOutAtIso,
         queueWaitMs: entry.queueWaitMs,
         backendDurationMs: null,
         totalDurationMs: monotonicNowMs() - entry.enqueuedAtMs,
         backendDispatched: true,
         underlyingPending: true,
+        underlyingSettled: false,
+        callerTimedOut: true,
+        cancelRequested: false,
+        cancelConfirmed: false,
+        queueLocked: true,
         queueReleased: false,
         screen: cloneSafe(entry.screen),
         request: requestFingerprint(entry)
@@ -617,10 +664,48 @@ function createActions(options) {
     }
   }
 
-  function mapBackendError(e) {
-    if (e instanceof ActionsError) return e;
-    return new ActionsError(ERROR_CODES.BACKEND_ERROR, 'backend error: ' + errMessage(e), { cause: e });
+  const ACCESSIBILITY_PERMISSION_ERROR_PATTERNS = [
+  /accessibility service is not enabled/i,
+  /accessibility service (?:is )?(?:disabled|not connected|unavailable|not running)/i,
+  /accessibility permission (?:is )?(?:denied|not granted|missing)/i,
+  /(?:no|missing) accessibility (?:service|permission)/i,
+  /bind_accessibility_service/i
+];
+
+function matchAccessibilityPermissionError(e) {
+  let text;
+  try {
+    text = errName(e) + ': ' + errMessage(e);
+  } catch (_) {
+    return null;
   }
+  for (let i = 0; i < ACCESSIBILITY_PERMISSION_ERROR_PATTERNS.length; i += 1) {
+    if (ACCESSIBILITY_PERMISSION_ERROR_PATTERNS[i].test(text)) return ACCESSIBILITY_PERMISSION_ERROR_PATTERNS[i].source;
+  }
+  return null;
+}
+
+function mapBackendError(e) {
+  if (e instanceof ActionsError) return e;
+  const originalMessage = errMessage(e);
+  const matchedRule = matchAccessibilityPermissionError(e);
+  if (matchedRule) {
+    return new ActionsError(
+      ERROR_CODES.PERMISSION_DENIED,
+      'accessibility permission/service unavailable: ' + originalMessage,
+      {
+        cause: e,
+        details: {
+          classification: 'accessibility_permission_or_service_unavailable',
+          matchedRule: matchedRule,
+          originalName: errName(e),
+          originalMessage: originalMessage
+        }
+      }
+    );
+  }
+  return new ActionsError(ERROR_CODES.BACKEND_ERROR, 'backend error: ' + originalMessage, { cause: e });
+}
 
   function finish(entry, outcome) {
     if (entry.finished) return;
@@ -672,12 +757,16 @@ function createActions(options) {
       enqueuedAt: entry.enqueuedAtIso,
       startedAt: entry.startedAtIso,
       finishedAt: isoNow(),
+      timedOutAt: entry.timedOutAtIso || null,
       queueWaitMs: entry.queueWaitMs,
       backendDurationMs: backendDurationMs,
       totalDurationMs: totalDurationMs,
       backendDispatched: outcome.type !== 'preflight_error',
       underlyingPending: false,
+      underlyingSettled: outcome.type === 'preflight_error' ? null : true,
       callerTimedOut: !!entry.callerTimedOut,
+      cancelRequested: false,
+      cancelConfirmed: false,
       screen: cloneSafe(entry.screen),
       request: requestFingerprint(entry)
     };
@@ -690,8 +779,13 @@ function createActions(options) {
         lateOutcome: outcomeName,
         lateCode: error ? error.code : null,
         finishedAt: record.finishedAt,
+        timedOutAt: entry.timedOutAtIso || null,
         backendDurationMs: backendDurationMs,
         totalDurationMs: totalDurationMs,
+        underlyingPending: false,
+        underlyingSettled: true,
+        cancelRequested: false,
+        cancelConfirmed: false,
         underlyingMessage: error ? (error.underlyingMessage || error.message) : null
       };
       emit('warn', 'late_settle', {
@@ -700,6 +794,10 @@ function createActions(options) {
         lateOutcome: outcomeName,
         lateCode: error ? error.code : null,
         backendDurationMs: backendDurationMs,
+        underlyingPending: false,
+        underlyingSettled: true,
+        cancelRequested: false,
+        cancelConfirmed: false,
         queueReleased: true,
         pendingQueueLength: queue.length
       });
@@ -847,6 +945,7 @@ function createActions(options) {
         startedAtIso: null,
         queueWaitMs: null,
         timedOutAtMs: null,
+        timedOutAtIso: null,
         screen: null,
         timer: null
       };
@@ -900,11 +999,31 @@ function createActions(options) {
     return globalAction('home', callOptions);
   }
 
+  function diagnoseBackendState(now) {
+    if (!inFlight) {
+      return { state: BACKEND_STATES.IDLE, elapsedMs: null, stuck: false, callerTimedOut: false };
+    }
+    const elapsedMs = now - inFlight.startedAtMs;
+    const callerTimedOut = !!inFlight.callerTimedOut;
+    const stuck = callerTimedOut && elapsedMs >= cfg.stuckThresholdMs;
+    return {
+      state: stuck ? BACKEND_STATES.STUCK : BACKEND_STATES.BUSY,
+      elapsedMs: elapsedMs,
+      stuck: stuck,
+      callerTimedOut: callerTimedOut
+    };
+  }
+
   function getStatus() {
     const now = monotonicNowMs();
+    const backendDiagnostics = diagnoseBackendState(now);
     return cloneSafe({
       backendName: backendName,
       clockSource: CLOCK_SOURCE,
+      backendState: backendDiagnostics.state,
+      backendElapsedMs: backendDiagnostics.elapsedMs,
+      stuckThresholdMs: cfg.stuckThresholdMs,
+      stuckDiagnosed: backendDiagnostics.stuck,
       idle: !inFlight && queue.length === 0,
       inFlight: inFlight ? {
         actionId: inFlight.actionId,
@@ -913,12 +1032,20 @@ function createActions(options) {
         elapsedMs: now - inFlight.startedAtMs,
         timeoutMs: inFlight.timeoutMs,
         callerTimedOut: !!inFlight.callerTimedOut,
-        timedOutAt: inFlight.callerTimedOut ? new Date().toISOString() : null,
+        timedOutAt: (inFlight.callerTimedOut && inFlight.timedOutAtMs !== null)
+          ? new Date(inFlight.timedOutAtMs).toISOString()
+          : null,
+        underlyingPending: true,
+        underlyingSettled: false,
+        cancelRequested: false,
+        cancelConfirmed: false,
         screen: cloneSafe(inFlight.screen)
       } : null,
       queueLength: queue.length,
       blockedByPending: !!blockedByPending,
       blockedForMs: blockedByPending ? (blockedSinceMs === null ? null : Math.round((now - blockedSinceMs) * 1000) / 1000) : null,
+      cancelRequested: false,
+      cancelConfirmed: false,
       counters: cloneSafe(counters),
       lastAction: lastAction ? cloneSafe(lastAction) : null,
       lastLateSettle: lastLateSettle ? cloneSafe(lastLateSettle) : null
@@ -931,7 +1058,8 @@ function createActions(options) {
       config: {
         defaultTimeoutMs: cfg.defaultTimeoutMs,
         maxQueueSize: cfg.maxQueueSize,
-        maxHistory: cfg.maxHistory
+        maxHistory: cfg.maxHistory,
+        stuckThresholdMs: cfg.stuckThresholdMs
       },
       history: history
     });
@@ -961,6 +1089,7 @@ function createActions(options) {
 
 module.exports = {
   DEFAULT_OPTIONS: DEFAULT_OPTIONS,
+  BACKEND_STATES: BACKEND_STATES,
   ERROR_CODES: ERROR_CODES,
   ACTION_KINDS: ACTION_KINDS,
   ActionsError: ActionsError,

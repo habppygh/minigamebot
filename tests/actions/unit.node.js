@@ -8,9 +8,12 @@
  *   - 调用方超时（in-flight）后队列仍锁定，底层 Promise 未 settle 前绝不下发下一条动作；
  *   - 排队期间超时可以安全移除，不调用后端；
  *   - 底层迟到 resolve/false/reject 后队列释放，且无 unhandledRejection；
- *   - 参数/屏幕边界校验、屏幕方向刷新、后端错误分类、accessibility 后端映射、日志/历史上限。
+ *   - 参数/屏幕边界校验、屏幕方向刷新、后端错误分类、accessibility 后端映射、日志/历史上限；
+ *   - Phase 2B.3.2.1：生命周期状态字段、timedOutAt 固定、BACKEND_BUSY/BACKEND_STUCK
+ *     诊断（阈值只诊断不释放队列）、无障碍权限/服务不可用错误分类。
  *
  * 本单测只使用 fake backend / fake screen，不加载真实 accessibility/device，不执行任何输入动作。
+ * 目标运行时：Node.js 16.14.0（也兼容更新 Node 版本）。
  */
 
 const fs = require('fs');
@@ -19,7 +22,9 @@ const {
   createActions,
   createAccessibilityBackend,
   ActionsError,
-  ERROR_CODES
+  ERROR_CODES,
+  BACKEND_STATES,
+  DEFAULT_OPTIONS
 } = require('../../platform/actions');
 
 const OUT_DIR = path.join(__dirname, 'out');
@@ -204,6 +209,8 @@ async function run() {
     const p3 = actions.click(3, 3);
     await waitUntil(function () { return startedIds.length === 1; }, 300);
     check('只启动第一个动作，后两条排队', startedIds.length === 1 && startedIds[0] === 1 && actions.getStatus().queueLength === 2 && actions.getStatus().inFlight.actionId === 1, actions.getStatus());
+    let serialStatus = actions.getStatus();
+    check('进行中暴露完整生命周期字段（underlyingSettled=false, cancelRequested/Confirmed=false）', serialStatus.backendState === BACKEND_STATES.BUSY && serialStatus.inFlight && serialStatus.inFlight.underlyingPending === true && serialStatus.inFlight.underlyingSettled === false && serialStatus.inFlight.cancelRequested === false && serialStatus.inFlight.cancelConfirmed === false && serialStatus.inFlight.callerTimedOut === false && serialStatus.inFlight.timedOutAt === null && serialStatus.cancelRequested === false && serialStatus.cancelConfirmed === false, serialStatus);
     pending[0].resolve(true);
     await waitUntil(function () { return startedIds.length === 2; }, 300);
     check('第一条完成后才启动第二条', startedIds.length === 2 && startedIds[1] === 2, startedIds);
@@ -238,10 +245,17 @@ async function run() {
     await waitUntil(function () { return calls.length === 1; }, 300);
     const rA = await expectReject(pA);
     check('A 调用方超时返回 ACTIONS_TIMEOUT_IN_FLIGHT', rA.rejected && rA.error.code === ERROR_CODES.TIMEOUT_IN_FLIGHT, errInfo(rA.error));
-    check('A 超时错误明确未释放队列且底层仍 pending', rA.error && rA.error.details && rA.error.details.phase === 'in_flight' && rA.error.details.backendDispatched === true && rA.error.details.underlyingPending === true && rA.error.details.queueLocked === true && rA.error.details.queueReleased === false, errInfo(rA.error));
+    check('A 超时错误明确未释放队列且底层仍 pending', rA.error && rA.error.details && rA.error.details.phase === 'in_flight' && rA.error.details.backendDispatched === true && rA.error.details.underlyingPending === true && rA.error.details.underlyingSettled === false && rA.error.details.cancelRequested === false && rA.error.details.cancelConfirmed === false && rA.error.details.queueLocked === true && rA.error.details.queueReleased === false, errInfo(rA.error));
 
     let st = actions.getStatus();
-    check('A 超时后 inFlight 仍占用且 blockedByPending=true', calls.length === 1 && st.blockedByPending === true && st.inFlight && st.inFlight.actionId === 1 && st.inFlight.callerTimedOut === true && st.queueLength === 0, st);
+    check('A 超时后 inFlight 仍占用且 blockedByPending=true', calls.length === 1 && st.blockedByPending === true && st.inFlight && st.inFlight.actionId === 1 && st.inFlight.callerTimedOut === true && st.inFlight.underlyingPending === true && st.inFlight.underlyingSettled === false && st.inFlight.cancelRequested === false && st.inFlight.cancelConfirmed === false && st.queueLength === 0, st);
+    const timedOutAt1 = st.inFlight ? st.inFlight.timedOutAt : null;
+    const timedOutAt1Ms = Date.parse(timedOutAt1);
+    await sleep(35);
+    const stAfterWait = actions.getStatus();
+    const timedOutAt2 = stAfterWait.inFlight ? stAfterWait.inFlight.timedOutAt : null;
+    check('timedOutAt 固定为实际超时时刻（两次读取不变、可解析且不晚于当前时间）', typeof timedOutAt1 === 'string' && timedOutAt1 === timedOutAt2 && Number.isFinite(timedOutAt1Ms) && timedOutAt1Ms <= Date.now(), { timedOutAt1: timedOutAt1, timedOutAt2: timedOutAt2, now: new Date().toISOString() });
+    check('尚未达到 stuckThresholdMs 时诊断状态为 BACKEND_BUSY 而非 STUCK', stAfterWait.backendState === BACKEND_STATES.BUSY && stAfterWait.stuckDiagnosed === false && typeof stAfterWait.stuckThresholdMs === 'number' && stAfterWait.stuckThresholdMs > 0, { backendState: stAfterWait.backendState, stuckThresholdMs: stAfterWait.stuckThresholdMs, backendElapsedMs: stAfterWait.backendElapsedMs });
 
     let bSettled = false;
     const pB = actions.click(20, 20, { timeoutMs: 300 }).then(
@@ -256,7 +270,10 @@ async function run() {
     check('A 迟到 resolve 后队列释放，B 才启动并成功', rB.ok === true && rB.actionId === 2 && calls.length === 2 && calls[1] === 2, { rB: rB, calls: calls });
     await actions.whenIdle();
     st = actions.getStatus();
-    check('迟到 settle 被记录为 lateSettled，队列恢复空闲', st.idle === true && st.blockedByPending === false && st.counters.timedOutInFlight === 1 && st.counters.lateSettled === 1 && st.lastLateSettle && st.lastLateSettle.lateOutcome === 'resolved_true', st);
+    check('迟到 settle 被记录为 lateSettled，队列恢复空闲', st.idle === true && st.backendState === BACKEND_STATES.IDLE && st.blockedByPending === false && st.counters.timedOutInFlight === 1 && st.counters.lateSettled === 1 && st.lastLateSettle && st.lastLateSettle.lateOutcome === 'resolved_true', st);
+    check('lastLateSettle 记录 underlyingSettled=true 且 cancel 状态为 false', st.lastLateSettle && st.lastLateSettle.underlyingPending === false && st.lastLateSettle.underlyingSettled === true && st.lastLateSettle.cancelRequested === false && st.lastLateSettle.cancelConfirmed === false && st.lastLateSettle.timedOutAt === timedOutAt1, st.lastLateSettle);
+    const historyA = actions.getDiagnostics().history.filter(function (h) { return h.actionId === 1 && h.outcome === 'resolved_true'; })[0];
+    check('迟到完成的历史记录生命周期字段完整且 timedOutAt 一致', historyA && historyA.underlyingPending === false && historyA.underlyingSettled === true && historyA.cancelRequested === false && historyA.cancelConfirmed === false && historyA.timedOutAt === timedOutAt1, historyA);
   });
 
   // ---------- Case 4: queued 期间超时可安全移除 ----------
@@ -281,7 +298,7 @@ async function run() {
     const pB = actions.click(2, 2, { timeoutMs: 25 });
     const rB = await expectReject(pB);
     check('排队超时返回 ACTIONS_TIMEOUT_QUEUED', rB.rejected && rB.error.code === ERROR_CODES.TIMEOUT_QUEUED, errInfo(rB.error));
-    check('排队超时标记未下发 backend', rB.error && rB.error.details && rB.error.details.phase === 'queued' && rB.error.details.backendDispatched === false && rB.error.details.underlyingPending === false && rB.error.details.queueLocked === false && rB.error.details.queueReleased === true, errInfo(rB.error));
+    check('排队超时标记未下发 backend', rB.error && rB.error.details && rB.error.details.phase === 'queued' && rB.error.details.backendDispatched === false && rB.error.details.underlyingPending === false && rB.error.details.underlyingSettled === null && rB.error.details.cancelRequested === false && rB.error.details.cancelConfirmed === false && rB.error.details.queueLocked === false && rB.error.details.queueReleased === true, errInfo(rB.error));
     check('排队超时后已从队列移除且 backend 仍只调用 1 次', calls.length === 1 && actions.getStatus().queueLength === 0, actions.getStatus());
 
     const pC = actions.click(3, 3, { timeoutMs: 500 });
@@ -509,15 +526,164 @@ async function run() {
     check('whenIdle 在队列清空后 resolve', idleResolved === true, { idleResolved: idleResolved });
   });
 
+  // ---------- Case 11: 无障碍权限/服务不可用错误分类，保留原始错误且不误分类 ----------
+  await runCase('accessibility permission and service unavailable classification', async () => {
+    const samples = [
+      {
+        label: 'Bot.js requiresService() 精确错误',
+        error: new Error('accessibility service is not enabled'),
+        expectedCode: ERROR_CODES.PERMISSION_DENIED,
+        isPermission: true
+      },
+      {
+        label: 'accessibility service not connected',
+        error: new Error('Accessibility service not connected'),
+        expectedCode: ERROR_CODES.PERMISSION_DENIED,
+        isPermission: true
+      },
+      {
+        label: 'SecurityException BIND_ACCESSIBILITY_SERVICE',
+        error: new Error('java.lang.SecurityException: Permission Denial: requires android.permission.BIND_ACCESSIBILITY_SERVICE'),
+        expectedCode: ERROR_CODES.PERMISSION_DENIED,
+        isPermission: true
+      },
+      {
+        label: '泛化 Permission denied（无无障碍上下文，不得误分类）',
+        error: new Error('Permission denied'),
+        expectedCode: ERROR_CODES.BACKEND_ERROR,
+        isPermission: false
+      },
+      {
+        label: '无关后端错误（不得误分类）',
+        error: new Error('unexpected I/O failure'),
+        expectedCode: ERROR_CODES.BACKEND_ERROR,
+        isPermission: false
+      }
+    ];
+    let idx = 0;
+    const backend = {
+      name: 'fake',
+      dispatch: function () {
+        if (idx < samples.length) {
+          const err = samples[idx].error;
+          idx += 1;
+          throw err;
+        }
+        return true;
+      }
+    };
+    const actions = createActions({ backend: backend, getScreenInfo: function () { return fakeScreen(); }, defaultTimeoutMs: 500 });
+    for (let i = 0; i < samples.length; i += 1) {
+      const sample = samples[i];
+      const r = await expectReject(actions.click(1, 1));
+      const info = errInfo(r.error);
+      check(
+        sample.label + ' -> ' + sample.expectedCode + ' 且保留 cause/原始消息',
+        r.rejected && r.error && r.error.code === sample.expectedCode && r.error.cause === sample.error && (r.error.underlyingMessage || '').indexOf(sample.error.message) >= 0,
+        info
+      );
+      if (sample.isPermission) {
+        check(
+          sample.label + ' 分类详情明确记录原始信息',
+          r.error && r.error.details && r.error.details.classification === 'accessibility_permission_or_service_unavailable' && typeof r.error.details.matchedRule === 'string' && r.error.details.originalMessage === sample.error.message,
+          r.error ? r.error.details : null
+        );
+      } else {
+        check(sample.label + ' 不附带权限分类详情', r.error && r.error.details === null, r.error ? r.error.details : null);
+      }
+    }
+    const ok = await actions.click(1, 1);
+    check('权限/后端错误后队列继续可用并最终空闲', ok.ok === true && actions.getStatus().idle === true && actions.getStatus().backendState === BACKEND_STATES.IDLE, { ok: ok, status: actions.getStatus() });
+  });
+
+  // ---------- Case 12: BACKEND_BUSY / BACKEND_STUCK 诊断阈值只诊断、不自动释放队列 ----------
+  await runCase('backend busy stuck diagnostics and stuckThresholdMs validation', async () => {
+    const invalidValues = [0, -1, NaN, Infinity, '100'];
+    for (let i = 0; i < invalidValues.length; i += 1) {
+      let threw = false;
+      let message = '';
+      try {
+        createActions({
+          backend: { name: 'fake', dispatch: function () { return true; } },
+          getScreenInfo: function () { return fakeScreen(); },
+          stuckThresholdMs: invalidValues[i]
+        });
+      } catch (e) {
+        threw = e instanceof TypeError && /stuckThresholdMs/.test(e.message);
+        message = e && e.message ? e.message : String(e);
+      }
+      check('stuckThresholdMs 非法值 ' + String(invalidValues[i]) + ' 被拒绝', threw, message);
+    }
+
+    const defaultActions = createActions({
+      backend: { name: 'fake', dispatch: function () { return true; } },
+      getScreenInfo: function () { return fakeScreen(); }
+    });
+    const defaultStatus = defaultActions.getStatus();
+    check('默认 stuckThresholdMs=30000 且初始为 BACKEND_IDLE', defaultStatus.stuckThresholdMs === DEFAULT_OPTIONS.stuckThresholdMs && defaultStatus.stuckThresholdMs === 30000 && defaultStatus.backendState === BACKEND_STATES.IDLE && defaultStatus.stuckDiagnosed === false && defaultActions.getDiagnostics().config.stuckThresholdMs === 30000, defaultStatus);
+
+    let calls = 0;
+    let resolveA = null;
+    const backend = {
+      name: 'fake',
+      dispatch: function (req, ctx) {
+        calls += 1;
+        if (calls === 1) {
+          const d = deferred();
+          resolveA = d.resolve;
+          return d.promise;
+        }
+        return Promise.resolve(true);
+      }
+    };
+    const actions = createActions({
+      backend: backend,
+      getScreenInfo: function () { return fakeScreen(); },
+      defaultTimeoutMs: 500,
+      stuckThresholdMs: 200
+    });
+    const pA = actions.click(10, 10, { timeoutMs: 30 });
+    await waitUntil(function () { return calls === 1; }, 300);
+    const rA = await expectReject(pA);
+    check('A 超时返回 TIMEOUT_IN_FLIGHT（用于后续 STUCK 诊断测试）', rA.rejected && rA.error.code === ERROR_CODES.TIMEOUT_IN_FLIGHT, errInfo(rA.error));
+    const stInitial = actions.getStatus();
+    check('超时后尚未达到 stuckThresholdMs 时为 BACKEND_BUSY', stInitial.backendState === BACKEND_STATES.BUSY && stInitial.stuckDiagnosed === false && stInitial.blockedByPending === true && stInitial.inFlight && stInitial.inFlight.actionId === 1, stInitial);
+
+    let bSettled = false;
+    const pB = actions.click(20, 20, { timeoutMs: 500 }).then(
+      function (v) { bSettled = true; return v; },
+      function (e) { bSettled = true; throw e; }
+    );
+    const reachedStuck = await waitUntil(function () { return actions.getStatus().backendState === BACKEND_STATES.STUCK; }, 1000, 10);
+    const stStuck = actions.getStatus();
+    check('调用方已超时且后端执行达到 stuckThresholdMs 后诊断 BACKEND_STUCK', reachedStuck && stStuck.backendState === BACKEND_STATES.STUCK && stStuck.stuckDiagnosed === true && stStuck.inFlight && stStuck.inFlight.underlyingSettled === false && stStuck.inFlight.callerTimedOut === true && stStuck.backendElapsedMs >= stStuck.stuckThresholdMs, stStuck);
+    check('BACKEND_STUCK 仅诊断：队列仍锁定、B 未下发、不伪造取消', calls === 1 && bSettled === false && stStuck.queueLength === 1 && stStuck.blockedByPending === true && stStuck.inFlight.cancelRequested === false && stStuck.inFlight.cancelConfirmed === false && stStuck.inFlight.underlyingPending === true, { stStuck: stStuck, calls: calls, bSettled: bSettled });
+    await sleep(30);
+    check('达到阈值后等待仍不自动释放队列', calls === 1 && bSettled === false && actions.getStatus().backendState === BACKEND_STATES.STUCK, { calls: calls, bSettled: bSettled, status: actions.getStatus() });
+
+    resolveA(true);
+    const rB = await pB;
+    await actions.whenIdle();
+    const stFinal = actions.getStatus();
+    check('底层 settle 后才释放队列并恢复 BACKEND_IDLE', rB.ok === true && calls === 2 && stFinal.idle === true && stFinal.backendState === BACKEND_STATES.IDLE && stFinal.stuckDiagnosed === false && stFinal.counters.lateSettled === 1, { rB: rB, calls: calls, stFinal: stFinal });
+  });
+
   await sleep(60);
   check('全程没有 unhandledRejection', unhandled.length === 0, unhandled);
 
   const passed = checks.filter(function (c) { return c.pass; }).length;
   const failed = checks.length - passed;
   const out = {
-    phase: '2B.3.2',
+    phase: '2B.3.2.1',
+    phaseBase: '2B.3.2',
     kind: 'local-unit-fake-backend',
     generatedAt: new Date().toISOString(),
+    runtime: {
+      node: process.version,
+      v8: process.versions.v8,
+      platform: process.platform,
+      arch: process.arch
+    },
     durationMs: Date.now() - T0,
     passed: passed,
     failed: failed,
@@ -527,7 +693,7 @@ async function run() {
   };
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(RESULT_FILE, JSON.stringify(out, null, 2) + '\n', 'utf8');
-  console.log('phase2b3_2 unit passed=' + passed + ' failed=' + failed + ' total=' + checks.length + ' -> ' + RESULT_FILE);
+  console.log('phase2b3_2_1 unit passed=' + passed + ' failed=' + failed + ' total=' + checks.length + ' node=' + process.version + ' -> ' + RESULT_FILE);
   process.exitCode = failed === 0 ? 0 : 1;
 }
 
@@ -535,9 +701,16 @@ run().catch(function (e) {
   const passed = checks.filter(function (c) { return c.pass; }).length;
   const failed = checks.filter(function (c) { return !c.pass; }).length + 1;
   const out = {
-    phase: '2B.3.2',
+    phase: '2B.3.2.1',
+    phaseBase: '2B.3.2',
     kind: 'local-unit-fake-backend',
     generatedAt: new Date().toISOString(),
+    runtime: {
+      node: process.version,
+      v8: process.versions.v8,
+      platform: process.platform,
+      arch: process.arch
+    },
     durationMs: Date.now() - T0,
     passed: passed,
     failed: failed,
@@ -550,6 +723,6 @@ run().catch(function (e) {
     fs.mkdirSync(OUT_DIR, { recursive: true });
     fs.writeFileSync(RESULT_FILE, JSON.stringify(out, null, 2) + '\n', 'utf8');
   } catch (_) {}
-  console.error('phase2b3_2 unit FATAL: ' + (e && e.stack ? e.stack : e));
+  console.error('phase2b3_2_1 unit FATAL: ' + (e && e.stack ? e.stack : e));
   process.exitCode = 1;
 });

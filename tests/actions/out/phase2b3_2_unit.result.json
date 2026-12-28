@@ -1,11 +1,18 @@
 {
-  "phase": "2B.3.2",
+  "phase": "2B.3.2.1",
+  "phaseBase": "2B.3.2",
   "kind": "local-unit-fake-backend",
-  "generatedAt": "2026-12-28T15:13:06.105Z",
-  "durationMs": 398,
-  "passed": 75,
+  "generatedAt": "2026-12-28T22:01:43.714Z",
+  "runtime": {
+    "node": "v16.14.0",
+    "v8": "9.4.146.24-node.20",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "durationMs": 686,
+  "passed": 103,
   "failed": 0,
-  "total": 75,
+  "total": 103,
   "unhandledRejections": [],
   "checks": [
     {
@@ -16,11 +23,11 @@
         "actionId": 1,
         "kind": "tap",
         "result": true,
-        "startedAt": "2026-12-28T15:13:05.710Z",
-        "completedAt": "2026-12-28T15:13:05.711Z",
-        "queueWaitMs": 0.7791000008583069,
-        "backendDurationMs": 1.1288000047206879,
-        "totalDurationMs": 1.9079000055789948,
+        "startedAt": "2026-12-28T22:01:43.031Z",
+        "completedAt": "2026-12-28T22:01:43.033Z",
+        "queueWaitMs": 0.8141999840736389,
+        "backendDurationMs": 1.6859999895095825,
+        "totalDurationMs": 2.5001999735832214,
         "screen": {
           "width": 720,
           "height": 1280,
@@ -171,11 +178,17 @@
       "detail": {
         "backendName": "fake",
         "clockSource": "process.hrtime.bigint",
+        "backendState": "BACKEND_IDLE",
+        "backendElapsedMs": null,
+        "stuckThresholdMs": 30000,
+        "stuckDiagnosed": false,
         "idle": true,
         "inFlight": null,
         "queueLength": 0,
         "blockedByPending": false,
         "blockedForMs": null,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
         "counters": {
           "enqueued": 9,
           "started": 9,
@@ -191,15 +204,19 @@
           "outcome": "resolved_true",
           "code": null,
           "error": null,
-          "enqueuedAt": "2026-12-28T15:13:05.714Z",
-          "startedAt": "2026-12-28T15:13:05.714Z",
-          "finishedAt": "2026-12-28T15:13:05.714Z",
-          "queueWaitMs": 0.18519997596740723,
-          "backendDurationMs": 0.30650001764297485,
-          "totalDurationMs": 0.4916999936103821,
+          "enqueuedAt": "2026-12-28T22:01:43.036Z",
+          "startedAt": "2026-12-28T22:01:43.036Z",
+          "finishedAt": "2026-12-28T22:01:43.036Z",
+          "timedOutAt": null,
+          "queueWaitMs": 0.1445000171661377,
+          "backendDurationMs": 0.12439998984336853,
+          "totalDurationMs": 0.2689000070095062,
           "backendDispatched": true,
           "underlyingPending": false,
+          "underlyingSettled": true,
           "callerTimedOut": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "screen": {
             "width": 720,
             "height": 1280,
@@ -435,15 +452,23 @@
       "detail": {
         "backendName": "fake",
         "clockSource": "process.hrtime.bigint",
+        "backendState": "BACKEND_BUSY",
+        "backendElapsedMs": 0.8806999921798706,
+        "stuckThresholdMs": 30000,
+        "stuckDiagnosed": false,
         "idle": false,
         "inFlight": {
           "actionId": 1,
           "kind": "tap",
-          "startedAt": "2026-12-28T15:13:05.716Z",
-          "elapsedMs": 0.32919999957084656,
+          "startedAt": "2026-12-28T22:01:43.046Z",
+          "elapsedMs": 0.8806999921798706,
           "timeoutMs": 1000,
           "callerTimedOut": false,
           "timedOutAt": null,
+          "underlyingPending": true,
+          "underlyingSettled": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "screen": {
             "width": 720,
             "height": 1280,
@@ -453,6 +478,55 @@
         "queueLength": 2,
         "blockedByPending": false,
         "blockedForMs": null,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
+        "counters": {
+          "enqueued": 3,
+          "started": 1,
+          "succeeded": 0,
+          "failed": 0,
+          "timedOutQueued": 0,
+          "timedOutInFlight": 0,
+          "lateSettled": 0
+        },
+        "lastAction": null,
+        "lastLateSettle": null
+      }
+    },
+    {
+      "label": "进行中暴露完整生命周期字段（underlyingSettled=false, cancelRequested/Confirmed=false）",
+      "pass": true,
+      "detail": {
+        "backendName": "fake",
+        "clockSource": "process.hrtime.bigint",
+        "backendState": "BACKEND_BUSY",
+        "backendElapsedMs": 0.981799989938736,
+        "stuckThresholdMs": 30000,
+        "stuckDiagnosed": false,
+        "idle": false,
+        "inFlight": {
+          "actionId": 1,
+          "kind": "tap",
+          "startedAt": "2026-12-28T22:01:43.046Z",
+          "elapsedMs": 0.981799989938736,
+          "timeoutMs": 1000,
+          "callerTimedOut": false,
+          "timedOutAt": null,
+          "underlyingPending": true,
+          "underlyingSettled": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
+          "screen": {
+            "width": 720,
+            "height": 1280,
+            "orientation": "portrait"
+          }
+        },
+        "queueLength": 2,
+        "blockedByPending": false,
+        "blockedForMs": null,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
         "counters": {
           "enqueued": 3,
           "started": 1,
@@ -506,11 +580,17 @@
       "detail": {
         "backendName": "fake",
         "clockSource": "process.hrtime.bigint",
+        "backendState": "BACKEND_IDLE",
+        "backendElapsedMs": null,
+        "stuckThresholdMs": 30000,
+        "stuckDiagnosed": false,
         "idle": true,
         "inFlight": null,
         "queueLength": 0,
         "blockedByPending": false,
         "blockedForMs": null,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
         "counters": {
           "enqueued": 3,
           "started": 3,
@@ -526,15 +606,19 @@
           "outcome": "resolved_true",
           "code": null,
           "error": null,
-          "enqueuedAt": "2026-12-28T15:13:05.717Z",
-          "startedAt": "2026-12-28T15:13:05.722Z",
-          "finishedAt": "2026-12-28T15:13:05.728Z",
-          "queueWaitMs": 5.808800011873245,
-          "backendDurationMs": 5.644699990749359,
-          "totalDurationMs": 11.453500002622604,
+          "enqueuedAt": "2026-12-28T22:01:43.047Z",
+          "startedAt": "2026-12-28T22:01:43.054Z",
+          "finishedAt": "2026-12-28T22:01:43.059Z",
+          "timedOutAt": null,
+          "queueWaitMs": 7.256500005722046,
+          "backendDurationMs": 5.3628000020980835,
+          "totalDurationMs": 12.61930000782013,
           "backendDispatched": true,
           "underlyingPending": false,
+          "underlyingSettled": true,
           "callerTimedOut": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "screen": {
             "width": 720,
             "height": 1280,
@@ -565,6 +649,9 @@
           "timeoutMs": 40,
           "backendDispatched": true,
           "underlyingPending": true,
+          "underlyingSettled": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "queueLocked": true,
           "queueReleased": false
         }
@@ -586,6 +673,9 @@
           "timeoutMs": 40,
           "backendDispatched": true,
           "underlyingPending": true,
+          "underlyingSettled": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "queueLocked": true,
           "queueReleased": false
         }
@@ -597,15 +687,23 @@
       "detail": {
         "backendName": "fake",
         "clockSource": "process.hrtime.bigint",
+        "backendState": "BACKEND_BUSY",
+        "backendElapsedMs": 40.91849997639656,
+        "stuckThresholdMs": 30000,
+        "stuckDiagnosed": false,
         "idle": false,
         "inFlight": {
           "actionId": 1,
           "kind": "tap",
-          "startedAt": "2026-12-28T15:13:05.729Z",
-          "elapsedMs": 40.518900007009506,
+          "startedAt": "2026-12-28T22:01:43.060Z",
+          "elapsedMs": 40.91849997639656,
           "timeoutMs": 40,
           "callerTimedOut": true,
-          "timedOutAt": "2026-12-28T15:13:05.769Z",
+          "timedOutAt": "2026-12-28T22:01:43.100Z",
+          "underlyingPending": true,
+          "underlyingSettled": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "screen": {
             "width": 720,
             "height": 1280,
@@ -614,7 +712,9 @@
         },
         "queueLength": 0,
         "blockedByPending": true,
-        "blockedForMs": 0.245,
+        "blockedForMs": 0.356,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
         "counters": {
           "enqueued": 1,
           "started": 1,
@@ -629,14 +729,20 @@
           "kind": "tap",
           "outcome": "timeout_in_flight",
           "code": "ACTIONS_TIMEOUT_IN_FLIGHT",
-          "enqueuedAt": "2026-12-28T15:13:05.729Z",
-          "startedAt": "2026-12-28T15:13:05.729Z",
-          "finishedAt": "2026-12-28T15:13:05.769Z",
-          "queueWaitMs": 0.05750000476837158,
+          "enqueuedAt": "2026-12-28T22:01:43.060Z",
+          "startedAt": "2026-12-28T22:01:43.060Z",
+          "finishedAt": "2026-12-28T22:01:43.101Z",
+          "timedOutAt": "2026-12-28T22:01:43.100Z",
+          "queueWaitMs": 0.03250002861022949,
           "backendDurationMs": null,
-          "totalDurationMs": 40.52939999103546,
+          "totalDurationMs": 40.893800020217896,
           "backendDispatched": true,
           "underlyingPending": true,
+          "underlyingSettled": false,
+          "callerTimedOut": true,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
+          "queueLocked": true,
           "queueReleased": false,
           "screen": {
             "width": 720,
@@ -653,6 +759,24 @@
       }
     },
     {
+      "label": "timedOutAt 固定为实际超时时刻（两次读取不变、可解析且不晚于当前时间）",
+      "pass": true,
+      "detail": {
+        "timedOutAt1": "2026-12-28T22:01:43.100Z",
+        "timedOutAt2": "2026-12-28T22:01:43.100Z",
+        "now": "2026-12-28T22:01:43.137Z"
+      }
+    },
+    {
+      "label": "尚未达到 stuckThresholdMs 时诊断状态为 BACKEND_BUSY 而非 STUCK",
+      "pass": true,
+      "detail": {
+        "backendState": "BACKEND_BUSY",
+        "stuckThresholdMs": 30000,
+        "backendElapsedMs": 76.37719997763634
+      }
+    },
+    {
       "label": "A 未 settle 期间 B 只排队、绝不调用 backend",
       "pass": true,
       "detail": {
@@ -664,15 +788,23 @@
         "status": {
           "backendName": "fake",
           "clockSource": "process.hrtime.bigint",
+          "backendState": "BACKEND_BUSY",
+          "backendElapsedMs": 112.04769998788834,
+          "stuckThresholdMs": 30000,
+          "stuckDiagnosed": false,
           "idle": false,
           "inFlight": {
             "actionId": 1,
             "kind": "tap",
-            "startedAt": "2026-12-28T15:13:05.729Z",
-            "elapsedMs": 78.34290000796318,
+            "startedAt": "2026-12-28T22:01:43.060Z",
+            "elapsedMs": 112.04769998788834,
             "timeoutMs": 40,
             "callerTimedOut": true,
-            "timedOutAt": "2026-12-28T15:13:05.807Z",
+            "timedOutAt": "2026-12-28T22:01:43.100Z",
+            "underlyingPending": true,
+            "underlyingSettled": false,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
             "screen": {
               "width": 720,
               "height": 1280,
@@ -681,7 +813,9 @@
           },
           "queueLength": 1,
           "blockedByPending": true,
-          "blockedForMs": 38.069,
+          "blockedForMs": 71.486,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "counters": {
             "enqueued": 2,
             "started": 1,
@@ -696,14 +830,20 @@
             "kind": "tap",
             "outcome": "timeout_in_flight",
             "code": "ACTIONS_TIMEOUT_IN_FLIGHT",
-            "enqueuedAt": "2026-12-28T15:13:05.729Z",
-            "startedAt": "2026-12-28T15:13:05.729Z",
-            "finishedAt": "2026-12-28T15:13:05.769Z",
-            "queueWaitMs": 0.05750000476837158,
+            "enqueuedAt": "2026-12-28T22:01:43.060Z",
+            "startedAt": "2026-12-28T22:01:43.060Z",
+            "finishedAt": "2026-12-28T22:01:43.101Z",
+            "timedOutAt": "2026-12-28T22:01:43.100Z",
+            "queueWaitMs": 0.03250002861022949,
             "backendDurationMs": null,
-            "totalDurationMs": 40.52939999103546,
+            "totalDurationMs": 40.893800020217896,
             "backendDispatched": true,
             "underlyingPending": true,
+            "underlyingSettled": false,
+            "callerTimedOut": true,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
+            "queueLocked": true,
             "queueReleased": false,
             "screen": {
               "width": 720,
@@ -729,11 +869,11 @@
           "actionId": 2,
           "kind": "tap",
           "result": true,
-          "startedAt": "2026-12-28T15:13:05.807Z",
-          "completedAt": "2026-12-28T15:13:05.807Z",
-          "queueWaitMs": 37.8609000146389,
-          "backendDurationMs": 0.01879999041557312,
-          "totalDurationMs": 37.879700005054474,
+          "startedAt": "2026-12-28T22:01:43.172Z",
+          "completedAt": "2026-12-28T22:01:43.172Z",
+          "queueWaitMs": 35.3255999982357,
+          "backendDurationMs": 0.02830001711845398,
+          "totalDurationMs": 35.35390001535416,
           "screen": {
             "width": 720,
             "height": 1280,
@@ -757,11 +897,17 @@
       "detail": {
         "backendName": "fake",
         "clockSource": "process.hrtime.bigint",
+        "backendState": "BACKEND_IDLE",
+        "backendElapsedMs": null,
+        "stuckThresholdMs": 30000,
+        "stuckDiagnosed": false,
         "idle": true,
         "inFlight": null,
         "queueLength": 0,
         "blockedByPending": false,
         "blockedForMs": null,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
         "counters": {
           "enqueued": 2,
           "started": 2,
@@ -777,15 +923,19 @@
           "outcome": "resolved_true",
           "code": null,
           "error": null,
-          "enqueuedAt": "2026-12-28T15:13:05.769Z",
-          "startedAt": "2026-12-28T15:13:05.807Z",
-          "finishedAt": "2026-12-28T15:13:05.807Z",
-          "queueWaitMs": 37.8609000146389,
-          "backendDurationMs": 0.01879999041557312,
-          "totalDurationMs": 37.879700005054474,
+          "enqueuedAt": "2026-12-28T22:01:43.137Z",
+          "startedAt": "2026-12-28T22:01:43.172Z",
+          "finishedAt": "2026-12-28T22:01:43.172Z",
+          "timedOutAt": null,
+          "queueWaitMs": 35.3255999982357,
+          "backendDurationMs": 0.02830001711845398,
+          "totalDurationMs": 35.35390001535416,
           "backendDispatched": true,
           "underlyingPending": false,
+          "underlyingSettled": true,
           "callerTimedOut": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "screen": {
             "width": 720,
             "height": 1280,
@@ -802,10 +952,68 @@
           "kind": "tap",
           "lateOutcome": "resolved_true",
           "lateCode": null,
-          "finishedAt": "2026-12-28T15:13:05.807Z",
-          "backendDurationMs": 78.39950001239777,
-          "totalDurationMs": 78.45700001716614,
+          "finishedAt": "2026-12-28T22:01:43.172Z",
+          "timedOutAt": "2026-12-28T22:01:43.100Z",
+          "backendDurationMs": 112.13560000061989,
+          "totalDurationMs": 112.16810002923012,
+          "underlyingPending": false,
+          "underlyingSettled": true,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "underlyingMessage": null
+        }
+      }
+    },
+    {
+      "label": "lastLateSettle 记录 underlyingSettled=true 且 cancel 状态为 false",
+      "pass": true,
+      "detail": {
+        "actionId": 1,
+        "kind": "tap",
+        "lateOutcome": "resolved_true",
+        "lateCode": null,
+        "finishedAt": "2026-12-28T22:01:43.172Z",
+        "timedOutAt": "2026-12-28T22:01:43.100Z",
+        "backendDurationMs": 112.13560000061989,
+        "totalDurationMs": 112.16810002923012,
+        "underlyingPending": false,
+        "underlyingSettled": true,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
+        "underlyingMessage": null
+      }
+    },
+    {
+      "label": "迟到完成的历史记录生命周期字段完整且 timedOutAt 一致",
+      "pass": true,
+      "detail": {
+        "actionId": 1,
+        "kind": "tap",
+        "outcome": "resolved_true",
+        "code": null,
+        "error": null,
+        "enqueuedAt": "2026-12-28T22:01:43.060Z",
+        "startedAt": "2026-12-28T22:01:43.060Z",
+        "finishedAt": "2026-12-28T22:01:43.172Z",
+        "timedOutAt": "2026-12-28T22:01:43.100Z",
+        "queueWaitMs": 0.03250002861022949,
+        "backendDurationMs": 112.13560000061989,
+        "totalDurationMs": 112.16810002923012,
+        "backendDispatched": true,
+        "underlyingPending": false,
+        "underlyingSettled": true,
+        "callerTimedOut": true,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
+        "screen": {
+          "width": 720,
+          "height": 1280,
+          "orientation": "portrait"
+        },
+        "request": {
+          "kind": "tap",
+          "x": 10,
+          "y": 10
         }
       }
     },
@@ -825,6 +1033,9 @@
           "timeoutMs": 25,
           "backendDispatched": false,
           "underlyingPending": false,
+          "underlyingSettled": null,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "queueLocked": false,
           "queueReleased": true
         }
@@ -846,6 +1057,9 @@
           "timeoutMs": 25,
           "backendDispatched": false,
           "underlyingPending": false,
+          "underlyingSettled": null,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "queueLocked": false,
           "queueReleased": true
         }
@@ -857,15 +1071,23 @@
       "detail": {
         "backendName": "fake",
         "clockSource": "process.hrtime.bigint",
+        "backendState": "BACKEND_BUSY",
+        "backendElapsedMs": 25.54119998216629,
+        "stuckThresholdMs": 30000,
+        "stuckDiagnosed": false,
         "idle": false,
         "inFlight": {
           "actionId": 1,
           "kind": "tap",
-          "startedAt": "2026-12-28T15:13:05.808Z",
-          "elapsedMs": 27.233500003814697,
+          "startedAt": "2026-12-28T22:01:43.173Z",
+          "elapsedMs": 25.54119998216629,
           "timeoutMs": 500,
           "callerTimedOut": false,
           "timedOutAt": null,
+          "underlyingPending": true,
+          "underlyingSettled": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "screen": {
             "width": 720,
             "height": 1280,
@@ -875,6 +1097,8 @@
         "queueLength": 0,
         "blockedByPending": false,
         "blockedForMs": null,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
         "counters": {
           "enqueued": 2,
           "started": 1,
@@ -889,14 +1113,18 @@
           "kind": "tap",
           "outcome": "timeout_queued",
           "code": "ACTIONS_TIMEOUT_QUEUED",
-          "enqueuedAt": "2026-12-28T15:13:05.808Z",
+          "enqueuedAt": "2026-12-28T22:01:43.173Z",
           "startedAt": null,
-          "finishedAt": "2026-12-28T15:13:05.835Z",
-          "queueWaitMs": 26.636600017547607,
+          "finishedAt": "2026-12-28T22:01:43.199Z",
+          "queueWaitMs": 25.29780000448227,
           "backendDurationMs": null,
-          "totalDurationMs": 26.651600003242493,
+          "totalDurationMs": 25.30809998512268,
           "backendDispatched": false,
           "underlyingPending": false,
+          "underlyingSettled": null,
+          "callerTimedOut": true,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "screen": null,
           "request": {
             "kind": "tap",
@@ -918,15 +1146,23 @@
         "status": {
           "backendName": "fake",
           "clockSource": "process.hrtime.bigint",
+          "backendState": "BACKEND_BUSY",
+          "backendElapsedMs": 35.932799994945526,
+          "stuckThresholdMs": 30000,
+          "stuckDiagnosed": false,
           "idle": false,
           "inFlight": {
             "actionId": 1,
             "kind": "tap",
-            "startedAt": "2026-12-28T15:13:05.808Z",
-            "elapsedMs": 37.45440000295639,
+            "startedAt": "2026-12-28T22:01:43.173Z",
+            "elapsedMs": 35.932799994945526,
             "timeoutMs": 500,
             "callerTimedOut": false,
             "timedOutAt": null,
+            "underlyingPending": true,
+            "underlyingSettled": false,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
             "screen": {
               "width": 720,
               "height": 1280,
@@ -936,6 +1172,8 @@
           "queueLength": 1,
           "blockedByPending": false,
           "blockedForMs": null,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "counters": {
             "enqueued": 3,
             "started": 1,
@@ -950,14 +1188,18 @@
             "kind": "tap",
             "outcome": "timeout_queued",
             "code": "ACTIONS_TIMEOUT_QUEUED",
-            "enqueuedAt": "2026-12-28T15:13:05.808Z",
+            "enqueuedAt": "2026-12-28T22:01:43.173Z",
             "startedAt": null,
-            "finishedAt": "2026-12-28T15:13:05.835Z",
-            "queueWaitMs": 26.636600017547607,
+            "finishedAt": "2026-12-28T22:01:43.199Z",
+            "queueWaitMs": 25.29780000448227,
             "backendDurationMs": null,
-            "totalDurationMs": 26.651600003242493,
+            "totalDurationMs": 25.30809998512268,
             "backendDispatched": false,
             "underlyingPending": false,
+            "underlyingSettled": null,
+            "callerTimedOut": true,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
             "screen": null,
             "request": {
               "kind": "tap",
@@ -978,11 +1220,11 @@
           "actionId": 3,
           "kind": "tap",
           "result": true,
-          "startedAt": "2026-12-28T15:13:05.845Z",
-          "completedAt": "2026-12-28T15:13:05.845Z",
-          "queueWaitMs": 10.293999999761581,
-          "backendDurationMs": 0.02809998393058777,
-          "totalDurationMs": 10.32209998369217,
+          "startedAt": "2026-12-28T22:01:43.209Z",
+          "completedAt": "2026-12-28T22:01:43.209Z",
+          "queueWaitMs": 10.487300008535385,
+          "backendDurationMs": 0.03200000524520874,
+          "totalDurationMs": 10.519300013780594,
           "screen": {
             "width": 720,
             "height": 1280,
@@ -1015,11 +1257,17 @@
         "st": {
           "backendName": "fake",
           "clockSource": "process.hrtime.bigint",
+          "backendState": "BACKEND_IDLE",
+          "backendElapsedMs": null,
+          "stuckThresholdMs": 30000,
+          "stuckDiagnosed": false,
           "idle": true,
           "inFlight": null,
           "queueLength": 0,
           "blockedByPending": false,
           "blockedForMs": null,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "counters": {
             "enqueued": 2,
             "started": 2,
@@ -1035,15 +1283,19 @@
             "outcome": "resolved_true",
             "code": null,
             "error": null,
-            "enqueuedAt": "2026-12-28T15:13:05.876Z",
-            "startedAt": "2026-12-28T15:13:05.891Z",
-            "finishedAt": "2026-12-28T15:13:05.892Z",
-            "queueWaitMs": 15.711400002241135,
-            "backendDurationMs": 0.02869999408721924,
-            "totalDurationMs": 15.740099996328354,
+            "enqueuedAt": "2026-12-28T22:01:43.240Z",
+            "startedAt": "2026-12-28T22:01:43.256Z",
+            "finishedAt": "2026-12-28T22:01:43.256Z",
+            "timedOutAt": null,
+            "queueWaitMs": 15.5067999958992,
+            "backendDurationMs": 0.07330000400543213,
+            "totalDurationMs": 15.580099999904633,
             "backendDispatched": true,
             "underlyingPending": false,
+            "underlyingSettled": true,
             "callerTimedOut": false,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
             "screen": {
               "width": 720,
               "height": 1280,
@@ -1060,9 +1312,14 @@
             "kind": "tap",
             "lateOutcome": "backend_rejected",
             "lateCode": "ACTIONS_BACKEND_ERROR",
-            "finishedAt": "2026-12-28T15:13:05.891Z",
-            "backendDurationMs": 45.22869998216629,
-            "totalDurationMs": 45.26879999041557,
+            "finishedAt": "2026-12-28T22:01:43.256Z",
+            "timedOutAt": "2026-12-28T22:01:43.240Z",
+            "backendDurationMs": 45.319499999284744,
+            "totalDurationMs": 45.34220001101494,
+            "underlyingPending": false,
+            "underlyingSettled": true,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
             "underlyingMessage": "late boom"
           }
         },
@@ -1080,9 +1337,14 @@
         "kind": "tap",
         "lateOutcome": "backend_rejected",
         "lateCode": "ACTIONS_BACKEND_ERROR",
-        "finishedAt": "2026-12-28T15:13:05.891Z",
-        "backendDurationMs": 45.22869998216629,
-        "totalDurationMs": 45.26879999041557,
+        "finishedAt": "2026-12-28T22:01:43.256Z",
+        "timedOutAt": "2026-12-28T22:01:43.240Z",
+        "backendDurationMs": 45.319499999284744,
+        "totalDurationMs": 45.34220001101494,
+        "underlyingPending": false,
+        "underlyingSettled": true,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
         "underlyingMessage": "late boom"
       }
     },
@@ -1101,11 +1363,17 @@
         "st": {
           "backendName": "fake",
           "clockSource": "process.hrtime.bigint",
+          "backendState": "BACKEND_IDLE",
+          "backendElapsedMs": null,
+          "stuckThresholdMs": 30000,
+          "stuckDiagnosed": false,
           "idle": true,
           "inFlight": null,
           "queueLength": 0,
           "blockedByPending": false,
           "blockedForMs": null,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "counters": {
             "enqueued": 2,
             "started": 2,
@@ -1121,15 +1389,19 @@
             "outcome": "resolved_true",
             "code": null,
             "error": null,
-            "enqueuedAt": "2026-12-28T15:13:05.942Z",
-            "startedAt": "2026-12-28T15:13:05.958Z",
-            "finishedAt": "2026-12-28T15:13:05.958Z",
-            "queueWaitMs": 15.87940001487732,
-            "backendDurationMs": 0.0625,
-            "totalDurationMs": 15.94190001487732,
+            "enqueuedAt": "2026-12-28T22:01:43.308Z",
+            "startedAt": "2026-12-28T22:01:43.323Z",
+            "finishedAt": "2026-12-28T22:01:43.323Z",
+            "timedOutAt": null,
+            "queueWaitMs": 15.316500008106232,
+            "backendDurationMs": 0.06159999966621399,
+            "totalDurationMs": 15.378100007772446,
             "backendDispatched": true,
             "underlyingPending": false,
+            "underlyingSettled": true,
             "callerTimedOut": false,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
             "screen": {
               "width": 720,
               "height": 1280,
@@ -1146,9 +1418,14 @@
             "kind": "tap",
             "lateOutcome": "resolved_false",
             "lateCode": "ACTIONS_REJECTED",
-            "finishedAt": "2026-12-28T15:13:05.958Z",
-            "backendDurationMs": 45.83040001988411,
-            "totalDurationMs": 45.86280000209808,
+            "finishedAt": "2026-12-28T22:01:43.323Z",
+            "timedOutAt": "2026-12-28T22:01:43.307Z",
+            "backendDurationMs": 46.028999984264374,
+            "totalDurationMs": 46.06069999933243,
+            "underlyingPending": false,
+            "underlyingSettled": true,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
             "underlyingMessage": "backend returned false (gesture cancelled or dispatch rejected)"
           }
         },
@@ -1166,9 +1443,14 @@
         "kind": "tap",
         "lateOutcome": "resolved_false",
         "lateCode": "ACTIONS_REJECTED",
-        "finishedAt": "2026-12-28T15:13:05.958Z",
-        "backendDurationMs": 45.83040001988411,
-        "totalDurationMs": 45.86280000209808,
+        "finishedAt": "2026-12-28T22:01:43.323Z",
+        "timedOutAt": "2026-12-28T22:01:43.307Z",
+        "backendDurationMs": 46.028999984264374,
+        "totalDurationMs": 46.06069999933243,
+        "underlyingPending": false,
+        "underlyingSettled": true,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
         "underlyingMessage": "backend returned false (gesture cancelled or dispatch rejected)"
       }
     },
@@ -1237,11 +1519,11 @@
           "actionId": 5,
           "kind": "tap",
           "result": true,
-          "startedAt": "2026-12-28T15:13:05.982Z",
-          "completedAt": "2026-12-28T15:13:05.982Z",
-          "queueWaitMs": 0.015300005674362183,
-          "backendDurationMs": 0.014400005340576172,
-          "totalDurationMs": 0.029700011014938354,
+          "startedAt": "2026-12-28T22:01:43.351Z",
+          "completedAt": "2026-12-28T22:01:43.351Z",
+          "queueWaitMs": 0.03270000219345093,
+          "backendDurationMs": 0.04289999604225159,
+          "totalDurationMs": 0.07559999823570251,
           "screen": {
             "width": 720,
             "height": 1280,
@@ -1289,11 +1571,11 @@
           "actionId": 1,
           "kind": "tap",
           "result": true,
-          "startedAt": "2026-12-28T15:13:05.995Z",
-          "completedAt": "2026-12-28T15:13:05.995Z",
-          "queueWaitMs": 0.06029999256134033,
-          "backendDurationMs": 0.19580000638961792,
-          "totalDurationMs": 0.25609999895095825,
+          "startedAt": "2026-12-28T22:01:43.364Z",
+          "completedAt": "2026-12-28T22:01:43.364Z",
+          "queueWaitMs": 0.06169998645782471,
+          "backendDurationMs": 0.22620001435279846,
+          "totalDurationMs": 0.28790000081062317,
           "screen": {
             "width": 720,
             "height": 1280,
@@ -1317,11 +1599,11 @@
           "actionId": 2,
           "kind": "tap",
           "result": true,
-          "startedAt": "2026-12-28T15:13:05.995Z",
-          "completedAt": "2026-12-28T15:13:05.996Z",
-          "queueWaitMs": 0.030100017786026,
-          "backendDurationMs": 0.03200000524520874,
-          "totalDurationMs": 0.06210002303123474,
+          "startedAt": "2026-12-28T22:01:43.364Z",
+          "completedAt": "2026-12-28T22:01:43.364Z",
+          "queueWaitMs": 0.04770001769065857,
+          "backendDurationMs": 0.055599987506866455,
+          "totalDurationMs": 0.10330000519752502,
           "screen": {
             "width": 1280,
             "height": 720,
@@ -1529,6 +1811,9 @@
           "timeoutMs": 30,
           "backendDispatched": true,
           "underlyingPending": true,
+          "underlyingSettled": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
           "queueLocked": true,
           "queueReleased": false
         }
@@ -1577,6 +1862,695 @@
       "pass": true,
       "detail": {
         "idleResolved": true
+      }
+    },
+    {
+      "label": "Bot.js requiresService() 精确错误 -> ACTIONS_PERMISSION_DENIED 且保留 cause/原始消息",
+      "pass": true,
+      "detail": {
+        "name": "ActionsError",
+        "code": "ACTIONS_PERMISSION_DENIED",
+        "message": "accessibility permission/service unavailable: accessibility service is not enabled",
+        "underlyingName": "Error",
+        "underlyingMessage": "accessibility service is not enabled",
+        "details": {
+          "classification": "accessibility_permission_or_service_unavailable",
+          "matchedRule": "accessibility service is not enabled",
+          "originalName": "Error",
+          "originalMessage": "accessibility service is not enabled"
+        }
+      }
+    },
+    {
+      "label": "Bot.js requiresService() 精确错误 分类详情明确记录原始信息",
+      "pass": true,
+      "detail": {
+        "classification": "accessibility_permission_or_service_unavailable",
+        "matchedRule": "accessibility service is not enabled",
+        "originalName": "Error",
+        "originalMessage": "accessibility service is not enabled"
+      }
+    },
+    {
+      "label": "accessibility service not connected -> ACTIONS_PERMISSION_DENIED 且保留 cause/原始消息",
+      "pass": true,
+      "detail": {
+        "name": "ActionsError",
+        "code": "ACTIONS_PERMISSION_DENIED",
+        "message": "accessibility permission/service unavailable: Accessibility service not connected",
+        "underlyingName": "Error",
+        "underlyingMessage": "Accessibility service not connected",
+        "details": {
+          "classification": "accessibility_permission_or_service_unavailable",
+          "matchedRule": "accessibility service (?:is )?(?:disabled|not connected|unavailable|not running)",
+          "originalName": "Error",
+          "originalMessage": "Accessibility service not connected"
+        }
+      }
+    },
+    {
+      "label": "accessibility service not connected 分类详情明确记录原始信息",
+      "pass": true,
+      "detail": {
+        "classification": "accessibility_permission_or_service_unavailable",
+        "matchedRule": "accessibility service (?:is )?(?:disabled|not connected|unavailable|not running)",
+        "originalName": "Error",
+        "originalMessage": "Accessibility service not connected"
+      }
+    },
+    {
+      "label": "SecurityException BIND_ACCESSIBILITY_SERVICE -> ACTIONS_PERMISSION_DENIED 且保留 cause/原始消息",
+      "pass": true,
+      "detail": {
+        "name": "ActionsError",
+        "code": "ACTIONS_PERMISSION_DENIED",
+        "message": "accessibility permission/service unavailable: java.lang.SecurityException: Permission Denial: requires android.permission.BIND_ACCESSIBILITY_SERVICE",
+        "underlyingName": "Error",
+        "underlyingMessage": "java.lang.SecurityException: Permission Denial: requires android.permission.BIND_ACCESSIBILITY_SERVICE",
+        "details": {
+          "classification": "accessibility_permission_or_service_unavailable",
+          "matchedRule": "bind_accessibility_service",
+          "originalName": "Error",
+          "originalMessage": "java.lang.SecurityException: Permission Denial: requires android.permission.BIND_ACCESSIBILITY_SERVICE"
+        }
+      }
+    },
+    {
+      "label": "SecurityException BIND_ACCESSIBILITY_SERVICE 分类详情明确记录原始信息",
+      "pass": true,
+      "detail": {
+        "classification": "accessibility_permission_or_service_unavailable",
+        "matchedRule": "bind_accessibility_service",
+        "originalName": "Error",
+        "originalMessage": "java.lang.SecurityException: Permission Denial: requires android.permission.BIND_ACCESSIBILITY_SERVICE"
+      }
+    },
+    {
+      "label": "泛化 Permission denied（无无障碍上下文，不得误分类） -> ACTIONS_BACKEND_ERROR 且保留 cause/原始消息",
+      "pass": true,
+      "detail": {
+        "name": "ActionsError",
+        "code": "ACTIONS_BACKEND_ERROR",
+        "message": "backend error: Permission denied",
+        "underlyingName": "Error",
+        "underlyingMessage": "Permission denied",
+        "details": null
+      }
+    },
+    {
+      "label": "泛化 Permission denied（无无障碍上下文，不得误分类） 不附带权限分类详情",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "无关后端错误（不得误分类） -> ACTIONS_BACKEND_ERROR 且保留 cause/原始消息",
+      "pass": true,
+      "detail": {
+        "name": "ActionsError",
+        "code": "ACTIONS_BACKEND_ERROR",
+        "message": "backend error: unexpected I/O failure",
+        "underlyingName": "Error",
+        "underlyingMessage": "unexpected I/O failure",
+        "details": null
+      }
+    },
+    {
+      "label": "无关后端错误（不得误分类） 不附带权限分类详情",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "label": "权限/后端错误后队列继续可用并最终空闲",
+      "pass": true,
+      "detail": {
+        "ok": {
+          "ok": true,
+          "actionId": 6,
+          "kind": "tap",
+          "result": true,
+          "startedAt": "2026-12-28T22:01:43.420Z",
+          "completedAt": "2026-12-28T22:01:43.420Z",
+          "queueWaitMs": 0.02240002155303955,
+          "backendDurationMs": 0.022399991750717163,
+          "totalDurationMs": 0.044800013303756714,
+          "screen": {
+            "width": 720,
+            "height": 1280,
+            "orientation": "portrait"
+          },
+          "request": {
+            "kind": "tap",
+            "x": 1,
+            "y": 1
+          }
+        },
+        "status": {
+          "backendName": "fake",
+          "clockSource": "process.hrtime.bigint",
+          "backendState": "BACKEND_IDLE",
+          "backendElapsedMs": null,
+          "stuckThresholdMs": 30000,
+          "stuckDiagnosed": false,
+          "idle": true,
+          "inFlight": null,
+          "queueLength": 0,
+          "blockedByPending": false,
+          "blockedForMs": null,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
+          "counters": {
+            "enqueued": 6,
+            "started": 6,
+            "succeeded": 1,
+            "failed": 5,
+            "timedOutQueued": 0,
+            "timedOutInFlight": 0,
+            "lateSettled": 0
+          },
+          "lastAction": {
+            "actionId": 6,
+            "kind": "tap",
+            "outcome": "resolved_true",
+            "code": null,
+            "error": null,
+            "enqueuedAt": "2026-12-28T22:01:43.420Z",
+            "startedAt": "2026-12-28T22:01:43.420Z",
+            "finishedAt": "2026-12-28T22:01:43.420Z",
+            "timedOutAt": null,
+            "queueWaitMs": 0.02240002155303955,
+            "backendDurationMs": 0.022399991750717163,
+            "totalDurationMs": 0.044800013303756714,
+            "backendDispatched": true,
+            "underlyingPending": false,
+            "underlyingSettled": true,
+            "callerTimedOut": false,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
+            "screen": {
+              "width": 720,
+              "height": 1280,
+              "orientation": "portrait"
+            },
+            "request": {
+              "kind": "tap",
+              "x": 1,
+              "y": 1
+            }
+          },
+          "lastLateSettle": null
+        }
+      }
+    },
+    {
+      "label": "stuckThresholdMs 非法值 0 被拒绝",
+      "pass": true,
+      "detail": "createActions: stuckThresholdMs must be a positive finite number"
+    },
+    {
+      "label": "stuckThresholdMs 非法值 -1 被拒绝",
+      "pass": true,
+      "detail": "createActions: stuckThresholdMs must be a positive finite number"
+    },
+    {
+      "label": "stuckThresholdMs 非法值 NaN 被拒绝",
+      "pass": true,
+      "detail": "createActions: stuckThresholdMs must be a positive finite number"
+    },
+    {
+      "label": "stuckThresholdMs 非法值 Infinity 被拒绝",
+      "pass": true,
+      "detail": "createActions: stuckThresholdMs must be a positive finite number"
+    },
+    {
+      "label": "stuckThresholdMs 非法值 100 被拒绝",
+      "pass": true,
+      "detail": "createActions: stuckThresholdMs must be a positive finite number"
+    },
+    {
+      "label": "默认 stuckThresholdMs=30000 且初始为 BACKEND_IDLE",
+      "pass": true,
+      "detail": {
+        "backendName": "fake",
+        "clockSource": "process.hrtime.bigint",
+        "backendState": "BACKEND_IDLE",
+        "backendElapsedMs": null,
+        "stuckThresholdMs": 30000,
+        "stuckDiagnosed": false,
+        "idle": true,
+        "inFlight": null,
+        "queueLength": 0,
+        "blockedByPending": false,
+        "blockedForMs": null,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
+        "counters": {
+          "enqueued": 0,
+          "started": 0,
+          "succeeded": 0,
+          "failed": 0,
+          "timedOutQueued": 0,
+          "timedOutInFlight": 0,
+          "lateSettled": 0
+        },
+        "lastAction": null,
+        "lastLateSettle": null
+      }
+    },
+    {
+      "label": "A 超时返回 TIMEOUT_IN_FLIGHT（用于后续 STUCK 诊断测试）",
+      "pass": true,
+      "detail": {
+        "name": "ActionsError",
+        "code": "ACTIONS_TIMEOUT_IN_FLIGHT",
+        "message": "action 1 caller timed out after dispatch; underlying operation is still pending and the action queue remains locked",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "actionId": 1,
+          "kind": "tap",
+          "phase": "in_flight",
+          "timeoutMs": 30,
+          "backendDispatched": true,
+          "underlyingPending": true,
+          "underlyingSettled": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
+          "queueLocked": true,
+          "queueReleased": false
+        }
+      }
+    },
+    {
+      "label": "超时后尚未达到 stuckThresholdMs 时为 BACKEND_BUSY",
+      "pass": true,
+      "detail": {
+        "backendName": "fake",
+        "clockSource": "process.hrtime.bigint",
+        "backendState": "BACKEND_BUSY",
+        "backendElapsedMs": 30.285899996757507,
+        "stuckThresholdMs": 200,
+        "stuckDiagnosed": false,
+        "idle": false,
+        "inFlight": {
+          "actionId": 1,
+          "kind": "tap",
+          "startedAt": "2026-12-28T22:01:43.421Z",
+          "elapsedMs": 30.285899996757507,
+          "timeoutMs": 30,
+          "callerTimedOut": true,
+          "timedOutAt": "2026-12-28T22:01:43.451Z",
+          "underlyingPending": true,
+          "underlyingSettled": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
+          "screen": {
+            "width": 720,
+            "height": 1280,
+            "orientation": "portrait"
+          }
+        },
+        "queueLength": 0,
+        "blockedByPending": true,
+        "blockedForMs": 0.264,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
+        "counters": {
+          "enqueued": 1,
+          "started": 1,
+          "succeeded": 0,
+          "failed": 0,
+          "timedOutQueued": 0,
+          "timedOutInFlight": 1,
+          "lateSettled": 0
+        },
+        "lastAction": {
+          "actionId": 1,
+          "kind": "tap",
+          "outcome": "timeout_in_flight",
+          "code": "ACTIONS_TIMEOUT_IN_FLIGHT",
+          "enqueuedAt": "2026-12-28T22:01:43.421Z",
+          "startedAt": "2026-12-28T22:01:43.421Z",
+          "finishedAt": "2026-12-28T22:01:43.451Z",
+          "timedOutAt": "2026-12-28T22:01:43.451Z",
+          "queueWaitMs": 0.03270000219345093,
+          "backendDurationMs": null,
+          "totalDurationMs": 30.263000011444092,
+          "backendDispatched": true,
+          "underlyingPending": true,
+          "underlyingSettled": false,
+          "callerTimedOut": true,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
+          "queueLocked": true,
+          "queueReleased": false,
+          "screen": {
+            "width": 720,
+            "height": 1280,
+            "orientation": "portrait"
+          },
+          "request": {
+            "kind": "tap",
+            "x": 10,
+            "y": 10
+          }
+        },
+        "lastLateSettle": null
+      }
+    },
+    {
+      "label": "调用方已超时且后端执行达到 stuckThresholdMs 后诊断 BACKEND_STUCK",
+      "pass": true,
+      "detail": {
+        "backendName": "fake",
+        "clockSource": "process.hrtime.bigint",
+        "backendState": "BACKEND_STUCK",
+        "backendElapsedMs": 201.9007000029087,
+        "stuckThresholdMs": 200,
+        "stuckDiagnosed": true,
+        "idle": false,
+        "inFlight": {
+          "actionId": 1,
+          "kind": "tap",
+          "startedAt": "2026-12-28T22:01:43.421Z",
+          "elapsedMs": 201.9007000029087,
+          "timeoutMs": 30,
+          "callerTimedOut": true,
+          "timedOutAt": "2026-12-28T22:01:43.451Z",
+          "underlyingPending": true,
+          "underlyingSettled": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
+          "screen": {
+            "width": 720,
+            "height": 1280,
+            "orientation": "portrait"
+          }
+        },
+        "queueLength": 1,
+        "blockedByPending": true,
+        "blockedForMs": 171.879,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
+        "counters": {
+          "enqueued": 2,
+          "started": 1,
+          "succeeded": 0,
+          "failed": 0,
+          "timedOutQueued": 0,
+          "timedOutInFlight": 1,
+          "lateSettled": 0
+        },
+        "lastAction": {
+          "actionId": 1,
+          "kind": "tap",
+          "outcome": "timeout_in_flight",
+          "code": "ACTIONS_TIMEOUT_IN_FLIGHT",
+          "enqueuedAt": "2026-12-28T22:01:43.421Z",
+          "startedAt": "2026-12-28T22:01:43.421Z",
+          "finishedAt": "2026-12-28T22:01:43.451Z",
+          "timedOutAt": "2026-12-28T22:01:43.451Z",
+          "queueWaitMs": 0.03270000219345093,
+          "backendDurationMs": null,
+          "totalDurationMs": 30.263000011444092,
+          "backendDispatched": true,
+          "underlyingPending": true,
+          "underlyingSettled": false,
+          "callerTimedOut": true,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
+          "queueLocked": true,
+          "queueReleased": false,
+          "screen": {
+            "width": 720,
+            "height": 1280,
+            "orientation": "portrait"
+          },
+          "request": {
+            "kind": "tap",
+            "x": 10,
+            "y": 10
+          }
+        },
+        "lastLateSettle": null
+      }
+    },
+    {
+      "label": "BACKEND_STUCK 仅诊断：队列仍锁定、B 未下发、不伪造取消",
+      "pass": true,
+      "detail": {
+        "stStuck": {
+          "backendName": "fake",
+          "clockSource": "process.hrtime.bigint",
+          "backendState": "BACKEND_STUCK",
+          "backendElapsedMs": 201.9007000029087,
+          "stuckThresholdMs": 200,
+          "stuckDiagnosed": true,
+          "idle": false,
+          "inFlight": {
+            "actionId": 1,
+            "kind": "tap",
+            "startedAt": "2026-12-28T22:01:43.421Z",
+            "elapsedMs": 201.9007000029087,
+            "timeoutMs": 30,
+            "callerTimedOut": true,
+            "timedOutAt": "2026-12-28T22:01:43.451Z",
+            "underlyingPending": true,
+            "underlyingSettled": false,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
+            "screen": {
+              "width": 720,
+              "height": 1280,
+              "orientation": "portrait"
+            }
+          },
+          "queueLength": 1,
+          "blockedByPending": true,
+          "blockedForMs": 171.879,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
+          "counters": {
+            "enqueued": 2,
+            "started": 1,
+            "succeeded": 0,
+            "failed": 0,
+            "timedOutQueued": 0,
+            "timedOutInFlight": 1,
+            "lateSettled": 0
+          },
+          "lastAction": {
+            "actionId": 1,
+            "kind": "tap",
+            "outcome": "timeout_in_flight",
+            "code": "ACTIONS_TIMEOUT_IN_FLIGHT",
+            "enqueuedAt": "2026-12-28T22:01:43.421Z",
+            "startedAt": "2026-12-28T22:01:43.421Z",
+            "finishedAt": "2026-12-28T22:01:43.451Z",
+            "timedOutAt": "2026-12-28T22:01:43.451Z",
+            "queueWaitMs": 0.03270000219345093,
+            "backendDurationMs": null,
+            "totalDurationMs": 30.263000011444092,
+            "backendDispatched": true,
+            "underlyingPending": true,
+            "underlyingSettled": false,
+            "callerTimedOut": true,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
+            "queueLocked": true,
+            "queueReleased": false,
+            "screen": {
+              "width": 720,
+              "height": 1280,
+              "orientation": "portrait"
+            },
+            "request": {
+              "kind": "tap",
+              "x": 10,
+              "y": 10
+            }
+          },
+          "lastLateSettle": null
+        },
+        "calls": 1,
+        "bSettled": false
+      }
+    },
+    {
+      "label": "达到阈值后等待仍不自动释放队列",
+      "pass": true,
+      "detail": {
+        "calls": 1,
+        "bSettled": false,
+        "status": {
+          "backendName": "fake",
+          "clockSource": "process.hrtime.bigint",
+          "backendState": "BACKEND_STUCK",
+          "backendElapsedMs": 232.86300000548363,
+          "stuckThresholdMs": 200,
+          "stuckDiagnosed": true,
+          "idle": false,
+          "inFlight": {
+            "actionId": 1,
+            "kind": "tap",
+            "startedAt": "2026-12-28T22:01:43.421Z",
+            "elapsedMs": 232.86300000548363,
+            "timeoutMs": 30,
+            "callerTimedOut": true,
+            "timedOutAt": "2026-12-28T22:01:43.451Z",
+            "underlyingPending": true,
+            "underlyingSettled": false,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
+            "screen": {
+              "width": 720,
+              "height": 1280,
+              "orientation": "portrait"
+            }
+          },
+          "queueLength": 1,
+          "blockedByPending": true,
+          "blockedForMs": 202.841,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
+          "counters": {
+            "enqueued": 2,
+            "started": 1,
+            "succeeded": 0,
+            "failed": 0,
+            "timedOutQueued": 0,
+            "timedOutInFlight": 1,
+            "lateSettled": 0
+          },
+          "lastAction": {
+            "actionId": 1,
+            "kind": "tap",
+            "outcome": "timeout_in_flight",
+            "code": "ACTIONS_TIMEOUT_IN_FLIGHT",
+            "enqueuedAt": "2026-12-28T22:01:43.421Z",
+            "startedAt": "2026-12-28T22:01:43.421Z",
+            "finishedAt": "2026-12-28T22:01:43.451Z",
+            "timedOutAt": "2026-12-28T22:01:43.451Z",
+            "queueWaitMs": 0.03270000219345093,
+            "backendDurationMs": null,
+            "totalDurationMs": 30.263000011444092,
+            "backendDispatched": true,
+            "underlyingPending": true,
+            "underlyingSettled": false,
+            "callerTimedOut": true,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
+            "queueLocked": true,
+            "queueReleased": false,
+            "screen": {
+              "width": 720,
+              "height": 1280,
+              "orientation": "portrait"
+            },
+            "request": {
+              "kind": "tap",
+              "x": 10,
+              "y": 10
+            }
+          },
+          "lastLateSettle": null
+        }
+      }
+    },
+    {
+      "label": "底层 settle 后才释放队列并恢复 BACKEND_IDLE",
+      "pass": true,
+      "detail": {
+        "rB": {
+          "ok": true,
+          "actionId": 2,
+          "kind": "tap",
+          "result": true,
+          "startedAt": "2026-12-28T22:01:43.654Z",
+          "completedAt": "2026-12-28T22:01:43.654Z",
+          "queueWaitMs": 202.3610000014305,
+          "backendDurationMs": 0.020999997854232788,
+          "totalDurationMs": 202.38199999928474,
+          "screen": {
+            "width": 720,
+            "height": 1280,
+            "orientation": "portrait"
+          },
+          "request": {
+            "kind": "tap",
+            "x": 20,
+            "y": 20
+          }
+        },
+        "calls": 2,
+        "stFinal": {
+          "backendName": "fake",
+          "clockSource": "process.hrtime.bigint",
+          "backendState": "BACKEND_IDLE",
+          "backendElapsedMs": null,
+          "stuckThresholdMs": 200,
+          "stuckDiagnosed": false,
+          "idle": true,
+          "inFlight": null,
+          "queueLength": 0,
+          "blockedByPending": false,
+          "blockedForMs": null,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
+          "counters": {
+            "enqueued": 2,
+            "started": 2,
+            "succeeded": 1,
+            "failed": 0,
+            "timedOutQueued": 0,
+            "timedOutInFlight": 1,
+            "lateSettled": 1
+          },
+          "lastAction": {
+            "actionId": 2,
+            "kind": "tap",
+            "outcome": "resolved_true",
+            "code": null,
+            "error": null,
+            "enqueuedAt": "2026-12-28T22:01:43.451Z",
+            "startedAt": "2026-12-28T22:01:43.654Z",
+            "finishedAt": "2026-12-28T22:01:43.654Z",
+            "timedOutAt": null,
+            "queueWaitMs": 202.3610000014305,
+            "backendDurationMs": 0.020999997854232788,
+            "totalDurationMs": 202.38199999928474,
+            "backendDispatched": true,
+            "underlyingPending": false,
+            "underlyingSettled": true,
+            "callerTimedOut": false,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
+            "screen": {
+              "width": 720,
+              "height": 1280,
+              "orientation": "portrait"
+            },
+            "request": {
+              "kind": "tap",
+              "x": 20,
+              "y": 20
+            }
+          },
+          "lastLateSettle": {
+            "actionId": 1,
+            "kind": "tap",
+            "lateOutcome": "resolved_true",
+            "lateCode": null,
+            "finishedAt": "2026-12-28T22:01:43.654Z",
+            "timedOutAt": "2026-12-28T22:01:43.451Z",
+            "backendDurationMs": 232.92360001802444,
+            "totalDurationMs": 232.9563000202179,
+            "underlyingPending": false,
+            "underlyingSettled": true,
+            "cancelRequested": false,
+            "cancelConfirmed": false,
+            "underlyingMessage": null
+          }
+        }
       }
     },
     {

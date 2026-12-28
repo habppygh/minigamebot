@@ -19,7 +19,8 @@
 - **Phase 2B.2.3.5 — Bot.js Accessibility Screenshot Capability APK 静态审计**：**纯只读审计完成并获架构师独立审核通过；T1/T2/T3/T4 PASS；T5 根因分类 `A / CONFIRMED`**。核对设备与本地 APK 均为 Bot.js `1.0.4` / versionCode `10004`、`199,859,307` bytes、SHA-256 `07e947...`；`AXMLPrinter` 解码 Manifest 与 `res/-N.xml`（资源 `0x7F140000` / `@org.botjs.app:xml/accessibility_service_config`）确认唯一 Accessibility Service `org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService` 的 metadata **缺少 `android:canTakeScreenshot="true"`**（`canRetrieveWindowContent`/`canRequestEnhancedWebAccessibility`/`canRequestFilterKeyEvents`/`canPerformGestures` 为 true）；DEX `SelectToSpeakService.onServiceConnected()` 仅读写 `AccessibilityServiceInfo.flags`（bits 2/4）并调用 `setServiceInfo()`，不修改 capabilities；明文 DEX 仅 1 处 `setServiceInfo` 与 1 处 `takeScreenshot`（`AccessibilityGlobals$b.invokeSuspend` → `AccessibilityService.takeScreenshot`）；只读 `dumpsys accessibility`：Bot.js Bound `capabilities=41 (0x29)` 不含 128，AutoJs6 `169 (0xA9)` 含 128，静态与运行时一致；**截图调用 0 次、MCP 0 次、无设置修改/无重启/无安装**；父类 `com.stardust.view.accessibility.AccessibilityService` 位于加密保护载荷未解密（限制已记录，不改变 A 确认）；**D1 路线暂停，等待 Bot.js 官方回复**（bug 已提交官方）；Phase 2B.2 继续 BLOCKED，未进入 Phase 2C。见 [`reports/phase-2b-2-3-5-accessibility-capability-static-audit.md`](reports/phase-2b-2-3-5-accessibility-capability-static-audit.md)。
 - **Phase 2B.2.4 — MediaProjection Native Lifecycle Remediation Package**：**上游缺陷报告准备完成；未修改正式代码，未执行设备实验**。复核 Phase 2B.2.1 / 2B.2.2 报告、DEX 静态审计、只读设备快照与 T5 pending 证据，将两个独立问题整理为可提交 Bot.js 官方的报告：缺陷 A `NativeMediaProjection.initVirtualDisplay()` 丢弃 `createVirtualDisplay()` 返回值，`virtualDisplay` 字段无非空写入，`stop()` 的 `VirtualDisplay.release()` 被 `if (virtualDisplay != null)` 跳过；缺陷 B `ScreenCapturer.nextImage()` 仅有 `resolve`、无取消/超时/reject，`stop()` 不清 listener、不取消 `keepRunning` token，等待中 stop 后底层 Promise 30 秒仍 pending、脚本引擎保持 `running`（宿主人工定向回收）。本阶段仅新增报告与 `tests/screen_provider/native_lifecycle_audit/upstream_report/README.md`，未调用 MediaProjection/ScreenCapturer/MCP、未新增 VirtualDisplay、未改 APK/设置/正式代码；Phase 2B.2 资源管理继续 **BLOCKED**，Phase 2C **NOT APPROVED**，D1 继续保持暂停。见 [`reports/phase-2b-2-4-media-projection-native-lifecycle-remediation.md`](reports/phase-2b-2-4-media-projection-native-lifecycle-remediation.md)。
 - **Phase 2B.3.1 — Bot.js Node Input Actions API Static Audit**：**架构师最终审核 PASS（补正提交 `07013a6`）**。只读审计 Bot.js 1.0.4 / Node.js 第二代 API 的输入能力：`accessibility` 是覆盖点击/长按/按住/滑动/路径手势/多手势/全局动作的公开 Node 通道，不依赖 Root，但手势 Promise 只有 resolve、无 JS 层 reject/超时/取消；`shell` 高层 helper 默认依赖 `su` 且 `adb:true` 下与 `ShizukuShell.exec()` 静态不兼容；`root_automator2` 原生实现与权限状态 `UNKNOWN`；内部 `org.botjs.api.core.accessibility.Accessibility` 不是公开 Node 模块；所有输入 API `RUNTIME_TESTED=NOT_TESTED`。本阶段未执行输入动作、未修改正式代码/APK/设备，见 [`reports/phase-2b-3-1-input-actions-api-audit.md`](reports/phase-2b-3-1-input-actions-api-audit.md)。
-- **Phase 2B.3.2 — Actions 模块接口设计与实现**：**本地逻辑单测通过（75/75，fake backend/fake screen）；设备输入实测 NOT TESTED，等待架构师审核**。新增 `platform/actions.js`（未接入 `main.node.js`）：统一 `click/longClick/press/swipe/gesture/gestures/globalAction/back/home` 接口，基于 `accessibility` 的延迟加载默认后端；每次执行前重新读取屏幕并做像素坐标边界校验；单队列串行执行；**调用方 in-flight 超时只拒绝调用方、不释放队列，底层 Promise 未 settle 前绝不下发下一条动作**（`blockedByPending=true`、`queueLocked=true`），迟到 settle 记录后释放队列；queued 超时可安全移除；无 `stopAll`/杀引擎绕过。见 [`reports/phase-2b-3-2-actions-module.md`](reports/phase-2b-3-2-actions-module.md)、[`tests/actions/README.md`](tests/actions/README.md)。Phase 2B.2 资源管理继续 **BLOCKED**，Phase 2C **NOT APPROVED**，D1 继续暂停等待 Bot.js 官方回复。
+- **Phase 2B.3.2 — Actions 模块接口设计与实现**：**初版提交 `6c8fa63` 已获架构师方向认可，但被要求补正（5 项）；补正由 Phase 2B.3.2.1 完成，等待最终验收**。新增 `platform/actions.js`（未接入 `main.node.js`）：统一 `click/longClick/press/swipe/gesture/gestures/globalAction/back/home` 接口，基于 `accessibility` 的延迟加载默认后端；每次执行前重新读取屏幕并做像素坐标边界校验；单队列串行执行；**调用方 in-flight 超时只拒绝调用方、不释放队列，底层 Promise 未 settle 前绝不下发下一条动作**（`blockedByPending=true`、`queueLocked=true`），迟到 settle 记录后释放队列；queued 超时可安全移除；无 `stopAll`/杀引擎绕过。见 [`reports/phase-2b-3-2-actions-module.md`](reports/phase-2b-3-2-actions-module.md)、[`tests/actions/README.md`](tests/actions/README.md)。
+- **Phase 2B.3.2.1 — Actions 生命周期、诊断与权限错误分类补正**：**补正完成；官方 Node.js v16.14.0 下本地单测 103/103 PASS（0 failed / 0 unhandledRejection），等待架构师最终验收；设备输入实测 NOT TESTED**。补齐 `underlyingSettled` / `cancelRequested=false` / `cancelConfirmed=false` 生命周期字段；新增 `BACKEND_IDLE/BUSY/STUCK` 诊断与 `stuckThresholdMs`（默认 30000 ms，正有限数校验；**只诊断，绝不自动释放队列**）；新增 `ACTIONS_PERMISSION_DENIED` 并仅对明确无障碍权限/服务不可用错误分类，保留原始 cause；修正 `inFlight.timedOutAt` 为实际超时时刻且连续读取固定；结果 JSON 记录 Node v16.14.0 运行时。见 [`reports/phase-2b-3-2-1-actions-correction.md`](reports/phase-2b-3-2-1-actions-correction.md)。Phase 2B.2 资源管理继续 **BLOCKED**，Phase 2C **NOT APPROVED**，D1 继续暂停等待 Bot.js 官方回复，真实设备输入实验 **NOT APPROVED**。
 - **尚未开始 / 未集成**：正式入口接入、`Vision` / OCR、`Game Layer`。`platform/actions.js` 已新增设计与本地单测，但未接入 `main.node.js`、未做设备输入实测；实验代码仍位于 `experiments/node-media-projection/`，不接入正式入口。**未引入 Rhino**。
 
 > 当前实测环境：MuMu 模拟器 / Android 12 / 720×1280 竖屏 / Bot.js 1.0.4 / Node.js v16.14.0 / 显示刷新率 **15 FPS**。
@@ -44,12 +45,13 @@
 | **Phase 2B.2.3.5** | **Bot.js Accessibility Screenshot Capability APK 静态审计：APK 身份核对、Manifest/Metadata 二进制 XML 解码、`SelectToSpeakService` / `AccessibilityGlobals` DEX 静态审计、只读 `dumpsys accessibility` 能力核对、根因分类** | **架构师审核通过；T1/T2/T3/T4 PASS；T5 根因 `A / CONFIRMED`；D1 路线暂停等待官方回复**：metadata（`res/-N.xml`，`0x7F140000` / `@org.botjs.app:xml/accessibility_service_config`）缺少 `android:canTakeScreenshot="true"`；`SelectToSpeakService.onServiceConnected()` 仅修改 `AccessibilityServiceInfo.flags`（bits 2/4）并调用 `setServiceInfo()`，不修改 capabilities；明文 DEX 仅 1 处 `setServiceInfo` 与 1 处 `takeScreenshot`（`AccessibilityGlobals$b`）；运行时 Bot.js `capabilities=41 (0x29)` 不含 128、AutoJs6 `169 (0xA9)` 含 128，静态/运行时一致；截图调用 0 次、MCP 0 次、无设置修改/无重启/无安装；D1 仍不可用，Phase 2B.2 继续 BLOCKED，Phase 2C 不进入** | `reports/phase-2b-2-3-5-accessibility-capability-static-audit.md`、`tests/screen_provider/accessibility_screenshot_audit/capability_static_audit/` |
 | **Phase 2B.2.4** | **MediaProjection 原生生命周期上游缺陷报告：复核 2B.2.1/2B.2.2 报告、DEX 静态证据、只读设备快照与 T5 pending 证据，整理缺陷 A（VirtualDisplay 未保存/未释放）与缺陷 B（`nextImage()` 无法可靠取消）的官方修复需求** | **上游报告准备完成；未修改正式代码、未执行设备实验**：新增完整报告与 `tests/screen_provider/native_lifecycle_audit/upstream_report/README.md`；事实/推断/建议/未确认分开标记；缺陷 A 与 B 分别列修复需求和验收标准；未调用 MediaProjection/ScreenCapturer/MCP、未新增 VirtualDisplay、未改 APK/设置；Phase 2B.2 资源管理继续 BLOCKED，Phase 2C NOT APPROVED，D1 继续暂停等待官方回复 | `reports/phase-2b-2-4-media-projection-native-lifecycle-remediation.md`、`tests/screen_provider/native_lifecycle_audit/upstream_report/README.md` |
 | **Phase 2B.3.1** | **Bot.js 1.0.4 Node 输入动作 API 静态审计：APK 身份、Node/Rhino API 索引、内置模块源码、类型声明、明文 DEX 调用链** | **架构师最终审核 PASS（补正提交 `07013a6`）**：`accessibility` 为公开主通道，手势 Promise 只有 resolve；`shell` helper 有静态 root/`ShizukuShell.exec()` 兼容问题；`root_automator2` 原生实现/权限 `UNKNOWN`；内部 `org.botjs.api.core.accessibility.Accessibility` 非公开模块；所有输入 API `RUNTIME_TESTED=NOT_TESTED`；未执行输入、未改正式代码/APK/设备 | `reports/phase-2b-3-1-input-actions-api-audit.md`、`tests/actions_api_audit/` |
-| **Phase 2B.3.2** | **Actions 模块接口设计与实现：统一接口、屏幕像素/边界策略、延迟加载 accessibility 后端、单队列串行与超时生命周期、错误分类、日志/诊断、fake backend 本地单测** | **本地逻辑单测 75/75 PASS；设备输入 NOT TESTED，等待架构师审核**：in-flight 调用方超时后 `inFlight` 不释放、`blockedByPending=true`；底层 Promise 未 settle 前绝不下发下一条动作；迟到 resolve/false/reject 记录后释放队列且无 unhandledRejection；queued 超时可安全移除；`platform/actions.js` 未接入 `main.node.js`，Phase 2B.2 继续 BLOCKED、Phase 2C NOT APPROVED、D1 暂停 | `reports/phase-2b-3-2-actions-module.md`、`platform/actions.js`、`tests/actions/` |
+| **Phase 2B.3.2** | **Actions 模块接口设计与实现：统一接口、屏幕像素/边界策略、延迟加载 accessibility 后端、单队列串行与超时生命周期、错误分类、日志/诊断、fake backend 本地单测** | **初版审核：核心队列保护通过；5 项补正要求已由 2B.3.2.1 完成，等待最终验收**：in-flight 调用方超时后 `inFlight` 不释放、`blockedByPending=true`；底层 Promise 未 settle 前绝不下发下一条动作；迟到 resolve/false/reject 记录后释放队列且无 unhandledRejection；queued 超时可安全移除；`platform/actions.js` 未接入 `main.node.js`，Phase 2B.2 继续 BLOCKED、Phase 2C NOT APPROVED、D1 暂停 | `reports/phase-2b-3-2-actions-module.md`、`platform/actions.js`、`tests/actions/` |
+| **Phase 2B.3.2.1** | **Actions 定点补正：生命周期状态字段、BACKEND_BUSY/STUCK 诊断、无障碍权限/服务不可用错误分类、timedOutAt 修正、Node.js 16.14.0 实际单测** | **本地 103/103 PASS（Node v16.14.0，0 failed / 0 unhandledRejection）；设备输入 NOT TESTED，等待架构师最终验收**：`underlyingSettled`/`cancelRequested=false`/`cancelConfirmed=false`；`stuckThresholdMs` 默认 30000，仅诊断不自动释放队列；`ACTIONS_PERMISSION_DENIED` 仅对可靠模式分类并保留原始 cause；`timedOutAt` 固定为实际超时 epoch 转 ISO；未改正式入口/APK/设备，未接入 `main.node.js` | `reports/phase-2b-3-2-1-actions-correction.md`、`platform/actions.js`、`tests/actions/` |
 
 ## 环境
 
 - MuMu 模拟器（`127.0.0.1:16384`）
-- Bot.js 1.0.4 · Node.js v16.14.0 · V8 9.4（Phase 2B.1 实测；本地 Windows 单测运行 Node v22）
+- Bot.js 1.0.4 · Node.js v16.14.0 · V8 9.4（Phase 2B.1 实测；Phase 2B.3.2.1 本地单测已用官方 Node.js 16.14.0 实测；本机另有 Node v22）
 - Android 12 / SDK 32 · 720×1280 竖屏 · density 2 / 320 dpi
 - 当前显示刷新率：15.000001 FPS（`dumpsys display` 的 `mActiveSfDisplayMode`；仅本机当前设置，不写死在代码中）
 - 设备工作目录：`/storage/emulated/0/botjs/mcp/MiniGameBot`（Bot.js AI 工作区 `*.node.js` 入口规则）
@@ -67,7 +69,7 @@ MiniGameBot/
 │   ├── device.js                # 设备信息（每次新鲜读取）+ 方向纯函数
 │   ├── capabilities.js          # 运行时能力探测（只读；Phase 2B.1 仅更新 media_projection 说明/证据，不调用 MediaProjection）
 │   ├── screen-provider.js       # 正式 Screen Provider（Phase 2B.2 帧流/并发 stop；尚未接入 main.node.js）
-│   └── actions.js               # Phase 2B.3.2 Actions 接口设计与本地实现（串行队列/超时保护；尚未接入 main.node.js，未设备实测）
+│   └── actions.js               # Phase 2B.3.2 Actions 接口设计与本地实现；2B.3.2.1 补正（生命周期/诊断/权限分类；尚未接入 main.node.js，未设备实测）
 ├── config/
 │   └── default.json
 ├── logs/                        # 运行日志（*.log 不入库）+ last-startup.json 启动快照
@@ -77,7 +79,7 @@ MiniGameBot/
 │   ├── t_device.node.js / t_capabilities.node.js / t_main.node.js
 │   ├── manual_landscape_probe.node.js
 │   ├── out/                     # Phase 1 设备回归结果 JSON（证据）
-│   ├── actions/                 # Phase 2B.3.2 Actions 本地逻辑单测（fake backend/fake screen；不执行设备输入）
+│   ├── actions/                 # Phase 2B.3.2 / 2B.3.2.1 Actions 本地逻辑单测（fake backend/fake screen；不执行设备输入）
 │   │   ├── README.md
 │   │   ├── unit.node.js
 │   │   └── out/phase2b3_2_unit.result.json
@@ -117,7 +119,10 @@ MiniGameBot/
     ├── phase-2b-2-3-3-d1-single-frame.md # Phase 2B.2.3.3 D1 单帧最小验证（架构师 PASS；T2 未执行）
     ├── phase-2b-2-3-4-d1-module-api-single-frame.md # Phase 2B.2.3.4 D1 模块级单帧验证（T2 调用 1 次 reject，FAIL）
     ├── phase-2b-2-3-5-accessibility-capability-static-audit.md # Phase 2B.2.3.5 截图能力 APK 静态审计（根因 A / CONFIRMED）
-    └── phase-2b-2-4-media-projection-native-lifecycle-remediation.md # Phase 2B.2.4 MediaProjection 原生生命周期上游缺陷报告
+    ├── phase-2b-2-4-media-projection-native-lifecycle-remediation.md # Phase 2B.2.4 MediaProjection 原生生命周期上游缺陷报告
+    ├── phase-2b-3-1-input-actions-api-audit.md # Phase 2B.3.1 输入动作 API 静态审计
+    ├── phase-2b-3-2-actions-module.md # Phase 2B.3.2 Actions 模块接口设计与实现
+    └── phase-2b-3-2-1-actions-correction.md # Phase 2B.3.2.1 Actions 补正（生命周期/诊断/权限分类/Node 16 实测）
 ```
 
 ## 运行与复现
@@ -160,6 +165,19 @@ timeoutMs = 30000
 - 真机 T1–T9：`tests/screen_provider/t1_new_frames.node.js` … `t9_15fps_observation.node.js`，通过 Bot.js MCP `engines.run_file` 逐个执行；结果 JSON/日志在 `tests/screen_provider/out/`。T1–T9 全部 PASS（其中 T5 观察到底层 `nextImage()` 在 stop 后仍保持 pending，宿主用 `engines.stop` 回收了该测试引擎，详见 Phase 2B.2 报告）。
 - 回归：Phase 2B.1 原 T1–T8 全部重跑 PASS（结果复制为 `out/regression_t*.result.json`，原 Phase 2B.1 证据文件保留）；Phase 1 `t_capabilities` 52/52 PASS、`t_main` 16/16 PASS（`tests/out/regression_t_capabilities.result.json`、`regression_t_main.result.json`）。
 - 已知运行时观察（Phase 2B.2.1 审计确认）：T5 中 `stop()` 发生时若 `nextImage()` 仍 pending，Provider 不宣称取消成功，宿主引擎可能因该原生 Promise 未决而保持运行；`dumpsys display` 观察到 `org.autojs.screen_capture` 虚拟显示条目随每次会话累计且 `stop()` / 引擎退出后不释放（每会话 +1；进程死亡后系统一次性清理）。资源管理验收为 **BLOCKED**，详见 [`reports/phase-2b-2-1-resource-lifecycle-audit.md`](reports/phase-2b-2-1-resource-lifecycle-audit.md)，不据此进入 Phase 2C。
+
+### Phase 2B.3.2 / 2B.3.2.1 — Actions 本地单测（无设备输入）
+
+- 单测：`tests/actions/unit.node.js`，仅使用 fake backend / fake screen，不加载真实 `accessibility` / `device`，不执行设备输入。
+- 目标运行时实测命令（官方 Node.js 16.14.0 便携包放在仓库外；不提交二进制）：
+
+```powershell
+Set-Location D:\MiniGameBot
+& 'D:\botjs\tools\node-v16.14.0\node-v16.14.0-win-x64\node.exe' tests\actions\unit.node.js
+```
+
+- 本次实测结果：**103/103 PASS，0 failed，0 unhandledRejection**（Node v16.14.0 / V8 9.4.146.24-node.20 / win32 x64，约 686 ms；时间戳见结果 JSON）；结果 JSON 为 `tests/actions/out/phase2b3_2_unit.result.json`，含 `runtime` 字段。覆盖范围与边界见 [`tests/actions/README.md`](tests/actions/README.md) 和补正报告。
+- 注意：此单测通过不代表设备输入实测通过；真实无障碍手势回调/权限/Android duration 边界仍为 `NOT_TESTED` / `UNKNOWN`，设备输入实测 `NOT APPROVED`。
 
 ### Phase 2B.2.3 — Accessibility Screenshot 后端可行性验证（D1）
 
@@ -299,7 +317,7 @@ Phase 1 完整结果、日志样例、失败记录与排障过程见 `reports/ph
 | **nextImage() pending 期间调用 stop() 后引擎退出** | **已知风险（Phase 2B.2 T5：底层 `nextImage()` Promise 在 stop 后仍 pending，脚本逻辑 PASS 但该测试引擎未自行退出，宿主用 `engines.stop` 回收；Provider 如实返回 SESSION_CHANGED 并记录 underlyingNextImagePending=true）** | Bot.js 1.0.4 运行时限制；正式使用应避免在 consume 等待期间 stop，或接受需回收引擎 |
 | 正式 Provider 接入 `main.node.js` | 未开始（仍冻结） | Phase 2B.1/2B.2 均未接入主入口 |
 | Phase 2B.2 帧流/计时/资源管理 | **已实现并真机 T1–T9 PASS；等待架构师审核** | 不进入 Phase 2C / Vision / 主入口 |
-| Actions（点击/长按/滑动/按键） | **Phase 2B.3.2 新增 `platform/actions.js` 与本地单测 75/75 PASS（fake backend/fake screen）；未接入 `main.node.js`，设备输入 NOT TESTED** | Phase 2C 仍 NOT APPROVED；设备输入验证需单独批准 |
+| Actions（点击/长按/滑动/按键） | **Phase 2B.3.2 新增 `platform/actions.js`；Phase 2B.3.2.1 补正后本地单测 103/103 PASS（Node v16.14.0，fake backend/fake screen）；未接入 `main.node.js`，设备输入 NOT TESTED** | Phase 2C 仍 NOT APPROVED；设备输入验证需单独批准 |
 | Vision / OCR / 找图找色 / Game Layer | 未开始 | 后续阶段 |
 | 实时横屏读取（1280×720）与横屏授权/截图 | 未测试（NOT TESTED） | 待专项验证 |
 | VMOS 兼容 | 未测试（NOT TESTED） | VMOS |
@@ -314,12 +332,12 @@ Phase 1 完整结果、日志样例、失败记录与排障过程见 `reports/ph
 
 - 只用 Node.js 第二代 API（`device` / `shell` / `accessibility` / `image` / `media_projection` + Node 内置模块），CommonJS，无第三方 npm，无 Rhino / AutoJS 旧全局
 - 不修改 Bot.js 系统/MCP 设置，不把 MuMu 的 root 权限当作所有设备的默认条件；MCP 仅作为开发/设备测试工具，不是运行时依赖
-- Phase 1 核心（`main.node.js` / `core/` / `platform/device.js`）保持冻结：不包含正式截图、点击、找图、找色；`platform/screen-provider.js` 是正式 Screen Provider 模块（Phase 2B.1 + 2B.2），**仍未接入 `main.node.js`**；`platform/actions.js` 是 Phase 2B.3.2 Actions 候选模块（未接入 `main.node.js`、未做设备输入实测）；`platform/capabilities.js` 仅做 MediaProjection 说明/证据的最小更新，探测本身仍不调用 MediaProjection
+- Phase 1 核心（`main.node.js` / `core/` / `platform/device.js`）保持冻结：不包含正式截图、点击、找图、找色；`platform/screen-provider.js` 是正式 Screen Provider 模块（Phase 2B.1 + 2B.2），**仍未接入 `main.node.js`**；`platform/actions.js` 是 Phase 2B.3.2/2B.3.2.1 Actions 候选模块（未接入 `main.node.js`、未做设备输入实测）；`platform/capabilities.js` 仅做 MediaProjection 说明/证据的最小更新，探测本身仍不调用 MediaProjection
 - Screen Provider 的安全规则：自动点击只允许在多重约束确认属于 MediaProjection 授权弹窗后执行；不使用固定坐标；不盲点“允许/确定/立即开始”；不自动点击“取消/拒绝”（T2 拒绝测试由测试侧严格校验后只点取消）；不使用 `engines.stopAll()` / 杀引擎 / `process.exit()` 处理超时
 - 不操作游戏、不操作支付账户、不修改 MCP 配置
 - 仓库不包含访问令牌、设备截图、个人文件；真实截图 `*.png`、临时文件与日志已 `.gitignore` 排除
 
 ## 说明
 
-- 版本：Phase 1 Core Skeleton 0.1.0（已冻结）+ Phase 2A / 2A.1 独立实验（已验证）+ Phase 2B.1 正式 Screen Provider（核心验收通过）+ Phase 2B.2 帧流/计时（功能核心通过；资源管理 BLOCKED）+ Phase 2B.2.1–2B.2.4 资源生命周期审计与上游缺陷报告（Phase 2B.2 继续 BLOCKED）+ Phase 2B.2.3.1–2B.2.3.5 Accessibility Screenshot 审计/D1 不可用（暂停等待官方回复）+ Phase 2B.3.1 输入动作 API 静态审计（架构师 PASS）+ Phase 2B.3.2 Actions 接口设计与本地实现（75/75 本地单测，未设备实测、未接入 `main.node.js`）
-- 下一步：等待架构师独立审核 Phase 2B.3.2 Actions 设计与实现；不进入设备输入实测，除非另行获得明确批准；不自行修改/重装 APK、不修改无障碍设置、不自动重试 `takeScreenshot()`、不自动进入 Phase 2C / Vision / OCR、不接入 `main.node.js`、不引入 Rhino；Phase 2B.2 资源管理继续 BLOCKED，D1 继续暂停。
+- 版本：Phase 1 Core Skeleton 0.1.0（已冻结）+ Phase 2A / 2A.1 独立实验（已验证）+ Phase 2B.1 正式 Screen Provider（核心验收通过）+ Phase 2B.2 帧流/计时（功能核心通过；资源管理 BLOCKED）+ Phase 2B.2.1–2B.2.4 资源生命周期审计与上游缺陷报告（Phase 2B.2 继续 BLOCKED）+ Phase 2B.2.3.1–2B.2.3.5 Accessibility Screenshot 审计/D1 不可用（暂停等待官方回复）+ Phase 2B.3.1 输入动作 API 静态审计（架构师 PASS）+ Phase 2B.3.2 Actions 接口设计与本地实现（初版 75/75）+ Phase 2B.3.2.1 生命周期/诊断/权限分类补正（Node v16.14.0 下 103/103 本地单测，未设备实测、未接入 `main.node.js`）
+- 下一步：等待架构师最终验收 Phase 2B.3.2.1；不进入设备输入实测，除非另行获得明确批准；不自行修改/重装 APK、不修改无障碍设置、不自动重试 `takeScreenshot()`、不自动进入 Phase 2C / Vision / OCR、不接入 `main.node.js`、不引入 Rhino；Phase 2B.2 资源管理继续 BLOCKED，D1 继续暂停。

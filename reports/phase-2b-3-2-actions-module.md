@@ -5,6 +5,8 @@
 - 状态：**本地逻辑单测通过（75/75，fake backend / fake screen）**；设备输入实测 **NOT TESTED**；等待架构师独立审核。
 - 基线：Bot.js `1.0.4` / Node.js v16.14.0 / 第二代 API（Phase 2B.3.1 静态审计基线，本阶段未重新检查 APK 或设备）。
 
+> 说明：本报告保留 Phase 2B.3.2 初版的原始设计记录。Phase 2B.3.2 初版审核后被要求补正；补正内容（生命周期字段、BACKEND_BUSY/BACKEND_STUCK 诊断、权限错误分类、`timedOutAt` 修正、Node.js 16.14.0 实测）见 [`phase-2b-3-2-1-actions-correction.md`](phase-2b-3-2-1-actions-correction.md)。
+
 > 标记约定：**[事实-F]** 本阶段代码/测试直接确认；**[推断-I]** 基于静态代码与实现的推导，未做设备实测；**[建议-R]** 架构建议；**[UNKNOWN]** 当前没有运行时证据。Phase 2B.3.1 已确认 `accessibility` 手势返回的 Promise 只有 `resolve(true/false)`，没有 JS 层 `reject`、超时或取消入口。
 
 ## 1. 阶段边界
