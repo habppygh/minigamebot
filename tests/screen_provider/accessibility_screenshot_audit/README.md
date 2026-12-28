@@ -1,0 +1,29 @@
+# Phase 2B.2.3 — Accessibility Screenshot 后端可行性验证
+
+本目录是 Phase 2B.2.3 的独立实验代码，**不修改正式 Screen Provider / main.node.js / Phase 1 冻结模块 / Bot.js APK / MCP 配置**，不调用 MediaProjection 或 `requestScreenCapture()`，不创建新的 VirtualDisplay，不使用 Rhino/npm 依赖。
+
+## 文件
+
+- `lib/audit_kit.js`：公共辅助（单调时钟、统计、RSS、只读 accessibility 状态检查、Promise 超时包装、PNG 保存与 `image.readImageSync()` 复读）。
+- `t1_basic.node.js`：T1 API 基础可用性（API 存在、无障碍服务只读检查、单次 `accessibility.takeScreenshot(0)`、宽高有效、Image 释放、耗时）。
+- `t2_image_validity.node.js`：T2 连续 10 张截图，每张校验宽高、保存 PNG 到设备临时 `out/t2_frame.png`、`image.readImageSync()` 复读、释放原图与复读图并删除临时 PNG。
+- `t3_15fps_stability.node.js`：T3 连续 60 秒串行截图（不并发堆积、每帧释放、无队列），统计真实吞吐、截图耗时 P50/P95/最大、超时/异常、RSS 起峰止。
+- `t4_resource_comparison.ps1`：宿主编排脚本（T4/T6）：记录 `dumpsys display` 基线，通过 Bot.js MCP `engines.run_file` 依次运行 T1/T2/T3，结束后 0/5/30 秒读取 `dumpsys display` 与引擎列表，检查是否新增 `org.autojs.screen_capture` VirtualDisplay、引擎是否自然退出；随后运行 T5。支持 `-RunName`，用不同 RunName 独立运行至少 3 次。
+- `t5_service_state.node.js`：T5 只读无障碍服务状态检查与正常截图 Promise 行为；服务不可用时报告 BLOCKED 且不调用截图；不修改无障碍服务；服务失效后的 Promise pending 行为不验证并记录 UNKNOWN。
+
+## 运行（宿主机 PowerShell）
+
+```powershell
+Set-Location D:\MiniGameBot
+& .\tests\screen_provider\accessibility_screenshot_audit\t4_resource_comparison.ps1 -RunName run1
+& .\tests\screen_provider\accessibility_screenshot_audit\t4_resource_comparison.ps1 -RunName run2
+& .\tests\screen_provider\accessibility_screenshot_audit\t4_resource_comparison.ps1 -RunName run3
+```
+
+结果 JSON 位于 `evidence/<RunName>/`；设备端脚本输出位于设备 `/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/out/`。真实 PNG 仅写入设备临时目录 `out/t2_frame.png` 并在复读后删除，**不提交仓库**（`.gitignore` 已排除截图与临时文件）。
+
+## 当前运行结果（2026-12-28，run1–run3）
+
+当前 Bot.js Node 运行时 `accessibility.enabled=false`、`accessibility.service=null`（模块可加载、`takeScreenshot` 为函数）。按安全规则，T1/T2/T3 在只读预检阶段报告 `BLOCKED` 且不调用截图，T5 的只读识别与 BLOCKED 报告为 PASS；T4 对 D1 的资源效应为 `BLOCKED`（控制运行前后及 0/5/30 秒 VirtualDisplay 均为 11 个、ID `40..50` 未变）；T6 三次独立运行全部自然退出、无人工停止、截图次数 0。**D1 的实际截图、PNG 复读、60 秒吞吐与 VirtualDisplay 效应均为 NOT TESTED / BLOCKED。**
+
+完整报告见 [`reports/phase-2b-2-3-accessibility-screenshot-audit.md`](../../../reports/phase-2b-2-3-accessibility-screenshot-audit.md)。

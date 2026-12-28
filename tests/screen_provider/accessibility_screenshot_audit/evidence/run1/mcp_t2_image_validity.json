@@ -1,0 +1,28 @@
+{
+  "executionId": 10,
+  "scriptExecutionId": 10,
+  "name": "t2_image_validity.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 45000,
+  "durationMs": 1449,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 44,
+      "time": 1798434916754,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t2_image_validity.node.js]",
+      "thread": "Script-10 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t2_image_validity.node.js]",
+      "threadName": "Script-10 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t2_image_validity.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t2_image_validity.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t2_image_validity.node.js",
+      "scriptExecutionId": 10
+    }
+  ],
+  "consoleCount": 1,
+  "consoleTruncated": false
+}

@@ -9,8 +9,9 @@
 - **Phase 2A.1 — 边界与稳定性补测**：独立实验完成（测试 A 无 root、B 拒绝授权、D 60 帧连续、E 停止后重新申请均 PASS；测试 C 调用方超时后底层 Promise 仍 pending、脚本结束后引擎保持 `running`，属历史部分通过记录，详见 Phase 2A 报告 §12）。
 - **Phase 2B.1 — Formal Screen Provider**：**已新增正式模块 `platform/screen-provider.js`（`createScreenProvider`），并已通过架构师核心验收**；状态机、授权/采集会话生命周期、调用方超时与底层请求分离、迟到 resolve 清理、明确 Image 借用契约和只读诊断已实现，历史真机 T1–T8 全部 PASS。见 [`reports/phase-2b-1-screen-provider.md`](reports/phase-2b-1-screen-provider.md)。**正式 Provider 仍未接入 `main.node.js`**。
 - **Phase 2B.2 — Frame Stream, Timing & Resource Management**：**核心功能已实现并完成真机 T1–T9，Phase 2B.2 功能核心通过；资源管理验收 BLOCKED**。在既有 `platform/screen-provider.js` 上新增 `consumeNextFrame(handler, options)`（基于真实 `ScreenCapturer.nextImage()` 新帧）、单调时钟帧统计、单消费者 BUSY 保护、有界最新帧优先、同步 handler 约束、并发 `stop()` 单飞保护；并回归 Phase 2B.1 T1–T8 与 Phase 1 `t_capabilities`/`t_main`。见 [`reports/phase-2b-2-frame-stream.md`](reports/phase-2b-2-frame-stream.md)。**仍未接入 `main.node.js`**。
-- **Phase 2B.2.1 — 资源生命周期专项审计**：**已完成审计，资源管理结论 BLOCKED，等待架构师审阅**。干净基线与 `single_run3/4/5`、`wave10_session` 实测表明，每次 Provider 会话都会新增 1 个 `DisplayDeviceInfo{"org.autojs.screen_capture"` 条目；`stop()` 回到 IDLE 与引擎退出后 0/5/30 秒条目仍保留（每次新增 Display ID 依次递增）；Provider 自身引用在 stop 后已清空。T5 pending 专项确认：`nextImage()` pending 时 `stop()` 后 1s/5s/30s 底层等待仍未 settle，引擎不自行退出（宿主定向人工回收并记录）。未修改 `platform/screen-provider.js`，未进入 Phase 2C。见 [`reports/phase-2b-2-1-resource-lifecycle-audit.md`](reports/phase-2b-2-1-resource-lifecycle-audit.md)。
-- **Phase 2B.2.2 — Bot.js 1.0.4 原生生命周期实现调查（只读）**：**调查完成；资源管理继续 BLOCKED，等待架构师审阅**。通过已安装 1.0.4 APK 的 `media_projection.js`、类型声明与 `classes6.dex` 字节码确认：`NativeMediaProjection.initVirtualDisplay()` 丢弃 `MediaProjection.createVirtualDisplay()` 返回值，`virtualDisplay` 字段从未赋非空值，`stop()` 中 `VirtualDisplay.release()` 被判空跳过；`ScreenCapturer.nextImage()` 仅 `resolve`、无取消接口，等待中 `stop()` 后永久 pending 且 `$autojs.keepRunning()` 使引擎不退出。未找到有效公开释放 API，按任务边界未执行新设备会话实验；未修改 Provider/Bot.js APK/MCP，未进入 Phase 2C。见 [`reports/phase-2b-2-2-botjs-native-lifecycle.md`](reports/phase-2b-2-2-botjs-native-lifecycle.md)。
+- **Phase 2B.2.1 — 资源生命周期专项审计**：**已完成审计；资源管理结论继续 BLOCKED**。干净基线与 `single_run3/4/5`、`wave10_session` 实测表明，每次 Provider 会话都会新增 1 个 `DisplayDeviceInfo{"org.autojs.screen_capture"` 条目；`stop()` 回到 IDLE 与引擎退出后 0/5/30 秒条目仍保留（每次新增 Display ID 依次递增）；Provider 自身引用在 stop 后已清空。T5 pending 专项确认：`nextImage()` pending 时 `stop()` 后 1s/5s/30s 底层等待仍未 settle，引擎不自行退出（宿主定向人工回收并记录）。未修改 `platform/screen-provider.js`，未进入 Phase 2C。见 [`reports/phase-2b-2-1-resource-lifecycle-audit.md`](reports/phase-2b-2-1-resource-lifecycle-audit.md)。
+- **Phase 2B.2.2 — Bot.js 1.0.4 原生生命周期实现调查（只读）**：**调查完成；资源管理继续 BLOCKED**。通过已安装 1.0.4 APK 的 `media_projection.js`、类型声明与 `classes6.dex` 字节码确认：`NativeMediaProjection.initVirtualDisplay()` 丢弃 `MediaProjection.createVirtualDisplay()` 返回值，`virtualDisplay` 字段从未赋非空值，`stop()` 中 `VirtualDisplay.release()` 被判空跳过；`ScreenCapturer.nextImage()` 仅 `resolve`、无取消接口，等待中 `stop()` 后永久 pending 且 `$autojs.keepRunning()` 使引擎不退出。未找到有效公开释放 API，按任务边界未执行新设备会话实验；未修改 Provider/Bot.js APK/MCP，未进入 Phase 2C。见 [`reports/phase-2b-2-2-botjs-native-lifecycle.md`](reports/phase-2b-2-2-botjs-native-lifecycle.md)。
+- **Phase 2B.2.3 — Accessibility Screenshot 后端可行性验证（方案 D1）**：**独立审计已完成；结果 BLOCKED，等待架构师审阅**。当前 Bot.js Node 运行时 `accessibility.enabled=false`、`accessibility.service=null`（模块与 `takeScreenshot` 方法存在，但服务实例不可用）；按任务边界未调用截图、未修改无障碍服务。3 次独立完整运行（run1–run3）T1/T2/T3/T5 均按安全规则报告 BLOCKED，T5 只读识别与 BLOCKED 报告子项 PASS；T4 对 D1 资源效应 BLOCKED（阻断控制运行前后及 0/5/30 秒 VirtualDisplay 均 11 个、ID `40..50` 不变）；T6 三次运行 12 个脚本全部自然退出、无人工停止、截图 0/0/0/0。D1 实际可用性、图片有效性、PNG 保存复读、60 秒吞吐与资源效应均 NOT TESTED；Phase 2B.2 资源管理继续 BLOCKED，未修改 Provider，未进入 Phase 2C。见 [`reports/phase-2b-2-3-accessibility-screenshot-audit.md`](reports/phase-2b-2-3-accessibility-screenshot-audit.md)。
 - **尚未开始 / 未集成**：正式入口接入、`Actions`、`Vision` / OCR、`Game Layer`。实验代码仍位于 `experiments/node-media-projection/`，不接入正式入口。**未引入 Rhino**。
 
 > 当前实测环境：MuMu 模拟器 / Android 12 / 720×1280 竖屏 / Bot.js 1.0.4 / Node.js v16.14.0 / 显示刷新率 **15 FPS**。
@@ -24,9 +25,10 @@
 | Phase 2A | 纯 Node.js：`requestScreenCapture → 无障碍识别系统授权弹窗 → 7 重约束自动点击“立即开始” → 取得 ScreenCapturer → 同一授权会话读取 5 帧、保存 PNG、readImageSync 复读` | 已通过（MuMu 实测 10/10） | `reports/phase-2a-node-media-projection.md` |
 | Phase 2A.1 | 独立实验 A 无 root 授权+5 帧（PASS）；B 拒绝授权（PASS）；C 超时与资源清理（**历史 FAIL/部分通过**：调用方超时不取消底层 Promise，未决请求使引擎保持 `running`，人工关闭系统弹窗后退出）；D 60 帧连续（PASS）；E 停止后重新授权（PASS） | 已完成，历史记录保留 | Phase 2A 报告 §12、`experiments/node-media-projection/results/` |
 | **Phase 2B.1** | **正式 `Screen Provider`：状态机、授权/采集会话、调用方超时分离、迟到 resolve/reject 清理、stop 后重新授权、错误路径、Image 借用契约、只读诊断；真实设备 T1–T8 全部 PASS** | **已新增正式 `platform/screen-provider.js`；核心验收通过；待架构师对 2B.2 增量审核** | `reports/phase-2b-1-screen-provider.md`、`tests/screen_provider/out/`（原 Phase 2B.1 证据保留） |
-| **Phase 2B.2** | **Frame Stream / Timing / Resource Management：`consumeNextFrame()` 真实新帧接口、帧序号与单调时钟统计、单消费者 BUSY、慢消费者无队列背压、并发 `stop()` 单飞、Image 生命周期；真机 T1–T9 + 回归** | **功能核心通过；资源管理验收 BLOCKED（待 2B.2.1 审计审阅）；未接入 `main.node.js`** | `reports/phase-2b-2-frame-stream.md`、`tests/screen_provider/out/`（含 `regression_*`） |
+| **Phase 2B.2** | **Frame Stream / Timing / Resource Management：`consumeNextFrame()` 真实新帧接口、帧序号与单调时钟统计、单消费者 BUSY、慢消费者无队列背压、并发 `stop()` 单飞、Image 生命周期；真机 T1–T9 + 回归** | **功能核心通过；资源管理验收 BLOCKED（2B.2.1/2B.2.2 已完成调查并确认 Bot.js 原生释放缺陷；未接入 `main.node.js`）** | `reports/phase-2b-2-frame-stream.md`、`tests/screen_provider/out/`（含 `regression_*`） |
 | **Phase 2B.2.1** | **资源生命周期专项审计：干净基线、单次会话释放 3 次、多会话 1/3/5/10、T5 正常/pending 对照、Provider/Bot.js/Android 归因** | **审计完成；资源管理 BLOCKED（每次会话新增 1 个 `org.autojs.screen_capture` VirtualDisplay 条目且 stop/退出后不释放；T5 pending 底层 nextImage 30s 未 settle、引擎不退出）；未修改 Provider、未进入 Phase 2C** | `reports/phase-2b-2-1-resource-lifecycle-audit.md`、`tests/screen_provider/resource_audit/` |
-| **Phase 2B.2.2** | **Bot.js 1.0.4 原生生命周期只读调查：APK 版本/哈希核验、JS `media_projection.js` 与 `NativeMediaProjection` DEX 字节码、`nextImage()` 取消语义、四种方案对比** | **调查完成；资源管理继续 BLOCKED（确认 `createVirtualDisplay` 返回值未保存导致 `VirtualDisplay.release()` 不可达；`nextImage()` 等待中无法取消）；未执行新设备会话实验、未修改 Provider/APK/MCP、未进入 Phase 2C** | `reports/phase-2b-2-2-botjs-native-lifecycle.md`、`tests/screen_provider/native_lifecycle_audit/` |
+| **Phase 2B.2.2** | **Bot.js 1.0.4 原生生命周期只读调查：APK 版本/哈希核验、JS `media_projection.js` 与 `NativeMediaProjection` DEX 字节码、`nextImage()` 取消语义、四种方案对比** | **调查完成；资源管理继续 BLOCKED（确认 `createVirtualDisplay` 返回值未保存导致 `VirtualDisplay.release()` 不可达；`nextImage()` 等待中无法取消）；未执行新设备会话实验、未修改 Provider/APK/MCP、未进入 Phase 2C；方案 D1 获批进入 2B.2.3 独立验证** | `reports/phase-2b-2-2-botjs-native-lifecycle.md`、`tests/screen_provider/native_lifecycle_audit/` |
+| **Phase 2B.2.3** | **Accessibility Screenshot 后端可行性验证（D1）：纯 Node `accessibility.takeScreenshot()` API 存在性/可用性、PNG 复读、60 秒串行吞吐、VirtualDisplay 资源对照、服务异常与自然退出，3 次独立运行** | **审计完成；结果 BLOCKED（当前 Bot.js Node 运行时 `accessibility.enabled=false` / `service=null`；T1/T2/T3/T5 只读预检阻断，实际截图/PNG/吞吐 NOT TESTED；T5 只读识别与 BLOCKED 报告 PASS；T4 控制运行 VirtualDisplay 11 个 ID 不变但 D1 效应 NOT TESTED；T6 三次自然退出控制项 PASS）；未修改无障碍服务、Provider/APK/MCP，未进入 Phase 2C** | `reports/phase-2b-2-3-accessibility-screenshot-audit.md`、`tests/screen_provider/accessibility_screenshot_audit/` |
 
 ## 环境
 
@@ -67,6 +69,9 @@ MiniGameBot/
 │       ├── t1_normal.node.js … t8_continuous.node.js        # Phase 2B.1 历史测试（保留）
 │       ├── t1_new_frames.node.js … t9_15fps_observation.node.js # Phase 2B.2 T1–T9
 │       ├── probes/              # ScreenCapturer API / nextImage 诊断探测脚本
+│       ├── resource_audit/      # Phase 2B.2.1 资源生命周期专项审计
+│       ├── native_lifecycle_audit/ # Phase 2B.2.2 Bot.js 1.0.4 原生生命周期只读审计
+│       ├── accessibility_screenshot_audit/ # Phase 2B.2.3 方案 D1 可行性审计（T1–T6 脚本与 run1–run3 证据）
 │       └── out/                 # 真机结果 JSON/日志 + 历史 attempt + regression_*；PNG/临时文件排除
 ├── experiments/
 │   └── node-media-projection/   # Phase 2A / 2A.1 独立实验区（不接入正式入口）
@@ -76,7 +81,10 @@ MiniGameBot/
     ├── phase-1-core-skeleton.md
     ├── phase-2a-node-media-projection.md   # Phase 2A + §12 Phase 2A.1 补测结果
     ├── phase-2b-1-screen-provider.md       # Phase 2B.1 正式 Screen Provider 报告
-    └── phase-2b-2-frame-stream.md          # Phase 2B.2 帧流/时间管理报告
+    ├── phase-2b-2-frame-stream.md          # Phase 2B.2 帧流/时间管理报告
+    ├── phase-2b-2-1-resource-lifecycle-audit.md # Phase 2B.2.1 资源生命周期审计
+    ├── phase-2b-2-2-botjs-native-lifecycle.md   # Phase 2B.2.2 原生生命周期只读调查
+    └── phase-2b-2-3-accessibility-screenshot-audit.md # Phase 2B.2.3 方案 D1 可行性审计
 ```
 
 ## 运行与复现
@@ -119,6 +127,19 @@ timeoutMs = 30000
 - 真机 T1–T9：`tests/screen_provider/t1_new_frames.node.js` … `t9_15fps_observation.node.js`，通过 Bot.js MCP `engines.run_file` 逐个执行；结果 JSON/日志在 `tests/screen_provider/out/`。T1–T9 全部 PASS（其中 T5 观察到底层 `nextImage()` 在 stop 后仍保持 pending，宿主用 `engines.stop` 回收了该测试引擎，详见 Phase 2B.2 报告）。
 - 回归：Phase 2B.1 原 T1–T8 全部重跑 PASS（结果复制为 `out/regression_t*.result.json`，原 Phase 2B.1 证据文件保留）；Phase 1 `t_capabilities` 52/52 PASS、`t_main` 16/16 PASS（`tests/out/regression_t_capabilities.result.json`、`regression_t_main.result.json`）。
 - 已知运行时观察（Phase 2B.2.1 审计确认）：T5 中 `stop()` 发生时若 `nextImage()` 仍 pending，Provider 不宣称取消成功，宿主引擎可能因该原生 Promise 未决而保持运行；`dumpsys display` 观察到 `org.autojs.screen_capture` 虚拟显示条目随每次会话累计且 `stop()` / 引擎退出后不释放（每会话 +1；进程死亡后系统一次性清理）。资源管理验收为 **BLOCKED**，详见 [`reports/phase-2b-2-1-resource-lifecycle-audit.md`](reports/phase-2b-2-1-resource-lifecycle-audit.md)，不据此进入 Phase 2C。
+
+### Phase 2B.2.3 — Accessibility Screenshot 后端可行性验证（D1）
+
+- 运行命令（宿主机 PowerShell，完整说明见 [`tests/screen_provider/accessibility_screenshot_audit/README.md`](tests/screen_provider/accessibility_screenshot_audit/README.md)）：
+
+```powershell
+Set-Location D:\MiniGameBot
+& .\tests\screen_provider\accessibility_screenshot_audit\t4_resource_comparison.ps1 -RunName run1
+& .\tests\screen_provider\accessibility_screenshot_audit\t4_resource_comparison.ps1 -RunName run2
+& .\tests\screen_provider\accessibility_screenshot_audit\t4_resource_comparison.ps1 -RunName run3
+```
+
+- 2026-12-28 三次独立运行结果：当前 Bot.js Node 运行时 `accessibility.enabled=false`、`accessibility.service=null`，T1/T2/T3/T5 均在只读预检报告 `BLOCKED` 且未调用截图；T5 只读识别与 BLOCKED 报告子项 PASS；T4 阻断控制运行前后及 0/5/30 秒 VirtualDisplay 均为 11 个、ID `40..50` 不变（D1 效应 NOT TESTED）；T6 三次运行 12 个脚本全部 `finished` 自然退出、无人工停止、无 `stopAll`/杀进程。详细结果与分类见 [`reports/phase-2b-2-3-accessibility-screenshot-audit.md`](reports/phase-2b-2-3-accessibility-screenshot-audit.md)。
 
 ### Phase 2A / 2A.1 独立实验（历史）
 
@@ -174,7 +195,8 @@ Phase 1 完整结果、日志样例、失败记录与排障过程见 `reports/ph
 | 后台 / 锁屏 / 其他 App 前台时授权 | 未测试（NOT TESTED） | 当前要求 Bot.js 在前台 |
 | 30 FPS / 60 FPS 性能与帧流稳定性 | 未测试（NOT TESTED） | 当前仅 15 FPS 显示环境实测；代码无固定 FPS 假设 |
 | Phase 2B.2 T9 15 FPS 环境 60 秒实测 | **已验证（843 帧 / 60014 ms ≈ 14.047 fps；平均间隔 70.878 ms，p50 66.647 ms，p95 95.512 ms，max 725.896 ms；0 超时/0 错误）** | 仅当前 MuMu 环境；不声明 30/60 FPS、横屏、VMOS、云手机 |
-| 长时间稳定性与 Android 原生内存/句柄泄漏 | **资源管理 BLOCKED（Phase 2B.2.1 审计确认 VirtualDisplay 条目不释放，T5 pending 不退出；RSS 仅作辅助观察，不单凭 RSS 判定原生泄漏）** | 当前 MuMu 环境；需 Bot.js/Android 层修复或经架构师确认的回收方案 |
+| 长时间稳定性与 Android 原生内存/句柄泄漏 | **资源管理 BLOCKED（Phase 2B.2.1 审计确认 VirtualDisplay 条目不释放，T5 pending 不退出；Phase 2B.2.2 确认原生释放缺陷；RSS 仅作辅助观察，不单凭 RSS 判定原生泄漏）** | 当前 MuMu 环境；需 Bot.js/Android 层修复或经架构师确认的回收方案 |
+| Phase 2B.2.3 `accessibility.takeScreenshot()` 替代截图后端（D1） | **API 存在已确认（PASS）；实际可用 BLOCKED（Bot.js Node 运行时 `enabled=false`、`service=null`）；图片有效性 / PNG 保存复读 / 60 秒吞吐 / D1 VirtualDisplay 效应 NOT TESTED；只读识别与 BLOCKED 报告 PASS；服务失效后 Promise 行为 UNKNOWN** | 当前 MuMu / Bot.js 1.0.4 / Node 16.14.0 / 15 FPS；需恢复无障碍服务实例后重测；正式 Provider 未切换 |
 
 ## 约束
 
@@ -187,5 +209,5 @@ Phase 1 完整结果、日志样例、失败记录与排障过程见 `reports/ph
 
 ## 说明
 
-- 版本：Phase 1 Core Skeleton 0.1.0（已冻结）+ Phase 2A / 2A.1 独立实验（已验证）+ Phase 2B.1 正式 Screen Provider（核心验收通过）+ Phase 2B.2 帧流/计时（功能核心通过）+ Phase 2B.2.1 资源生命周期专项审计（资源管理 BLOCKED）+ Phase 2B.2.2 Bot.js 1.0.4 原生生命周期只读调查（已定位 Native 释放缺陷，继续 BLOCKED，待审阅）；正式 Provider 尚未接入 `main.node.js`
-- 下一步：提交 Phase 2B.2.2 只读调查报告与证据，等待架构师审阅；是否等待 Bot.js 修复（方案 A）、采用长期单 capturer 缓解（方案 B）或评估无障碍截图替代（方案 D）由架构师确认后再行动；本轮不进入 Phase 2C Actions / Vision / OCR、不接入 `main.node.js`、不引入 Rhino。
+- 版本：Phase 1 Core Skeleton 0.1.0（已冻结）+ Phase 2A / 2A.1 独立实验（已验证）+ Phase 2B.1 正式 Screen Provider（核心验收通过）+ Phase 2B.2 帧流/计时（功能核心通过）+ Phase 2B.2.1 资源生命周期专项审计（资源管理 BLOCKED）+ Phase 2B.2.2 Bot.js 1.0.4 原生生命周期只读调查（确认 Native 释放缺陷，继续 BLOCKED）+ Phase 2B.2.3 Accessibility Screenshot 后端可行性验证（D1 独立审计完成；当前运行时无障碍服务实例不可用，结果 BLOCKED，待审阅）；正式 Provider 尚未接入 `main.node.js`
+- 下一步：提交 Phase 2B.2.3 审计脚本、三次独立运行证据与报告，等待架构师审阅；是否等待 Bot.js 官方修复（方案 A）、恢复无障碍服务环境后补做 D1 实测，或调整替代方案由架构师确认后再行动；本轮不进入 Phase 2C Actions / Vision / OCR、不接入 `main.node.js`、不引入 Rhino。

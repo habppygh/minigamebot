@@ -1,0 +1,11 @@
+# 真实截图与临时文件不入库（测试只保留 JSON/日志证据）
+out/*.png
+out/*.jpg
+out/*.jpeg
+out/*.webp
+out/*.bmp
+out/*.tmp
+evidence/**/*.png
+evidence/**/*.jpg
+evidence/**/*.jpeg
+evidence/**/*.tmp

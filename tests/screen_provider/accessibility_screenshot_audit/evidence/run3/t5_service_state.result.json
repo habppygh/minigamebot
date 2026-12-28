@@ -1,0 +1,82 @@
+{
+  "test": "t5_service_state",
+  "startedAt": "2026-12-28T05:17:11.629Z",
+  "finishedAt": "2026-12-28T05:17:12.090Z",
+  "durationMs": 461,
+  "pid": 14790,
+  "steps": [
+    {
+      "t": "2026-12-28T05:17:11.634Z",
+      "ms": 5,
+      "step": "script_start",
+      "data": {
+        "note": "T5 只读检查 accessibility.enabled/service；服务可用时仅做一次正常 takeScreenshot；不主动关闭服务"
+      }
+    },
+    {
+      "t": "2026-12-28T05:17:12.048Z",
+      "ms": 419,
+      "step": "readonly_state_before",
+      "data": {
+        "checkedAt": "2026-12-28T05:17:11.645Z",
+        "moduleLoaded": true,
+        "takeScreenshotType": "function",
+        "enabled": false,
+        "servicePresent": false,
+        "serviceClassName": null,
+        "requiresServiceCallable": true,
+        "error": null
+      }
+    }
+  ],
+  "summary": {
+    "classification": "BLOCKED",
+    "pass": false,
+    "blockedReported": true,
+    "systemStateModified": false,
+    "reason": "accessibility service unavailable via read-only check; screenshot not called",
+    "readOnlyCheckWorks": true,
+    "apiStateBefore": {
+      "checkedAt": "2026-12-28T05:17:11.645Z",
+      "moduleLoaded": true,
+      "takeScreenshotType": "function",
+      "enabled": false,
+      "servicePresent": false,
+      "serviceClassName": null,
+      "requiresServiceCallable": true,
+      "error": null
+    },
+    "unavailableCaseTriggered": true,
+    "unavailableBlockedReporting": "PASS",
+    "normalPromiseResolve": "BLOCKED",
+    "serviceFailurePromiseBehavior": "UNKNOWN",
+    "note": "无障碍服务当前不可用：只读检查成功识别并报告 BLOCKED，未修改任何系统状态；正常截图 Promise 与连续调用无法测试，记为 BLOCKED/NOT TESTED；服务失效后 Promise 是否 pending 记为 UNKNOWN。"
+  },
+  "finalMemory": {
+    "at": "2026-12-28T05:17:12.091Z",
+    "pid": 14790,
+    "rss": 421928960,
+    "heapTotal": 11894784,
+    "heapUsed": 8525112,
+    "external": 2222465,
+    "arrayBuffers": 103582,
+    "proc": {
+      "vmPeakKb": 18607416,
+      "vmSizeKb": 18605656,
+      "vmHwmKb": 417036,
+      "vmRssKb": 412040,
+      "threads": 66
+    },
+    "procError": null
+  },
+  "apiStateBefore": {
+    "checkedAt": "2026-12-28T05:17:11.645Z",
+    "moduleLoaded": true,
+    "takeScreenshotType": "function",
+    "enabled": false,
+    "servicePresent": false,
+    "serviceClassName": null,
+    "requiresServiceCallable": true,
+    "error": null
+  }
+}

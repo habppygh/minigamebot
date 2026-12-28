@@ -1,0 +1,58 @@
+{
+  "test": "t3_15fps_stability",
+  "startedAt": "2026-12-28T05:16:39.299Z",
+  "finishedAt": "2026-12-28T05:16:39.783Z",
+  "durationMs": 484,
+  "pid": 14790,
+  "steps": [
+    {
+      "t": "2026-12-28T05:16:39.305Z",
+      "ms": 6,
+      "step": "script_start",
+      "data": {
+        "note": "T3 连续 60 秒 accessibility.takeScreenshot(0) 串行调用；不并发、每帧释放、无 Image 队列"
+      }
+    }
+  ],
+  "summary": {
+    "classification": "BLOCKED",
+    "reason": "accessibility service unavailable (read-only precheck); no screenshot called",
+    "apiStateBefore": {
+      "checkedAt": "2026-12-28T05:16:39.316Z",
+      "moduleLoaded": true,
+      "takeScreenshotType": "function",
+      "enabled": false,
+      "servicePresent": false,
+      "serviceClassName": null,
+      "requiresServiceCallable": true,
+      "error": null
+    }
+  },
+  "finalMemory": {
+    "at": "2026-12-28T05:16:39.785Z",
+    "pid": 14790,
+    "rss": 411611136,
+    "heapTotal": 11894784,
+    "heapUsed": 8700240,
+    "external": 2224365,
+    "arrayBuffers": 103582,
+    "proc": {
+      "vmPeakKb": 18599768,
+      "vmSizeKb": 18597024,
+      "vmHwmKb": 417036,
+      "vmRssKb": 401964,
+      "threads": 66
+    },
+    "procError": null
+  },
+  "apiStateBefore": {
+    "checkedAt": "2026-12-28T05:16:39.316Z",
+    "moduleLoaded": true,
+    "takeScreenshotType": "function",
+    "enabled": false,
+    "servicePresent": false,
+    "serviceClassName": null,
+    "requiresServiceCallable": true,
+    "error": null
+  }
+}

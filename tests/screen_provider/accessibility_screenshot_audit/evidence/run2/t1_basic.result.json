@@ -1,0 +1,75 @@
+{
+  "test": "t1_basic",
+  "startedAt": "2026-12-28T05:15:55.679Z",
+  "finishedAt": "2026-12-28T05:15:56.312Z",
+  "durationMs": 633,
+  "pid": 14790,
+  "steps": [
+    {
+      "t": "2026-12-28T05:15:55.683Z",
+      "ms": 4,
+      "step": "script_start",
+      "data": {
+        "note": "T1 仅验证 accessibility.takeScreenshot(0) API 存在、服务只读可用、单次截图与 Image 释放"
+      }
+    },
+    {
+      "t": "2026-12-28T05:15:56.262Z",
+      "ms": 583,
+      "step": "readonly_accessibility_state",
+      "data": {
+        "checkedAt": "2026-12-28T05:15:55.700Z",
+        "moduleLoaded": true,
+        "takeScreenshotType": "function",
+        "enabled": false,
+        "servicePresent": false,
+        "serviceClassName": null,
+        "requiresServiceCallable": true,
+        "error": null
+      }
+    }
+  ],
+  "summary": {
+    "classification": "BLOCKED",
+    "reason": "accessibility service is not enabled/present (read-only precheck); takeScreenshot not called",
+    "apiExists": true,
+    "usable": false,
+    "apiStateBefore": {
+      "checkedAt": "2026-12-28T05:15:55.700Z",
+      "moduleLoaded": true,
+      "takeScreenshotType": "function",
+      "enabled": false,
+      "servicePresent": false,
+      "serviceClassName": null,
+      "requiresServiceCallable": true,
+      "error": null
+    }
+  },
+  "finalMemory": {
+    "at": "2026-12-28T05:15:56.314Z",
+    "pid": 14790,
+    "rss": 378105856,
+    "heapTotal": 11894784,
+    "heapUsed": 8715840,
+    "external": 2217561,
+    "arrayBuffers": 103582,
+    "proc": {
+      "vmPeakKb": 18552596,
+      "vmSizeKb": 18551124,
+      "vmHwmKb": 410728,
+      "vmRssKb": 369244,
+      "threads": 66
+    },
+    "procError": null
+  },
+  "apiStateBefore": {
+    "checkedAt": "2026-12-28T05:15:55.700Z",
+    "moduleLoaded": true,
+    "takeScreenshotType": "function",
+    "enabled": false,
+    "servicePresent": false,
+    "serviceClassName": null,
+    "requiresServiceCallable": true,
+    "error": null
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "test": "t2_image_validity",
+  "startedAt": "2026-12-28T05:15:17.516Z",
+  "finishedAt": "2026-12-28T05:15:18.153Z",
+  "durationMs": 637,
+  "pid": 14790,
+  "steps": [
+    {
+      "t": "2026-12-28T05:15:17.521Z",
+      "ms": 5,
+      "step": "script_start",
+      "data": {
+        "note": "T2 连续 10 张 accessibility 截图：校验宽高、保存 PNG、readImageSync 复读并释放两个 Image；逐帧删除 PNG"
+      }
+    }
+  ],
+  "summary": {
+    "classification": "BLOCKED",
+    "reason": "accessibility service unavailable (read-only precheck); no screenshot called",
+    "apiStateBefore": {
+      "checkedAt": "2026-12-28T05:15:17.546Z",
+      "moduleLoaded": true,
+      "takeScreenshotType": "function",
+      "enabled": false,
+      "servicePresent": false,
+      "serviceClassName": null,
+      "requiresServiceCallable": true,
+      "error": null
+    }
+  },
+  "finalMemory": {
+    "at": "2026-12-28T05:15:18.155Z",
+    "pid": 14790,
+    "rss": 350367744,
+    "heapTotal": 11632640,
+    "heapUsed": 8585744,
+    "external": 2223645,
+    "arrayBuffers": 103582,
+    "proc": {
+      "vmPeakKb": 18547296,
+      "vmSizeKb": 18522868,
+      "vmHwmKb": 410728,
+      "vmRssKb": 342156,
+      "threads": 63
+    },
+    "procError": null
+  },
+  "apiStateBefore": {
+    "checkedAt": "2026-12-28T05:15:17.546Z",
+    "moduleLoaded": true,
+    "takeScreenshotType": "function",
+    "enabled": false,
+    "servicePresent": false,
+    "serviceClassName": null,
+    "requiresServiceCallable": true,
+    "error": null
+  }
+}

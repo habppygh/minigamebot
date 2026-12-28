@@ -1,0 +1,28 @@
+{
+  "executionId": 13,
+  "scriptExecutionId": 13,
+  "name": "t1_basic.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 15000,
+  "durationMs": 1470,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 59,
+      "time": 1798434954884,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t1_basic.node.js]",
+      "thread": "Script-13 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t1_basic.node.js]",
+      "threadName": "Script-13 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t1_basic.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t1_basic.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t1_basic.node.js",
+      "scriptExecutionId": 13
+    }
+  ],
+  "consoleCount": 1,
+  "consoleTruncated": false
+}

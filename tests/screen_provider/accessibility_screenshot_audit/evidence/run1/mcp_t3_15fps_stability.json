@@ -1,0 +1,28 @@
+{
+  "executionId": 11,
+  "scriptExecutionId": 11,
+  "name": "t3_15fps_stability.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 100000,
+  "durationMs": 1530,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 49,
+      "time": 1798434919090,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t3_15fps_stability.node.js]",
+      "thread": "Script-11 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t3_15fps_stability.node.js]",
+      "threadName": "Script-11 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t3_15fps_stability.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t3_15fps_stability.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/t3_15fps_stability.node.js",
+      "scriptExecutionId": 11
+    }
+  ],
+  "consoleCount": 1,
+  "consoleTruncated": false
+}

@@ -1,0 +1,543 @@
+{
+  "runName": "run3",
+  "phase": "Phase 2B.2.3",
+  "startedAt": "2026-12-28T13:16:23.7313339+08:00",
+  "finishedAt": "2026-12-28T13:17:03.2260404+08:00",
+  "readOnlyIntent": "No Provider/main/Phase1/Bot.js APK/MCP config modification; no MediaProjection; no stopAll/kill as PASS",
+  "deviceRoot": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit",
+  "baseline": {
+    "phase": "pre",
+    "at": "2026-12-28T13:16:24.7054864+08:00",
+    "virtualDisplayDeviceInfoCount": 11,
+    "virtualDisplayIds": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "scriptPid": "14790",
+    "activeRefreshRate": 15.000001,
+    "botjsProcesses": [
+      "u0_a52        2496  1096 13787676 98400 0                   0 S org.botjs.app",
+      "u0_a52        2778  1096 13769964 97984 0                   0 S org.botjs.app:inputmethod",
+      "u0_a52        2815  1096 13787456 109140 0                  0 S org.botjs.app:remote",
+      "u0_a42        5759  1096 13406016 108144 0                  0 S org.autojs.autojs6",
+      "u0_a52       14790  1096 14238292 387540 0                  0 S org.botjs.app:script"
+    ]
+  },
+  "afterSnapshots": {
+    "afterT1": {
+      "phase": "after_t1",
+      "at": "2026-12-28T13:16:26.7343769+08:00",
+      "virtualDisplayDeviceInfoCount": 11,
+      "virtualDisplayIds": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "scriptPid": "14790",
+      "activeRefreshRate": 15.000001,
+      "botjsProcesses": [
+        "u0_a52        2496  1096 13787676 98400 0                   0 S org.botjs.app",
+        "u0_a52        2778  1096 13769964 97984 0                   0 S org.botjs.app:inputmethod",
+        "u0_a52        2815  1096 13787456 109140 0                  0 S org.botjs.app:remote",
+        "u0_a42        5759  1096 13406016 108144 0                  0 S org.autojs.autojs6",
+        "u0_a52       14790  1096 14246416 397316 0                  0 S org.botjs.app:script"
+      ]
+    },
+    "afterT2": {
+      "phase": "after_t2",
+      "at": "2026-12-28T13:16:28.6440130+08:00",
+      "virtualDisplayDeviceInfoCount": 11,
+      "virtualDisplayIds": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "scriptPid": "14790",
+      "activeRefreshRate": 15.000001,
+      "botjsProcesses": [
+        "u0_a52        2496  1096 13787676 98400 0                   0 S org.botjs.app",
+        "u0_a52        2778  1096 13769964 97984 0                   0 S org.botjs.app:inputmethod",
+        "u0_a52        2815  1096 13787456 109140 0                  0 S org.botjs.app:remote",
+        "u0_a42        5759  1096 13406016 108144 0                  0 S org.autojs.autojs6",
+        "u0_a52       14790  1096 14252104 377692 0                  0 S org.botjs.app:script"
+      ]
+    },
+    "afterT3": {
+      "phase": "after_t3_natural_exit",
+      "at": "2026-12-28T13:16:30.6156017+08:00",
+      "virtualDisplayDeviceInfoCount": 11,
+      "virtualDisplayIds": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "scriptPid": "14790",
+      "activeRefreshRate": 15.000001,
+      "botjsProcesses": [
+        "u0_a52        2496  1096 13787676 99068 0                   0 S org.botjs.app",
+        "u0_a52        2778  1096 13769964 97984 0                   0 S org.botjs.app:inputmethod",
+        "u0_a52        2815  1096 13787456 109140 0                  0 S org.botjs.app:remote",
+        "u0_a42        5759  1096 13406016 108144 0                  0 S org.autojs.autojs6",
+        "u0_a52       14790  1096 14260260 391252 0                  0 S org.botjs.app:script"
+      ]
+    },
+    "afterT5": {
+      "phase": "after_t5",
+      "at": "2026-12-28T13:17:03.2208424+08:00",
+      "virtualDisplayDeviceInfoCount": 11,
+      "virtualDisplayIds": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50
+      ],
+      "scriptPid": "14790",
+      "activeRefreshRate": 15.000001,
+      "botjsProcesses": [
+        "u0_a52        2496  1096 13787676 99068 0                   0 S org.botjs.app",
+        "u0_a52        2778  1096 13769964 97984 0                   0 S org.botjs.app:inputmethod",
+        "u0_a52        2815  1096 13787456 109140 0                  0 S org.botjs.app:remote",
+        "u0_a42        5759  1096 13406016 108144 0                  0 S org.autojs.autojs6",
+        "u0_a52       14790  1096 14268892 401540 0                  0 S org.botjs.app:script"
+      ]
+    }
+  },
+  "postExitSnapshots": [
+    {
+      "delaySec": 0,
+      "snapshot": {
+        "phase": "post_exit_0s",
+        "at": "2026-12-28T13:16:30.8332918+08:00",
+        "virtualDisplayDeviceInfoCount": 11,
+        "virtualDisplayIds": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "scriptPid": "14790",
+        "activeRefreshRate": 15.000001,
+        "botjsProcesses": [
+          "u0_a52        2496  1096 13787676 99068 0                   0 S org.botjs.app",
+          "u0_a52        2778  1096 13769964 97984 0                   0 S org.botjs.app:inputmethod",
+          "u0_a52        2815  1096 13787456 109140 0                  0 S org.botjs.app:remote",
+          "u0_a42        5759  1096 13406016 108144 0                  0 S org.autojs.autojs6",
+          "u0_a52       14790  1096 14260260 391252 0                  0 S org.botjs.app:script"
+        ]
+      },
+      "enginesList": {
+        "count": 0,
+        "executions": []
+      }
+    },
+    {
+      "delaySec": 5,
+      "snapshot": {
+        "phase": "post_exit_5s",
+        "at": "2026-12-28T13:16:36.0560387+08:00",
+        "virtualDisplayDeviceInfoCount": 11,
+        "virtualDisplayIds": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "scriptPid": "14790",
+        "activeRefreshRate": 15.000001,
+        "botjsProcesses": [
+          "u0_a52        2496  1096 13787676 99068 0                   0 S org.botjs.app",
+          "u0_a52        2778  1096 13769964 97984 0                   0 S org.botjs.app:inputmethod",
+          "u0_a52        2815  1096 13787456 109140 0                  0 S org.botjs.app:remote",
+          "u0_a42        5759  1096 13406016 108144 0                  0 S org.autojs.autojs6",
+          "u0_a52       14790  1096 14260336 391528 0                  0 S org.botjs.app:script"
+        ]
+      },
+      "enginesList": {
+        "count": 0,
+        "executions": []
+      }
+    },
+    {
+      "delaySec": 30,
+      "snapshot": {
+        "phase": "post_exit_30s",
+        "at": "2026-12-28T13:17:00.9287798+08:00",
+        "virtualDisplayDeviceInfoCount": 11,
+        "virtualDisplayIds": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "scriptPid": "14790",
+        "activeRefreshRate": 15.000001,
+        "botjsProcesses": [
+          "u0_a52        2496  1096 13787676 99068 0                   0 S org.botjs.app",
+          "u0_a52        2778  1096 13769964 97984 0                   0 S org.botjs.app:inputmethod",
+          "u0_a52        2815  1096 13787456 109140 0                  0 S org.botjs.app:remote",
+          "u0_a42        5759  1096 13406016 108144 0                  0 S org.autojs.autojs6",
+          "u0_a52       14790  1096 14259308 392664 0                  0 S org.botjs.app:script"
+        ]
+      },
+      "enginesList": {
+        "count": 0,
+        "executions": []
+      }
+    }
+  ],
+  "virtualDisplayComparison": {
+    "baselineCount": 11,
+    "baselineIds": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "postCounts": [
+      {
+        "delaySec": 0,
+        "count": 11,
+        "ids": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ]
+      },
+      {
+        "delaySec": 5,
+        "count": 11,
+        "ids": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ]
+      },
+      {
+        "delaySec": 30,
+        "count": 11,
+        "ids": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ]
+      }
+    ],
+    "afterT5Count": 11,
+    "afterT5Ids": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "noNewVirtualDisplay": true
+  },
+  "scripts": [
+    {
+      "script": "t1_basic.node.js",
+      "base": "t1_basic",
+      "mcpStatus": "finished",
+      "executionId": 17,
+      "mcpDurationMs": 1120,
+      "naturalExit": true,
+      "manualStopUsed": false,
+      "manualStopDetail": null,
+      "enginesAfter": {
+        "count": 0,
+        "executions": []
+      },
+      "resultLocal": "t1_basic.result.json",
+      "summary": {
+        "classification": "BLOCKED",
+        "reason": "accessibility service is not enabled/present (read-only precheck); takeScreenshot not called",
+        "apiExists": true,
+        "usable": false,
+        "apiStateBefore": {
+          "checkedAt": "2026-12-28T05:16:35.374Z",
+          "moduleLoaded": true,
+          "takeScreenshotType": "function",
+          "enabled": false,
+          "servicePresent": false,
+          "serviceClassName": null,
+          "requiresServiceCallable": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "script": "t2_image_validity.node.js",
+      "base": "t2_image_validity",
+      "mcpStatus": "finished",
+      "executionId": 18,
+      "mcpDurationMs": 1137,
+      "naturalExit": true,
+      "manualStopUsed": false,
+      "manualStopDetail": null,
+      "enginesAfter": {
+        "count": 0,
+        "executions": []
+      },
+      "resultLocal": "t2_image_validity.result.json",
+      "summary": {
+        "classification": "BLOCKED",
+        "reason": "accessibility service unavailable (read-only precheck); no screenshot called",
+        "apiStateBefore": {
+          "checkedAt": "2026-12-28T05:16:37.361Z",
+          "moduleLoaded": true,
+          "takeScreenshotType": "function",
+          "enabled": false,
+          "servicePresent": false,
+          "serviceClassName": null,
+          "requiresServiceCallable": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "script": "t3_15fps_stability.node.js",
+      "base": "t3_15fps_stability",
+      "mcpStatus": "finished",
+      "executionId": 19,
+      "mcpDurationMs": 1181,
+      "naturalExit": true,
+      "manualStopUsed": false,
+      "manualStopDetail": null,
+      "enginesAfter": {
+        "count": 0,
+        "executions": []
+      },
+      "resultLocal": "t3_15fps_stability.result.json",
+      "summary": {
+        "classification": "BLOCKED",
+        "reason": "accessibility service unavailable (read-only precheck); no screenshot called",
+        "apiStateBefore": {
+          "checkedAt": "2026-12-28T05:16:39.316Z",
+          "moduleLoaded": true,
+          "takeScreenshotType": "function",
+          "enabled": false,
+          "servicePresent": false,
+          "serviceClassName": null,
+          "requiresServiceCallable": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "script": "t5_service_state.node.js",
+      "base": "t5_service_state",
+      "mcpStatus": "finished",
+      "executionId": 20,
+      "mcpDurationMs": 1115,
+      "naturalExit": true,
+      "manualStopUsed": false,
+      "manualStopDetail": null,
+      "enginesAfter": {
+        "count": 0,
+        "executions": []
+      },
+      "resultLocal": "t5_service_state.result.json",
+      "summary": {
+        "classification": "BLOCKED",
+        "pass": false,
+        "blockedReported": true,
+        "systemStateModified": false,
+        "reason": "accessibility service unavailable via read-only check; screenshot not called",
+        "readOnlyCheckWorks": true,
+        "apiStateBefore": {
+          "checkedAt": "2026-12-28T05:17:11.645Z",
+          "moduleLoaded": true,
+          "takeScreenshotType": "function",
+          "enabled": false,
+          "servicePresent": false,
+          "serviceClassName": null,
+          "requiresServiceCallable": true,
+          "error": null
+        },
+        "unavailableCaseTriggered": true,
+        "unavailableBlockedReporting": "PASS",
+        "normalPromiseResolve": "BLOCKED",
+        "serviceFailurePromiseBehavior": "UNKNOWN",
+        "note": "无障碍服务当前不可用：只读检查成功识别并报告 BLOCKED，未修改任何系统状态；正常截图 Promise 与连续调用无法测试，记为 BLOCKED/NOT TESTED；服务失效后 Promise 是否 pending 记为 UNKNOWN。"
+      }
+    }
+  ],
+  "allNaturalExit": true,
+  "manualStopUsed": false,
+  "executionIds": [
+    17,
+    18,
+    19,
+    20
+  ],
+  "screenshotCounts": {
+    "t1": 0,
+    "t2Success": 0,
+    "t3": 0,
+    "t5": 0
+  },
+  "errorCounts": {
+    "t1": 0,
+    "t2": 0,
+    "t3": 0,
+    "t5": 0
+  },
+  "verdicts": {
+    "t1": "BLOCKED",
+    "t2": "BLOCKED",
+    "t3": "BLOCKED",
+    "t5": "BLOCKED",
+    "t4": "BLOCKED"
+  },
+  "resourceTestsBlocked": true,
+  "t4Pass": false,
+  "t4Note": "T4 PASS 要求实际执行截图且无新增 VirtualDisplay、引擎自然退出；若 T1/T2/T3 BLOCKED，则只记录控制运行无新增条目，T4 记为 BLOCKED。",
+  "t6RunRecord": {
+    "runName": "run3",
+    "executionIds": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "screenshotCounts": {
+      "t1": 0,
+      "t2Success": 0,
+      "t3": 0,
+      "t5": 0
+    },
+    "errorCounts": {
+      "t1": 0,
+      "t2": 0,
+      "t3": 0,
+      "t5": 0
+    },
+    "allNaturalExit": true,
+    "virtualDisplayBefore": 11,
+    "virtualDisplayAfter": 11,
+    "virtualDisplayBeforeIds": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "virtualDisplayAfterIds": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "noNewVirtualDisplay": true
+  }
+}

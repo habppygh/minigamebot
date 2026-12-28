@@ -1,0 +1,27 @@
+{
+  "phase": "after_t5",
+  "at": "2026-12-28T13:15:43.7762942+08:00",
+  "virtualDisplayDeviceInfoCount": 11,
+  "virtualDisplayIds": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "scriptPid": "14790",
+  "activeRefreshRate": 15.000001,
+  "botjsProcesses": [
+    "u0_a52        2496  1096 13787676 98136 0                   0 S org.botjs.app",
+    "u0_a52        2778  1096 13769964 97984 0                   0 S org.botjs.app:inputmethod",
+    "u0_a52        2815  1096 13787456 109140 0                  0 S org.botjs.app:remote",
+    "u0_a42        5759  1096 13406016 108144 0                  0 S org.autojs.autojs6",
+    "u0_a52       14790  1096 14205800 349424 0                  0 S org.botjs.app:script"
+  ]
+}
