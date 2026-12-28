@@ -1,0 +1,11 @@
+# 真实截图与临时文件不入库（诊断只保留 JSON/文本/脚本证据）
+out/*.png
+out/*.jpg
+out/*.jpeg
+out/*.webp
+out/*.bmp
+out/*.tmp
+evidence/**/*.png
+evidence/**/*.jpg
+evidence/**/*.jpeg
+evidence/**/*.tmp

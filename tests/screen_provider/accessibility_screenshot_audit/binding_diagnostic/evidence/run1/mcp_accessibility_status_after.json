@@ -1,0 +1,8 @@
+{
+  "ok": true,
+  "op": "status",
+  "service": false,
+  "connected": false,
+  "systemEnabled": false,
+  "state": "disabled"
+}

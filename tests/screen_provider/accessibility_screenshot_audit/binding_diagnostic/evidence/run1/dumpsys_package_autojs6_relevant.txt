@@ -1,0 +1,5 @@
+      android.accessibilityservice.AccessibilityService:
+        6722697 org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher filter 626a084 permission android.permission.BIND_ACCESSIBILITY_SERVICE
+          Action: "android.accessibilityservice.AccessibilityService"
+    versionCode=7732 minSdk=24 targetSdk=37
+    versionName=6.8.1

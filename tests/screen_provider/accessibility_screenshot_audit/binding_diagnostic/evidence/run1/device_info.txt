@@ -1,0 +1,1 @@
+ro.build.version.release=12 ro.build.version.sdk=32 wm_size=Physical size: 720x1280 wm_density=Physical density: 320

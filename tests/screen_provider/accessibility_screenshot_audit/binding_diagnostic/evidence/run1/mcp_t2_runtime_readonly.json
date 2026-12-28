@@ -1,0 +1,28 @@
+{
+  "executionId": 21,
+  "scriptExecutionId": 21,
+  "name": "t2_runtime_readonly.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 15000,
+  "durationMs": 1706,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 99,
+      "time": 1798442495924,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/binding_diagnostic/t2_runtime_readonly.node.js]",
+      "thread": "Script-21 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/binding_diagnostic/t2_runtime_readonly.node.js]",
+      "threadName": "Script-21 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/binding_diagnostic/t2_runtime_readonly.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/binding_diagnostic/t2_runtime_readonly.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/binding_diagnostic/t2_runtime_readonly.node.js",
+      "scriptExecutionId": 21
+    }
+  ],
+  "consoleCount": 1,
+  "consoleTruncated": false
+}

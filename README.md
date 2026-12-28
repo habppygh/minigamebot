@@ -11,7 +11,8 @@
 - **Phase 2B.2 — Frame Stream, Timing & Resource Management**：**核心功能已实现并完成真机 T1–T9，Phase 2B.2 功能核心通过；资源管理验收 BLOCKED**。在既有 `platform/screen-provider.js` 上新增 `consumeNextFrame(handler, options)`（基于真实 `ScreenCapturer.nextImage()` 新帧）、单调时钟帧统计、单消费者 BUSY 保护、有界最新帧优先、同步 handler 约束、并发 `stop()` 单飞保护；并回归 Phase 2B.1 T1–T8 与 Phase 1 `t_capabilities`/`t_main`。见 [`reports/phase-2b-2-frame-stream.md`](reports/phase-2b-2-frame-stream.md)。**仍未接入 `main.node.js`**。
 - **Phase 2B.2.1 — 资源生命周期专项审计**：**已完成审计；资源管理结论继续 BLOCKED**。干净基线与 `single_run3/4/5`、`wave10_session` 实测表明，每次 Provider 会话都会新增 1 个 `DisplayDeviceInfo{"org.autojs.screen_capture"` 条目；`stop()` 回到 IDLE 与引擎退出后 0/5/30 秒条目仍保留（每次新增 Display ID 依次递增）；Provider 自身引用在 stop 后已清空。T5 pending 专项确认：`nextImage()` pending 时 `stop()` 后 1s/5s/30s 底层等待仍未 settle，引擎不自行退出（宿主定向人工回收并记录）。未修改 `platform/screen-provider.js`，未进入 Phase 2C。见 [`reports/phase-2b-2-1-resource-lifecycle-audit.md`](reports/phase-2b-2-1-resource-lifecycle-audit.md)。
 - **Phase 2B.2.2 — Bot.js 1.0.4 原生生命周期实现调查（只读）**：**调查完成；资源管理继续 BLOCKED**。通过已安装 1.0.4 APK 的 `media_projection.js`、类型声明与 `classes6.dex` 字节码确认：`NativeMediaProjection.initVirtualDisplay()` 丢弃 `MediaProjection.createVirtualDisplay()` 返回值，`virtualDisplay` 字段从未赋非空值，`stop()` 中 `VirtualDisplay.release()` 被判空跳过；`ScreenCapturer.nextImage()` 仅 `resolve`、无取消接口，等待中 `stop()` 后永久 pending 且 `$autojs.keepRunning()` 使引擎不退出。未找到有效公开释放 API，按任务边界未执行新设备会话实验；未修改 Provider/Bot.js APK/MCP，未进入 Phase 2C。见 [`reports/phase-2b-2-2-botjs-native-lifecycle.md`](reports/phase-2b-2-2-botjs-native-lifecycle.md)。
-- **Phase 2B.2.3 — Accessibility Screenshot 后端可行性验证（方案 D1）**：**独立审计已完成；结果 BLOCKED，等待架构师审阅**。当前 Bot.js Node 运行时 `accessibility.enabled=false`、`accessibility.service=null`（模块与 `takeScreenshot` 方法存在，但服务实例不可用）；按任务边界未调用截图、未修改无障碍服务。3 次独立完整运行（run1–run3）T1/T2/T3/T5 均按安全规则报告 BLOCKED，T5 只读识别与 BLOCKED 报告子项 PASS；T4 对 D1 资源效应 BLOCKED（阻断控制运行前后及 0/5/30 秒 VirtualDisplay 均 11 个、ID `40..50` 不变）；T6 三次运行 12 个脚本全部自然退出、无人工停止、截图 0/0/0/0。D1 实际可用性、图片有效性、PNG 保存复读、60 秒吞吐与资源效应均 NOT TESTED；Phase 2B.2 资源管理继续 BLOCKED，未修改 Provider，未进入 Phase 2C。见 [`reports/phase-2b-2-3-accessibility-screenshot-audit.md`](reports/phase-2b-2-3-accessibility-screenshot-audit.md)。
+- **Phase 2B.2.3 — Accessibility Screenshot 后端可行性验证（方案 D1）**：**独立审计已完成；结果 BLOCKED，等待架构师审阅**。当前 Bot.js Node 运行时 `accessibility.accessibility.enabled=false`、`accessibility.accessibility.service=null`（模块与 `takeScreenshot` 方法存在，但服务实例不可用；注：本阶段预检误读 namespace `enabled/service` 得 undefined，正确实例路径读取由 Phase 2B.2.3.1 复测仍为 `false`/`null`，更正见新报告）；按任务边界未调用截图、未修改无障碍服务。3 次独立完整运行（run1–run3）T1/T2/T3/T5 均按安全规则报告 BLOCKED，T5 只读识别与 BLOCKED 报告子项 PASS；T4 对 D1 资源效应 BLOCKED（阻断控制运行前后及 0/5/30 秒 VirtualDisplay 均 11 个、ID `40..50` 不变）；T6 三次运行 12 个脚本全部自然退出、无人工停止、截图 0/0/0/0。D1 实际可用性、图片有效性、PNG 保存复读、60 秒吞吐与资源效应均 NOT TESTED；Phase 2B.2 资源管理继续 BLOCKED，未修改 Provider，未进入 Phase 2C。见 [`reports/phase-2b-2-3-accessibility-screenshot-audit.md`](reports/phase-2b-2-3-accessibility-screenshot-audit.md)。**[更正] 旧预检字段读的是 namespace（undefined），不能作为直接证据；正确实例读取与根因见 Phase 2B.2.3.1 报告。**
+- **Phase 2B.2.3.1 — Accessibility Service Binding 只读诊断**：**诊断完成，等待架构师审核**。通过 APK 静态审计（manifest、`accessibility.js`、类型声明、`AccessibilityGlobals`/`SelectToSpeakService` DEX 字节码）、Node 运行时只读实例读取、系统 settings/dumpsys 只读采集与 MCP 前后对照确认：**Bot.js 自身无障碍服务组件 `org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService` 未在系统 `enabled_accessibility_services` 中，也无活动绑定**；系统只启用并绑定 AutoJs6 的 `AccessibilityServiceUsher`。Bot.js Node 在 `org.botjs.app:script` 进程（PID 14790，engine/executionId 21）读取 `accessibility.accessibility`（`AccessibilityImpl` 实例）得 `enabled=false`、`service=null`；namespace 的 `enabled/service` 实为 `undefined`，更正前轮预检错误。T1/T2/T3/T5 PASS；T4 其他运行上下文对比 NOT TESTED（无第二合法上下文，未创建/停止/重启）；T5 仅评估（唯一直接候选：用户手动在系统无障碍设置启用 Bot.js 服务并保留 AutoJs6；本阶段不执行）；未截图、未改设置/服务/进程、未改 Provider/APK/MCP；D1 继续 BLOCKED，Phase 2B.2 资源管理继续 BLOCKED，未进入 Phase 2C。见 [`reports/phase-2b-2-3-1-accessibility-binding-diagnostic.md`](reports/phase-2b-2-3-1-accessibility-binding-diagnostic.md)。
 - **尚未开始 / 未集成**：正式入口接入、`Actions`、`Vision` / OCR、`Game Layer`。实验代码仍位于 `experiments/node-media-projection/`，不接入正式入口。**未引入 Rhino**。
 
 > 当前实测环境：MuMu 模拟器 / Android 12 / 720×1280 竖屏 / Bot.js 1.0.4 / Node.js v16.14.0 / 显示刷新率 **15 FPS**。
@@ -28,7 +29,8 @@
 | **Phase 2B.2** | **Frame Stream / Timing / Resource Management：`consumeNextFrame()` 真实新帧接口、帧序号与单调时钟统计、单消费者 BUSY、慢消费者无队列背压、并发 `stop()` 单飞、Image 生命周期；真机 T1–T9 + 回归** | **功能核心通过；资源管理验收 BLOCKED（2B.2.1/2B.2.2 已完成调查并确认 Bot.js 原生释放缺陷；未接入 `main.node.js`）** | `reports/phase-2b-2-frame-stream.md`、`tests/screen_provider/out/`（含 `regression_*`） |
 | **Phase 2B.2.1** | **资源生命周期专项审计：干净基线、单次会话释放 3 次、多会话 1/3/5/10、T5 正常/pending 对照、Provider/Bot.js/Android 归因** | **审计完成；资源管理 BLOCKED（每次会话新增 1 个 `org.autojs.screen_capture` VirtualDisplay 条目且 stop/退出后不释放；T5 pending 底层 nextImage 30s 未 settle、引擎不退出）；未修改 Provider、未进入 Phase 2C** | `reports/phase-2b-2-1-resource-lifecycle-audit.md`、`tests/screen_provider/resource_audit/` |
 | **Phase 2B.2.2** | **Bot.js 1.0.4 原生生命周期只读调查：APK 版本/哈希核验、JS `media_projection.js` 与 `NativeMediaProjection` DEX 字节码、`nextImage()` 取消语义、四种方案对比** | **调查完成；资源管理继续 BLOCKED（确认 `createVirtualDisplay` 返回值未保存导致 `VirtualDisplay.release()` 不可达；`nextImage()` 等待中无法取消）；未执行新设备会话实验、未修改 Provider/APK/MCP、未进入 Phase 2C；方案 D1 获批进入 2B.2.3 独立验证** | `reports/phase-2b-2-2-botjs-native-lifecycle.md`、`tests/screen_provider/native_lifecycle_audit/` |
-| **Phase 2B.2.3** | **Accessibility Screenshot 后端可行性验证（D1）：纯 Node `accessibility.takeScreenshot()` API 存在性/可用性、PNG 复读、60 秒串行吞吐、VirtualDisplay 资源对照、服务异常与自然退出，3 次独立运行** | **审计完成；结果 BLOCKED（当前 Bot.js Node 运行时 `accessibility.enabled=false` / `service=null`；T1/T2/T3/T5 只读预检阻断，实际截图/PNG/吞吐 NOT TESTED；T5 只读识别与 BLOCKED 报告 PASS；T4 控制运行 VirtualDisplay 11 个 ID 不变但 D1 效应 NOT TESTED；T6 三次自然退出控制项 PASS）；未修改无障碍服务、Provider/APK/MCP，未进入 Phase 2C** | `reports/phase-2b-2-3-accessibility-screenshot-audit.md`、`tests/screen_provider/accessibility_screenshot_audit/` |
+| **Phase 2B.2.3** | **Accessibility Screenshot 后端可行性验证（D1）：纯 Node `accessibility.takeScreenshot()` API 存在性/可用性、PNG 复读、60 秒串行吞吐、VirtualDisplay 资源对照、服务异常与自然退出，3 次独立运行** | **审计完成；结果 BLOCKED（当前 Bot.js Node 运行时 `accessibility.accessibility.enabled=false` / `service=null`；T1/T2/T3/T5 只读预检阻断，实际截图/PNG/吞吐 NOT TESTED；T5 只读识别与 BLOCKED 报告 PASS；T4 控制运行 VirtualDisplay 11 个 ID 不变但 D1 效应 NOT TESTED；T6 三次自然退出控制项 PASS）；注：原预检读取 namespace 字段有误，正确实例读取由 2B.2.3.1 更正后仍为 false/null；未修改无障碍服务、Provider/APK/MCP，未进入 Phase 2C** | `reports/phase-2b-2-3-accessibility-screenshot-audit.md`、`tests/screen_provider/accessibility_screenshot_audit/` |
+| **Phase 2B.2.3.1** | **Accessibility Service Binding 只读诊断：APK manifest/`accessibility.js`/类型/DEX 静态审计、Node 运行时实例 getter 与进程/引擎信息、系统 settings/dumpsys/进程只读采集、其他上下文对比、恢复方式评估** | **诊断完成（T1/T2/T3/T5 PASS；T4 NOT TESTED）；根因确认 Bot.js 自身 `SelectToSpeakService` 未启用/未绑定，系统仅启用 AutoJs6 服务，Node 实例 `enabled=false`/`service=null`；更正前轮 namespace 读取错误；未截图/改设置/改服务/重启/杀进程；D1 继续 BLOCKED，Phase 2B.2 资源管理继续 BLOCKED，未进入 Phase 2C；等待架构师审核** | `reports/phase-2b-2-3-1-accessibility-binding-diagnostic.md`、`tests/screen_provider/accessibility_screenshot_audit/binding_diagnostic/` |
 
 ## 环境
 
@@ -72,6 +74,7 @@ MiniGameBot/
 │       ├── resource_audit/      # Phase 2B.2.1 资源生命周期专项审计
 │       ├── native_lifecycle_audit/ # Phase 2B.2.2 Bot.js 1.0.4 原生生命周期只读审计
 │       ├── accessibility_screenshot_audit/ # Phase 2B.2.3 方案 D1 可行性审计（T1–T6 脚本与 run1–run3 证据）
+│       │   └── binding_diagnostic/ # Phase 2B.2.3.1 无障碍服务绑定只读诊断（脚本 + evidence/run1）
 │       └── out/                 # 真机结果 JSON/日志 + 历史 attempt + regression_*；PNG/临时文件排除
 ├── experiments/
 │   └── node-media-projection/   # Phase 2A / 2A.1 独立实验区（不接入正式入口）
@@ -84,7 +87,8 @@ MiniGameBot/
     ├── phase-2b-2-frame-stream.md          # Phase 2B.2 帧流/时间管理报告
     ├── phase-2b-2-1-resource-lifecycle-audit.md # Phase 2B.2.1 资源生命周期审计
     ├── phase-2b-2-2-botjs-native-lifecycle.md   # Phase 2B.2.2 原生生命周期只读调查
-    └── phase-2b-2-3-accessibility-screenshot-audit.md # Phase 2B.2.3 方案 D1 可行性审计
+    ├── phase-2b-2-3-accessibility-screenshot-audit.md # Phase 2B.2.3 方案 D1 可行性审计
+    └── phase-2b-2-3-1-accessibility-binding-diagnostic.md # Phase 2B.2.3.1 无障碍服务绑定只读诊断
 ```
 
 ## 运行与复现
@@ -139,7 +143,20 @@ Set-Location D:\MiniGameBot
 & .\tests\screen_provider\accessibility_screenshot_audit\t4_resource_comparison.ps1 -RunName run3
 ```
 
-- 2026-12-28 三次独立运行结果：当前 Bot.js Node 运行时 `accessibility.enabled=false`、`accessibility.service=null`，T1/T2/T3/T5 均在只读预检报告 `BLOCKED` 且未调用截图；T5 只读识别与 BLOCKED 报告子项 PASS；T4 阻断控制运行前后及 0/5/30 秒 VirtualDisplay 均为 11 个、ID `40..50` 不变（D1 效应 NOT TESTED）；T6 三次运行 12 个脚本全部 `finished` 自然退出、无人工停止、无 `stopAll`/杀进程。详细结果与分类见 [`reports/phase-2b-2-3-accessibility-screenshot-audit.md`](reports/phase-2b-2-3-accessibility-screenshot-audit.md)。
+- 2026-12-28 三次独立运行结果：当前 Bot.js Node 运行时 `accessibility.accessibility.enabled=false`、`accessibility.accessibility.service=null`，T1/T2/T3/T5 均在只读预检报告 `BLOCKED` 且未调用截图；T5 只读识别与 BLOCKED 报告子项 PASS；T4 阻断控制运行前后及 0/5/30 秒 VirtualDisplay 均为 11 个、ID `40..50` 不变（D1 效应 NOT TESTED）；T6 三次运行 12 个脚本全部 `finished` 自然退出、无人工停止、无 `stopAll`/杀进程。详细结果与分类见 [`reports/phase-2b-2-3-accessibility-screenshot-audit.md`](reports/phase-2b-2-3-accessibility-screenshot-audit.md)。（旧预检读取 namespace 字段有误；正确实例读取见 Phase 2B.2.3.1。）
+
+### Phase 2B.2.3.1 — Accessibility Service Binding 只读诊断
+
+- 目录：`tests/screen_provider/accessibility_screenshot_audit/binding_diagnostic/`（说明见该目录 `README.md`）。
+- 命令（T1 静态审计；T2/T3 宿主只读采集，使用现有 `D:\botjs\verify\mcp.ps1`，不得打印/提交 token）：
+
+```powershell
+Set-Location D:\MiniGameBot\tests\screen_provider\accessibility_screenshot_audit\binding_diagnostic
+python .\audit_accessibility_binding.py --apk D:\botjs\audit\org.botjs.app-1.0.4-base.apk --out .\evidence\t1_apk_binding_audit.json
+& .\run_binding_diagnostic.ps1 -RunName run1
+```
+
+- 2026-12-28 只读诊断结果：APK 静态证据确认 Bot.js 包声明了 `SelectToSpeakService`（进程 `:script`，`BIND_ACCESSIBILITY_SERVICE`），但系统 `enabled_accessibility_services` / `dumpsys accessibility` 的 Enabled 与 Bound 仅含 AutoJs6 的 `AccessibilityServiceUsher`；Bot.js MCP `accessibility status` 前后均为 `state=disabled, systemEnabled=false`。Node 运行时（PID 14790，`org.botjs.app:script`，executionId=21）读取 `require('accessibility').accessibility` 实例得 `enabled=false`、`service=null`；namespace 的 `enabled/service` 为 `undefined`（复现并更正 Phase 2B.2.3 的读取错误）。T2 在 1706 ms 自然退出；未调用截图/服务开关/`clearCache`/`requiresService`/`engines.stop`/杀进程，未改设置；T4 NOT TESTED；T5 仅评估不执行。详见 [`reports/phase-2b-2-3-1-accessibility-binding-diagnostic.md`](reports/phase-2b-2-3-1-accessibility-binding-diagnostic.md)。
 
 ### Phase 2A / 2A.1 独立实验（历史）
 
@@ -196,7 +213,7 @@ Phase 1 完整结果、日志样例、失败记录与排障过程见 `reports/ph
 | 30 FPS / 60 FPS 性能与帧流稳定性 | 未测试（NOT TESTED） | 当前仅 15 FPS 显示环境实测；代码无固定 FPS 假设 |
 | Phase 2B.2 T9 15 FPS 环境 60 秒实测 | **已验证（843 帧 / 60014 ms ≈ 14.047 fps；平均间隔 70.878 ms，p50 66.647 ms，p95 95.512 ms，max 725.896 ms；0 超时/0 错误）** | 仅当前 MuMu 环境；不声明 30/60 FPS、横屏、VMOS、云手机 |
 | 长时间稳定性与 Android 原生内存/句柄泄漏 | **资源管理 BLOCKED（Phase 2B.2.1 审计确认 VirtualDisplay 条目不释放，T5 pending 不退出；Phase 2B.2.2 确认原生释放缺陷；RSS 仅作辅助观察，不单凭 RSS 判定原生泄漏）** | 当前 MuMu 环境；需 Bot.js/Android 层修复或经架构师确认的回收方案 |
-| Phase 2B.2.3 `accessibility.takeScreenshot()` 替代截图后端（D1） | **API 存在已确认（PASS）；实际可用 BLOCKED（Bot.js Node 运行时 `enabled=false`、`service=null`）；图片有效性 / PNG 保存复读 / 60 秒吞吐 / D1 VirtualDisplay 效应 NOT TESTED；只读识别与 BLOCKED 报告 PASS；服务失效后 Promise 行为 UNKNOWN** | 当前 MuMu / Bot.js 1.0.4 / Node 16.14.0 / 15 FPS；需恢复无障碍服务实例后重测；正式 Provider 未切换 |
+| Phase 2B.2.3 `accessibility.takeScreenshot()` 替代截图后端（D1） | **API 存在已确认（PASS）；实际可用 BLOCKED（Bot.js Node 运行时 `accessibility.accessibility.enabled=false`、`service=null`，根因为 Bot.js 自身无障碍组件 `SelectToSpeakService` 未启用/未绑定，Phase 2B.2.3.1 已确认）；图片有效性 / PNG 保存复读 / 60 秒吞吐 / D1 VirtualDisplay 效应 NOT TESTED；只读识别与 BLOCKED 报告 PASS；服务失效后 Promise 行为 UNKNOWN** | 当前 MuMu / Bot.js 1.0.4 / Node 16.14.0 / 15 FPS；需经架构师批准由用户手动启用 Bot.js 无障碍服务后重测；正式 Provider 未切换 |
 
 ## 约束
 
@@ -209,5 +226,5 @@ Phase 1 完整结果、日志样例、失败记录与排障过程见 `reports/ph
 
 ## 说明
 
-- 版本：Phase 1 Core Skeleton 0.1.0（已冻结）+ Phase 2A / 2A.1 独立实验（已验证）+ Phase 2B.1 正式 Screen Provider（核心验收通过）+ Phase 2B.2 帧流/计时（功能核心通过）+ Phase 2B.2.1 资源生命周期专项审计（资源管理 BLOCKED）+ Phase 2B.2.2 Bot.js 1.0.4 原生生命周期只读调查（确认 Native 释放缺陷，继续 BLOCKED）+ Phase 2B.2.3 Accessibility Screenshot 后端可行性验证（D1 独立审计完成；当前运行时无障碍服务实例不可用，结果 BLOCKED，待审阅）；正式 Provider 尚未接入 `main.node.js`
-- 下一步：提交 Phase 2B.2.3 审计脚本、三次独立运行证据与报告，等待架构师审阅；是否等待 Bot.js 官方修复（方案 A）、恢复无障碍服务环境后补做 D1 实测，或调整替代方案由架构师确认后再行动；本轮不进入 Phase 2C Actions / Vision / OCR、不接入 `main.node.js`、不引入 Rhino。
+- 版本：Phase 1 Core Skeleton 0.1.0（已冻结）+ Phase 2A / 2A.1 独立实验（已验证）+ Phase 2B.1 正式 Screen Provider（核心验收通过）+ Phase 2B.2 帧流/计时（功能核心通过）+ Phase 2B.2.1 资源生命周期专项审计（资源管理 BLOCKED）+ Phase 2B.2.2 Bot.js 1.0.4 原生生命周期只读调查（确认 Native 释放缺陷，继续 BLOCKED）+ Phase 2B.2.3 Accessibility Screenshot 后端可行性验证（D1 独立审计完成；结果 BLOCKED）+ Phase 2B.2.3.1 Accessibility Service Binding 只读诊断（确认 Bot.js 自身无障碍组件未启用/未绑定，更正前轮 namespace 读取错误；等待架构师审核）；正式 Provider 尚未接入 `main.node.js`
+- 下一步：等待架构师审核 Phase 2B.2.3.1 报告与证据；恢复无障碍服务（如用户手动启用 Bot.js `SelectToSpeakService` 并保留 AutoJs6）须经架构师批准后另案执行，本阶段不执行任何恢复；不自动进入 Phase 2C Actions / Vision / OCR、不接入 `main.node.js`、不引入 Rhino。

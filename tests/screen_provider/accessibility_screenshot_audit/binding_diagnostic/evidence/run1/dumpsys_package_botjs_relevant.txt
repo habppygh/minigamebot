@@ -1,0 +1,9 @@
+      android.accessibilityservice.AccessibilityService:
+        55b09fc org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService filter 9b63885 permission android.permission.BIND_ACCESSIBILITY_SERVICE
+          Action: "android.accessibilityservice.AccessibilityService"
+        55b09fc org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService filter 9b63885 permission android.permission.BIND_ACCESSIBILITY_SERVICE
+          Action: "android.accessibilityservice.AccessibilityService"
+    versionCode=10004 minSdk=24 targetSdk=33
+    versionName=1.0.4
+      android.permission.BIND_ACCESSIBILITY_SERVICE
+      android.accessibilityservice.AccessibilityService

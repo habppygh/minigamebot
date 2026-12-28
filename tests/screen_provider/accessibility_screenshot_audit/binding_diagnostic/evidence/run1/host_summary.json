@@ -1,0 +1,202 @@
+{
+  "diagnostic": "phase-2b-2-3-1-accessibility-binding-diagnostic",
+  "run": "run1",
+  "startedAt": "2026-12-28T15:21:22.8898784+08:00",
+  "finishedAt": "2026-12-28T15:21:28.1533205+08:00",
+  "readOnly": true,
+  "forbiddenActions": {
+    "takeScreenshot": false,
+    "requestScreenCapture": false,
+    "mediaProjection": false,
+    "enableService": false,
+    "clearCache": false,
+    "requiresServiceCalled": false,
+    "systemSettingsWrite": false,
+    "accessibilityServiceToggle": false,
+    "botjsRestart": false,
+    "processKill": false,
+    "enginesStop": false,
+    "enginesStopAll": false
+  },
+  "device": {
+    "serial": "emulator-5554",
+    "adbDevices": [
+      "List of devices attached",
+      "emulator-5554          device product:a52xq model:SM_A5260 device:a52xq transport_id:7",
+      ""
+    ],
+    "enabledAccessibilityServices": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
+    "accessibilityEnabled": "1",
+    "boundServicesLines": [
+      "Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}"
+    ],
+    "enabledServicesLines": [
+      "Enabled services:{{org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher}}"
+    ],
+    "bindingServicesLines": [
+      "Binding services:{}"
+    ],
+    "crashedServicesLines": [
+      "Crashed services:{}"
+    ],
+    "registeredClientsLines": [
+      "Registered clients:{",
+      "[org.botjs.app][com.habppygh.shuzhi.recognizer][org.autojs.autojs6]}]",
+      "Registered clients:{"
+    ],
+    "processes": [
+      {
+        "raw": "u0_a52        2496  1096 13788876 104164 0                  0 S org.botjs.app",
+        "pid": "2496",
+        "name": "org.botjs.app"
+      },
+      {
+        "raw": "u0_a52        2778  1096 13770124 100612 0                  0 S org.botjs.app:inputmethod",
+        "pid": "2778",
+        "name": "org.botjs.app:inputmethod"
+      },
+      {
+        "raw": "u0_a52        2815  1096 13787616 111608 0                  0 S org.botjs.app:remote",
+        "pid": "2815",
+        "name": "org.botjs.app:remote"
+      },
+      {
+        "raw": "u0_a50        4120  1096 12785184 81780 0                   0 S com.habppygh.shuzhi.recognizer",
+        "pid": "4120",
+        "name": "com.habppygh.shuzhi.recognizer"
+      },
+      {
+        "raw": "u0_a42        5759  1096 13406592 118756 0                  0 S org.autojs.autojs6",
+        "pid": "5759",
+        "name": "org.autojs.autojs6"
+      },
+      {
+        "raw": "u0_a52       14790  1096 14261324 408560 0                  0 S org.botjs.app:script",
+        "pid": "14790",
+        "name": "org.botjs.app:script"
+      }
+    ],
+    "deviceInfo": [
+      "ro.build.version.release=12 ro.build.version.sdk=32 wm_size=Physical size: 720x1280 wm_density=Physical density: 320"
+    ]
+  },
+  "t2": {
+    "executionId": 21,
+    "mcpStatus": "finished",
+    "mcpDurationMs": 1706,
+    "naturalExit": true,
+    "enginesAfterCount": 0,
+    "manualStopUsed": false,
+    "stuckScreenshot": null,
+    "resultPulled": true,
+    "resultFile": "t2_runtime_readonly.result.json",
+    "runtime": {
+      "pid": 14790,
+      "ppid": 1096,
+      "execPath": "node",
+      "argv": [
+        "node",
+        "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/binding_diagnostic/t2_runtime_readonly.node.js"
+      ],
+      "cwd": "/storage/emulated/0/botjs/mcp",
+      "filename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/binding_diagnostic/t2_runtime_readonly.node.js",
+      "dirname": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/binding_diagnostic",
+      "mainFilename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/binding_diagnostic/t2_runtime_readonly.node.js",
+      "processTitle": "Pluto.js v8",
+      "procCmdline": "org.botjs.app:script",
+      "processVersions": {
+        "node": "v16.14.0",
+        "autojspro": "Pro 9.3.11-0"
+      },
+      "myEngine": {
+        "id": 21,
+        "engineObjectString": "[object Object]",
+        "prototypeProperties": [
+          "constructor",
+          "execArgv",
+          "handler",
+          "addListener",
+          "on",
+          "once",
+          "removeListener",
+          "off",
+          "removeAllListeners",
+          "setMaxListeners",
+          "getMaxListeners",
+          "listeners",
+          "rawListeners",
+          "listenerCount",
+          "prependListener",
+          "prependOnceListener",
+          "eventNames"
+        ]
+      }
+    },
+    "summary": {
+      "namespaceEnabledRaw": {
+        "type": "undefined",
+        "value": null
+      },
+      "namespaceServiceRaw": {
+        "type": "undefined",
+        "value": null
+      },
+      "namespaceHasOwnEnabled": false,
+      "namespaceHasOwnService": false,
+      "instancePresent": true,
+      "instanceEnabled": false,
+      "instanceServicePresent": false,
+      "instanceRequiresServiceCallable": true,
+      "instanceRequiresServiceCalled": false,
+      "myEngineId": 21,
+      "pid": 14790
+    }
+  },
+  "mcpAccessibilityStatusBefore": {
+    "ok": true,
+    "op": "status",
+    "service": false,
+    "connected": false,
+    "systemEnabled": false,
+    "state": "disabled"
+  },
+  "mcpAccessibilityStatusAfter": {
+    "ok": true,
+    "op": "status",
+    "service": false,
+    "connected": false,
+    "systemEnabled": false,
+    "state": "disabled"
+  },
+  "enginesBefore": {
+    "count": 0,
+    "executions": []
+  },
+  "enginesAfter": {
+    "count": 0,
+    "executions": []
+  },
+  "t4OtherRuntimeContext": {
+    "classification": "NOT TESTED",
+    "reason": "未发现已存在的其他合法 Bot.js 脚本运行上下文；未启动、停止或重启任何上下文/服务，仅观察当前唯一 Node 脚本运行环境。",
+    "enginesBeforeCount": 0,
+    "enginesAfterCount": 0
+  },
+  "evidenceFiles": [
+    "adb_devices.txt",
+    "secure_accessibility_settings.txt",
+    "dumpsys_accessibility.txt",
+    "ps_relevant.txt",
+    "dumpsys_activity_processes_relevant.txt",
+    "dumpsys_package_botjs_relevant.txt",
+    "dumpsys_package_autojs6_relevant.txt",
+    "device_info.txt",
+    "mcp_engines_before.json",
+    "mcp_accessibility_status_before.json",
+    "push_t2.txt",
+    "mcp_t2_runtime_readonly.json",
+    "mcp_engines_after.json",
+    "t2_runtime_readonly.result.json",
+    "mcp_accessibility_status_after.json"
+  ]
+}

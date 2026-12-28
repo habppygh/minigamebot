@@ -1,0 +1,667 @@
+{
+  "audit": "phase-2b-2-3-1-accessibility-binding-t1-static",
+  "generated_at_utc": "2026-12-28T07:20:40.200419+00:00",
+  "read_only": true,
+  "apk": {
+    "path": "D:\\botjs\\audit\\org.botjs.app-1.0.4-base.apk",
+    "size_bytes": 199859307,
+    "sha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+    "expected_sha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+    "sha256_matches_expected": true
+  },
+  "assets": {
+    "accessibility.js": {
+      "apk_path": "assets/v8/built_in_modules/accessibility.js",
+      "size_bytes": 42450,
+      "sha256": "47f4d62b9f25cd5457564d07fd83c6dba321880f5345e438a7656c9bbc7c0561",
+      "expected_sha256": "47f4d62b9f25cd5457564d07fd83c6dba321880f5345e438a7656c9bbc7c0561",
+      "sha256_matches_expected": true
+    },
+    "libautojs9.d.ts": {
+      "apk_path": "assets/flutter_assets/assets/project_templates/nodejs_empty/node_modules/@autojs/types-pro9/libautojs9.d.ts",
+      "size_bytes": 579417,
+      "sha256": "fce91658df321dd30d6a7a8062a4f8ac1cffecb72a7ce7a1096c3c4eb80be3ab",
+      "expected_sha256": "fce91658df321dd30d6a7a8062a4f8ac1cffecb72a7ce7a1096c3c4eb80be3ab",
+      "sha256_matches_expected": true
+    }
+  },
+  "manifest": {
+    "package": "org.botjs.app",
+    "versionName": "1.0.4",
+    "versionCode": "10004",
+    "services_relevant": [
+      {
+        "name": "org.botjs.app.feature.devtools.mcp.McpService",
+        "process": ":script",
+        "permission": null,
+        "exported": "false",
+        "enabled": "true",
+        "intent_filter_actions": []
+      },
+      {
+        "name": "org.botjs.app.feature.devtools.screenshot.ScreenshotBallService",
+        "process": ":script",
+        "permission": null,
+        "exported": "false",
+        "enabled": "true",
+        "intent_filter_actions": []
+      },
+      {
+        "name": "com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+        "process": ":script",
+        "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+        "exported": "true",
+        "enabled": null,
+        "intent_filter_actions": [
+          "android.accessibilityservice.AccessibilityService",
+          "android.intent.action.TTS_SERVICE"
+        ]
+      }
+    ],
+    "checks": {
+      "package_is_org_botjs_app": true,
+      "version_is_1_0_4_10004": true,
+      "botjs_accessibility_service_declared": true
+    }
+  },
+  "accessibility_js": {
+    "apk_path": "assets/v8/built_in_modules/accessibility.js",
+    "size_bytes": 42450,
+    "sha256": "47f4d62b9f25cd5457564d07fd83c6dba321880f5345e438a7656c9bbc7c0561",
+    "snippets": {
+      "module_binding_line_34": {
+        "line_start": 34,
+        "line_end": 36,
+        "text": "const accessibilityGlobals = $autojs.__internals.accessibilityGlobals;\nconst context = $autojs.androidContext;\nconst $java = $autojs.java;"
+      },
+      "enableService": {
+        "found": true,
+        "line_start": 285,
+        "line_end": 298,
+        "text": "enableService(options = {}) {\n        return __awaiter(this, void 0, void 0, function* () {\n            if (typeof (options.timeout) === 'undefined') {\n                return yield this.enableServiceInternal(options);\n            }\n            return new Promise((resolve, reject) => {\n                const timeout = setTimeout(() => {\n                    reject(new lang_1.TimeoutError());\n                }, options.timeout);\n                this.enableServiceInternal(options).then(resolve).catch(reject)\n                    .finally(() => clearTimeout(timeout));\n            });\n        });\n    }"
+      },
+      "enableServiceInternal": {
+        "found": true,
+        "line_start": 299,
+        "line_end": 331,
+        "text": "enableServiceInternal(options) {\n        return __awaiter(this, void 0, void 0, function* () {\n            let service = this.service;\n            if (service) {\n                return this.service;\n            }\n            if (settings_1.enableAccessibilityServiceByRoot.value || this.hasSecureSettingsPermission()) {\n                const AccessibilityServiceTool = classes.AccessibilityServiceTool.INSTANCE;\n                try {\n                    yield AccessibilityServiceTool.ensureAccessibilityServiceEnabledBlocking.invoke(AccessibilityServiceTool, [context], 'io');\n                }\n                catch (e) {\n                }\n                if (this.service) {\n                    return this.service;\n                }\n            }\n            let toast = null;\n            switch (typeof options.toast) {\n                case 'string':\n                    toast = options.toast;\n                    break;\n                case 'boolean':\n                    toast = options.toast ? TOAST_MESSAGE_DEFAULT : null;\n                    break;\n            }\n            if (toast != null) {\n                (0, toast_1.showToast)(toast);\n            }\n            this.goToSettings();\n            return accessibilityGlobals.getServiceAsync();\n        });\n    }"
+      },
+      "service_getter": {
+        "found": true,
+        "line_start": 332,
+        "line_end": 334,
+        "text": "get service() {\n        return accessibilityGlobals.getService();\n    }"
+      },
+      "enabled_getter": {
+        "found": true,
+        "line_start": 335,
+        "line_end": 337,
+        "text": "get enabled() {\n        return this.service != null;\n    }"
+      },
+      "goToSettings": {
+        "found": true,
+        "line_start": 338,
+        "line_end": 341,
+        "text": "goToSettings() {\n        context.startActivity(new classes.Intent(classes.Settings.ACTION_ACCESSIBILITY_SETTINGS)\n            .addFlags(classes.Intent.FLAG_ACTIVITY_NEW_TASK));\n    }"
+      },
+      "requiresService": {
+        "found": true,
+        "line_start": 360,
+        "line_end": 366,
+        "text": "requiresService(message = 'accessibility service is not enabled') {\n        const service = this.service;\n        if (!service) {\n            throw new Error(message);\n        }\n        return service;\n    }"
+      },
+      "clearCache": {
+        "found": true,
+        "line_start": 367,
+        "line_end": 369,
+        "text": "clearCache() {\n        accessibilityGlobals.clearCache();\n    }"
+      },
+      "singleton_assignment": {
+        "line_start": 400,
+        "line_end": 402,
+        "text": "AccessibilityImpl.instance = new AccessibilityImpl();\nconst accessibilityInternal = AccessibilityImpl.instance;\n/**"
+      },
+      "accessibility_export": {
+        "line_start": 411,
+        "line_end": 412,
+        "text": "exports.accessibility = accessibilityInternal;\nconst TAB_TIMEOUT = android.view.ViewConfiguration.getTapTimeout() + 50;"
+      },
+      "takeScreenshot": {
+        "found": true,
+        "line_start": 823,
+        "line_end": 835,
+        "text": "function takeScreenshot(displayId = 0) {\n    return __awaiter(this, void 0, void 0, function* () {\n        device_1.OS.requiresAndroidVersion(device_1.OS.ANDROID_R);\n        const service = accessibilityInternal.requiresService();\n        const bitmap = yield accessibilityGlobals.takeScreenshot(service, displayId);\n        if (!bitmap) {\n            throw new Error(\"bitmap is null\");\n        }\n        const image = image_1.Image.ofBitmap(bitmap);\n        bitmap.recycle();\n        return image;\n    });\n}"
+      }
+    },
+    "namespace_export_patterns": {
+      "exports_enabled_assignment": false,
+      "exports_service_assignment": false,
+      "defineProperty_exports_enabled": false,
+      "defineProperty_exports_service": false
+    },
+    "checks": {
+      "module_binds_accessibilityGlobals_from_internals": true,
+      "exports_accessibility_is_instance": true,
+      "module_namespace_exports_enabled_service_absent": true,
+      "service_getter_calls_accessibilityGlobals_getService": true,
+      "enabled_getter_is_service_not_null": true,
+      "requiresService_throws_when_service_null": true,
+      "requiresService_only_reads_service": true,
+      "enableService_is_public_instance_method": true,
+      "enableServiceInternal_reads_service_first": true,
+      "enableServiceInternal_can_call_AccessibilityServiceTool": true,
+      "enableServiceInternal_opens_settings": true,
+      "enableServiceInternal_awaits_getServiceAsync": true,
+      "goToSettings_opens_ACTION_ACCESSIBILITY_SETTINGS": true,
+      "clearCache_delegates_accessibilityGlobals_clearCache": true,
+      "takeScreenshot_requiresService_first": true
+    }
+  },
+  "types": {
+    "apk_path": "assets/flutter_assets/assets/project_templates/nodejs_empty/node_modules/@autojs/types-pro9/libautojs9.d.ts",
+    "size_bytes": 579417,
+    "sha256": "fce91658df321dd30d6a7a8062a4f8ac1cffecb72a7ce7a1096c3c4eb80be3ab",
+    "module_line_start": 6970,
+    "interface_accessibility_line": 7046,
+    "snippet_header": {
+      "line_start": 6970,
+      "line_end": 7015,
+      "text": "declare module \"accessibility\" {\n    import { Rect, UiObject } from \"ui_object\";\n    import EventEmitter from 'events';\n    import { Image } from \"image\";\n    import { SelectorQuery, UiSelector } from \"ui_selector\";\n    /**\n     * @中文\n     *\n     * 无障碍服务 启用配置\n     *\n     * @eng\n     *\n     * Accessibility service enable configuration\n     */\n    export interface EnableServiceOptions {\n        /**\n         * @中文\n         *\n         * 是否启用气泡提示\n         *\n         * @eng\n         *\n         * Whether to enable toast notification\n         */\n        toast?: string | boolean;\n        timeout?: number;\n    }\n    /**\n     * @中文\n     *\n     * 气泡事件\n     *\n     * @eng\n     *\n     * Toast event\n     */\n    export interface ToastEvent {\n        /**\n         * @中文\n         *\n         * 气泡提示文本\n         *\n         * @eng\n         *\n         * Toast message\n         */"
+    },
+    "snippet_service_enabled": {
+      "line_start": 7078,
+      "line_end": 7103,
+      "text": "         * Enable accessibility service, if no permission will request permission and wait for user to grant permission\n         *\n         * @param options enable configuration\n         */\n        enableService(options?: EnableServiceOptions): Promise<android.accessibilityservice.AccessibilityService>;\n        /**\n         * @中文\n         *\n         * 安卓无障碍服务实例\n         *\n         * @eng\n         *\n         * Android accessibility service instance\n         */\n        readonly service: android.accessibilityservice.AccessibilityService | null;\n        /**\n         * @中文\n         *\n         * 无障碍服务是否启用\n         *\n         * @eng\n         *\n         * Whether accessibility service is enabled\n         */\n        readonly enabled: boolean;\n        /**"
+    },
+    "snippet_clearCache": {
+      "line_start": 7181,
+      "line_end": 7190,
+      "text": "         * @中文\n         *\n         * 清除无障碍控件缓存。\n         *\n         * @eng\n         *\n         * Clear the accessibility cache of ui object.\n         */\n        clearCache(): void;\n    }"
+    },
+    "snippet_export_accessibility_and_takeScreenshot": {
+      "export_accessibility": {
+        "line_start": 7191,
+        "line_end": 7200,
+        "text": "    /**\n     * @中文\n     *\n     * 无障碍服务实例\n     *\n     * @eng\n     *\n     * Accessibility service instance\n     */\n    export const accessibility: Accessibility;"
+      },
+      "takeScreenshot": {
+        "line_start": 7525,
+        "line_end": 7544,
+        "text": "     */\n    export function showLauncherAllApps(): boolean;\n    /**\n     * @中文\n     *\n     * 截屏。需要安卓11或以上。\n     *\n     * @param displayId 屏幕ID。\n     * @returns 返回截屏图片的Promise。\n     *\n     * @eng\n     *\n     * Take a screenshot. Requires Android 11 or higher.\n     *\n     * @param displayId Screen ID.\n     * @returns A Promise that resolves to the screenshot image.\n     */\n    export function takeScreenshot(displayId?: number): Promise<Image>;\n    /**\n     * @中文"
+      }
+    },
+    "checks": {
+      "module_found": true,
+      "module_lines": [
+        6970,
+        7735
+      ],
+      "interface_accessibility_found": true,
+      "export_const_accessibility_found": true,
+      "instance_readonly_enabled_declared": true,
+      "instance_readonly_service_declared": true,
+      "enableService_declared": true,
+      "clearCache_declared": true,
+      "namespace_export_enabled_or_service_absent": true,
+      "takeScreenshot_export_line": 7542
+    }
+  },
+  "dex": {
+    "dex_files_scanned": [
+      "classes.dex",
+      "classes10.dex",
+      "classes11.dex",
+      "classes12.dex",
+      "classes13.dex",
+      "classes14.dex",
+      "classes2.dex",
+      "classes3.dex",
+      "classes4.dex",
+      "classes5.dex",
+      "classes6.dex",
+      "classes7.dex",
+      "classes8.dex",
+      "classes9.dex"
+    ],
+    "accessibility_globals": {
+      "found": true,
+      "dex_name": "classes6.dex",
+      "dex_sha256": "8fd27a1b6b6547d6a682d191eea687754444a40589dfb17bc2189e5f94e0df04",
+      "class": "Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;",
+      "superclass": "Ljava/lang/Object;",
+      "fields": [
+        {
+          "name": "getServiceCallbacks",
+          "descriptor": "Ljava/util/ArrayList;",
+          "access": "private final"
+        },
+        {
+          "name": "plutoJS",
+          "descriptor": "Lorg/autojs/autojspro/v8/PlutoJS;",
+          "access": "private final"
+        }
+      ],
+      "methods": {
+        "<init>(Lorg/autojs/autojspro/v8/PlutoJS;)V": {
+          "name": "<init>",
+          "descriptor": "(Lorg/autojs/autojspro/v8/PlutoJS;)V",
+          "access": "public constructor",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "const-string",
+              "output": "v0, \"plutoJS\""
+            },
+            {
+              "offset": 4,
+              "opcode": "invoke-static",
+              "output": "v2, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 10,
+              "opcode": "invoke-direct",
+              "output": "v1, Ljava/lang/Object;-><init>()V"
+            },
+            {
+              "offset": 16,
+              "opcode": "iput-object",
+              "output": "v2, v1, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;->plutoJS Lorg/autojs/autojspro/v8/PlutoJS;"
+            },
+            {
+              "offset": 20,
+              "opcode": "new-instance",
+              "output": "v2, Ljava/util/ArrayList;"
+            },
+            {
+              "offset": 24,
+              "opcode": "invoke-direct",
+              "output": "v2, Ljava/util/ArrayList;-><init>()V"
+            },
+            {
+              "offset": 30,
+              "opcode": "iput-object",
+              "output": "v2, v1, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;->getServiceCallbacks Ljava/util/ArrayList;"
+            },
+            {
+              "offset": 34,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "clearCache()V": {
+          "name": "clearCache",
+          "descriptor": "()V",
+          "access": "public final",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "invoke-static",
+              "output": "Lcom/stardust/obf/bot_a/b;->a()V"
+            },
+            {
+              "offset": 6,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "getBridge()Lcom/stardust/autojs/core/accessibility/AccessibilityBridge;": {
+          "name": "getBridge",
+          "descriptor": "()Lcom/stardust/autojs/core/accessibility/AccessibilityBridge;",
+          "access": "public final",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "invoke-static",
+              "output": "Lcom/stardust/autojs/AutoJs;->getInstance()Lcom/stardust/autojs/AutoJs;"
+            },
+            {
+              "offset": 6,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "offset": 8,
+              "opcode": "invoke-virtual",
+              "output": "v1, Lcom/stardust/autojs/AutoJs;->getAccessibilityBridge()Lcom/stardust/autojs/core/accessibility/AccessibilityBridge;"
+            },
+            {
+              "offset": 14,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "offset": 16,
+              "opcode": "const-string",
+              "output": "v0, \"getInstance().accessibilityBridge\""
+            },
+            {
+              "offset": 20,
+              "opcode": "invoke-static",
+              "output": "v1, v0, Lcom/stardust/obf/bot_k/b;->m(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 26,
+              "opcode": "return-object",
+              "output": "v1"
+            }
+          ]
+        },
+        "getService()Lcom/stardust/view/accessibility/AccessibilityService;": {
+          "name": "getService",
+          "descriptor": "()Lcom/stardust/view/accessibility/AccessibilityService;",
+          "access": "public final",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->Companion Lcom/stardust/view/accessibility/AccessibilityService$Companion;"
+            },
+            {
+              "offset": 4,
+              "opcode": "invoke-virtual",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService$Companion;->getInstance()Lcom/stardust/view/accessibility/AccessibilityService;"
+            },
+            {
+              "offset": 10,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "offset": 12,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "getServiceAsync()Lorg/autojs/autojspro/v8/util/V8Promise;": {
+          "name": "getServiceAsync",
+          "descriptor": "()Lorg/autojs/autojspro/v8/util/V8Promise;",
+          "access": "public final",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->Companion Lcom/stardust/view/accessibility/AccessibilityService$Companion;"
+            },
+            {
+              "offset": 4,
+              "opcode": "invoke-virtual",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService$Companion;->getInstance()Lcom/stardust/view/accessibility/AccessibilityService;"
+            },
+            {
+              "offset": 10,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "offset": 12,
+              "opcode": "if-eqz",
+              "output": "v1, +01ch"
+            },
+            {
+              "offset": 16,
+              "opcode": "sget-object",
+              "output": "v0, Lorg/autojs/autojspro/v8/util/V8Promise;->Companion Lorg/autojs/autojspro/v8/util/V8Promise$a;"
+            },
+            {
+              "offset": 20,
+              "opcode": "iget-object",
+              "output": "v5, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;->plutoJS Lorg/autojs/autojspro/v8/PlutoJS;"
+            },
+            {
+              "offset": 24,
+              "opcode": "iget-object",
+              "output": "v5, v5, Lorg/autojs/autojspro/v8/PlutoJS;->e Lcom/stardust/obf/bot_l5/i;"
+            },
+            {
+              "offset": 28,
+              "opcode": "invoke-static",
+              "output": "v0, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;"
+            },
+            {
+              "offset": 34,
+              "opcode": "const-string",
+              "output": "v0, \"runtime\""
+            },
+            {
+              "offset": 38,
+              "opcode": "invoke-static",
+              "output": "v5, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 44,
+              "opcode": "new-instance",
+              "output": "v0, Lorg/autojs/autojspro/v8/util/V8Promise;"
+            },
+            {
+              "offset": 48,
+              "opcode": "const/4",
+              "output": "v2, 2"
+            },
+            {
+              "offset": 50,
+              "opcode": "const/4",
+              "output": "v3, 0"
+            },
+            {
+              "offset": 52,
+              "opcode": "const/4",
+              "output": "v4, 0"
+            },
+            {
+              "offset": 54,
+              "opcode": "invoke-direct",
+              "output": "v0, v5, v4, v2, v3, Lorg/autojs/autojspro/v8/util/V8Promise;-><init>(Lcom/stardust/obf/bot_l5/i; Z I Lcom/stardust/obf/bot_d4/f;)V"
+            },
+            {
+              "offset": 60,
+              "opcode": "invoke-virtual",
+              "output": "v0, v1, Lorg/autojs/autojspro/v8/util/V8Promise;->resolve(Ljava/lang/Object;)V"
+            },
+            {
+              "offset": 66,
+              "opcode": "return-object",
+              "output": "v0"
+            },
+            {
+              "offset": 68,
+              "opcode": "new-instance",
+              "output": "v1, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$a;"
+            },
+            {
+              "offset": 72,
+              "opcode": "invoke-direct",
+              "output": "v1, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$a;-><init>(Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;)V"
+            },
+            {
+              "offset": 78,
+              "opcode": "invoke-virtual",
+              "output": "v0, v1, Lcom/stardust/view/accessibility/AccessibilityService$Companion;->registerEnableCallback(Lcom/stardust/obf/bot_t2/c;)Z"
+            },
+            {
+              "offset": 84,
+              "opcode": "move-result",
+              "output": "v0"
+            },
+            {
+              "offset": 86,
+              "opcode": "if-eqz",
+              "output": "v0, +007h"
+            },
+            {
+              "offset": 90,
+              "opcode": "iget-object",
+              "output": "v5, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;->getServiceCallbacks Ljava/util/ArrayList;"
+            },
+            {
+              "offset": 94,
+              "opcode": "invoke-virtual",
+              "output": "v5, v1, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z"
+            },
+            {
+              "offset": 100,
+              "opcode": "iget-object",
+              "output": "v5, v1, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$a;->a Lorg/autojs/autojspro/v8/util/V8Promise;"
+            },
+            {
+              "offset": 104,
+              "opcode": "return-object",
+              "output": "v5"
+            }
+          ]
+        },
+        "takeScreenshot(Lcom/stardust/view/accessibility/AccessibilityService; I)Lorg/autojs/autojspro/v8/util/V8Promise;": {
+          "name": "takeScreenshot",
+          "descriptor": "(Lcom/stardust/view/accessibility/AccessibilityService; I)Lorg/autojs/autojspro/v8/util/V8Promise;",
+          "access": "public final",
+          "instructions": [
+            {
+              "offset": 0,
+              "opcode": "const-string",
+              "output": "v0, \"service\""
+            },
+            {
+              "offset": 4,
+              "opcode": "invoke-static",
+              "output": "v6, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "offset": 10,
+              "opcode": "iget-object",
+              "output": "v0, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;->plutoJS Lorg/autojs/autojspro/v8/PlutoJS;"
+            },
+            {
+              "offset": 14,
+              "opcode": "iget-object",
+              "output": "v0, v0, Lorg/autojs/autojspro/v8/PlutoJS;->e Lcom/stardust/obf/bot_l5/i;"
+            },
+            {
+              "offset": 18,
+              "opcode": "new-instance",
+              "output": "v1, Lorg/autojs/autojspro/v8/util/V8Promise;"
+            },
+            {
+              "offset": 22,
+              "opcode": "const/4",
+              "output": "v2, 0"
+            },
+            {
+              "offset": 24,
+              "opcode": "const/4",
+              "output": "v3, 2"
+            },
+            {
+              "offset": 26,
+              "opcode": "const/4",
+              "output": "v4, 0"
+            },
+            {
+              "offset": 28,
+              "opcode": "invoke-direct",
+              "output": "v1, v0, v2, v3, v4, Lorg/autojs/autojspro/v8/util/V8Promise;-><init>(Lcom/stardust/obf/bot_l5/i; Z I Lcom/stardust/obf/bot_d4/f;)V"
+            },
+            {
+              "offset": 34,
+              "opcode": "iget-object",
+              "output": "v5, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;->plutoJS Lorg/autojs/autojspro/v8/PlutoJS;"
+            },
+            {
+              "offset": 38,
+              "opcode": "iget-object",
+              "output": "v5, v5, Lorg/autojs/autojspro/v8/PlutoJS;->e Lcom/stardust/obf/bot_l5/i;"
+            },
+            {
+              "offset": 42,
+              "opcode": "new-instance",
+              "output": "v0, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;"
+            },
+            {
+              "offset": 46,
+              "opcode": "invoke-direct",
+              "output": "v0, v6, v7, v1, v4, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;-><init>(Lcom/stardust/view/accessibility/AccessibilityService; I Lorg/autojs/autojspro/v8/util/V8Promise; Lcom/stardust/obf/bot_u3/d;)V"
+            },
+            {
+              "offset": 52,
+              "opcode": "const/4",
+              "output": "v6, 3"
+            },
+            {
+              "offset": 54,
+              "opcode": "invoke-static",
+              "output": "v5, v4, v2, v0, v6, Lcom/stardust/obf/bot_k/b;->H(Lcom/stardust/obf/bot_m4/a0; Lcom/stardust/obf/bot_u3/f; I Lcom/stardust/obf/bot_c4/p; I)Lcom/stardust/obf/bot_m4/a1;"
+            },
+            {
+              "offset": 60,
+              "opcode": "return-object",
+              "output": "v1"
+            }
+          ]
+        }
+      },
+      "checks": {
+        "getService_calls_Companion_getInstance": true,
+        "getService_has_no_service_cache_field": true,
+        "getServiceAsync_checks_instance_then_registers_callback": true,
+        "getServiceAsync_returns_resolved_promise_when_instance_non_null": true,
+        "clearCache_calls_obfuscated_bot_a_b_a": true,
+        "takeScreenshot_delegates_to_inner_callback": true
+      }
+    },
+    "select_to_speak_service": {
+      "found": true,
+      "dex_name": "classes3.dex",
+      "dex_sha256": "5dda933cd84c9ce11ccbf42ab5413539a30dfae81de5ecfe437f0551391d80e3",
+      "class": "Lcom/google/android/accessibility/selecttospeak/SelectToSpeakService;",
+      "superclass": "Lcom/stardust/view/accessibility/AccessibilityService;",
+      "method_names": [
+        "<init>",
+        "getRootInActiveWindow",
+        "hasCodeString",
+        "onCreate",
+        "onDestroy",
+        "onServiceConnected"
+      ]
+    },
+    "superclass_accessibility_service_defined_in_top_level_dex": false,
+    "clearCache_target_bot_a_b_defined_in_top_level_dex": false
+  },
+  "checks": {
+    "apk_sha256_matches": true,
+    "accessibility_js_sha256_matches": true,
+    "types_sha256_matches": true,
+    "manifest_package_is_org_botjs_app": true,
+    "manifest_version_is_1_0_4_10004": true,
+    "manifest_botjs_accessibility_service_declared": true,
+    "js_module_binds_accessibilityGlobals_from_internals": true,
+    "js_exports_accessibility_is_instance": true,
+    "js_module_namespace_exports_enabled_service_absent": true,
+    "js_service_getter_calls_accessibilityGlobals_getService": true,
+    "js_enabled_getter_is_service_not_null": true,
+    "js_requiresService_throws_when_service_null": true,
+    "js_requiresService_only_reads_service": true,
+    "js_enableService_is_public_instance_method": true,
+    "js_enableServiceInternal_reads_service_first": true,
+    "js_enableServiceInternal_can_call_AccessibilityServiceTool": true,
+    "js_enableServiceInternal_opens_settings": true,
+    "js_enableServiceInternal_awaits_getServiceAsync": true,
+    "js_goToSettings_opens_ACTION_ACCESSIBILITY_SETTINGS": true,
+    "js_clearCache_delegates_accessibilityGlobals_clearCache": true,
+    "js_takeScreenshot_requiresService_first": true,
+    "types_module_found": true,
+    "types_interface_accessibility_found": true,
+    "types_export_const_accessibility_found": true,
+    "types_instance_readonly_enabled_declared": true,
+    "types_instance_readonly_service_declared": true,
+    "types_enableService_declared": true,
+    "types_clearCache_declared": true,
+    "types_namespace_export_enabled_or_service_absent": true,
+    "dex_getService_calls_Companion_getInstance": true,
+    "dex_getService_has_no_service_cache_field": true,
+    "dex_getServiceAsync_checks_instance_then_registers_callback": true,
+    "dex_getServiceAsync_returns_resolved_promise_when_instance_non_null": true,
+    "dex_clearCache_calls_obfuscated_bot_a_b_a": true,
+    "dex_takeScreenshot_delegates_to_inner_callback": true
+  }
+}
