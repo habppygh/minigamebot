@@ -1,0 +1,78 @@
+{
+  "test": "phase_2b_2_3_2_t2_runtime_readonly",
+  "startedAt": "2026-12-28T08:33:34.646Z",
+  "finishedAt": "2026-12-28T08:33:35.242Z",
+  "durationMs": 596,
+  "runtime": {
+    "processPid": 14790,
+    "ppid": 1096,
+    "argv": [
+      "node",
+      "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/recovery_verification/t2_runtime_readonly.node.js"
+    ],
+    "cwd": "/storage/emulated/0/botjs/mcp",
+    "filename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/recovery_verification/t2_runtime_readonly.node.js",
+    "mainFilename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/recovery_verification/t2_runtime_readonly.node.js",
+    "processTitle": "Pluto.js v8",
+    "procCmdline": "org.botjs.app:script",
+    "nodeVersion": "v16.14.0",
+    "autojsproVersion": "Pro 9.3.11-0",
+    "androidProcess": {
+      "supported": false,
+      "attempted": false,
+      "pid": null,
+      "error": null
+    },
+    "myEngine": {
+      "attempted": true,
+      "readSucceeded": true,
+      "id": 22,
+      "engineObjectToString": "[object Object]",
+      "error": null
+    }
+  },
+  "module": {
+    "loaded": true,
+    "loadError": null,
+    "accessibilityExportPresent": true,
+    "accessibilityExportType": "object"
+  },
+  "instance": {
+    "present": true,
+    "type": "object",
+    "constructorName": "AccessibilityImpl",
+    "enabled": {
+      "readAttempted": true,
+      "readSucceeded": true,
+      "typeOf": "boolean",
+      "value": true,
+      "error": null
+    },
+    "service": {
+      "readAttempted": true,
+      "readSucceeded": true,
+      "isNull": false,
+      "isUndefined": false,
+      "typeOf": "object",
+      "present": true,
+      "constructorName": null,
+      "objectToString": "[object Object]",
+      "error": null
+    }
+  },
+  "errorOccurred": false,
+  "errors": [],
+  "safety": {
+    "tookScreenshot": false,
+    "calledEnableService": false,
+    "calledRequiresService": false,
+    "calledClearCache": false,
+    "calledGetServiceAsync": false,
+    "calledServiceMethods": false,
+    "calledRequestScreenCapture": false,
+    "calledMediaProjection": false,
+    "modifiedSystemState": false,
+    "modifiedAccessibilitySettings": false,
+    "stoppedEngine": false
+  }
+}

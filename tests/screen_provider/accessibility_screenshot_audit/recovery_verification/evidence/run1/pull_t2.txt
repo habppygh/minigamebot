@@ -1,0 +1,1 @@
+/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/recovery_verification/out/t2_runtime_readonly.result.json: 1 file pulled, 0 skipped. 1.0 MB/s (2339 bytes in 0.002s)

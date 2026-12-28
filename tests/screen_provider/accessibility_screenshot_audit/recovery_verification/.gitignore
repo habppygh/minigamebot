@@ -1,0 +1,11 @@
+# 真实截图与临时文件不入库（本阶段未截图；仍排除图片/临时文件）
+out/*.png
+out/*.jpg
+out/*.jpeg
+out/*.webp
+out/*.bmp
+out/*.tmp
+evidence/**/*.png
+evidence/**/*.jpg
+evidence/**/*.jpeg
+evidence/**/*.tmp
