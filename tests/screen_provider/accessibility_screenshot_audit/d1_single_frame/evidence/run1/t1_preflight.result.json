@@ -1,0 +1,197 @@
+{
+  "test": "phase_2b_2_3_3_t1_preflight",
+  "phase": "Phase 2B.2.3.3 — D1 single-frame accessibility screenshot",
+  "startedAt": "2026-12-28T09:22:16.341Z",
+  "finishedAt": "2026-12-28T09:22:17.251Z",
+  "durationMs": 910,
+  "runtime": {
+    "nodeVersion": "v16.14.0",
+    "processPid": 14790,
+    "ppid": 1096,
+    "argv": [
+      "node",
+      "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame/t1_preflight.node.js"
+    ],
+    "cwd": "/storage/emulated/0/botjs/mcp",
+    "filename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame/t1_preflight.node.js",
+    "processTitle": "Pluto.js v8",
+    "procCmdline": "org.botjs.app:script",
+    "autojsproVersion": "Pro 9.3.11-0",
+    "myEngine": {
+      "attempted": true,
+      "readSucceeded": true,
+      "id": 24,
+      "engineObjectToString": "[object Object]",
+      "error": null
+    }
+  },
+  "module": {
+    "moduleName": "accessibility",
+    "loaded": true,
+    "loadError": null,
+    "accessibilityExportPresent": true,
+    "accessibilityExportType": "object",
+    "moduleNamespaceTakeScreenshotType": "function"
+  },
+  "instance": {
+    "present": true,
+    "typeOf": "object",
+    "constructorName": "AccessibilityImpl",
+    "enabled": {
+      "readAttempted": true,
+      "readSucceeded": true,
+      "typeOf": "boolean",
+      "value": true,
+      "error": null
+    },
+    "service": {
+      "readAttempted": true,
+      "readSucceeded": true,
+      "isNull": false,
+      "isUndefined": false,
+      "typeOf": "object",
+      "present": true,
+      "error": null
+    },
+    "takeScreenshotType": "undefined",
+    "takeScreenshotReadError": null
+  },
+  "preconditions": {
+    "instanceEnabledTrue": true,
+    "serviceNonNull": true,
+    "instanceTakeScreenshotIsFunction": false,
+    "allPassed": false,
+    "blockedReason": "typeof accessibilityInstance.takeScreenshot !== \"function\" (actual=\"undefined\")",
+    "note": "Per task book: all three must be satisfied; otherwise BLOCKED and no screenshot API call."
+  },
+  "screen": {
+    "attempted": true,
+    "ok": true,
+    "width": 720,
+    "height": 1280,
+    "orientation": "portrait",
+    "widthPixels": 720,
+    "heightPixels": 1280,
+    "density": 2,
+    "densityDpi": 320,
+    "scaledDensity": 2,
+    "source": "require(\"device\").device.displayMetrics",
+    "note": "orientation is derived from width/height: width>height=landscape, height>width=portrait",
+    "error": null
+  },
+  "system": {
+    "commands": {
+      "accessibility_enabled": {
+        "ok": false,
+        "exitCode": 255,
+        "error": {
+          "name": "Error",
+          "message": "Command failed: settings get secure accessibility_enabled\n\nException occurred while executing 'get':\njava.lang.SecurityException: Permission Denial: getCurrentUser() from pid=21626, uid=10052 requires android.permission.INTERACT_ACROSS_USERS\n\tat com.android.server.am.UserController.checkGetCurrentUserPermissions(UserController.java:2358)\n\tat com.android.server.am.UserController.getCurrentUser(UserController.java:2363)\n\tat com.android.server.am.ActivityManagerService.getCurrentUser(ActivityManagerService.java:15340)\n\tat com.android.providers.settings.SettingsService$MyShellCommand.onCommand(SettingsService.java:260)\n\tat com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)\n\tat android.os.ShellCommand.exec(ShellCommand.java:38)\n\tat com.android.providers.settings.SettingsService.onShellCommand(SettingsService.java:50)\n\tat android.os.Binder.shellCommand(Binder.java:950)\n\tat android.os.Binder.onTransact(Binder.java:834)\n\tat android.os.Binder.execTransactInternal(Binder.java:1184)\n\tat android.os.Binder.execTransact(Binder.java:1143)\n"
+        }
+      },
+      "enabled_accessibility_services": {
+        "ok": false,
+        "exitCode": 255,
+        "error": {
+          "name": "Error",
+          "message": "Command failed: settings get secure enabled_accessibility_services\n\nException occurred while executing 'get':\njava.lang.SecurityException: Permission Denial: getCurrentUser() from pid=21630, uid=10052 requires android.permission.INTERACT_ACROSS_USERS\n\tat com.android.server.am.UserController.checkGetCurrentUserPermissions(UserController.java:2358)\n\tat com.android.server.am.UserController.getCurrentUser(UserController.java:2363)\n\tat com.android.server.am.ActivityManagerService.getCurrentUser(ActivityManagerService.java:15340)\n\tat com.android.providers.settings.SettingsService$MyShellCommand.onCommand(SettingsService.java:260)\n\tat com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)\n\tat android.os.ShellCommand.exec(ShellCommand.java:38)\n\tat com.android.providers.settings.SettingsService.onShellCommand(SettingsService.java:50)\n\tat android.os.Binder.shellCommand(Binder.java:950)\n\tat android.os.Binder.onTransact(Binder.java:834)\n\tat android.os.Binder.execTransactInternal(Binder.java:1184)\n\tat android.os.Binder.execTransact(Binder.java:1143)\n"
+        }
+      },
+      "dumpsysAccessibility": {
+        "ok": true,
+        "exitCode": 0,
+        "bytes": 139,
+        "error": null
+      },
+      "dumpsysDisplay": {
+        "ok": true,
+        "exitCode": 0,
+        "bytes": 133,
+        "error": null
+      },
+      "psA": {
+        "ok": true,
+        "exitCode": 0,
+        "bytes": 159,
+        "error": null
+      }
+    },
+    "secureAccessibilityEnabled": null,
+    "enabledAccessibilityServices": null,
+    "accessibilitySummary": {
+      "parsed": false,
+      "permissionDenied": true,
+      "rawLength": 139,
+      "rawNote": "Permission Denial: can't dump AccessibilityManagerService from from pid=21633, uid=10052 due to missing android.permission.DUMP permission",
+      "enabledServicesLines": [],
+      "boundServicesLines": [],
+      "bindingServicesLines": [],
+      "crashedServicesLines": [],
+      "registeredClientsLines": [],
+      "botjsEnabled": null,
+      "autojs6Enabled": null,
+      "botjsBound": null,
+      "autojs6Bound": null,
+      "hasDeadConnectionRecord": null,
+      "note": "In-app child_process runs as app uid (not shell/root); Android denied dumpsys accessibility (missing android.permission.DUMP). Host ADB read-only snapshot is authoritative for system state."
+    },
+    "displaySummary": {
+      "parsed": false,
+      "permissionDenied": true,
+      "rawLength": 133,
+      "rawNote": "Permission Denial: can't dump DisplayManagerService from from pid=21635, uid=10052 due to missing android.permission.DUMP permission",
+      "virtualDisplayCount": null,
+      "virtualDisplayIds": [],
+      "displayDeviceInfoCount": null,
+      "displayDeviceInfoModeIds": [],
+      "filteredRawLineCount": 0,
+      "filteredRawLines": [],
+      "parserNote": "In-app dumpsys display was permission-denied (missing DUMP permission); host ADB read-only snapshot is authoritative for VirtualDisplay count/IDs."
+    },
+    "processSummary": {
+      "parsed": true,
+      "permissionDenied": false,
+      "rawLength": 159,
+      "rawLines": [],
+      "filteredLines": [],
+      "processes": [],
+      "scriptPid": null,
+      "mainPid": null
+    }
+  },
+  "engineContext": {
+    "myEngineId": 24,
+    "note": "No public engines.list API inside the Bot.js Node runtime was assumed; host-side MCP engines.list count is recorded by run_d1_single_frame.ps1 before/after T1. While T1 runs, the diagnostic engine itself is the observed executing engine."
+  },
+  "errorOccurred": true,
+  "errors": [
+    {
+      "label": "shell:accessibility_enabled",
+      "error": {
+        "name": "Error",
+        "message": "Command failed: settings get secure accessibility_enabled\n\nException occurred while executing 'get':\njava.lang.SecurityException: Permission Denial: getCurrentUser() from pid=21626, uid=10052 requires android.permission.INTERACT_ACROSS_USERS\n\tat com.android.server.am.UserController.checkGetCurrentUserPermissions(UserController.java:2358)\n\tat com.android.server.am.UserController.getCurrentUser(UserController.java:2363)\n\tat com.android.server.am.ActivityManagerService.getCurrentUser(ActivityManagerService.java:15340)\n\tat com.android.providers.settings.SettingsService$MyShellCommand.onCommand(SettingsService.java:260)\n\tat com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)\n\tat android.os.ShellCommand.exec(ShellCommand.java:38)\n\tat com.android.providers.settings.SettingsService.onShellCommand(SettingsService.java:50)\n\tat android.os.Binder.shellCommand(Binder.java:950)\n\tat android.os.Binder.onTransact(Binder.java:834)\n\tat android.os.Binder.execTransactInternal(Binder.java:1184)\n\tat android.os.Binder.execTransact(Binder.java:1143)\n"
+      }
+    },
+    {
+      "label": "shell:enabled_accessibility_services",
+      "error": {
+        "name": "Error",
+        "message": "Command failed: settings get secure enabled_accessibility_services\n\nException occurred while executing 'get':\njava.lang.SecurityException: Permission Denial: getCurrentUser() from pid=21630, uid=10052 requires android.permission.INTERACT_ACROSS_USERS\n\tat com.android.server.am.UserController.checkGetCurrentUserPermissions(UserController.java:2358)\n\tat com.android.server.am.UserController.getCurrentUser(UserController.java:2363)\n\tat com.android.server.am.ActivityManagerService.getCurrentUser(ActivityManagerService.java:15340)\n\tat com.android.providers.settings.SettingsService$MyShellCommand.onCommand(SettingsService.java:260)\n\tat com.android.modules.utils.BasicShellCommandHandler.exec(BasicShellCommandHandler.java:97)\n\tat android.os.ShellCommand.exec(ShellCommand.java:38)\n\tat com.android.providers.settings.SettingsService.onShellCommand(SettingsService.java:50)\n\tat android.os.Binder.shellCommand(Binder.java:950)\n\tat android.os.Binder.onTransact(Binder.java:834)\n\tat android.os.Binder.execTransactInternal(Binder.java:1184)\n\tat android.os.Binder.execTransact(Binder.java:1143)\n"
+      }
+    }
+  ],
+  "safety": {
+    "calledTakeScreenshot": false,
+    "calledModuleTakeScreenshot": false,
+    "calledEnableService": false,
+    "calledRequiresService": false,
+    "calledClearCache": false,
+    "calledGetServiceAsync": false,
+    "calledServiceMethods": false,
+    "calledRequestScreenCapture": false,
+    "calledScreenCapturer": false,
+    "calledMediaProjection": false,
+    "modifiedSystemState": false,
+    "stoppedEngine": false
+  }
+}

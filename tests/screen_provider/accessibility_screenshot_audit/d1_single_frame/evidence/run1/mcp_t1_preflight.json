@@ -1,0 +1,28 @@
+{
+  "executionId": 24,
+  "scriptExecutionId": 24,
+  "name": "t1_preflight.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 15000,
+  "durationMs": 1685,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 130,
+      "time": 1798449735684,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame/t1_preflight.node.js]",
+      "thread": "Script-24 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame/t1_preflight.node.js]",
+      "threadName": "Script-24 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame/t1_preflight.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame/t1_preflight.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame/t1_preflight.node.js",
+      "scriptExecutionId": 24
+    }
+  ],
+  "consoleCount": 1,
+  "consoleTruncated": false
+}

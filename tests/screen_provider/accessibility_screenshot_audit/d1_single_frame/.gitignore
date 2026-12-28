@@ -1,0 +1,5 @@
+# Phase 2B.2.3.3 D1 single-frame test artifacts:
+# raw screenshots/PNG must stay local-only and must never be committed.
+out/
+*.png
+evidence/**/*.png

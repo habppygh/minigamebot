@@ -27,3 +27,9 @@ Set-Location D:\MiniGameBot
 当前 Bot.js Node 运行时 `accessibility.enabled=false`、`accessibility.service=null`（模块可加载、`takeScreenshot` 为函数）。按安全规则，T1/T2/T3 在只读预检阶段报告 `BLOCKED` 且不调用截图，T5 的只读识别与 BLOCKED 报告为 PASS；T4 对 D1 的资源效应为 `BLOCKED`（控制运行前后及 0/5/30 秒 VirtualDisplay 均为 11 个、ID `40..50` 未变）；T6 三次独立运行全部自然退出、无人工停止、截图次数 0。**D1 的实际截图、PNG 复读、60 秒吞吐与 VirtualDisplay 效应均为 NOT TESTED / BLOCKED。**
 
 完整报告见 [`reports/phase-2b-2-3-accessibility-screenshot-audit.md`](../../../reports/phase-2b-2-3-accessibility-screenshot-audit.md)。
+
+## 子阶段状态
+
+- **Phase 2B.2.3.1 — 无障碍服务绑定只读诊断**：架构师审核通过；目录 `binding_diagnostic/`，见 [`reports/phase-2b-2-3-1-accessibility-binding-diagnostic.md`](../../../reports/phase-2b-2-3-1-accessibility-binding-diagnostic.md)。
+- **Phase 2B.2.3.2 — 服务恢复后只读验证**：架构师独立审核 PASS；目录 `recovery_verification/`，见 [`reports/phase-2b-2-3-2-recovery-verification.md`](../../../reports/phase-2b-2-3-2-recovery-verification.md)。
+- **Phase 2B.2.3.3 — D1 单帧 Accessibility Screenshot 最小验证**：**BLOCKED（等待架构师独立审核）**；目录 `d1_single_frame/`。T0 静态审计 PASS；T1 只读预检实测 `accessibility.accessibility.enabled=true`、`service` 非 null，但 `typeof accessibilityInstance.takeScreenshot === "undefined"`（模块级 `accessibilityModule.takeScreenshot` 为 function），不满足任务书前置条件，门禁拒绝 T2；唯一一次 `takeScreenshot()` **未执行（0 次）**，图像/PNG/复读/SHA-256/运行时释放均 NOT TESTED；Phase 2B.2 资源管理继续 BLOCKED，未进入 Phase 2C。见 [`reports/phase-2b-2-3-3-d1-single-frame.md`](../../../reports/phase-2b-2-3-3-d1-single-frame.md)。

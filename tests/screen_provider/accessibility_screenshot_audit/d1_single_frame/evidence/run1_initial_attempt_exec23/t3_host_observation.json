@@ -1,0 +1,32 @@
+{
+  "status": "NOT TESTED — T2 not executed because T1 gate blocked (no screenshot occurred)",
+  "beforeScreenshot": {
+    "snapshotSource": "after_t1 (immediately before the T2 invocation / no T2 run when blocked)",
+    "virtualDisplayCount": 11,
+    "virtualDisplayIds": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "scriptPid": "14790",
+    "mainPid": "2496",
+    "autojs6Pid": "5759",
+    "mcpEnginesCount": 0,
+    "accessibilityEnabled": "1",
+    "botjsEnabled": true,
+    "botjsBound": true,
+    "autojs6Enabled": true,
+    "autojs6Bound": true
+  },
+  "afterScreenshot": null,
+  "comparison": null,
+  "note": "Read-only observations only; no cleanup or stop/kill was invoked."
+}

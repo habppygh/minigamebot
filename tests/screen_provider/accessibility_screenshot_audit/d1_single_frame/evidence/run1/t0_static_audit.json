@@ -1,0 +1,878 @@
+{
+  "test": "phase_2b_2_3_3_t0_static_audit",
+  "phase": "Phase 2B.2.3.3 — D1 single-frame accessibility screenshot",
+  "startedAt": "2026-12-28T09:18:01.757Z",
+  "finishedAt": "2026-12-28T09:18:02.437Z",
+  "host": {
+    "nodeVersion": "v22.23.2",
+    "platform": "win32",
+    "extractDir": "D:\\botjs\\audit\\d1_static",
+    "note": "Host-side static audit only; no ADB/Bot.js/MCP call and no screenshot call from this script."
+  },
+  "errors": [],
+  "files": {
+    "apkCopy": {
+      "path": "D:\\botjs\\audit\\org.botjs.app-1.0.4-base.apk",
+      "sizeBytes": 199859307,
+      "sha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175"
+    },
+    "accessibilityJs": {
+      "path": "D:\\botjs\\audit\\d1_static\\accessibility.js",
+      "assetPath": "assets/v8/built_in_modules/accessibility.js",
+      "sizeBytes": 42450,
+      "sha256": "47f4d62b9f25cd5457564d07fd83c6dba321880f5345e438a7656c9bbc7c0561"
+    },
+    "imageJs": {
+      "path": "D:\\botjs\\audit\\d1_static\\image.js",
+      "assetPath": "assets/v8/built_in_modules/image.js",
+      "sizeBytes": 61286,
+      "sha256": "e3224b4eacd442ceeef5355a45227e906d18aefadd3d6aa371c0ad65e4ecf6bb"
+    },
+    "libautojs9Dts": {
+      "path": "D:\\botjs\\audit\\d1_static\\libautojs9.d.ts",
+      "assetPath": "libautojs9.d.ts",
+      "sizeBytes": 579417,
+      "sha256": "fce91658df321dd30d6a7a8062a4f8ac1cffecb72a7ce7a1096c3c4eb80be3ab"
+    }
+  },
+  "checks": {
+    "accessibilityJsExportsInstance": {
+      "pass": true,
+      "detail": [
+        {
+          "line": 411,
+          "text": "exports.accessibility = accessibilityInternal;"
+        }
+      ]
+    },
+    "accessibilityJsExportsModuleTakeScreenshot": {
+      "pass": true,
+      "detail": [
+        {
+          "line": 836,
+          "text": "exports.takeScreenshot = takeScreenshot;"
+        }
+      ]
+    },
+    "accessibilityJsTakeScreenshotIsAsyncAwaiter": {
+      "pass": true,
+      "detail": {
+        "functionLine": [
+          {
+            "line": 823,
+            "text": "function takeScreenshot(displayId = 0) {"
+          }
+        ],
+        "awaiterLine": [
+          {
+            "line": 257,
+            "text": "return __awaiter(this, void 0, void 0, function* () {"
+          },
+          {
+            "line": 286,
+            "text": "return __awaiter(this, void 0, void 0, function* () {"
+          },
+          {
+            "line": 300,
+            "text": "return __awaiter(this, void 0, void 0, function* () {"
+          }
+        ]
+      }
+    },
+    "accessibilityJsTakeScreenshotCallsGlobalsAndRecyclesBitmap": {
+      "pass": true,
+      "detail": {
+        "requiresService": [
+          {
+            "line": 826,
+            "text": "const service = accessibilityInternal.requiresService();"
+          }
+        ],
+        "globalsCall": [
+          {
+            "line": 827,
+            "text": "const bitmap = yield accessibilityGlobals.takeScreenshot(service, displayId);"
+          }
+        ],
+        "nullCheck": [
+          {
+            "line": 828,
+            "text": "if (!bitmap) {"
+          }
+        ],
+        "ofBitmap": [
+          {
+            "line": 831,
+            "text": "const image = image_1.Image.ofBitmap(bitmap);"
+          }
+        ],
+        "bitmapRecycle": [
+          {
+            "line": 832,
+            "text": "bitmap.recycle();"
+          }
+        ],
+        "returnImage": [
+          {
+            "line": 833,
+            "text": "return image;"
+          }
+        ]
+      }
+    },
+    "accessibilityImplClassBodyHasNoTakeScreenshotMethod": {
+      "pass": true,
+      "detail": {
+        "classStartLine": 151,
+        "classEndLine": 400,
+        "hasMethodDeclaration": false,
+        "hasPropertyAssignment": false,
+        "note": "Static source review only; T1 must dynamically check typeof accessibilityInstance.takeScreenshot."
+      }
+    },
+    "imageJsImageClassAndGetters": {
+      "pass": true,
+      "detail": {
+        "classImage": [
+          {
+            "line": 165,
+            "text": "class Image {"
+          }
+        ],
+        "widthGetter": [
+          {
+            "line": 197,
+            "text": "get width() {"
+          }
+        ],
+        "heightGetter": [
+          {
+            "line": 209,
+            "text": "get height() {"
+          }
+        ],
+        "exportsImage": [
+          {
+            "line": 600,
+            "text": "exports.Image = Image;"
+          }
+        ]
+      }
+    },
+    "imageJsPublicRecycle": {
+      "pass": true,
+      "detail": {
+        "recycleMethod": [
+          {
+            "line": 543,
+            "text": "recycle() {"
+          }
+        ],
+        "recycleDoc": [
+          {
+            "line": 536,
+            "text": "* 回收图像对象。回收后不应对本对象进行任何操作。"
+          }
+        ],
+        "classRange": [
+          165,
+          600
+        ]
+      }
+    },
+    "imageJsOfBitmapCopiesToMatAndDoesNotHoldAndroidBitmap": {
+      "pass": true,
+      "detail": {
+        "ofBitmap": [
+          {
+            "line": 558,
+            "text": "static ofBitmap(bitmap) {"
+          }
+        ],
+        "ofArgbBitmap": [
+          {
+            "line": 589,
+            "text": "static of_ARGB_8888_Bitmap(bitmap) {"
+          }
+        ],
+        "bitmapConfigCheck": [
+          {
+            "line": 563,
+            "text": "if (config.equals(classes.ARGB_8888)) {"
+          }
+        ],
+        "bitmapCopy": [
+          {
+            "line": 566,
+            "text": "const argb8888 = bitmap.copy(classes.ARGB_8888, false);"
+          }
+        ],
+        "bitmapToMat": [
+          {
+            "line": 592,
+            "text": "classes.Utils.bitmapToMat(bitmap, javaMat);"
+          }
+        ],
+        "cvtColor": [
+          {
+            "line": 595,
+            "text": "const img = new Image(mat.cvtColor(cv.COLOR_RGBA2BGRA));"
+          }
+        ]
+      }
+    },
+    "imageJsReadImageSyncPublic": {
+      "pass": true,
+      "detail": {
+        "readImageSync": [
+          {
+            "line": 614,
+            "text": "function readImageSync(file) {"
+          }
+        ],
+        "decodeFile": [
+          {
+            "line": 616,
+            "text": "const bitmap = classes.BitmapFactory.decodeFile(file);"
+          }
+        ],
+        "ofBitmap": [
+          {
+            "line": 620,
+            "text": "const img = Image.ofBitmap(bitmap);"
+          }
+        ],
+        "exports": [
+          {
+            "line": 623,
+            "text": "exports.readImageSync = readImageSync;"
+          }
+        ],
+        "explicitBitmapRecycleInReadImageSync": false,
+        "staticObservation": "readImageSync 源码在 decodeFile 后没有显式 bitmap.recycle()；属于模块自身潜在 bitmap 生命周期风险，不在本阶段修改，也不能通过私有 API 绕过。"
+      }
+    },
+    "imageJsWriteImageSyncPngPublic": {
+      "pass": true,
+      "detail": {
+        "fn": [
+          {
+            "line": 768,
+            "text": "function writeImageSync(img, file, quality = 100) {"
+          }
+        ],
+        "pngCaseInSync": [
+          {
+            "line": 775,
+            "text": "case '.png':"
+          }
+        ],
+        "pngCompressInSync": [
+          {
+            "line": 776,
+            "text": "writeImageSyncImpl(img, file, quality, classes.CompressFormat.PNG);"
+          }
+        ],
+        "impl": [
+          {
+            "line": 740,
+            "text": "function writeImageSyncImpl(img, file, quality, config) {"
+          }
+        ],
+        "toBitmapInImpl": [
+          {
+            "line": 744,
+            "text": "bitmap = img.toBitmap();"
+          }
+        ],
+        "compressInImpl": [
+          {
+            "line": 745,
+            "text": "bitmap.compress(config, quality, fos);"
+          }
+        ],
+        "finallyRecycleInImpl": [
+          {
+            "line": 748,
+            "text": "bitmap === null || bitmap === void 0 ? void 0 : bitmap.recycle();"
+          }
+        ],
+        "exports": [
+          {
+            "line": 784,
+            "text": "exports.writeImageSync = writeImageSync;"
+          }
+        ]
+      }
+    },
+    "dtsDeclaresPublicApis": {
+      "pass": true,
+      "detail": {
+        "accessibilityModule": [
+          {
+            "line": 6970,
+            "text": "declare module \"accessibility\" {"
+          }
+        ],
+        "takeScreenshotDecl": [
+          {
+            "line": 7542,
+            "text": "export function takeScreenshot(displayId?: number): Promise<Image>;"
+          }
+        ],
+        "imageModule": [
+          {
+            "line": 3307,
+            "text": "declare module \"image\" {"
+          }
+        ],
+        "imageClass": [
+          {
+            "line": 3366,
+            "text": "export class Image {"
+          }
+        ],
+        "widthDecl": [
+          {
+            "line": 1772,
+            "text": "get width(): number;"
+          },
+          {
+            "line": 3391,
+            "text": "get width(): number;"
+          }
+        ],
+        "heightDecl": [
+          {
+            "line": 1782,
+            "text": "get height(): number;"
+          },
+          {
+            "line": 3401,
+            "text": "get height(): number;"
+          }
+        ],
+        "recycleDecl": [
+          {
+            "line": 1655,
+            "text": "recycle(): void;"
+          },
+          {
+            "line": 3346,
+            "text": "abstract recycle(): void;"
+          },
+          {
+            "line": 3355,
+            "text": "recycle(): void;"
+          }
+        ],
+        "readImageSyncDecl": [
+          {
+            "line": 3670,
+            "text": "export function readImageSync(file: string): Image;"
+          }
+        ],
+        "writeImageSyncDecl": [
+          {
+            "line": 3744,
+            "text": "export function writeImageSync(img: Image, file: string, quality?: number): void;"
+          }
+        ]
+      }
+    },
+    "dexShowsTakeScreenshotPromiseAndAccessibilityServiceApi": {
+      "pass": true,
+      "detail": {
+        "takeScreenshotMethodInstructions": [
+          {
+            "index": 0,
+            "opcode": "const-string",
+            "output": "v0, \"service\""
+          },
+          {
+            "index": 1,
+            "opcode": "invoke-static",
+            "output": "v6, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+          },
+          {
+            "index": 2,
+            "opcode": "iget-object",
+            "output": "v0, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;->plutoJS Lorg/autojs/autojspro/v8/PlutoJS;"
+          },
+          {
+            "index": 3,
+            "opcode": "iget-object",
+            "output": "v0, v0, Lorg/autojs/autojspro/v8/PlutoJS;->e Lcom/stardust/obf/bot_l5/i;"
+          },
+          {
+            "index": 4,
+            "opcode": "new-instance",
+            "output": "v1, Lorg/autojs/autojspro/v8/util/V8Promise;"
+          },
+          {
+            "index": 5,
+            "opcode": "const/4",
+            "output": "v2, 0"
+          },
+          {
+            "index": 6,
+            "opcode": "const/4",
+            "output": "v3, 2"
+          },
+          {
+            "index": 7,
+            "opcode": "const/4",
+            "output": "v4, 0"
+          },
+          {
+            "index": 8,
+            "opcode": "invoke-direct",
+            "output": "v1, v0, v2, v3, v4, Lorg/autojs/autojspro/v8/util/V8Promise;-><init>(Lcom/stardust/obf/bot_l5/i; Z I Lcom/stardust/obf/bot_d4/f;)V"
+          },
+          {
+            "index": 9,
+            "opcode": "iget-object",
+            "output": "v5, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;->plutoJS Lorg/autojs/autojspro/v8/PlutoJS;"
+          },
+          {
+            "index": 10,
+            "opcode": "iget-object",
+            "output": "v5, v5, Lorg/autojs/autojspro/v8/PlutoJS;->e Lcom/stardust/obf/bot_l5/i;"
+          },
+          {
+            "index": 11,
+            "opcode": "new-instance",
+            "output": "v0, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;"
+          },
+          {
+            "index": 12,
+            "opcode": "invoke-direct",
+            "output": "v0, v6, v7, v1, v4, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;-><init>(Lcom/stardust/view/accessibility/AccessibilityService; I Lorg/autojs/autojspro/v8/util/V8Promise; Lcom/stardust/obf/bot_u3/d;)V"
+          },
+          {
+            "index": 13,
+            "opcode": "const/4",
+            "output": "v6, 3"
+          },
+          {
+            "index": 14,
+            "opcode": "invoke-static",
+            "output": "v5, v4, v2, v0, v6, Lcom/stardust/obf/bot_k/b;->H(Lcom/stardust/obf/bot_m4/a0; Lcom/stardust/obf/bot_u3/f; I Lcom/stardust/obf/bot_c4/p; I)Lcom/stardust/obf/bot_m4/a1;"
+          },
+          {
+            "index": 15,
+            "opcode": "return-object",
+            "output": "v1"
+          }
+        ],
+        "callbackSuspendInterestingInstructions": [
+          "v1, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->e I",
+          "v5, \"call to 'resume' before 'invoke' with coroutine\"",
+          "v6, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->f Lcom/stardust/view/accessibility/AccessibilityService;",
+          "v1, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->g I",
+          "v2, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->e I",
+          "v3, Landroid/os/Handler;",
+          "v3, v4, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V",
+          "v4, v3, Lcom/stardust/obf/bot_a/c;-><init>(Landroid/os/Handler;)V",
+          "v6, v1, v4, v3, Landroid/accessibilityservice/AccessibilityService;->takeScreenshot(I Ljava/util/concurrent/Executor; Landroid/accessibilityservice/AccessibilityService$TakeScreenshotCallback;)V",
+          "v6, Lm1;->a(Ljava/lang/Object;)Landroid/accessibilityservice/AccessibilityService$ScreenshotResult;",
+          "v5, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->h Lorg/autojs/autojspro/v8/util/V8Promise;",
+          "v6, Landroid/accessibilityservice/AccessibilityService$ScreenshotResult;->getHardwareBuffer()Landroid/hardware/HardwareBuffer;",
+          "v6, Landroid/accessibilityservice/AccessibilityService$ScreenshotResult;->getColorSpace()Landroid/graphics/ColorSpace;",
+          "v0, v6, Landroid/graphics/Bitmap;->wrapHardwareBuffer(Landroid/hardware/HardwareBuffer; Landroid/graphics/ColorSpace;)Landroid/graphics/Bitmap;",
+          "v5, v6, Lorg/autojs/autojspro/v8/util/V8Promise;->resolve(Ljava/lang/Object;)V",
+          "v5, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->h Lorg/autojs/autojspro/v8/util/V8Promise;",
+          "v5, v6, Lorg/autojs/autojspro/v8/util/V8Promise;->reject(Ljava/lang/Object;)V"
+        ]
+      }
+    }
+  },
+  "dex": {
+    "source": "D:\\botjs\\audit\\d1_static\\dex_evidence.json",
+    "apk_sha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+    "apk_size_bytes": 199859307,
+    "classes": {
+      "accessibilityGlobals": {
+        "dex_file": "classes6.dex",
+        "dex_sha256": "8fd27a1b6b6547d6a682d191eea687754444a40589dfb17bc2189e5f94e0df04",
+        "class": "Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;",
+        "superclass": "Ljava/lang/Object;",
+        "fields": [
+          {
+            "name": "getServiceCallbacks",
+            "descriptor": "Ljava/util/ArrayList;",
+            "access": "private final"
+          },
+          {
+            "name": "plutoJS",
+            "descriptor": "Lorg/autojs/autojspro/v8/PlutoJS;",
+            "access": "private final"
+          }
+        ],
+        "methods": {
+          "takeScreenshot(Lcom/stardust/view/accessibility/AccessibilityService; I)Lorg/autojs/autojspro/v8/util/V8Promise;": {
+            "name": "takeScreenshot",
+            "descriptor": "(Lcom/stardust/view/accessibility/AccessibilityService; I)Lorg/autojs/autojspro/v8/util/V8Promise;",
+            "access": "public final",
+            "instruction_count": 16,
+            "instructions": [
+              {
+                "index": 0,
+                "opcode": "const-string",
+                "output": "v0, \"service\""
+              },
+              {
+                "index": 1,
+                "opcode": "invoke-static",
+                "output": "v6, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+              },
+              {
+                "index": 2,
+                "opcode": "iget-object",
+                "output": "v0, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;->plutoJS Lorg/autojs/autojspro/v8/PlutoJS;"
+              },
+              {
+                "index": 3,
+                "opcode": "iget-object",
+                "output": "v0, v0, Lorg/autojs/autojspro/v8/PlutoJS;->e Lcom/stardust/obf/bot_l5/i;"
+              },
+              {
+                "index": 4,
+                "opcode": "new-instance",
+                "output": "v1, Lorg/autojs/autojspro/v8/util/V8Promise;"
+              },
+              {
+                "index": 5,
+                "opcode": "const/4",
+                "output": "v2, 0"
+              },
+              {
+                "index": 6,
+                "opcode": "const/4",
+                "output": "v3, 2"
+              },
+              {
+                "index": 7,
+                "opcode": "const/4",
+                "output": "v4, 0"
+              },
+              {
+                "index": 8,
+                "opcode": "invoke-direct",
+                "output": "v1, v0, v2, v3, v4, Lorg/autojs/autojspro/v8/util/V8Promise;-><init>(Lcom/stardust/obf/bot_l5/i; Z I Lcom/stardust/obf/bot_d4/f;)V"
+              },
+              {
+                "index": 9,
+                "opcode": "iget-object",
+                "output": "v5, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;->plutoJS Lorg/autojs/autojspro/v8/PlutoJS;"
+              },
+              {
+                "index": 10,
+                "opcode": "iget-object",
+                "output": "v5, v5, Lorg/autojs/autojspro/v8/PlutoJS;->e Lcom/stardust/obf/bot_l5/i;"
+              },
+              {
+                "index": 11,
+                "opcode": "new-instance",
+                "output": "v0, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;"
+              },
+              {
+                "index": 12,
+                "opcode": "invoke-direct",
+                "output": "v0, v6, v7, v1, v4, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;-><init>(Lcom/stardust/view/accessibility/AccessibilityService; I Lorg/autojs/autojspro/v8/util/V8Promise; Lcom/stardust/obf/bot_u3/d;)V"
+              },
+              {
+                "index": 13,
+                "opcode": "const/4",
+                "output": "v6, 3"
+              },
+              {
+                "index": 14,
+                "opcode": "invoke-static",
+                "output": "v5, v4, v2, v0, v6, Lcom/stardust/obf/bot_k/b;->H(Lcom/stardust/obf/bot_m4/a0; Lcom/stardust/obf/bot_u3/f; I Lcom/stardust/obf/bot_c4/p; I)Lcom/stardust/obf/bot_m4/a1;"
+              },
+              {
+                "index": 15,
+                "opcode": "return-object",
+                "output": "v1"
+              }
+            ]
+          }
+        }
+      },
+      "accessibilityGlobalsA": {
+        "dex_file": "classes6.dex",
+        "dex_sha256": "8fd27a1b6b6547d6a682d191eea687754444a40589dfb17bc2189e5f94e0df04",
+        "class": "Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$a;",
+        "superclass": "Ljava/lang/Object;",
+        "fields": [
+          {
+            "name": "a",
+            "descriptor": "Lorg/autojs/autojspro/v8/util/V8Promise;",
+            "access": "public final"
+          },
+          {
+            "name": "b",
+            "descriptor": "Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;",
+            "access": "public final"
+          }
+        ],
+        "methods": {
+          "call(Ljava/lang/Object;)V": {
+            "name": "call",
+            "descriptor": "(Ljava/lang/Object;)V",
+            "access": "public final",
+            "instruction_count": 10,
+            "instructions": [
+              {
+                "index": 0,
+                "opcode": "check-cast",
+                "output": "v2, Lcom/stardust/view/accessibility/AccessibilityService;"
+              },
+              {
+                "index": 3,
+                "opcode": "iget-object",
+                "output": "v0, v1, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$a;->a Lorg/autojs/autojspro/v8/util/V8Promise;"
+              },
+              {
+                "index": 4,
+                "opcode": "invoke-virtual",
+                "output": "v0, v2, Lorg/autojs/autojspro/v8/util/V8Promise;->resolve(Ljava/lang/Object;)V"
+              },
+              {
+                "index": 5,
+                "opcode": "iget-object",
+                "output": "v2, v1, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$a;->b Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;"
+              }
+            ]
+          }
+        }
+      },
+      "accessibilityGlobalsB": {
+        "dex_file": "classes6.dex",
+        "dex_sha256": "8fd27a1b6b6547d6a682d191eea687754444a40589dfb17bc2189e5f94e0df04",
+        "class": "Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;",
+        "superclass": "Lcom/stardust/obf/bot_w3/i;",
+        "fields": [
+          {
+            "name": "e",
+            "descriptor": "I",
+            "access": "public"
+          },
+          {
+            "name": "f",
+            "descriptor": "Lcom/stardust/view/accessibility/AccessibilityService;",
+            "access": "public final"
+          },
+          {
+            "name": "g",
+            "descriptor": "I",
+            "access": "public final"
+          },
+          {
+            "name": "h",
+            "descriptor": "Lorg/autojs/autojspro/v8/util/V8Promise;",
+            "access": "public final"
+          }
+        ],
+        "methods": {
+          "invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;": {
+            "name": "invokeSuspend",
+            "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+            "access": "public final",
+            "instruction_count": 50,
+            "instructions": [
+              {
+                "index": 1,
+                "opcode": "iget",
+                "output": "v1, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->e I"
+              },
+              {
+                "index": 9,
+                "opcode": "const-string",
+                "output": "v5, \"call to 'resume' before 'invoke' with coroutine\""
+              },
+              {
+                "index": 14,
+                "opcode": "iget-object",
+                "output": "v6, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->f Lcom/stardust/view/accessibility/AccessibilityService;"
+              },
+              {
+                "index": 15,
+                "opcode": "iget",
+                "output": "v1, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->g I"
+              },
+              {
+                "index": 16,
+                "opcode": "iput",
+                "output": "v2, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->e I"
+              },
+              {
+                "index": 22,
+                "opcode": "new-instance",
+                "output": "v3, Landroid/os/Handler;"
+              },
+              {
+                "index": 25,
+                "opcode": "invoke-direct",
+                "output": "v3, v4, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V"
+              },
+              {
+                "index": 27,
+                "opcode": "invoke-direct",
+                "output": "v4, v3, Lcom/stardust/obf/bot_a/c;-><init>(Landroid/os/Handler;)V"
+              },
+              {
+                "index": 30,
+                "opcode": "invoke-virtual",
+                "output": "v6, v1, v4, v3, Landroid/accessibilityservice/AccessibilityService;->takeScreenshot(I Ljava/util/concurrent/Executor; Landroid/accessibilityservice/AccessibilityService$TakeScreenshotCallback;)V"
+              },
+              {
+                "index": 35,
+                "opcode": "invoke-static",
+                "output": "v6, Lm1;->a(Ljava/lang/Object;)Landroid/accessibilityservice/AccessibilityService$ScreenshotResult;"
+              },
+              {
+                "index": 37,
+                "opcode": "iget-object",
+                "output": "v5, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->h Lorg/autojs/autojspro/v8/util/V8Promise;"
+              },
+              {
+                "index": 38,
+                "opcode": "invoke-virtual",
+                "output": "v6, Landroid/accessibilityservice/AccessibilityService$ScreenshotResult;->getHardwareBuffer()Landroid/hardware/HardwareBuffer;"
+              },
+              {
+                "index": 40,
+                "opcode": "invoke-virtual",
+                "output": "v6, Landroid/accessibilityservice/AccessibilityService$ScreenshotResult;->getColorSpace()Landroid/graphics/ColorSpace;"
+              },
+              {
+                "index": 42,
+                "opcode": "invoke-static",
+                "output": "v0, v6, Landroid/graphics/Bitmap;->wrapHardwareBuffer(Landroid/hardware/HardwareBuffer; Landroid/graphics/ColorSpace;)Landroid/graphics/Bitmap;"
+              },
+              {
+                "index": 44,
+                "opcode": "invoke-virtual",
+                "output": "v5, v6, Lorg/autojs/autojspro/v8/util/V8Promise;->resolve(Ljava/lang/Object;)V"
+              },
+              {
+                "index": 46,
+                "opcode": "iget-object",
+                "output": "v5, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->h Lorg/autojs/autojspro/v8/util/V8Promise;"
+              },
+              {
+                "index": 47,
+                "opcode": "invoke-virtual",
+                "output": "v5, v6, Lorg/autojs/autojspro/v8/util/V8Promise;->reject(Ljava/lang/Object;)V"
+              }
+            ]
+          },
+          "create(Ljava/lang/Object; Lcom/stardust/obf/bot_u3/d;)Lcom/stardust/obf/bot_u3/d;": {
+            "name": "create",
+            "descriptor": "(Ljava/lang/Object; Lcom/stardust/obf/bot_u3/d;)Lcom/stardust/obf/bot_u3/d;",
+            "access": "public final",
+            "instruction_count": 6,
+            "instructions": [
+              {
+                "index": 0,
+                "opcode": "new-instance",
+                "output": "v3, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;"
+              },
+              {
+                "index": 1,
+                "opcode": "iget-object",
+                "output": "v0, v2, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->f Lcom/stardust/view/accessibility/AccessibilityService;"
+              },
+              {
+                "index": 2,
+                "opcode": "iget",
+                "output": "v1, v2, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->g I"
+              },
+              {
+                "index": 3,
+                "opcode": "iget-object",
+                "output": "v2, v2, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->h Lorg/autojs/autojspro/v8/util/V8Promise;"
+              },
+              {
+                "index": 4,
+                "opcode": "invoke-direct",
+                "output": "v3, v0, v1, v2, v4, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;-><init>(Lcom/stardust/view/accessibility/AccessibilityService; I Lorg/autojs/autojspro/v8/util/V8Promise; Lcom/stardust/obf/bot_u3/d;)V"
+              }
+            ]
+          },
+          "invoke(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;": {
+            "name": "invoke",
+            "descriptor": "(Ljava/lang/Object; Ljava/lang/Object;)Ljava/lang/Object;",
+            "access": "public final",
+            "instruction_count": 9,
+            "instructions": [
+              {
+                "index": 2,
+                "opcode": "invoke-virtual",
+                "output": "v0, v1, v2, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->create(Ljava/lang/Object; Lcom/stardust/obf/bot_u3/d;)Lcom/stardust/obf/bot_u3/d;"
+              },
+              {
+                "index": 4,
+                "opcode": "check-cast",
+                "output": "v0, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;"
+              },
+              {
+                "index": 6,
+                "opcode": "invoke-virtual",
+                "output": "v0, v1, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;"
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "conclusions": {
+    "moduleNamespaceTakeScreenshot": {
+      "present": true,
+      "asyncReturnsPromise": true,
+      "implementation": "assets/v8/built_in_modules/accessibility.js:823-836 (exports.takeScreenshot = takeScreenshot)",
+      "nativePath": "assets/v8/built_in_modules/accessibility.js:827 -> AccessibilityGlobals.takeScreenshot(service, displayId) -> classes6.dex AccessibilityGlobals.takeScreenshot -> AccessibilityGlobals$b.invokeSuspend -> AccessibilityService.takeScreenshot(displayId, Executor, TakeScreenshotCallback) -> Bitmap.wrapHardwareBuffer -> V8Promise.resolve/reject"
+    },
+    "accessibilityInstanceTakeScreenshot": {
+      "staticallyPresent": false,
+      "expectedTypeof": "undefined (predicted)",
+      "note": "AccessibilityImpl 类体（accessibility.js 151-399）没有 takeScreenshot 方法；模块命名为 exports.accessibility（实例）与 exports.takeScreenshot（模块级函数）分离。任务书要求的 accessibilityInstance.takeScreenshot 是否成立必须由 T1 动态读取确认；若不成立，按任务书标记 BLOCKED，禁止改为调用 accessibilityModule.takeScreenshot 绕过条件。"
+    },
+    "returnObject": {
+      "type": "Promise<Image>（T0 静态：accessibility.js async function + libautojs9.d.ts:7542 Promise<Image>）",
+      "imageClass": "Image（image.js:165；由 Image.ofBitmap(bitmap) 创建，内部持有 OpenCV Mat 的独立副本）",
+      "widthApi": "image.width getter（image.js:197-199；d.ts:3391）",
+      "heightApi": "image.height getter（image.js:209-211；d.ts:3401）"
+    },
+    "pngSave": {
+      "api": "image.writeImageSync(image, pngPath, 100)（image.js:768-784；d.ts:3744）",
+      "extension": "必须使用 .png（writeImageSync 的 case .png 调用 CompressFormat.PNG 后 break；.webp 分支缺少 break，不使用）",
+      "internalBehavior": "writeImageSyncImpl 中 img.toBitmap() 压缩后 finally 显式 bitmap.recycle() 并 fos.close()（image.js:740-751）"
+    },
+    "pngReread": {
+      "api": "image.readImageSync(pngPath)（image.js:614-623；d.ts:3670）",
+      "returns": "Image；宽高通过 .width/.height 读取并与原图比较",
+      "staticObservation": "readImageSync 解码得到的 bitmap 在源码中未显式 recycle（模块实现细节，属于潜在资源风险，不通过私有 API 修改或绕过）"
+    },
+    "imageRelease": {
+      "publicMethod": "Image.prototype.recycle()（image.js:543-546；d.ts:3641）",
+      "doc": "回收图像对象。回收后不应对本对象进行任何操作。",
+      "safeUsage": "在 PNG 保存和 readImageSync 复读并读取完宽高之后，对原 Image 与复读 Image 分别调用公开 recycle()，并捕获/记录异常；不得访问私有 _mat，不猜测其他释放方法。"
+    },
+    "taskBookPreconditions": {
+      "requiredInstanceTypeofTakeScreenshot": "function",
+      "staticPrediction": "accessibilityInstance.takeScreenshot 预计为 undefined（模块实例没有此方法；模块级 exports.takeScreenshot 为 function）",
+      "gate": "T1 动态读取为准；若 typeof accessibilityInstance.takeScreenshot !== \"function\"，必须标记 BLOCKED 且不得调用任何截图 API"
+    }
+  },
+  "limitations": [
+    "T0 只做静态审计；未调用设备/Bot.js 运行时 API，未调用任何截图 API。",
+    "源码来自 APK 副本解压的 JS 与类型声明；DEX 字节码由 androguard 4.1.4 读取 classes6.dex 得到。",
+    "readImageSync 内部解码 bitmap 未显式 recycle，以及 Android HardwareBuffer/Bitmap.wrapHardwareBuffer 的底层生命周期不在公开 API 文档中，保留为资源风险观察项。",
+    "在 T1 动态确认 accessibilityInstance.takeScreenshot 之前，不能仅凭静态结论调用任何截图 API。"
+  ],
+  "errorOccurred": false
+}

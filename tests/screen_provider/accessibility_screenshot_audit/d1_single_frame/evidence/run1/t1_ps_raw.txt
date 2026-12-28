@@ -1,0 +1,2 @@
+USER           PID  PPID     VSZ    RSS WCHAN            ADDR S NAME                       
+u0_a52       21637 14790 10830832  5996 0                   0 R ps
