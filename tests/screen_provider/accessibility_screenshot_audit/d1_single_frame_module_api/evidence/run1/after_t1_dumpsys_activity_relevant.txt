@@ -1,0 +1,74 @@
+      - ConnectionRecord{5fdad45 u0 CR FGSA CAPS DEAD org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:@47859bc}
+      - ConnectionRecord{886eb66 u0 CR FGSA CAPS org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:@47f27c1}
+      - ConnectionRecord{975d142 u0 CR FGSA CAPS DEAD org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:@3bccb8d}
+      - ConnectionRecord{97cdf45 u0 CR FGS !PRCP org.autojs.autojs6/org.autojs.autojs.core.notification.NotificationListenerService:@a8d13bc}
+      - ConnectionRecord{c17cb51 u0 CR FGSA CAPS org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher:@5073878}
+      - ConnectionRecord{c507869 u0 CR FGSA CAPS DEAD org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:@8a08af0}
+  *APP* UID 10052 ProcessRecord{215239e 2815:org.botjs.app:remote/u0a52}
+      - ReceiverList{22a18ae 2815 org.botjs.app:remote/10052/u0 remote:5791d29}
+      - ReceiverList{5864861 2815 org.botjs.app:remote/10052/u0 remote:afc3fc8}
+  *APP* UID 10052 ProcessRecord{fe938ca 14790:org.botjs.app:script/u0a52}
+      - ServiceRecord{3137cb8 u0 org.botjs.app/com.stardust.enhancedfloaty.FloatyService}
+      - ServiceRecord{40f7ea7 u0 org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService}
+      - ServiceRecord{46208b5 u0 org.botjs.app/.feature.devtools.mcp.McpService}
+      - d43a397/com.android.providers.settings/.SettingsProvider->14790:org.botjs.app:script/u0a52 s1/1 u0/0 +8h3m11s854ms
+      - a87ad02/org.botjs.app/net.grandcentrix.tray.provider.TrayContentProvider->14790:org.botjs.app:script/u0a52 s0/1 u1/2 +2s798ms
+      - ReceiverList{148e6eb 14790 org.botjs.app:script/10052/u0 remote:4077a3a}
+      - ReceiverList{170747e 14790 org.botjs.app:script/10052/u0 remote:bd34639}
+      - ReceiverList{2990cf5 14790 org.botjs.app:script/10052/u0 remote:4cbaa2c}
+      - ReceiverList{35429d5 14790 org.botjs.app:script/10052/u0 remote:fffae8c}
+      - ReceiverList{65f3d18 14790 org.botjs.app:script/10052/u0 remote:377c8fb}
+      - ReceiverList{923f65c 14790 org.botjs.app:script/10052/u0 remote:b4a4ccf}
+      - ReceiverList{b3f2fb7 14790 org.botjs.app:script/10052/u0 remote:a7176b6}
+      - ReceiverList{d3f2778 14790 org.botjs.app:script/10052/u0 remote:55560db}
+      - ReceiverList{e164842 14790 org.botjs.app:script/10052/u0 remote:348be8d}
+      - ServiceRecord{40f7ea7 u0 org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService}: null
+  *APP* UID 10042 ProcessRecord{22c7b6e 5759:org.autojs.autojs6/u0a42}
+    dir=/data/app/~~nX-5jeYszUgoEqIlgDiCkQ==/org.autojs.autojs6-YqSHKND1I3dOEHKbuy0yhg==/base.apk publicDir=/data/app/~~nX-5jeYszUgoEqIlgDiCkQ==/org.autojs.autojs6-YqSHKND1I3dOEHKbuy0yhg==/base.apk data=/data/user/0/org.autojs.autojs6
+    packageList={org.autojs.autojs6}
+      - ServiceRecord{5e4fc63 u0 org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher}
+      - ServiceRecord{85249e5 u0 org.autojs.autojs6/org.autojs.autojs.ui.enhancedfloaty.FloatyService}
+      - ServiceRecord{ef7d060 u0 org.autojs.autojs6/org.autojs.autojs.core.notification.NotificationListenerService}
+        -> ContentProviderRecord{b16e8f u0 org.autojs.autojs6/org.autojs.autojs.model.explorer.PrivilegedViewProvider}
+        -> ContentProviderRecord{cd5d51c u0 org.autojs.autojs6/androidx.startup.InitializationProvider}
+        -> ContentProviderRecord{da27525 u0 org.autojs.autojs6/org.autojs.autojs.core.plugin.settings.OfficialPluginSettingsProvider}
+        -> ContentProviderRecord{d7b56fa u0 org.autojs.autojs6/org.autojs.autojs.engine.RuntimeAgentProvider}
+        -> ContentProviderRecord{16064ab u0 org.autojs.autojs6/androidx.core.content.FileProvider}
+        -> ContentProviderRecord{bf92708 u0 org.autojs.autojs6/org.autojs.autojs.core.plugin.explorer.output.ExplorerActionOutputProvider}
+        -> ContentProviderRecord{b2a3ea1 u0 org.autojs.autojs6/org.autojs.autojs.model.explorer.PrivilegedEditProvider}
+        -> ContentProviderRecord{197e8c6 u0 org.autojs.autojs6/com.twofortyfouram.spackle.internal.DefaultProcessNameContentProvider}
+        -> ContentProviderRecord{5bea087 u0 org.autojs.autojs6/org.autojs.autojs.deviceid.DeviceIdProvider}
+        -> ContentProviderRecord{67dabb4 u0 org.autojs.autojs6/rikka.shizuku.ShizukuProvider}
+        -> ContentProviderRecord{f0b23dd u0 org.autojs.autojs6/org.autojs.autojs.external.companion.CompanionPackProvider}
+      - d43a397/com.android.providers.settings/.SettingsProvider->5759:org.autojs.autojs6/u0a42 s1/1 u0/0 +8h34m8s529ms
+      - ReceiverList{202e934 5759 org.autojs.autojs6/10042/u0 remote:2446407}
+      - ReceiverList{2f4817e 5759 org.autojs.autojs6/10042/u0 remote:1db6739}
+      - ReceiverList{4ae4682 5759 org.autojs.autojs6/10042/u0 remote:fe4cdcd}
+      - ReceiverList{4b939a3 5759 org.autojs.autojs6/10042/u0 remote:23f04d2}
+      - ReceiverList{d5127b8 5759 org.autojs.autojs6/10042/u0 remote:ea3a1b}
+      - ReceiverList{df29115 5759 org.autojs.autojs6/10042/u0 remote:6862acc}
+      - ReceiverList{f685cf7 5759 org.autojs.autojs6/10042/u0 remote:e7a10f6}
+      - ReceiverList{f7d79c9 5759 org.autojs.autojs6/10042/u0 remote:80535d0}
+      - ServiceRecord{5e4fc63 u0 org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher}: null
+    Proc # 6: vis    F/S/FGS  ---N  t: 0 2815:org.botjs.app:remote/u0a52 (service)
+        org.botjs.app/org.botjs.api.core.input.InputAidlService<=Proc{14790:org.botjs.app:script/u0a52}
+    Proc # 1: vis    F/S/FGS  LCMN  t: 0 14790:org.botjs.app:script/u0a52 (fg-service)
+    Proc #11: vis    F/ /BFGS LCMN  t: 0 5759:org.autojs.autojs6/u0a42 (service)
+        org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher<=Proc{1245:system/1000}
+  mPreviousProcess: ProcessRecord{fe938ca 14790:org.botjs.app:script/u0a52}
+      proc=ProcessRecord{22c7b6e 5759:org.autojs.autojs6/u0a42}
+      proc=ProcessRecord{fe938ca 14790:org.botjs.app:script/u0a52}
+      proc=ProcessRecord{215239e 2815:org.botjs.app:remote/u0a52}
+    #25: vis    FGS  LCMN 14790:org.botjs.app:script/u0a52 act:activities|recents
+    #20: vis    FGS  ---N 2815:org.botjs.app:remote/u0a52
+    #15: vis    BFGS LCMN 5759:org.autojs.autojs6/u0a42
+    Proc # 6: vis    F/S/FGS  ---N  t: 0 2815:org.botjs.app:remote/u0a52 (service)
+        org.botjs.app/org.botjs.api.core.input.InputAidlService<=Proc{14790:org.botjs.app:script/u0a52}
+    Proc # 1: vis    F/S/FGS  LCMN  t: 0 14790:org.botjs.app:script/u0a52 (fg-service)
+    Proc #11: vis    F/ /BFGS LCMN  t: 0 5759:org.autojs.autojs6/u0a42 (service)
+        org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher<=Proc{1245:system/1000}
+    PID #2815: ProcessRecord{215239e 2815:org.botjs.app:remote/u0a52}
+    PID #5759: ProcessRecord{22c7b6e 5759:org.autojs.autojs6/u0a42}
+    PID #14790: ProcessRecord{fe938ca 14790:org.botjs.app:script/u0a52}
+  mPreviousProcess: ProcessRecord{fe938ca 14790:org.botjs.app:script/u0a52}
+    User 0: Type org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService = u0a52

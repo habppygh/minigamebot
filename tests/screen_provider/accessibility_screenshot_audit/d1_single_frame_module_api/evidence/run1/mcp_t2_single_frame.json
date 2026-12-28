@@ -1,0 +1,28 @@
+{
+  "executionId": 26,
+  "scriptExecutionId": 26,
+  "name": "t2_module_api_single_frame.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 30000,
+  "durationMs": 1407,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 152,
+      "time": 1798458154351,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame_module_api/t2_module_api_single_frame.node.js]",
+      "thread": "Script-26 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame_module_api/t2_module_api_single_frame.node.js]",
+      "threadName": "Script-26 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame_module_api/t2_module_api_single_frame.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame_module_api/t2_module_api_single_frame.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame_module_api/t2_module_api_single_frame.node.js",
+      "scriptExecutionId": 26
+    }
+  ],
+  "consoleCount": 1,
+  "consoleTruncated": false
+}

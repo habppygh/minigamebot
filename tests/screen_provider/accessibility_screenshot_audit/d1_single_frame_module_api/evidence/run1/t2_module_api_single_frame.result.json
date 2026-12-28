@@ -1,0 +1,134 @@
+{
+  "test": "phase_2b_2_3_4_t2_module_api_single_frame",
+  "phase": "Phase 2B.2.3.4 — D1 module-level Accessibility Screenshot single-frame verification",
+  "startedAt": "2026-12-28T11:42:35.072Z",
+  "finishedAt": "2026-12-28T11:42:35.665Z",
+  "durationMs": 593,
+  "runtime": {
+    "nodeVersion": "v16.14.0",
+    "processPid": 14790,
+    "ppid": 1096,
+    "argv": [
+      "node",
+      "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame_module_api/t2_module_api_single_frame.node.js"
+    ],
+    "cwd": "/storage/emulated/0/botjs/mcp",
+    "filename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame_module_api/t2_module_api_single_frame.node.js",
+    "procCmdline": "org.botjs.app:script",
+    "autojsproVersion": "Pro 9.3.11-0",
+    "myEngineId": 26
+  },
+  "modules": {
+    "accessibilityLoaded": true,
+    "accessibilityLoadError": null,
+    "accessibilityExportPresent": true,
+    "accessibilityExportType": "object",
+    "takeScreenshotType": "function",
+    "imageLoaded": true,
+    "imageLoadError": null,
+    "writeImageSyncType": "function",
+    "readImageSyncType": "function"
+  },
+  "preconditions": {
+    "instanceEnabledTrue": true,
+    "serviceNonNull": true,
+    "moduleTakeScreenshotIsFunction": true,
+    "writeImageSyncIsFunction": true,
+    "readImageSyncIsFunction": true,
+    "allPassed": true,
+    "blocked": false,
+    "blockedReason": null
+  },
+  "screenshot": {
+    "attempted": true,
+    "callSite": "module-level accessibility takeScreenshot export",
+    "callCount": 1,
+    "callStartedAt": "2026-12-28T11:42:35.602Z",
+    "callFinishedAt": "2026-12-28T11:42:35.664Z",
+    "callDurationMs": 62,
+    "returnedPromise": true,
+    "synchronousThrow": null,
+    "resolved": false,
+    "rejected": true,
+    "error": {
+      "name": "Error",
+      "message": "java.lang.SecurityException: Services don't have the capability of taking the screenshot."
+    },
+    "resultMeta": null,
+    "nonPromiseReturn": false
+  },
+  "image": {
+    "valid": false,
+    "width": null,
+    "height": null,
+    "widthType": null,
+    "heightType": null,
+    "meta": null,
+    "readError": null
+  },
+  "png": {
+    "path": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame_module_api/out/d1_module_api_single_frame.png",
+    "existedBeforeSave": false,
+    "saveAttempted": false,
+    "saved": false,
+    "saveDurationMs": null,
+    "fileSizeBytes": null,
+    "sha256": null,
+    "error": null
+  },
+  "reread": {
+    "attempted": false,
+    "success": false,
+    "readDurationMs": null,
+    "width": null,
+    "height": null,
+    "widthType": null,
+    "heightType": null,
+    "meta": null,
+    "dimensionsMatch": null,
+    "error": null
+  },
+  "release": {
+    "publicMethodName": "recycle",
+    "publicMethodConfirmed": false,
+    "publicMethodType": null,
+    "original": {
+      "called": false,
+      "succeeded": false,
+      "error": null
+    },
+    "reread": {
+      "called": false,
+      "succeeded": false,
+      "error": null
+    },
+    "accessAfterRelease": "not accessed; public source doc states object should not be used after recycle",
+    "notes": "T0 static audit in Phase 2B.2.3.3 confirmed Image.prototype.recycle() as public API (image.js:543-546, d.ts:3641)."
+  },
+  "errorOccurred": true,
+  "errors": [
+    {
+      "label": "takeScreenshot.reject",
+      "error": {
+        "name": "Error",
+        "message": "java.lang.SecurityException: Services don't have the capability of taking the screenshot."
+      }
+    }
+  ],
+  "safety": {
+    "calledTakeScreenshotCount": 1,
+    "calledModuleTakeScreenshot": true,
+    "calledInstanceTakeScreenshot": false,
+    "calledEnableService": false,
+    "calledRequiresService": false,
+    "calledClearCache": false,
+    "calledGetServiceAsync": false,
+    "calledRequestScreenCapture": false,
+    "calledScreenCapturer": false,
+    "calledMediaProjection": false,
+    "calledAdbScreencap": false,
+    "accessedPrivateImageFields": false,
+    "modifiedSystemState": false,
+    "stoppedEngine": false
+  }
+}

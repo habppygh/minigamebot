@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-28T19:42:19.3400140+08:00",
+  "package": "org.botjs.app",
+  "installedVersionName": "1.0.4",
+  "installedVersionCode": "10004",
+  "installedApkPath": "/data/app/~~grhHZGlcIL6DKAgN6cFMaQ==/org.botjs.app-oxMWFIesF4pTIpTcNk0PJA==/base.apk",
+  "installedApkSizeBytes": 199859307,
+  "installedApkSha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+  "expectedVersionName": "1.0.4",
+  "expectedApkSizeBytes": 199859307,
+  "expectedApkSha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+  "versionMatches": true,
+  "evidenceFiles": [
+    "version_dumpsys_package_filtered.txt",
+    "version_pm_path.txt",
+    "version_apk_stat.txt",
+    "version_apk_sha256.txt"
+  ],
+  "note": "If any value differs from Phase 2B.2.3.3 T0 static audit, this harness stops before T1/T2 and reports BLOCKED without reusing old static conclusions."
+}

@@ -1,0 +1,236 @@
+{
+  "executionId": 25,
+  "mcpStatus": "finished",
+  "mcpError": null,
+  "mcpDurationMs": 1632,
+  "wallMs": 1721,
+  "naturalExit": true,
+  "hang": false,
+  "enginesBeforeCount": 0,
+  "enginesAfterCount": 0,
+  "resultPulled": true,
+  "enabledValue": true,
+  "servicePresent": true,
+  "moduleTakeScreenshotType": "function",
+  "writeImageSyncType": "function",
+  "readImageSyncType": "function",
+  "preconditionsAllPassed": true,
+  "blockedReason": null,
+  "runtimeProcessPid": 14790,
+  "myEngineId": 25,
+  "screen": {
+    "attempted": true,
+    "ok": true,
+    "width": 720,
+    "height": 1280,
+    "orientation": "portrait",
+    "widthPixels": 720,
+    "heightPixels": 1280,
+    "density": 2,
+    "densityDpi": 320,
+    "scaledDensity": 2,
+    "source": "require(\"device\").device.displayMetrics",
+    "note": "orientation is derived from width/height: width>height=landscape, height>width=portrait",
+    "error": null
+  },
+  "hostAdbBeforeT1": {
+    "collectedAt": "2026-12-28T19:42:20.7868032+08:00",
+    "accessibilityEnabled": "1",
+    "enabledAccessibilityServices": "org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
+    "botjsEnabled": true,
+    "botjsBound": true,
+    "autojs6Enabled": true,
+    "autojs6Bound": true,
+    "enabledServicesLines": [
+      "Enabled services:{{org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService}, {org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher}}"
+    ],
+    "boundServicesLines": [
+      "Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false],",
+      "Service[label=Bot.js, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=41, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}"
+    ],
+    "bindingServicesLines": [
+      "Binding services:{}"
+    ],
+    "crashedServicesLines": [
+      "Crashed services:{}",
+      "Client list info:{",
+      "Client list callbacks: 3",
+      "Client list killed: false",
+      "Client list broadcasts count: -1"
+    ],
+    "virtualDisplayCount": 11,
+    "virtualDisplayIds": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "displayDeviceInfoModeIds": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "processes": [
+      {
+        "raw": "u0_a52        2496  1096 13788956 89524 0                   0 S org.botjs.app",
+        "pid": "2496",
+        "name": "org.botjs.app"
+      },
+      {
+        "raw": "u0_a52        2778  1096 13770444 93112 0                   0 S org.botjs.app:inputmethod",
+        "pid": "2778",
+        "name": "org.botjs.app:inputmethod"
+      },
+      {
+        "raw": "u0_a52        2815  1096 13787936 105532 0                  0 S org.botjs.app:remote",
+        "pid": "2815",
+        "name": "org.botjs.app:remote"
+      },
+      {
+        "raw": "u0_a42        5759  1096 13403136 71540 0                   0 S org.autojs.autojs6",
+        "pid": "5759",
+        "name": "org.autojs.autojs6"
+      },
+      {
+        "raw": "u0_a52       14790  1096 14291812 365184 0                  0 S org.botjs.app:script",
+        "pid": "14790",
+        "name": "org.botjs.app:script"
+      }
+    ],
+    "scriptPid": "14790",
+    "mainPid": "2496",
+    "autojs6Pid": "5759",
+    "activityConnections": [
+      "- ConnectionRecord{5fdad45 u0 CR FGSA CAPS DEAD org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:@47859bc}",
+      "- ConnectionRecord{886eb66 u0 CR FGSA CAPS org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:@47f27c1}",
+      "- ConnectionRecord{975d142 u0 CR FGSA CAPS DEAD org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:@3bccb8d}",
+      "- ConnectionRecord{c17cb51 u0 CR FGSA CAPS org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher:@5073878}",
+      "- ConnectionRecord{c507869 u0 CR FGSA CAPS DEAD org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:@8a08af0}",
+      "- ServiceRecord{40f7ea7 u0 org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService}",
+      "- ServiceRecord{40f7ea7 u0 org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService}: null",
+      "- ServiceRecord{5e4fc63 u0 org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher}",
+      "- ServiceRecord{5e4fc63 u0 org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher}: null"
+    ],
+    "mcpEngines": {
+      "count": 0,
+      "executions": []
+    },
+    "mcpEnginesCount": 0
+  },
+  "hostAdbAfterT1": {
+    "collectedAt": "2026-12-28T19:42:24.1766965+08:00",
+    "accessibilityEnabled": "1",
+    "enabledAccessibilityServices": "org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
+    "botjsEnabled": true,
+    "botjsBound": true,
+    "autojs6Enabled": true,
+    "autojs6Bound": true,
+    "enabledServicesLines": [
+      "Enabled services:{{org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService}, {org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher}}"
+    ],
+    "boundServicesLines": [
+      "Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false],",
+      "Service[label=Bot.js, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=41, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}"
+    ],
+    "bindingServicesLines": [
+      "Binding services:{}"
+    ],
+    "crashedServicesLines": [
+      "Crashed services:{}",
+      "Client list info:{",
+      "Client list callbacks: 3",
+      "Client list killed: false",
+      "Client list broadcasts count: -1"
+    ],
+    "virtualDisplayCount": 11,
+    "virtualDisplayIds": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "displayDeviceInfoModeIds": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "processes": [
+      {
+        "raw": "u0_a52        2496  1096 13788956 88880 0                   0 S org.botjs.app",
+        "pid": "2496",
+        "name": "org.botjs.app"
+      },
+      {
+        "raw": "u0_a52        2778  1096 13770444 92600 0                   0 S org.botjs.app:inputmethod",
+        "pid": "2778",
+        "name": "org.botjs.app:inputmethod"
+      },
+      {
+        "raw": "u0_a52        2815  1096 13787936 105004 0                  0 S org.botjs.app:remote",
+        "pid": "2815",
+        "name": "org.botjs.app:remote"
+      },
+      {
+        "raw": "u0_a42        5759  1096 13403136 71868 0                   0 S org.autojs.autojs6",
+        "pid": "5759",
+        "name": "org.autojs.autojs6"
+      },
+      {
+        "raw": "u0_a52       14790  1096 14303120 429848 0                  0 S org.botjs.app:script",
+        "pid": "14790",
+        "name": "org.botjs.app:script"
+      }
+    ],
+    "scriptPid": "14790",
+    "mainPid": "2496",
+    "autojs6Pid": "5759",
+    "activityConnections": [
+      "- ConnectionRecord{5fdad45 u0 CR FGSA CAPS DEAD org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:@47859bc}",
+      "- ConnectionRecord{886eb66 u0 CR FGSA CAPS org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:@47f27c1}",
+      "- ConnectionRecord{975d142 u0 CR FGSA CAPS DEAD org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:@3bccb8d}",
+      "- ConnectionRecord{c17cb51 u0 CR FGSA CAPS org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher:@5073878}",
+      "- ConnectionRecord{c507869 u0 CR FGSA CAPS DEAD org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:@8a08af0}",
+      "- ServiceRecord{40f7ea7 u0 org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService}",
+      "- ServiceRecord{40f7ea7 u0 org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService}: null",
+      "- ServiceRecord{5e4fc63 u0 org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher}",
+      "- ServiceRecord{5e4fc63 u0 org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher}: null"
+    ],
+    "mcpEngines": {
+      "count": 0,
+      "executions": []
+    },
+    "mcpEnginesCount": 0
+  },
+  "nodePidMatchesHostScriptProcess": true,
+  "engineIdMatchesExecutionId": true
+}

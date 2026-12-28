@@ -1,0 +1,7 @@
+{
+  "referencedEvidencePath": "tests/screen_provider/accessibility_screenshot_audit/d1_single_frame/evidence/run1/t0_static_audit.json",
+  "localResolvedPath": "D:\\MiniGameBot\\tests\\screen_provider\\accessibility_screenshot_audit\\d1_single_frame\\evidence\\run1\\t0_static_audit.json",
+  "exists": true,
+  "sha256": "accd0adec490a4b4c516f1569ba8666af38662d2b4b886b8b9eef896a5c542d7",
+  "note": "Phase 2B.2.3.4 reuses Phase 2B.2.3.3 T0 static audit; no APK re-extraction or DEX re-audit was performed. Live Bot.js version/APK hash is confirmed separately in t0_version_confirm.json."
+}

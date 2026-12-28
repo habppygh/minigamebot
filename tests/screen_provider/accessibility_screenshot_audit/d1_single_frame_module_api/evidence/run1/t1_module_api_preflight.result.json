@@ -1,0 +1,113 @@
+{
+  "test": "phase_2b_2_3_4_t1_module_api_preflight",
+  "phase": "Phase 2B.2.3.4 — D1 module-level Accessibility Screenshot single-frame verification",
+  "startedAt": "2026-12-28T11:42:32.038Z",
+  "finishedAt": "2026-12-28T11:42:32.645Z",
+  "durationMs": 607,
+  "runtime": {
+    "nodeVersion": "v16.14.0",
+    "processPid": 14790,
+    "ppid": 1096,
+    "argv": [
+      "node",
+      "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame_module_api/t1_module_api_preflight.node.js"
+    ],
+    "cwd": "/storage/emulated/0/botjs/mcp",
+    "filename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/accessibility_screenshot_audit/d1_single_frame_module_api/t1_module_api_preflight.node.js",
+    "processTitle": "Pluto.js v8",
+    "procCmdline": "org.botjs.app:script",
+    "autojsproVersion": "Pro 9.3.11-0",
+    "myEngine": {
+      "attempted": true,
+      "readSucceeded": true,
+      "id": 25,
+      "engineObjectToString": "[object Object]",
+      "error": null
+    }
+  },
+  "modules": {
+    "accessibility": {
+      "loaded": true,
+      "loadError": null,
+      "accessibilityExportPresent": true,
+      "accessibilityExportType": "object",
+      "constructorName": "AccessibilityImpl",
+      "takeScreenshotType": "function",
+      "instanceTakeScreenshotType": "undefined",
+      "note": "takeScreenshotType is typeof accessibilityModule.takeScreenshot — module-level public export; instanceTakeScreenshotType is informational only and is not a precondition in this phase."
+    },
+    "image": {
+      "loaded": true,
+      "loadError": null,
+      "writeImageSyncType": "function",
+      "readImageSyncType": "function"
+    },
+    "device": {
+      "loaded": true,
+      "loadError": null
+    }
+  },
+  "instance": {
+    "present": true,
+    "typeOf": "object",
+    "enabled": {
+      "readAttempted": true,
+      "readSucceeded": true,
+      "typeOf": "boolean",
+      "value": true,
+      "error": null
+    },
+    "service": {
+      "readAttempted": true,
+      "readSucceeded": true,
+      "isNull": false,
+      "isUndefined": false,
+      "typeOf": "object",
+      "present": true,
+      "error": null
+    }
+  },
+  "screen": {
+    "attempted": true,
+    "ok": true,
+    "width": 720,
+    "height": 1280,
+    "orientation": "portrait",
+    "widthPixels": 720,
+    "heightPixels": 1280,
+    "density": 2,
+    "densityDpi": 320,
+    "scaledDensity": 2,
+    "source": "require(\"device\").device.displayMetrics",
+    "note": "orientation is derived from width/height: width>height=landscape, height>width=portrait",
+    "error": null
+  },
+  "preconditions": {
+    "instanceEnabledTrue": true,
+    "serviceNonNull": true,
+    "moduleTakeScreenshotIsFunction": true,
+    "writeImageSyncIsFunction": true,
+    "readImageSyncIsFunction": true,
+    "screenDimensionsPositive": true,
+    "allPassed": true,
+    "blockedReason": null,
+    "note": "All six checks must pass; otherwise BLOCKED and no screenshot API call in this phase."
+  },
+  "errorOccurred": false,
+  "errors": [],
+  "safety": {
+    "calledScreenshot": false,
+    "calledModuleTakeScreenshot": false,
+    "calledInstanceTakeScreenshot": false,
+    "calledEnableService": false,
+    "calledRequiresService": false,
+    "calledClearCache": false,
+    "calledGetServiceAsync": false,
+    "calledServiceMethods": false,
+    "calledRequestScreenCapture": false,
+    "calledScreenCapturer": false,
+    "calledMediaProjection": false,
+    "modifiedSystemState": false,
+    "stoppedEngine": false
+  }
+}

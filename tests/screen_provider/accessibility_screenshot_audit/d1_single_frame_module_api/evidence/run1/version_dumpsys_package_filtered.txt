@@ -1,0 +1,4 @@
+    versionCode=10004 minSdk=24 targetSdk=33
+    versionName=1.0.4
+    firstInstallTime=2026-12-23 20:35:36
+    lastUpdateTime=2026-12-23 20:35:36

@@ -1,0 +1,68 @@
+{
+  "allowedByT1Gate": true,
+  "gateReasons": [],
+  "attempted": true,
+  "executionId": 26,
+  "mcpStatus": "finished",
+  "mcpError": null,
+  "mcpDurationMs": null,
+  "wallMs": null,
+  "naturalExit": true,
+  "hang": false,
+  "resultPulled": true,
+  "pendingPulled": false,
+  "screenshotAttempted": true,
+  "screenshotCallCount": 1,
+  "screenshotResolved": false,
+  "screenshotRejected": true,
+  "screenshotSynchronousThrow": null,
+  "screenshotError": {
+    "name": "Error",
+    "message": "java.lang.SecurityException: Services don't have the capability of taking the screenshot."
+  },
+  "screenshotCallDurationMs": 62,
+  "imageValid": false,
+  "imageWidth": null,
+  "imageHeight": null,
+  "pngSaved": false,
+  "pngFileSizeBytes": null,
+  "pngSha256": null,
+  "pngSaveDurationMs": null,
+  "rereadSuccess": false,
+  "rereadDimensionsMatch": null,
+  "rereadWidth": null,
+  "rereadHeight": null,
+  "rereadDurationMs": null,
+  "release": {
+    "publicMethodName": "recycle",
+    "publicMethodConfirmed": false,
+    "publicMethodType": null,
+    "original": {
+      "called": false,
+      "succeeded": false,
+      "error": null
+    },
+    "reread": {
+      "called": false,
+      "succeeded": false,
+      "error": null
+    },
+    "accessAfterRelease": "not accessed; public source doc states object should not be used after recycle",
+    "notes": "T0 static audit in Phase 2B.2.3.3 confirmed Image.prototype.recycle() as public API (image.js:543-546, d.ts:3641)."
+  },
+  "runtimeProcessPid": 14790,
+  "myEngineId": 26,
+  "errorOccurred": true,
+  "errors": {
+    "label": "takeScreenshot.reject",
+    "error": {
+      "name": "Error",
+      "message": "java.lang.SecurityException: Services don't have the capability of taking the screenshot."
+    }
+  },
+  "pngHostVerification": {
+    "pulled": false,
+    "hostPngDirectoryOutsideRepo": "D:\\botjs\\audit\\d1_single_frame_module_api_pulled\\run1",
+    "note": "PNG not present on device or pull failed (may be normal if T2 rejected/blocked)."
+  }
+}
