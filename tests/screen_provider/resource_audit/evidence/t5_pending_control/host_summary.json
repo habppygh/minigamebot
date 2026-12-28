@@ -1,0 +1,914 @@
+{
+  "runName": "t5_pending_control",
+  "scriptName": "t5_pending_control.node.js",
+  "deviceScriptPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/t5_pending_control.node.js",
+  "startedAt": "2026-12-28T11:45:27.7555538+08:00",
+  "finishedAt": "2026-12-28T11:46:47.2774178+08:00",
+  "lastHandledPhase": "finished",
+  "phaseFinishedSeen": true,
+  "jobCompletedNaturally": true,
+  "mcpResultSummary": {
+    "executionId": 4,
+    "scriptExecutionId": 4,
+    "name": "t5_pending_control.node.js",
+    "engine": "node",
+    "status": "running",
+    "waited": true,
+    "waitMs": 45000,
+    "durationMs": 45029,
+    "exception": null
+  },
+  "manualStopUsed": true,
+  "manualStopDetail": {
+    "reason": "MCP run_file not finished or engine still listed after script result",
+    "screenshot": "adb_screenshot_stuck.png",
+    "enginesBefore": {
+      "count": 1,
+      "executions": [
+        {
+          "executionId": 4,
+          "name": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/t5_pending_control.node.js",
+          "state": "running"
+        }
+      ]
+    },
+    "targetExecutionId": 4,
+    "stopResponse": {
+      "executionId": 4,
+      "stopped": true
+    },
+    "enginesAfterStop": {
+      "count": 0,
+      "executions": []
+    },
+    "stuckSnapshot": {
+      "phase": "after_job_stuck_before_manual_stop",
+      "at": "2026-12-28T11:46:15.8753067+08:00",
+      "virtual": {
+        "virtualDisplayDeviceInfoCount": 11,
+        "virtualModeIds": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "virtualStates": [
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON"
+        ],
+        "virtualUniqueIds": [
+          "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+        ],
+        "allDisplayIds": [
+          0,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ]
+      },
+      "scriptPid": 14790,
+      "scriptRssKb": 360664,
+      "scriptProcLine": "14790  1096 360664 org.botjs.app:script",
+      "mainBotjsPid": 2496,
+      "processes": [
+        " 2496  1096  99412 org.botjs.app",
+        " 2778  1096  97004 org.botjs.app:inputmethod",
+        " 2815  1096 108228 org.botjs.app:remote",
+        " 3173  1096  56116 io.github.supermonster003.autojs6.plugin.three.color.picker",
+        " 3199  1096  68308 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+        " 3214  1096  58204 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+        " 5759  1096 106220 org.autojs.autojs6",
+        "14790  1096 360664 org.botjs.app:script"
+      ],
+      "logcatTail": "12-28 11:46:15.395 14790 15163 D pluto.std: [t5_pending_control] {\"resultFile\":\"/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/t5_pending_control.result.json\",\"summary\":{\"pass\":true,\"conditions\":{\"authOk\":true,\"stopOkIdle\":true,\"statusDuringStopInProgress\":true,\"consumeRejectedSessionChanged\":true,\"underlyingPendingRecordedHonestly\":true,\"handlerNeverCalled\":true,\"noFrameDelivered\":true,\"providerRefsClearedAfterStop\":true,\"settleObservationsAt1s5s30s\":true,\"hostCheckpointsAcked\":true,\"finalStatusIdle\":true,\"noProviderErrors\":true},\"stopResult\":{\"ok\":true,\"state\":\"IDLE\",\"stoppedSessionId\":\"screen-session-1\"},\"consumeCode\":\"SCREEN_SESSION_CHANGED\",\"underlyingNextImagePendingAtReject\":true,\"observations\":[{\"targetMs\":1000,\"actualElapsedMsSinceStopReturned\":2256,\"nextImageSettledAfterStopCount\":0,\"underlyingNextImageSettledObserved\":false},{\"targetMs\":5000,\"actualElapsedMsSinceStopReturned\":5005,\"nextImageSettledAfterStopCount\":0,\"underlyingNextImageSettledObserved\":false},{\"targetMs\":30000,\"actualElapsedMsSinceStopReturned\":30001,\"nextImageSettledAfterStopCount\":0,\"underlyingNextImageSettledObserved\":false}],\"note\":\"底层 nextImage 是否取消由观测计数决定；脚本结束后的引擎退出/人工回收由宿主记录，不计为 Provider 正常退出。\"},\"errors\":0}",
+      "files": {
+        "displayRelated": "after_job_stuck_before_manual_stop.display.related.txt",
+        "displayFull": "after_job_stuck_before_manual_stop.display.full.txt",
+        "processes": "after_job_stuck_before_manual_stop.processes.txt",
+        "meminfo": "after_job_stuck_before_manual_stop.meminfo_script.txt",
+        "logcat": "after_job_stuck_before_manual_stop.logcat_pluto.txt"
+      }
+    }
+  },
+  "enginesListAfterJob": {
+    "count": 1,
+    "executions": [
+      {
+        "executionId": 4,
+        "name": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/t5_pending_control.node.js",
+        "state": "running"
+      }
+    ]
+  },
+  "postExitSnapshots": [
+    {
+      "delaySec": 0,
+      "at": "2026-12-28T11:46:17.1877957+08:00",
+      "virtual": {
+        "virtualDisplayDeviceInfoCount": 11,
+        "virtualModeIds": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "virtualStates": [
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON"
+        ],
+        "virtualUniqueIds": [
+          "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+        ],
+        "allDisplayIds": [
+          0,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ]
+      },
+      "scriptPid": 14790,
+      "scriptRssKb": 345896,
+      "enginesList": {
+        "count": 0,
+        "executions": []
+      }
+    },
+    {
+      "delaySec": 5,
+      "at": "2026-12-28T11:46:22.2059472+08:00",
+      "virtual": {
+        "virtualDisplayDeviceInfoCount": 11,
+        "virtualModeIds": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "virtualStates": [
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON"
+        ],
+        "virtualUniqueIds": [
+          "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+        ],
+        "allDisplayIds": [
+          0,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ]
+      },
+      "scriptPid": 14790,
+      "scriptRssKb": 343576,
+      "enginesList": {
+        "count": 0,
+        "executions": []
+      }
+    },
+    {
+      "delaySec": 30,
+      "at": "2026-12-28T11:46:47.2154534+08:00",
+      "virtual": {
+        "virtualDisplayDeviceInfoCount": 11,
+        "virtualModeIds": [
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ],
+        "virtualStates": [
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON",
+          "ON"
+        ],
+        "virtualUniqueIds": [
+          "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+        ],
+        "allDisplayIds": [
+          0,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50
+        ]
+      },
+      "scriptPid": 14790,
+      "scriptRssKb": 343548,
+      "enginesList": {
+        "count": 0,
+        "executions": []
+      }
+    }
+  ],
+  "hostEvents": [
+    {
+      "event": "pre_snapshot",
+      "at": "2026-12-28T11:45:27.7555538+08:00",
+      "snapshot": {
+        "phase": "pre",
+        "at": "2026-12-28T11:45:27.7372777+08:00",
+        "virtual": {
+          "virtualDisplayDeviceInfoCount": 10,
+          "virtualModeIds": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49
+          ],
+          "virtualStates": [
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON"
+          ],
+          "virtualUniqueIds": [
+            "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+          ],
+          "allDisplayIds": [
+            0,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49
+          ]
+        },
+        "scriptPid": 14790,
+        "scriptRssKb": 330752,
+        "scriptProcLine": "14790  1096 330752 org.botjs.app:script",
+        "mainBotjsPid": 2496,
+        "processes": [
+          " 2496  1096  99412 org.botjs.app",
+          " 2778  1096  97004 org.botjs.app:inputmethod",
+          " 2815  1096 108228 org.botjs.app:remote",
+          " 3173  1096  56116 io.github.supermonster003.autojs6.plugin.three.color.picker",
+          " 3199  1096  68308 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+          " 3214  1096  58204 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+          " 5759  1096 104312 org.autojs.autojs6",
+          "14790  1096 330752 org.botjs.app:script"
+        ],
+        "logcatTail": null,
+        "files": {
+          "displayRelated": "pre.display.related.txt",
+          "displayFull": "pre.display.full.txt",
+          "processes": "pre.processes.txt",
+          "meminfo": "pre.meminfo_script.txt",
+          "logcat": "pre.logcat_pluto.txt"
+        }
+      }
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:45:28.2261514+08:00",
+      "pollCount": 1,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:45:28.4777265+08:00",
+      "pollCount": 2,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:45:28.7170014+08:00",
+      "pollCount": 3,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:45:28.9876749+08:00",
+      "pollCount": 4,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:45:29.2145615+08:00",
+      "pollCount": 5,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "host_checkpoint",
+      "at": "2026-12-28T11:45:36.8431534+08:00",
+      "phase": "after_stop",
+      "phasePid": 14790,
+      "extra": {
+        "sessionId": "screen-session-1"
+      },
+      "snapshot": {
+        "phase": "after_stop",
+        "at": "2026-12-28T11:45:36.5667270+08:00",
+        "virtual": {
+          "virtualDisplayDeviceInfoCount": 11,
+          "virtualModeIds": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ],
+          "virtualStates": [
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON"
+          ],
+          "virtualUniqueIds": [
+            "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+          ],
+          "allDisplayIds": [
+            0,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ]
+        },
+        "scriptPid": 14790,
+        "scriptRssKb": 395204,
+        "scriptProcLine": "14790  1096 395204 org.botjs.app:script",
+        "mainBotjsPid": 2496,
+        "processes": [
+          " 2496  1096  99412 org.botjs.app",
+          " 2778  1096  97004 org.botjs.app:inputmethod",
+          " 2815  1096 108228 org.botjs.app:remote",
+          " 3173  1096  56116 io.github.supermonster003.autojs6.plugin.three.color.picker",
+          " 3199  1096  68308 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+          " 3214  1096  58204 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+          " 5759  1096 106220 org.autojs.autojs6",
+          "14790  1096 395204 org.botjs.app:script"
+        ],
+        "logcatTail": null,
+        "files": {
+          "displayRelated": "after_stop.display.related.txt",
+          "displayFull": "after_stop.display.full.txt",
+          "processes": "after_stop.processes.txt",
+          "meminfo": "after_stop.meminfo_script.txt",
+          "logcat": "after_stop.logcat_pluto.txt"
+        }
+      },
+      "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/t5_pending_control.ack.after_stop.flag",
+      "ackOk": true,
+      "touchOut": null
+    },
+    {
+      "event": "host_checkpoint",
+      "at": "2026-12-28T11:45:37.9367312+08:00",
+      "phase": "t1s",
+      "phasePid": 14790,
+      "extra": {
+        "targetMs": 1000,
+        "actualElapsedMs": 2256
+      },
+      "snapshot": {
+        "phase": "t1s",
+        "at": "2026-12-28T11:45:37.6868172+08:00",
+        "virtual": {
+          "virtualDisplayDeviceInfoCount": 11,
+          "virtualModeIds": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ],
+          "virtualStates": [
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON"
+          ],
+          "virtualUniqueIds": [
+            "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+          ],
+          "allDisplayIds": [
+            0,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ]
+        },
+        "scriptPid": 14790,
+        "scriptRssKb": 359776,
+        "scriptProcLine": "14790  1096 359776 org.botjs.app:script",
+        "mainBotjsPid": 2496,
+        "processes": [
+          " 2496  1096  99412 org.botjs.app",
+          " 2778  1096  97004 org.botjs.app:inputmethod",
+          " 2815  1096 108228 org.botjs.app:remote",
+          " 3173  1096  56116 io.github.supermonster003.autojs6.plugin.three.color.picker",
+          " 3199  1096  68308 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+          " 3214  1096  58204 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+          " 5759  1096 106220 org.autojs.autojs6",
+          "14790  1096 359776 org.botjs.app:script"
+        ],
+        "logcatTail": null,
+        "files": {
+          "displayRelated": "t1s.display.related.txt",
+          "displayFull": null,
+          "processes": "t1s.processes.txt",
+          "meminfo": "t1s.meminfo_script.txt",
+          "logcat": "t1s.logcat_pluto.txt"
+        }
+      },
+      "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/t5_pending_control.ack.t1s.flag",
+      "ackOk": true,
+      "touchOut": null
+    },
+    {
+      "event": "host_checkpoint",
+      "at": "2026-12-28T11:45:40.5273425+08:00",
+      "phase": "t5s",
+      "phasePid": 14790,
+      "extra": {
+        "targetMs": 5000,
+        "actualElapsedMs": 5005
+      },
+      "snapshot": {
+        "phase": "t5s",
+        "at": "2026-12-28T11:45:40.3214232+08:00",
+        "virtual": {
+          "virtualDisplayDeviceInfoCount": 11,
+          "virtualModeIds": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ],
+          "virtualStates": [
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON"
+          ],
+          "virtualUniqueIds": [
+            "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+          ],
+          "allDisplayIds": [
+            0,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ]
+        },
+        "scriptPid": 14790,
+        "scriptRssKb": 359432,
+        "scriptProcLine": "14790  1096 359432 org.botjs.app:script",
+        "mainBotjsPid": 2496,
+        "processes": [
+          " 2496  1096  99412 org.botjs.app",
+          " 2778  1096  97004 org.botjs.app:inputmethod",
+          " 2815  1096 108228 org.botjs.app:remote",
+          " 3173  1096  56116 io.github.supermonster003.autojs6.plugin.three.color.picker",
+          " 3199  1096  68308 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+          " 3214  1096  58204 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+          " 5759  1096 106220 org.autojs.autojs6",
+          "14790  1096 359432 org.botjs.app:script"
+        ],
+        "logcatTail": null,
+        "files": {
+          "displayRelated": "t5s.display.related.txt",
+          "displayFull": null,
+          "processes": "t5s.processes.txt",
+          "meminfo": "t5s.meminfo_script.txt",
+          "logcat": "t5s.logcat_pluto.txt"
+        }
+      },
+      "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/t5_pending_control.ack.t5s.flag",
+      "ackOk": true,
+      "touchOut": null
+    },
+    {
+      "event": "host_checkpoint",
+      "at": "2026-12-28T11:46:05.4809224+08:00",
+      "phase": "t30s",
+      "phasePid": 14790,
+      "extra": {
+        "targetMs": 30000,
+        "actualElapsedMs": 30001
+      },
+      "snapshot": {
+        "phase": "t30s",
+        "at": "2026-12-28T11:46:05.2645059+08:00",
+        "virtual": {
+          "virtualDisplayDeviceInfoCount": 11,
+          "virtualModeIds": [
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ],
+          "virtualStates": [
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON"
+          ],
+          "virtualUniqueIds": [
+            "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+          ],
+          "allDisplayIds": [
+            0,
+            40,
+            41,
+            42,
+            43,
+            44,
+            45,
+            46,
+            47,
+            48,
+            49,
+            50
+          ]
+        },
+        "scriptPid": 14790,
+        "scriptRssKb": 359740,
+        "scriptProcLine": "14790  1096 359740 org.botjs.app:script",
+        "mainBotjsPid": 2496,
+        "processes": [
+          " 2496  1096  99412 org.botjs.app",
+          " 2778  1096  97004 org.botjs.app:inputmethod",
+          " 2815  1096 108228 org.botjs.app:remote",
+          " 3173  1096  56116 io.github.supermonster003.autojs6.plugin.three.color.picker",
+          " 3199  1096  68308 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+          " 3214  1096  58204 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+          " 5759  1096 106220 org.autojs.autojs6",
+          "14790  1096 359740 org.botjs.app:script"
+        ],
+        "logcatTail": null,
+        "files": {
+          "displayRelated": "t30s.display.related.txt",
+          "displayFull": "t30s.display.full.txt",
+          "processes": "t30s.processes.txt",
+          "meminfo": "t30s.meminfo_script.txt",
+          "logcat": "t30s.logcat_pluto.txt"
+        }
+      },
+      "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/t5_pending_control.ack.t30s.flag",
+      "ackOk": true,
+      "touchOut": null
+    },
+    {
+      "event": "phase_finished",
+      "at": "2026-12-28T11:46:05.7309485+08:00",
+      "pid": 14790,
+      "summary": {
+        "pass": true,
+        "conditions": {
+          "authOk": true,
+          "stopOkIdle": true,
+          "statusDuringStopInProgress": true,
+          "consumeRejectedSessionChanged": true,
+          "underlyingPendingRecordedHonestly": true,
+          "handlerNeverCalled": true,
+          "noFrameDelivered": true,
+          "providerRefsClearedAfterStop": true,
+          "settleObservationsAt1s5s30s": true,
+          "hostCheckpointsAcked": true,
+          "finalStatusIdle": true,
+          "noProviderErrors": true
+        },
+        "stopResult": {
+          "ok": true,
+          "state": "IDLE",
+          "stoppedSessionId": "screen-session-1"
+        },
+        "consumeCode": "SCREEN_SESSION_CHANGED",
+        "underlyingNextImagePendingAtReject": true,
+        "observations": [
+          {
+            "targetMs": 1000,
+            "actualElapsedMsSinceStopReturned": 2256,
+            "nextImageSettledAfterStopCount": 0,
+            "underlyingNextImageSettledObserved": false
+          },
+          {
+            "targetMs": 5000,
+            "actualElapsedMsSinceStopReturned": 5005,
+            "nextImageSettledAfterStopCount": 0,
+            "underlyingNextImageSettledObserved": false
+          },
+          {
+            "targetMs": 30000,
+            "actualElapsedMsSinceStopReturned": 30001,
+            "nextImageSettledAfterStopCount": 0,
+            "underlyingNextImageSettledObserved": false
+          }
+        ],
+        "note": "底层 nextImage 是否取消由观测计数决定；脚本结束后的引擎退出/人工回收由宿主记录，不计为 Provider 正常退出。"
+      }
+    },
+    {
+      "event": "engines_list_after_job",
+      "at": "2026-12-28T11:46:14.6107807+08:00",
+      "engines": {
+        "count": 1,
+        "executions": [
+          {
+            "executionId": 4,
+            "name": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/t5_pending_control.node.js",
+            "state": "running"
+          }
+        ]
+      }
+    },
+    {
+      "event": "manual_recovery",
+      "at": "2026-12-28T11:46:16.4104996+08:00",
+      "detail": {
+        "reason": "MCP run_file not finished or engine still listed after script result",
+        "screenshot": "adb_screenshot_stuck.png",
+        "enginesBefore": {
+          "count": 1,
+          "executions": [
+            {
+              "executionId": 4,
+              "name": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/t5_pending_control.node.js",
+              "state": "running"
+            }
+          ]
+        },
+        "targetExecutionId": 4,
+        "stopResponse": {
+          "executionId": 4,
+          "stopped": true
+        },
+        "enginesAfterStop": {
+          "count": 0,
+          "executions": []
+        },
+        "stuckSnapshot": {
+          "phase": "after_job_stuck_before_manual_stop",
+          "at": "2026-12-28T11:46:15.8753067+08:00",
+          "virtual": {
+            "virtualDisplayDeviceInfoCount": 11,
+            "virtualModeIds": [
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50
+            ],
+            "virtualStates": [
+              "ON",
+              "ON",
+              "ON",
+              "ON",
+              "ON",
+              "ON",
+              "ON",
+              "ON",
+              "ON",
+              "ON",
+              "ON"
+            ],
+            "virtualUniqueIds": [
+              "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+            ],
+            "allDisplayIds": [
+              0,
+              40,
+              41,
+              42,
+              43,
+              44,
+              45,
+              46,
+              47,
+              48,
+              49,
+              50
+            ]
+          },
+          "scriptPid": 14790,
+          "scriptRssKb": 360664,
+          "scriptProcLine": "14790  1096 360664 org.botjs.app:script",
+          "mainBotjsPid": 2496,
+          "processes": [
+            " 2496  1096  99412 org.botjs.app",
+            " 2778  1096  97004 org.botjs.app:inputmethod",
+            " 2815  1096 108228 org.botjs.app:remote",
+            " 3173  1096  56116 io.github.supermonster003.autojs6.plugin.three.color.picker",
+            " 3199  1096  68308 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+            " 3214  1096  58204 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+            " 5759  1096 106220 org.autojs.autojs6",
+            "14790  1096 360664 org.botjs.app:script"
+          ],
+          "logcatTail": "12-28 11:46:15.395 14790 15163 D pluto.std: [t5_pending_control] {\"resultFile\":\"/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/t5_pending_control.result.json\",\"summary\":{\"pass\":true,\"conditions\":{\"authOk\":true,\"stopOkIdle\":true,\"statusDuringStopInProgress\":true,\"consumeRejectedSessionChanged\":true,\"underlyingPendingRecordedHonestly\":true,\"handlerNeverCalled\":true,\"noFrameDelivered\":true,\"providerRefsClearedAfterStop\":true,\"settleObservationsAt1s5s30s\":true,\"hostCheckpointsAcked\":true,\"finalStatusIdle\":true,\"noProviderErrors\":true},\"stopResult\":{\"ok\":true,\"state\":\"IDLE\",\"stoppedSessionId\":\"screen-session-1\"},\"consumeCode\":\"SCREEN_SESSION_CHANGED\",\"underlyingNextImagePendingAtReject\":true,\"observations\":[{\"targetMs\":1000,\"actualElapsedMsSinceStopReturned\":2256,\"nextImageSettledAfterStopCount\":0,\"underlyingNextImageSettledObserved\":false},{\"targetMs\":5000,\"actualElapsedMsSinceStopReturned\":5005,\"nextImageSettledAfterStopCount\":0,\"underlyingNextImageSettledObserved\":false},{\"targetMs\":30000,\"actualElapsedMsSinceStopReturned\":30001,\"nextImageSettledAfterStopCount\":0,\"underlyingNextImageSettledObserved\":false}],\"note\":\"底层 nextImage 是否取消由观测计数决定；脚本结束后的引擎退出/人工回收由宿主记录，不计为 Provider 正常退出。\"},\"errors\":0}",
+          "files": {
+            "displayRelated": "after_job_stuck_before_manual_stop.display.related.txt",
+            "displayFull": "after_job_stuck_before_manual_stop.display.full.txt",
+            "processes": "after_job_stuck_before_manual_stop.processes.txt",
+            "meminfo": "after_job_stuck_before_manual_stop.meminfo_script.txt",
+            "logcat": "after_job_stuck_before_manual_stop.logcat_pluto.txt"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "reason": "MCP run_file not finished or engine still listed after script result",
+  "screenshot": "adb_screenshot_stuck.png",
+  "enginesBefore": null,
+  "targetExecutionId": null,
+  "stopResponse": null,
+  "enginesAfterStop": {
+    "count": 0,
+    "executions": []
+  },
+  "stuckSnapshot": {
+    "phase": "after_job_stuck_before_manual_stop",
+    "at": "2026-12-28T11:39:11.6827619+08:00",
+    "virtual": {
+      "virtualDisplayDeviceInfoCount": 3,
+      "virtualModeIds": [
+        17,
+        18,
+        27
+      ],
+      "virtualStates": [
+        "ON",
+        "ON",
+        "ON"
+      ],
+      "virtualUniqueIds": [
+        "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+      ],
+      "allDisplayIds": [
+        0,
+        17,
+        18,
+        27
+      ]
+    },
+    "scriptPid": 14790,
+    "scriptRssKb": 105580,
+    "scriptProcLine": "14790  1096 105580 org.botjs.app:script",
+    "mainBotjsPid": 2496,
+    "processes": [
+      " 2496  1096 105280 org.botjs.app",
+      " 2778  1096  99912 org.botjs.app:inputmethod",
+      " 2815  1096 111508 org.botjs.app:remote",
+      " 3173  1096  57640 io.github.supermonster003.autojs6.plugin.three.color.picker",
+      " 3199  1096  71456 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+      " 3214  1096  59556 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+      " 5759  1096 117996 org.autojs.autojs6",
+      "14790  1096 105580 org.botjs.app:script"
+    ],
+    "logcatTail": null,
+    "files": {
+      "displayRelated": "after_job_stuck_before_manual_stop.display.related.txt",
+      "displayFull": "after_job_stuck_before_manual_stop.display.full.txt",
+      "processes": "after_job_stuck_before_manual_stop.processes.txt",
+      "meminfo": "after_job_stuck_before_manual_stop.meminfo_script.txt",
+      "logcat": "after_job_stuck_before_manual_stop.logcat_pluto.txt"
+    }
+  }
+}

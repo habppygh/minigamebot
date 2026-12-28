@@ -1,0 +1,28 @@
+--------- beginning of crash
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: FATAL EXCEPTION: main
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: Process: org.botjs.app:script, PID: 2165
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: java.lang.NullPointerException: Invalid Surface(name=Surface(name=88d4ad3 InputMethod)/@0xee4030e - animation-leash of insets_animation)/@0x88882bb, mNativeObject is null. Have you called release() already?
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.SurfaceControl.checkNotReleased(SurfaceControl.java:1683)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.SurfaceControl.access$2600(SurfaceControl.java:95)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.SurfaceControl$Transaction.checkPreconditions(SurfaceControl.java:2698)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.SurfaceControl$Transaction.hide(SurfaceControl.java:2846)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.InsetsSourceConsumer.applyHiddenToControl(InsetsSourceConsumer.java:401)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.InsetsSourceConsumer.setControl(InsetsSourceConsumer.java:185)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.ImeInsetsSourceConsumer.setControl(ImeInsetsSourceConsumer.java:126)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.InsetsController.onControlsChanged(InsetsController.java:855)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.ViewRootImpl.relayoutWindow(ViewRootImpl.java:8006)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:2892)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:2186)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:8833)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1047)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.Choreographer.doCallbacks(Choreographer.java:845)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.Choreographer.doFrame(Choreographer.java:780)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1032)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:938)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:201)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:288)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8085)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:571)
+12-28 11:39:19.317  2165  2165 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:1091)

@@ -1,0 +1,39 @@
+{
+  "phase": "post_exit_0s",
+  "at": "2026-12-28T11:42:13.5309313+08:00",
+  "virtual": {
+    "virtualDisplayDeviceInfoCount": 0,
+    "virtualModeIds": [],
+    "virtualStates": [],
+    "virtualUniqueIds": [],
+    "allDisplayIds": [
+      0
+    ]
+  },
+  "scriptPid": 14790,
+  "scriptRssKb": 318448,
+  "scriptProcLine": "14790  1096 318448 org.botjs.app:script",
+  "mainBotjsPid": 2496,
+  "processes": [
+    " 2496  1096 100832 org.botjs.app",
+    " 2778  1096  98120 org.botjs.app:inputmethod",
+    " 2815  1096 109624 org.botjs.app:remote",
+    " 3173  1096  56940 io.github.supermonster003.autojs6.plugin.three.color.picker",
+    " 3199  1096  69268 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+    " 3214  1096  58984 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+    " 5759  1096 107116 org.autojs.autojs6",
+    "14790  1096 318448 org.botjs.app:script"
+  ],
+  "logcatTail": [
+    "12-28 11:41:29.085 14790 15163 D pluto.std: [wave10_session] {\"resultFile\":\"/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/wave10_session.result.json\",\"summary\":{\"pass\":false,\"conditions\":{\"cyclesCompleted\":true,\"allCyclesOk\":false,\"noErrors\":false,\"waveSizes\":true,\"waveCyclesOk\":false,\"uniqueSessions\":false,\"noCapturerReuse\":true,\"sequencesStrict\":false,\"eachHandlerOnce\":false,\"eachStopOkIdle\":false,\"eachDiagCounts\":false,\"eachProviderRefsCleared\":false,\"finalIdle\":false,\"finalDiagCounts\":false,\"allHostCheckpointsAcked\":false},\"cyclesOk\":\"0/10\",\"waves\":[{\"waveIndex\":1,\"waveCount\":10,\"startCycle\":1,\"endCycle\":10,\"cyclesOk\":0}],\"uniqueSessionIds\":[],\"capturerReuseCount\":0,\"hostCheckpointsAcked\":\"0/10\"},\"errors\":11}",
+    "12-28 11:42:22.499 14790 15163 D pluto.std: process exit: -9000",
+    "12-28 11:42:22.553 14790 15156 E PlutoV8 : 334 Object(s) still exist in runtime"
+  ],
+  "files": {
+    "displayRelated": "post_exit_0s.display.related.txt",
+    "displayFull": "post_exit_0s.display.full.txt",
+    "processes": "post_exit_0s.processes.txt",
+    "meminfo": "post_exit_0s.meminfo_script.txt",
+    "logcat": "post_exit_0s.logcat_pluto.txt"
+  }
+}

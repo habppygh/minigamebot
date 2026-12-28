@@ -1,0 +1,3950 @@
+{
+  "test": "wave10_session",
+  "startedAt": "2026-12-28T03:44:01.484Z",
+  "finishedAt": "2026-12-28T03:44:41.601Z",
+  "durationMs": 40117,
+  "pid": 14790,
+  "steps": [
+    {
+      "t": "2026-12-28T03:44:01.504Z",
+      "ms": 20,
+      "step": "script_start",
+      "data": {
+        "note": "多会话释放测试：同一 Provider 1+3+5+10=19 次授权/真实新帧/stop；每次 stop 后宿主抓取系统 display/RSS",
+        "waves": [
+          10
+        ],
+        "mem": {
+          "at": "2026-12-28T03:44:01.502Z",
+          "pid": 14790,
+          "uptimeSec": 184.67,
+          "node": {
+            "rss": 363835392,
+            "heapTotal": 8646656,
+            "heapUsed": 5309712,
+            "external": 1790388,
+            "arrayBuffers": 158639
+          },
+          "proc": {
+            "vmPeakKb": 18388704,
+            "vmSizeKb": 18341020,
+            "vmHwmKb": 364404,
+            "vmRssKb": 355308,
+            "rssanon": 181988,
+            "rssfile": 170956,
+            "rssshmem": 2364,
+            "threads": 62
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:02.342Z",
+      "ms": 858,
+      "step": "foreground_restore_begin",
+      "data": {
+        "beforePkg": null,
+        "beforeAct": null
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:03.441Z",
+      "ms": 1957,
+      "step": "foreground_restore_end",
+      "data": {
+        "afterPkg": null,
+        "afterAct": null
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:03.452Z",
+      "ms": 1968,
+      "step": "foreground",
+      "data": {
+        "needed": true,
+        "beforePkg": null,
+        "beforeAct": null,
+        "afterPkg": null,
+        "afterAct": null
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:03.465Z",
+      "ms": 1981,
+      "step": "wave_start",
+      "data": {
+        "waveIndex": 1,
+        "waveCount": 10,
+        "startCycle": 1
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:03.599Z",
+      "ms": 2115,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:03.622Z",
+      "ms": 2138,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:03.681Z",
+      "ms": 2207,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:05.691Z",
+      "ms": 4207,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:05.756Z",
+      "ms": 4280,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:05.954Z",
+      "ms": 4470,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "waitMs": 142.15486099990085,
+          "handlerDurationMs": 3.5012690001167357,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:05.985Z",
+      "ms": 4501,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:05.998Z",
+      "ms": 4514,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-1",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:06.048Z",
+      "ms": 4564,
+      "step": "cycle_done",
+      "data": {
+        "cycle": 1,
+        "waveIndex": 1,
+        "sessionId": "screen-session-1",
+        "seq": 1,
+        "waitMs": 142.15486099990085,
+        "capturerReused": false,
+        "stopOk": true,
+        "stopUnderlyingCallCount": 1,
+        "memAfterStop": {
+          "at": "2026-12-28T03:44:06.045Z",
+          "pid": 14790,
+          "uptimeSec": 189.213,
+          "node": {
+            "rss": 394715136,
+            "heapTotal": 17559552,
+            "heapUsed": 12401088,
+            "external": 2642867,
+            "arrayBuffers": 135597
+          },
+          "proc": {
+            "vmPeakKb": 18546496,
+            "vmSizeKb": 18524784,
+            "vmHwmKb": 396084,
+            "vmRssKb": 385496,
+            "rssanon": 193012,
+            "rssfile": 190120,
+            "rssshmem": 2364,
+            "threads": 64
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:06.114Z",
+      "ms": 4630,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "cycle_01_after_stop",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/wave10_session.ack.cycle_01_after_stop.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:07.288Z",
+      "ms": 5804,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "cycle_01_after_stop",
+        "waitedMs": 1165
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:08.311Z",
+      "ms": 6827,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-2",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:08.318Z",
+      "ms": 6834,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-2",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:08.357Z",
+      "ms": 6873,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-2",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:09.865Z",
+      "ms": 8381,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-2",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:09.905Z",
+      "ms": 8421,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-2",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:09.992Z",
+      "ms": 8508,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 2,
+          "sessionId": "screen-session-2",
+          "waitMs": 46.891165000386536,
+          "handlerDurationMs": 1.6104800002649426,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:10.040Z",
+      "ms": 8556,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:10.066Z",
+      "ms": 8582,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-2",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:10.098Z",
+      "ms": 8614,
+      "step": "cycle_done",
+      "data": {
+        "cycle": 2,
+        "waveIndex": 1,
+        "sessionId": "screen-session-2",
+        "seq": 2,
+        "waitMs": 46.891165000386536,
+        "capturerReused": false,
+        "stopOk": true,
+        "stopUnderlyingCallCount": 2,
+        "memAfterStop": {
+          "at": "2026-12-28T03:44:10.097Z",
+          "pid": 14790,
+          "uptimeSec": 193.265,
+          "node": {
+            "rss": 364236800,
+            "heapTotal": 19394560,
+            "heapUsed": 8969000,
+            "external": 2162844,
+            "arrayBuffers": 163516
+          },
+          "proc": {
+            "vmPeakKb": 18546496,
+            "vmSizeKb": 18470360,
+            "vmHwmKb": 402016,
+            "vmRssKb": 355700,
+            "rssanon": 192900,
+            "rssfile": 160432,
+            "rssshmem": 2368,
+            "threads": 64
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:10.119Z",
+      "ms": 8635,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "cycle_02_after_stop",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/wave10_session.ack.cycle_02_after_stop.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:10.931Z",
+      "ms": 9447,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "cycle_02_after_stop",
+        "waitedMs": 787
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:11.956Z",
+      "ms": 10472,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-3",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:11.962Z",
+      "ms": 10478,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-3",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:11.984Z",
+      "ms": 10500,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-3",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:13.523Z",
+      "ms": 12039,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-3",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:13.531Z",
+      "ms": 12047,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-3",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:13.600Z",
+      "ms": 12116,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 3,
+          "sessionId": "screen-session-3",
+          "waitMs": 20.706030000001192,
+          "handlerDurationMs": 1.9924349999055266,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:13.645Z",
+      "ms": 12161,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:13.704Z",
+      "ms": 12220,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-3",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:13.749Z",
+      "ms": 12266,
+      "step": "cycle_done",
+      "data": {
+        "cycle": 3,
+        "waveIndex": 1,
+        "sessionId": "screen-session-3",
+        "seq": 3,
+        "waitMs": 20.706030000001192,
+        "capturerReused": false,
+        "stopOk": true,
+        "stopUnderlyingCallCount": 3,
+        "memAfterStop": {
+          "at": "2026-12-28T03:44:13.748Z",
+          "pid": 14790,
+          "uptimeSec": 196.916,
+          "node": {
+            "rss": 362627072,
+            "heapTotal": 19394560,
+            "heapUsed": 9879480,
+            "external": 2364121,
+            "arrayBuffers": 364793
+          },
+          "proc": {
+            "vmPeakKb": 18546496,
+            "vmSizeKb": 18470360,
+            "vmHwmKb": 402016,
+            "vmRssKb": 354140,
+            "rssanon": 191272,
+            "rssfile": 160500,
+            "rssshmem": 2368,
+            "threads": 64
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:13.790Z",
+      "ms": 12306,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "cycle_03_after_stop",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/wave10_session.ack.cycle_03_after_stop.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:14.723Z",
+      "ms": 13239,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "cycle_03_after_stop",
+        "waitedMs": 921
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:15.754Z",
+      "ms": 14270,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-4",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:15.762Z",
+      "ms": 14278,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-4",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:15.791Z",
+      "ms": 14307,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-4",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:17.293Z",
+      "ms": 15809,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-4",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:17.306Z",
+      "ms": 15822,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-4",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:17.427Z",
+      "ms": 15943,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 4,
+          "sessionId": "screen-session-4",
+          "waitMs": 85.15263100015,
+          "handlerDurationMs": 0.8594669997692108,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:17.449Z",
+      "ms": 15965,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:17.457Z",
+      "ms": 15973,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-4",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:17.501Z",
+      "ms": 16017,
+      "step": "cycle_done",
+      "data": {
+        "cycle": 4,
+        "waveIndex": 1,
+        "sessionId": "screen-session-4",
+        "seq": 4,
+        "waitMs": 85.15263100015,
+        "capturerReused": false,
+        "stopOk": true,
+        "stopUnderlyingCallCount": 4,
+        "memAfterStop": {
+          "at": "2026-12-28T03:44:17.496Z",
+          "pid": 14790,
+          "uptimeSec": 200.664,
+          "node": {
+            "rss": 355999744,
+            "heapTotal": 19394560,
+            "heapUsed": 11164928,
+            "external": 2623658,
+            "arrayBuffers": 624330
+          },
+          "proc": {
+            "vmPeakKb": 18546496,
+            "vmSizeKb": 18470372,
+            "vmHwmKb": 402016,
+            "vmRssKb": 347656,
+            "rssanon": 191604,
+            "rssfile": 153672,
+            "rssshmem": 2380,
+            "threads": 64
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:17.544Z",
+      "ms": 16061,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "cycle_04_after_stop",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/wave10_session.ack.cycle_04_after_stop.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:18.466Z",
+      "ms": 16982,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "cycle_04_after_stop",
+        "waitedMs": 908
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:19.501Z",
+      "ms": 18017,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-5",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:19.507Z",
+      "ms": 18023,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-5",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:19.535Z",
+      "ms": 18051,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-5",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:21.371Z",
+      "ms": 19887,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-5",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:21.382Z",
+      "ms": 19898,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-5",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:21.452Z",
+      "ms": 19968,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 5,
+          "sessionId": "screen-session-5",
+          "waitMs": 59.95872099976987,
+          "handlerDurationMs": 1.1272669997997582,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:21.475Z",
+      "ms": 19991,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:21.502Z",
+      "ms": 20018,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-5",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:21.529Z",
+      "ms": 20045,
+      "step": "cycle_done",
+      "data": {
+        "cycle": 5,
+        "waveIndex": 1,
+        "sessionId": "screen-session-5",
+        "seq": 5,
+        "waitMs": 59.95872099976987,
+        "capturerReused": false,
+        "stopOk": true,
+        "stopUnderlyingCallCount": 5,
+        "memAfterStop": {
+          "at": "2026-12-28T03:44:21.528Z",
+          "pid": 14790,
+          "uptimeSec": 204.696,
+          "node": {
+            "rss": 357158912,
+            "heapTotal": 12054528,
+            "heapUsed": 9120352,
+            "external": 2933210,
+            "arrayBuffers": 194764
+          },
+          "proc": {
+            "vmPeakKb": 18546496,
+            "vmSizeKb": 18471752,
+            "vmHwmKb": 402016,
+            "vmRssKb": 348788,
+            "rssanon": 192660,
+            "rssfile": 153748,
+            "rssshmem": 2380,
+            "threads": 65
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:21.601Z",
+      "ms": 20117,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "cycle_05_after_stop",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/wave10_session.ack.cycle_05_after_stop.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:22.352Z",
+      "ms": 20868,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "cycle_05_after_stop",
+        "waitedMs": 712
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:23.382Z",
+      "ms": 21898,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-6",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:23.400Z",
+      "ms": 21916,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-6",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:23.426Z",
+      "ms": 21942,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-6",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:25.244Z",
+      "ms": 23760,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-6",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:25.259Z",
+      "ms": 23775,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-6",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:25.352Z",
+      "ms": 23868,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 6,
+          "sessionId": "screen-session-6",
+          "waitMs": 41.96181600028649,
+          "handlerDurationMs": 0.6673829997889698,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:25.414Z",
+      "ms": 23930,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:25.433Z",
+      "ms": 23949,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-6",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:25.466Z",
+      "ms": 23982,
+      "step": "cycle_done",
+      "data": {
+        "cycle": 6,
+        "waveIndex": 1,
+        "sessionId": "screen-session-6",
+        "seq": 6,
+        "waitMs": 41.96181600028649,
+        "capturerReused": false,
+        "stopOk": true,
+        "stopUnderlyingCallCount": 6,
+        "memAfterStop": {
+          "at": "2026-12-28T03:44:25.466Z",
+          "pid": 14790,
+          "uptimeSec": 208.633,
+          "node": {
+            "rss": 357126144,
+            "heapTotal": 12054528,
+            "heapUsed": 8883984,
+            "external": 3284631,
+            "arrayBuffers": 139927
+          },
+          "proc": {
+            "vmPeakKb": 18546496,
+            "vmSizeKb": 18473120,
+            "vmHwmKb": 402016,
+            "vmRssKb": 348572,
+            "rssanon": 192436,
+            "rssfile": 153764,
+            "rssshmem": 2372,
+            "threads": 66
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:25.520Z",
+      "ms": 24036,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "cycle_06_after_stop",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/wave10_session.ack.cycle_06_after_stop.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:26.346Z",
+      "ms": 24862,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "cycle_06_after_stop",
+        "waitedMs": 818
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:27.384Z",
+      "ms": 25900,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-7",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:27.398Z",
+      "ms": 25914,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-7",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:27.425Z",
+      "ms": 25941,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-7",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:29.048Z",
+      "ms": 27564,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-7",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:29.057Z",
+      "ms": 27573,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-7",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:29.132Z",
+      "ms": 27648,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 7,
+          "sessionId": "screen-session-7",
+          "waitMs": 36.097780000418425,
+          "handlerDurationMs": 8.016555999871343,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:29.169Z",
+      "ms": 27685,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:29.227Z",
+      "ms": 27743,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-7",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:29.240Z",
+      "ms": 27756,
+      "step": "cycle_done",
+      "data": {
+        "cycle": 7,
+        "waveIndex": 1,
+        "sessionId": "screen-session-7",
+        "seq": 7,
+        "waitMs": 36.097780000418425,
+        "capturerReused": false,
+        "stopOk": true,
+        "stopUnderlyingCallCount": 7,
+        "memAfterStop": {
+          "at": "2026-12-28T03:44:29.239Z",
+          "pid": 14790,
+          "uptimeSec": 212.407,
+          "node": {
+            "rss": 357515264,
+            "heapTotal": 12054528,
+            "heapUsed": 8788552,
+            "external": 3694305,
+            "arrayBuffers": 113722
+          },
+          "proc": {
+            "vmPeakKb": 18546496,
+            "vmSizeKb": 18473120,
+            "vmHwmKb": 402016,
+            "vmRssKb": 349136,
+            "rssanon": 192952,
+            "rssfile": 153768,
+            "rssshmem": 2416,
+            "threads": 66
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:29.264Z",
+      "ms": 27780,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "cycle_07_after_stop",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/wave10_session.ack.cycle_07_after_stop.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:30.198Z",
+      "ms": 28714,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "cycle_07_after_stop",
+        "waitedMs": 922
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:31.227Z",
+      "ms": 29743,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-8",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:31.242Z",
+      "ms": 29758,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-8",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:31.297Z",
+      "ms": 29813,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-8",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:32.832Z",
+      "ms": 31349,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-8",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:32.842Z",
+      "ms": 31359,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-8",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:32.926Z",
+      "ms": 31442,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 8,
+          "sessionId": "screen-session-8",
+          "waitMs": 54.09720499999821,
+          "handlerDurationMs": 1.6503670001402497,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:32.967Z",
+      "ms": 31483,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:33.021Z",
+      "ms": 31538,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-8",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:33.050Z",
+      "ms": 31566,
+      "step": "cycle_done",
+      "data": {
+        "cycle": 8,
+        "waveIndex": 1,
+        "sessionId": "screen-session-8",
+        "seq": 8,
+        "waitMs": 54.09720499999821,
+        "capturerReused": false,
+        "stopOk": true,
+        "stopUnderlyingCallCount": 8,
+        "memAfterStop": {
+          "at": "2026-12-28T03:44:33.042Z",
+          "pid": 14790,
+          "uptimeSec": 216.217,
+          "node": {
+            "rss": 357416960,
+            "heapTotal": 12054528,
+            "heapUsed": 9107344,
+            "external": 4154051,
+            "arrayBuffers": 183620
+          },
+          "proc": {
+            "vmPeakKb": 18546496,
+            "vmSizeKb": 18473364,
+            "vmHwmKb": 402016,
+            "vmRssKb": 349040,
+            "rssanon": 192856,
+            "rssfile": 153768,
+            "rssshmem": 2416,
+            "threads": 66
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:33.090Z",
+      "ms": 31606,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "cycle_08_after_stop",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/wave10_session.ack.cycle_08_after_stop.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:33.944Z",
+      "ms": 32460,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "cycle_08_after_stop",
+        "waitedMs": 843
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:34.965Z",
+      "ms": 33481,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-9",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:34.971Z",
+      "ms": 33487,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-9",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:35.006Z",
+      "ms": 33522,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-9",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:36.496Z",
+      "ms": 35012,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-9",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:36.555Z",
+      "ms": 35071,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-9",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:36.675Z",
+      "ms": 35191,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 9,
+          "sessionId": "screen-session-9",
+          "waitMs": 50.16294499998912,
+          "handlerDurationMs": 5.472362000029534,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:36.727Z",
+      "ms": 35243,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:36.750Z",
+      "ms": 35266,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-9",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:36.766Z",
+      "ms": 35282,
+      "step": "cycle_done",
+      "data": {
+        "cycle": 9,
+        "waveIndex": 1,
+        "sessionId": "screen-session-9",
+        "seq": 9,
+        "waitMs": 50.16294499998912,
+        "capturerReused": false,
+        "stopOk": true,
+        "stopUnderlyingCallCount": 9,
+        "memAfterStop": {
+          "at": "2026-12-28T03:44:36.765Z",
+          "pid": 14790,
+          "uptimeSec": 219.933,
+          "node": {
+            "rss": 357691392,
+            "heapTotal": 12054528,
+            "heapUsed": 8918984,
+            "external": 4655663,
+            "arrayBuffers": 140118
+          },
+          "proc": {
+            "vmPeakKb": 18546496,
+            "vmSizeKb": 18473688,
+            "vmHwmKb": 402016,
+            "vmRssKb": 349308,
+            "rssanon": 193076,
+            "rssfile": 153796,
+            "rssshmem": 2436,
+            "threads": 66
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:36.781Z",
+      "ms": 35297,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "cycle_09_after_stop",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/wave10_session.ack.cycle_09_after_stop.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:37.603Z",
+      "ms": 36119,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "cycle_09_after_stop",
+        "waitedMs": 809
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:38.651Z",
+      "ms": 37167,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-10",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:38.669Z",
+      "ms": 37185,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-10",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:38.715Z",
+      "ms": 37231,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-10",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:40.334Z",
+      "ms": 38850,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-10",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:40.383Z",
+      "ms": 38899,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-10",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:40.466Z",
+      "ms": 38982,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 10,
+          "sessionId": "screen-session-10",
+          "waitMs": 50.48382100043818,
+          "handlerDurationMs": 0.3861140003427863,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:40.494Z",
+      "ms": 39010,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:40.522Z",
+      "ms": 39038,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-10",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:40.598Z",
+      "ms": 39114,
+      "step": "cycle_done",
+      "data": {
+        "cycle": 10,
+        "waveIndex": 1,
+        "sessionId": "screen-session-10",
+        "seq": 10,
+        "waitMs": 50.48382100043818,
+        "capturerReused": false,
+        "stopOk": true,
+        "stopUnderlyingCallCount": 10,
+        "memAfterStop": {
+          "at": "2026-12-28T03:44:40.597Z",
+          "pid": 14790,
+          "uptimeSec": 223.765,
+          "node": {
+            "rss": 350932992,
+            "heapTotal": 12054528,
+            "heapUsed": 8743480,
+            "external": 5215557,
+            "arrayBuffers": 111743
+          },
+          "proc": {
+            "vmPeakKb": 18546496,
+            "vmSizeKb": 18473688,
+            "vmHwmKb": 402016,
+            "vmRssKb": 342708,
+            "rssanon": 190204,
+            "rssfile": 150068,
+            "rssshmem": 2436,
+            "threads": 66
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:40.634Z",
+      "ms": 39150,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "cycle_10_after_stop",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/wave10_session.ack.cycle_10_after_stop.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:41.523Z",
+      "ms": 40040,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "cycle_10_after_stop",
+        "waitedMs": 880
+      }
+    },
+    {
+      "t": "2026-12-28T03:44:41.553Z",
+      "ms": 40069,
+      "step": "wave_done",
+      "data": {
+        "waveIndex": 1,
+        "waveCount": 10,
+        "startCycle": 1,
+        "endCycle": 10
+      }
+    }
+  ],
+  "statuses": {
+    "final": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-28T03:44:40.494Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-28T03:44:40.494Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    }
+  },
+  "diagnostics": {
+    "final": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 10,
+      "permissionSuccessCount": 10,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 10,
+      "stopSuccessCount": 10,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 10,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 10,
+        "deliveredFrameCount": 10,
+        "consumeRequestCount": 10,
+        "consumeSuccessCount": 10,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 10,
+          "sessionId": "screen-session-10",
+          "frameArrivalTime": "2026-12-28T03:44:40.464Z",
+          "frameArrivalMonotonicMs": 3015462.372173,
+          "frameIntervalMs": null,
+          "getFrameWaitMs": 50.48382100043818,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 0.3861140003427863,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 0,
+      "dialogAcceptedCount": 0,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 0,
+      "dialogClickSuccessCount": 0,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": null,
+      "lastClick": null,
+      "lastLateResolve": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 10,
+      "permissionSuccessCount": 10,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 10,
+      "stopSuccessCount": 10,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 10,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 10,
+        "deliveredFrameCount": 10,
+        "consumeRequestCount": 10,
+        "consumeSuccessCount": 10,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 10,
+          "sessionId": "screen-session-10",
+          "frameArrivalTime": "2026-12-28T03:44:40.464Z",
+          "frameArrivalMonotonicMs": 3015462.372173,
+          "frameIntervalMs": null,
+          "getFrameWaitMs": 50.48382100043818,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 0.3861140003427863,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 0,
+      "dialogAcceptedCount": 0,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 0,
+      "dialogClickSuccessCount": 0,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": null,
+      "lastClick": null,
+      "lastLateResolve": null
+    }
+  },
+  "errors": [],
+  "summary": {
+    "pass": true,
+    "conditions": {
+      "cyclesCompleted": true,
+      "allCyclesOk": true,
+      "noErrors": true,
+      "waveSizes": true,
+      "waveCyclesOk": true,
+      "uniqueSessions": true,
+      "noCapturerReuse": true,
+      "sequencesStrict": true,
+      "eachHandlerOnce": true,
+      "eachStopOkIdle": true,
+      "eachDiagCounts": true,
+      "eachProviderRefsCleared": true,
+      "finalIdle": true,
+      "finalDiagCounts": true,
+      "allHostCheckpointsAcked": true
+    },
+    "cyclesOk": "10/10",
+    "waves": [
+      {
+        "waveIndex": 1,
+        "waveCount": 10,
+        "startCycle": 1,
+        "endCycle": 10,
+        "cyclesOk": 10
+      }
+    ],
+    "uniqueSessionIds": [
+      "screen-session-1",
+      "screen-session-2",
+      "screen-session-3",
+      "screen-session-4",
+      "screen-session-5",
+      "screen-session-6",
+      "screen-session-7",
+      "screen-session-8",
+      "screen-session-9",
+      "screen-session-10"
+    ],
+    "capturerReuseCount": 0,
+    "hostCheckpointsAcked": "10/10"
+  },
+  "finalMemory": {
+    "at": "2026-12-28T03:44:41.608Z",
+    "pid": 14790,
+    "uptimeSec": 224.776,
+    "node": {
+      "rss": 351203328,
+      "heapTotal": 12054528,
+      "heapUsed": 8799576,
+      "external": 5438146,
+      "arrayBuffers": 129908
+    },
+    "proc": {
+      "vmPeakKb": 18546496,
+      "vmSizeKb": 18473644,
+      "vmHwmKb": 402016,
+      "vmRssKb": 342972,
+      "rssanon": 190468,
+      "rssfile": 150068,
+      "rssshmem": 2436,
+      "threads": 66
+    },
+    "procStatusOk": true,
+    "procStatusError": null
+  },
+  "finalProcStatus": {
+    "vmPeakKb": 18546496,
+    "vmSizeKb": 18473644,
+    "vmHwmKb": 402016,
+    "vmRssKb": 342972,
+    "rssanon": 190468,
+    "rssfile": 150068,
+    "rssshmem": 2436,
+    "threads": 66
+  },
+  "waves": [
+    {
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startCycle": 1,
+      "endCycle": 10,
+      "cyclesOk": 10
+    }
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:44:03.476Z",
+      "request": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-1"
+      },
+      "capturerIsObject": true,
+      "capturerPreviouslySeen": false,
+      "capturerReusedAcrossSessions": false,
+      "frame": {
+        "ok": true,
+        "frameSequence": 1,
+        "sessionId": "screen-session-1",
+        "frameArrivalTime": "2026-12-28T03:44:05.946Z",
+        "frameIntervalMs": null,
+        "getFrameWaitMs": 142.15486099990085,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 3.5012690001167357,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "clockSource": "process.hrtime.bigint"
+      },
+      "handlerCalls": 1,
+      "handlerDims": {
+        "w": 720,
+        "h": 1280
+      },
+      "nextImageInFlightClearedBeforeStop": true,
+      "stopResult": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-1",
+        "state": "IDLE"
+      },
+      "statusAfterStop": {
+        "state": "IDLE",
+        "hasCapturer": false,
+        "sessionId": null,
+        "stopInProgress": false,
+        "frameBusy": false
+      },
+      "refsAfterStop": {
+        "state": "IDLE",
+        "sessionId": null,
+        "hasSessionRef": false,
+        "hasCapturerRef": false,
+        "hasStopOperationRef": false,
+        "hasFrameBusyRef": false,
+        "session_nextImageInFlightPresent": false,
+        "session_requestPending": false,
+        "session_hasCapturerField": false,
+        "frameBusyKind": null
+      },
+      "diagnosticsAfterStop": {
+        "stopAttemptCount": 1,
+        "stopSuccessCount": 1,
+        "stopFailureCount": 0,
+        "stopUnderlyingCallCount": 1,
+        "activeCapturerSessionCount": 0,
+        "deliveredFrameCount": 1,
+        "presentedFrameCount": 1,
+        "nextImageSettledAfterStopCount": 0
+      },
+      "memBeforeAuth": {
+        "at": "2026-12-28T03:44:03.484Z",
+        "pid": 14790,
+        "uptimeSec": 186.651,
+        "node": {
+          "rss": 388124672,
+          "heapTotal": 16773120,
+          "heapUsed": 9918024,
+          "external": 2540228,
+          "arrayBuffers": 32958
+        },
+        "proc": {
+          "vmPeakKb": 18410520,
+          "vmSizeKb": 18410520,
+          "vmHwmKb": 383356,
+          "vmRssKb": 379028,
+          "rssanon": 189628,
+          "rssfile": 187036,
+          "rssshmem": 2364,
+          "threads": 62
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterAuth": {
+        "at": "2026-12-28T03:44:05.793Z",
+        "pid": 14790,
+        "uptimeSec": 188.961,
+        "node": {
+          "rss": 393420800,
+          "heapTotal": 17297408,
+          "heapUsed": 12009848,
+          "external": 2595932,
+          "arrayBuffers": 88662
+        },
+        "proc": {
+          "vmPeakKb": 18517036,
+          "vmSizeKb": 18512644,
+          "vmHwmKb": 384360,
+          "vmRssKb": 384208,
+          "rssanon": 192724,
+          "rssfile": 189108,
+          "rssshmem": 2376,
+          "threads": 63
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterFrame": {
+        "at": "2026-12-28T03:44:05.973Z",
+        "pid": 14790,
+        "uptimeSec": 189.141,
+        "node": {
+          "rss": 405393408,
+          "heapTotal": 17297408,
+          "heapUsed": 12074400,
+          "external": 2616690,
+          "arrayBuffers": 109420
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18542784,
+          "vmHwmKb": 396080,
+          "vmRssKb": 395892,
+          "rssanon": 199976,
+          "rssfile": 189940,
+          "rssshmem": 5976,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterStop": {
+        "at": "2026-12-28T03:44:06.045Z",
+        "pid": 14790,
+        "uptimeSec": 189.213,
+        "node": {
+          "rss": 394715136,
+          "heapTotal": 17559552,
+          "heapUsed": 12401088,
+          "external": 2642867,
+          "arrayBuffers": 135597
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18524784,
+          "vmHwmKb": 396084,
+          "vmRssKb": 385496,
+          "rssanon": 193012,
+          "rssfile": 190120,
+          "rssshmem": 2364,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "ok": true,
+      "hostCheckpoint": {
+        "acked": true,
+        "waitedMs": 1165,
+        "timedOut": false
+      }
+    },
+    {
+      "cycle": 2,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:44:07.300Z",
+      "request": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-2"
+      },
+      "capturerIsObject": true,
+      "capturerPreviouslySeen": false,
+      "capturerReusedAcrossSessions": false,
+      "frame": {
+        "ok": true,
+        "frameSequence": 2,
+        "sessionId": "screen-session-2",
+        "frameArrivalTime": "2026-12-28T03:44:09.989Z",
+        "frameIntervalMs": null,
+        "getFrameWaitMs": 46.891165000386536,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 1.6104800002649426,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "clockSource": "process.hrtime.bigint"
+      },
+      "handlerCalls": 1,
+      "handlerDims": {
+        "w": 720,
+        "h": 1280
+      },
+      "nextImageInFlightClearedBeforeStop": true,
+      "stopResult": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-2",
+        "state": "IDLE"
+      },
+      "statusAfterStop": {
+        "state": "IDLE",
+        "hasCapturer": false,
+        "sessionId": null,
+        "stopInProgress": false,
+        "frameBusy": false
+      },
+      "refsAfterStop": {
+        "state": "IDLE",
+        "sessionId": null,
+        "hasSessionRef": false,
+        "hasCapturerRef": false,
+        "hasStopOperationRef": false,
+        "hasFrameBusyRef": false,
+        "session_nextImageInFlightPresent": false,
+        "session_requestPending": false,
+        "session_hasCapturerField": false,
+        "frameBusyKind": null
+      },
+      "diagnosticsAfterStop": {
+        "stopAttemptCount": 2,
+        "stopSuccessCount": 2,
+        "stopFailureCount": 0,
+        "stopUnderlyingCallCount": 2,
+        "activeCapturerSessionCount": 0,
+        "deliveredFrameCount": 2,
+        "presentedFrameCount": 2,
+        "nextImageSettledAfterStopCount": 0
+      },
+      "memBeforeAuth": {
+        "at": "2026-12-28T03:44:08.304Z",
+        "pid": 14790,
+        "uptimeSec": 191.472,
+        "node": {
+          "rss": 363388928,
+          "heapTotal": 19394560,
+          "heapUsed": 8207480,
+          "external": 2038906,
+          "arrayBuffers": 39578
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18469992,
+          "vmHwmKb": 402016,
+          "vmRssKb": 354872,
+          "rssanon": 192388,
+          "rssfile": 160116,
+          "rssshmem": 2368,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterAuth": {
+        "at": "2026-12-28T03:44:09.936Z",
+        "pid": 14790,
+        "uptimeSec": 193.104,
+        "node": {
+          "rss": 365158400,
+          "heapTotal": 19394560,
+          "heapUsed": 8768216,
+          "external": 2102277,
+          "arrayBuffers": 102949
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18473976,
+          "vmHwmKb": 402016,
+          "vmRssKb": 356600,
+          "rssanon": 193836,
+          "rssfile": 160380,
+          "rssshmem": 2384,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterFrame": {
+        "at": "2026-12-28T03:44:10.033Z",
+        "pid": 14790,
+        "uptimeSec": 193.201,
+        "node": {
+          "rss": 375054336,
+          "heapTotal": 19394560,
+          "heapUsed": 8840872,
+          "external": 2127579,
+          "arrayBuffers": 128251
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18484804,
+          "vmHwmKb": 402016,
+          "vmRssKb": 366264,
+          "rssanon": 199848,
+          "rssfile": 160432,
+          "rssshmem": 5984,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterStop": {
+        "at": "2026-12-28T03:44:10.097Z",
+        "pid": 14790,
+        "uptimeSec": 193.265,
+        "node": {
+          "rss": 364236800,
+          "heapTotal": 19394560,
+          "heapUsed": 8969000,
+          "external": 2162844,
+          "arrayBuffers": 163516
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18470360,
+          "vmHwmKb": 402016,
+          "vmRssKb": 355700,
+          "rssanon": 192900,
+          "rssfile": 160432,
+          "rssshmem": 2368,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "ok": true,
+      "hostCheckpoint": {
+        "acked": true,
+        "waitedMs": 787,
+        "timedOut": false
+      }
+    },
+    {
+      "cycle": 3,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:44:10.944Z",
+      "request": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-3"
+      },
+      "capturerIsObject": true,
+      "capturerPreviouslySeen": false,
+      "capturerReusedAcrossSessions": false,
+      "frame": {
+        "ok": true,
+        "frameSequence": 3,
+        "sessionId": "screen-session-3",
+        "frameArrivalTime": "2026-12-28T03:44:13.597Z",
+        "frameIntervalMs": null,
+        "getFrameWaitMs": 20.706030000001192,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 1.9924349999055266,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "clockSource": "process.hrtime.bigint"
+      },
+      "handlerCalls": 1,
+      "handlerDims": {
+        "w": 720,
+        "h": 1280
+      },
+      "nextImageInFlightClearedBeforeStop": true,
+      "stopResult": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-3",
+        "state": "IDLE"
+      },
+      "statusAfterStop": {
+        "state": "IDLE",
+        "hasCapturer": false,
+        "sessionId": null,
+        "stopInProgress": false,
+        "frameBusy": false
+      },
+      "refsAfterStop": {
+        "state": "IDLE",
+        "sessionId": null,
+        "hasSessionRef": false,
+        "hasCapturerRef": false,
+        "hasStopOperationRef": false,
+        "hasFrameBusyRef": false,
+        "session_nextImageInFlightPresent": false,
+        "session_requestPending": false,
+        "session_hasCapturerField": false,
+        "frameBusyKind": null
+      },
+      "diagnosticsAfterStop": {
+        "stopAttemptCount": 3,
+        "stopSuccessCount": 3,
+        "stopFailureCount": 0,
+        "stopUnderlyingCallCount": 3,
+        "activeCapturerSessionCount": 0,
+        "deliveredFrameCount": 3,
+        "presentedFrameCount": 3,
+        "nextImageSettledAfterStopCount": 0
+      },
+      "memBeforeAuth": {
+        "at": "2026-12-28T03:44:11.947Z",
+        "pid": 14790,
+        "uptimeSec": 195.114,
+        "node": {
+          "rss": 361889792,
+          "heapTotal": 19394560,
+          "heapUsed": 9222608,
+          "external": 2212003,
+          "arrayBuffers": 212675
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18470316,
+          "vmHwmKb": 402016,
+          "vmRssKb": 353408,
+          "rssanon": 190540,
+          "rssfile": 160500,
+          "rssshmem": 2368,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterAuth": {
+        "at": "2026-12-28T03:44:13.575Z",
+        "pid": 14790,
+        "uptimeSec": 196.742,
+        "node": {
+          "rss": 362422272,
+          "heapTotal": 19394560,
+          "heapUsed": 9649744,
+          "external": 2289907,
+          "arrayBuffers": 290579
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18473976,
+          "vmHwmKb": 402016,
+          "vmRssKb": 353928,
+          "rssanon": 191044,
+          "rssfile": 160500,
+          "rssshmem": 2384,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterFrame": {
+        "at": "2026-12-28T03:44:13.633Z",
+        "pid": 14790,
+        "uptimeSec": 196.801,
+        "node": {
+          "rss": 373362688,
+          "heapTotal": 19394560,
+          "heapUsed": 9739800,
+          "external": 2319757,
+          "arrayBuffers": 320429
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18481200,
+          "vmHwmKb": 402016,
+          "vmRssKb": 364612,
+          "rssanon": 198128,
+          "rssfile": 160500,
+          "rssshmem": 5984,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterStop": {
+        "at": "2026-12-28T03:44:13.748Z",
+        "pid": 14790,
+        "uptimeSec": 196.916,
+        "node": {
+          "rss": 362627072,
+          "heapTotal": 19394560,
+          "heapUsed": 9879480,
+          "external": 2364121,
+          "arrayBuffers": 364793
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18470360,
+          "vmHwmKb": 402016,
+          "vmRssKb": 354140,
+          "rssanon": 191272,
+          "rssfile": 160500,
+          "rssshmem": 2368,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "ok": true,
+      "hostCheckpoint": {
+        "acked": true,
+        "waitedMs": 921,
+        "timedOut": false
+      }
+    },
+    {
+      "cycle": 4,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:44:14.745Z",
+      "request": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-4"
+      },
+      "capturerIsObject": true,
+      "capturerPreviouslySeen": false,
+      "capturerReusedAcrossSessions": false,
+      "frame": {
+        "ok": true,
+        "frameSequence": 4,
+        "sessionId": "screen-session-4",
+        "frameArrivalTime": "2026-12-28T03:44:17.425Z",
+        "frameIntervalMs": null,
+        "getFrameWaitMs": 85.15263100015,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 0.8594669997692108,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "clockSource": "process.hrtime.bigint"
+      },
+      "handlerCalls": 1,
+      "handlerDims": {
+        "w": 720,
+        "h": 1280
+      },
+      "nextImageInFlightClearedBeforeStop": true,
+      "stopResult": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-4",
+        "state": "IDLE"
+      },
+      "statusAfterStop": {
+        "state": "IDLE",
+        "hasCapturer": false,
+        "sessionId": null,
+        "stopInProgress": false,
+        "frameBusy": false
+      },
+      "refsAfterStop": {
+        "state": "IDLE",
+        "sessionId": null,
+        "hasSessionRef": false,
+        "hasCapturerRef": false,
+        "hasStopOperationRef": false,
+        "hasFrameBusyRef": false,
+        "session_nextImageInFlightPresent": false,
+        "session_requestPending": false,
+        "session_hasCapturerField": false,
+        "frameBusyKind": null
+      },
+      "diagnosticsAfterStop": {
+        "stopAttemptCount": 4,
+        "stopSuccessCount": 4,
+        "stopFailureCount": 0,
+        "stopUnderlyingCallCount": 4,
+        "activeCapturerSessionCount": 0,
+        "deliveredFrameCount": 4,
+        "presentedFrameCount": 4,
+        "nextImageSettledAfterStopCount": 0
+      },
+      "memBeforeAuth": {
+        "at": "2026-12-28T03:44:15.747Z",
+        "pid": 14790,
+        "uptimeSec": 198.915,
+        "node": {
+          "rss": 362156032,
+          "heapTotal": 19394560,
+          "heapUsed": 10177152,
+          "external": 2435128,
+          "arrayBuffers": 435800
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18470316,
+          "vmHwmKb": 402016,
+          "vmRssKb": 353668,
+          "rssanon": 190800,
+          "rssfile": 160500,
+          "rssshmem": 2368,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterAuth": {
+        "at": "2026-12-28T03:44:17.336Z",
+        "pid": 14790,
+        "uptimeSec": 200.503,
+        "node": {
+          "rss": 355422208,
+          "heapTotal": 19394560,
+          "heapUsed": 10795568,
+          "external": 2535797,
+          "arrayBuffers": 536469
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18470352,
+          "vmHwmKb": 402016,
+          "vmRssKb": 347092,
+          "rssanon": 191144,
+          "rssfile": 153568,
+          "rssshmem": 2380,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterFrame": {
+        "at": "2026-12-28T03:44:17.445Z",
+        "pid": 14790,
+        "uptimeSec": 200.613,
+        "node": {
+          "rss": 366968832,
+          "heapTotal": 19394560,
+          "heapUsed": 10916976,
+          "external": 2570196,
+          "arrayBuffers": 570868
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18481200,
+          "vmHwmKb": 402016,
+          "vmRssKb": 358368,
+          "rssanon": 198712,
+          "rssfile": 153672,
+          "rssshmem": 5984,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterStop": {
+        "at": "2026-12-28T03:44:17.496Z",
+        "pid": 14790,
+        "uptimeSec": 200.664,
+        "node": {
+          "rss": 355999744,
+          "heapTotal": 19394560,
+          "heapUsed": 11164928,
+          "external": 2623658,
+          "arrayBuffers": 624330
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18470372,
+          "vmHwmKb": 402016,
+          "vmRssKb": 347656,
+          "rssanon": 191604,
+          "rssfile": 153672,
+          "rssshmem": 2380,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "ok": true,
+      "hostCheckpoint": {
+        "acked": true,
+        "waitedMs": 908,
+        "timedOut": false
+      }
+    },
+    {
+      "cycle": 5,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:44:18.484Z",
+      "request": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-5"
+      },
+      "capturerIsObject": true,
+      "capturerPreviouslySeen": false,
+      "capturerReusedAcrossSessions": false,
+      "frame": {
+        "ok": true,
+        "frameSequence": 5,
+        "sessionId": "screen-session-5",
+        "frameArrivalTime": "2026-12-28T03:44:21.450Z",
+        "frameIntervalMs": null,
+        "getFrameWaitMs": 59.95872099976987,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 1.1272669997997582,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "clockSource": "process.hrtime.bigint"
+      },
+      "handlerCalls": 1,
+      "handlerDims": {
+        "w": 720,
+        "h": 1280
+      },
+      "nextImageInFlightClearedBeforeStop": true,
+      "stopResult": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-5",
+        "state": "IDLE"
+      },
+      "statusAfterStop": {
+        "state": "IDLE",
+        "hasCapturer": false,
+        "sessionId": null,
+        "stopInProgress": false,
+        "frameBusy": false
+      },
+      "refsAfterStop": {
+        "state": "IDLE",
+        "sessionId": null,
+        "hasSessionRef": false,
+        "hasCapturerRef": false,
+        "hasStopOperationRef": false,
+        "hasFrameBusyRef": false,
+        "session_nextImageInFlightPresent": false,
+        "session_requestPending": false,
+        "session_hasCapturerField": false,
+        "frameBusyKind": null
+      },
+      "diagnosticsAfterStop": {
+        "stopAttemptCount": 5,
+        "stopSuccessCount": 5,
+        "stopFailureCount": 0,
+        "stopUnderlyingCallCount": 5,
+        "activeCapturerSessionCount": 0,
+        "deliveredFrameCount": 5,
+        "presentedFrameCount": 5,
+        "nextImageSettledAfterStopCount": 0
+      },
+      "memBeforeAuth": {
+        "at": "2026-12-28T03:44:19.490Z",
+        "pid": 14790,
+        "uptimeSec": 202.658,
+        "node": {
+          "rss": 355729408,
+          "heapTotal": 19394560,
+          "heapUsed": 11577152,
+          "external": 2700111,
+          "arrayBuffers": 700783
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18470316,
+          "vmHwmKb": 402016,
+          "vmRssKb": 347400,
+          "rssanon": 191296,
+          "rssfile": 153736,
+          "rssshmem": 2368,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterAuth": {
+        "at": "2026-12-28T03:44:21.389Z",
+        "pid": 14790,
+        "uptimeSec": 204.557,
+        "node": {
+          "rss": 356839424,
+          "heapTotal": 12054528,
+          "heapUsed": 8745624,
+          "external": 2823510,
+          "arrayBuffers": 85064
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18470352,
+          "vmHwmKb": 402016,
+          "vmRssKb": 348476,
+          "rssanon": 192348,
+          "rssfile": 153748,
+          "rssshmem": 2380,
+          "threads": 64
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterFrame": {
+        "at": "2026-12-28T03:44:21.464Z",
+        "pid": 14790,
+        "uptimeSec": 204.631,
+        "node": {
+          "rss": 367783936,
+          "heapTotal": 12054528,
+          "heapUsed": 8875952,
+          "external": 2870650,
+          "arrayBuffers": 132204
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18482560,
+          "vmHwmKb": 402016,
+          "vmRssKb": 359164,
+          "rssanon": 199432,
+          "rssfile": 153748,
+          "rssshmem": 5984,
+          "threads": 65
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterStop": {
+        "at": "2026-12-28T03:44:21.528Z",
+        "pid": 14790,
+        "uptimeSec": 204.696,
+        "node": {
+          "rss": 357158912,
+          "heapTotal": 12054528,
+          "heapUsed": 9120352,
+          "external": 2933210,
+          "arrayBuffers": 194764
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18471752,
+          "vmHwmKb": 402016,
+          "vmRssKb": 348788,
+          "rssanon": 192660,
+          "rssfile": 153748,
+          "rssshmem": 2380,
+          "threads": 65
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "ok": true,
+      "hostCheckpoint": {
+        "acked": true,
+        "waitedMs": 712,
+        "timedOut": false
+      }
+    },
+    {
+      "cycle": 6,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:44:22.359Z",
+      "request": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-6"
+      },
+      "capturerIsObject": true,
+      "capturerPreviouslySeen": false,
+      "capturerReusedAcrossSessions": false,
+      "frame": {
+        "ok": true,
+        "frameSequence": 6,
+        "sessionId": "screen-session-6",
+        "frameArrivalTime": "2026-12-28T03:44:25.349Z",
+        "frameIntervalMs": null,
+        "getFrameWaitMs": 41.96181600028649,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 0.6673829997889698,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "clockSource": "process.hrtime.bigint"
+      },
+      "handlerCalls": 1,
+      "handlerDims": {
+        "w": 720,
+        "h": 1280
+      },
+      "nextImageInFlightClearedBeforeStop": true,
+      "stopResult": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-6",
+        "state": "IDLE"
+      },
+      "statusAfterStop": {
+        "state": "IDLE",
+        "hasCapturer": false,
+        "sessionId": null,
+        "stopInProgress": false,
+        "frameBusy": false
+      },
+      "refsAfterStop": {
+        "state": "IDLE",
+        "sessionId": null,
+        "hasSessionRef": false,
+        "hasCapturerRef": false,
+        "hasStopOperationRef": false,
+        "hasFrameBusyRef": false,
+        "session_nextImageInFlightPresent": false,
+        "session_requestPending": false,
+        "session_hasCapturerField": false,
+        "frameBusyKind": null
+      },
+      "diagnosticsAfterStop": {
+        "stopAttemptCount": 6,
+        "stopSuccessCount": 6,
+        "stopFailureCount": 0,
+        "stopUnderlyingCallCount": 6,
+        "activeCapturerSessionCount": 0,
+        "deliveredFrameCount": 6,
+        "presentedFrameCount": 6,
+        "nextImageSettledAfterStopCount": 0
+      },
+      "memBeforeAuth": {
+        "at": "2026-12-28T03:44:23.365Z",
+        "pid": 14790,
+        "uptimeSec": 206.532,
+        "node": {
+          "rss": 355926016,
+          "heapTotal": 12054528,
+          "heapUsed": 8602120,
+          "external": 3023316,
+          "arrayBuffers": 65962
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18471696,
+          "vmHwmKb": 402016,
+          "vmRssKb": 347584,
+          "rssanon": 191460,
+          "rssfile": 153756,
+          "rssshmem": 2368,
+          "threads": 65
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterAuth": {
+        "at": "2026-12-28T03:44:25.306Z",
+        "pid": 14790,
+        "uptimeSec": 208.474,
+        "node": {
+          "rss": 356626432,
+          "heapTotal": 12054528,
+          "heapUsed": 9383320,
+          "external": 3169470,
+          "arrayBuffers": 212116
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18473132,
+          "vmHwmKb": 402016,
+          "vmRssKb": 348268,
+          "rssanon": 192128,
+          "rssfile": 153756,
+          "rssshmem": 2384,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterFrame": {
+        "at": "2026-12-28T03:44:25.403Z",
+        "pid": 14790,
+        "uptimeSec": 208.571,
+        "node": {
+          "rss": 368021504,
+          "heapTotal": 12054528,
+          "heapUsed": 8587344,
+          "external": 3212969,
+          "arrayBuffers": 68265
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18487564,
+          "vmHwmKb": 402016,
+          "vmRssKb": 359396,
+          "rssanon": 199640,
+          "rssfile": 153764,
+          "rssshmem": 5992,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterStop": {
+        "at": "2026-12-28T03:44:25.466Z",
+        "pid": 14790,
+        "uptimeSec": 208.633,
+        "node": {
+          "rss": 357126144,
+          "heapTotal": 12054528,
+          "heapUsed": 8883984,
+          "external": 3284631,
+          "arrayBuffers": 139927
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18473120,
+          "vmHwmKb": 402016,
+          "vmRssKb": 348572,
+          "rssanon": 192436,
+          "rssfile": 153764,
+          "rssshmem": 2372,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "ok": true,
+      "hostCheckpoint": {
+        "acked": true,
+        "waitedMs": 818,
+        "timedOut": false
+      }
+    },
+    {
+      "cycle": 7,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:44:26.360Z",
+      "request": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-7"
+      },
+      "capturerIsObject": true,
+      "capturerPreviouslySeen": false,
+      "capturerReusedAcrossSessions": false,
+      "frame": {
+        "ok": true,
+        "frameSequence": 7,
+        "sessionId": "screen-session-7",
+        "frameArrivalTime": "2026-12-28T03:44:29.123Z",
+        "frameIntervalMs": null,
+        "getFrameWaitMs": 36.097780000418425,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 8.016555999871343,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "clockSource": "process.hrtime.bigint"
+      },
+      "handlerCalls": 1,
+      "handlerDims": {
+        "w": 720,
+        "h": 1280
+      },
+      "nextImageInFlightClearedBeforeStop": true,
+      "stopResult": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-7",
+        "state": "IDLE"
+      },
+      "statusAfterStop": {
+        "state": "IDLE",
+        "hasCapturer": false,
+        "sessionId": null,
+        "stopInProgress": false,
+        "frameBusy": false
+      },
+      "refsAfterStop": {
+        "state": "IDLE",
+        "sessionId": null,
+        "hasSessionRef": false,
+        "hasCapturerRef": false,
+        "hasStopOperationRef": false,
+        "hasFrameBusyRef": false,
+        "session_nextImageInFlightPresent": false,
+        "session_requestPending": false,
+        "session_hasCapturerField": false,
+        "frameBusyKind": null
+      },
+      "diagnosticsAfterStop": {
+        "stopAttemptCount": 7,
+        "stopSuccessCount": 7,
+        "stopFailureCount": 0,
+        "stopUnderlyingCallCount": 7,
+        "activeCapturerSessionCount": 0,
+        "deliveredFrameCount": 7,
+        "presentedFrameCount": 7,
+        "nextImageSettledAfterStopCount": 0
+      },
+      "memBeforeAuth": {
+        "at": "2026-12-28T03:44:27.362Z",
+        "pid": 14790,
+        "uptimeSec": 210.53,
+        "node": {
+          "rss": 356651008,
+          "heapTotal": 12054528,
+          "heapUsed": 9358720,
+          "external": 3396582,
+          "arrayBuffers": 251878
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18473076,
+          "vmHwmKb": 402016,
+          "vmRssKb": 348292,
+          "rssanon": 192140,
+          "rssfile": 153764,
+          "rssshmem": 2388,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterAuth": {
+        "at": "2026-12-28T03:44:29.087Z",
+        "pid": 14790,
+        "uptimeSec": 212.254,
+        "node": {
+          "rss": 357171200,
+          "heapTotal": 12054528,
+          "heapUsed": 9289936,
+          "external": 3565491,
+          "arrayBuffers": 201867
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18473132,
+          "vmHwmKb": 402016,
+          "vmRssKb": 348804,
+          "rssanon": 192612,
+          "rssfile": 153764,
+          "rssshmem": 2428,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterFrame": {
+        "at": "2026-12-28T03:44:29.161Z",
+        "pid": 14790,
+        "uptimeSec": 212.329,
+        "node": {
+          "rss": 368492544,
+          "heapTotal": 12054528,
+          "heapUsed": 9438936,
+          "external": 3613541,
+          "arrayBuffers": 249917
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18487564,
+          "vmHwmKb": 402016,
+          "vmRssKb": 359856,
+          "rssanon": 200052,
+          "rssfile": 153768,
+          "rssshmem": 6036,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterStop": {
+        "at": "2026-12-28T03:44:29.239Z",
+        "pid": 14790,
+        "uptimeSec": 212.407,
+        "node": {
+          "rss": 357515264,
+          "heapTotal": 12054528,
+          "heapUsed": 8788552,
+          "external": 3694305,
+          "arrayBuffers": 113722
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18473120,
+          "vmHwmKb": 402016,
+          "vmRssKb": 349136,
+          "rssanon": 192952,
+          "rssfile": 153768,
+          "rssshmem": 2416,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "ok": true,
+      "hostCheckpoint": {
+        "acked": true,
+        "waitedMs": 922,
+        "timedOut": false
+      }
+    },
+    {
+      "cycle": 8,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:44:30.217Z",
+      "request": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-8"
+      },
+      "capturerIsObject": true,
+      "capturerPreviouslySeen": false,
+      "capturerReusedAcrossSessions": false,
+      "frame": {
+        "ok": true,
+        "frameSequence": 8,
+        "sessionId": "screen-session-8",
+        "frameArrivalTime": "2026-12-28T03:44:32.923Z",
+        "frameIntervalMs": null,
+        "getFrameWaitMs": 54.09720499999821,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 1.6503670001402497,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "clockSource": "process.hrtime.bigint"
+      },
+      "handlerCalls": 1,
+      "handlerDims": {
+        "w": 720,
+        "h": 1280
+      },
+      "nextImageInFlightClearedBeforeStop": true,
+      "stopResult": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-8",
+        "state": "IDLE"
+      },
+      "statusAfterStop": {
+        "state": "IDLE",
+        "hasCapturer": false,
+        "sessionId": null,
+        "stopInProgress": false,
+        "frameBusy": false
+      },
+      "refsAfterStop": {
+        "state": "IDLE",
+        "sessionId": null,
+        "hasSessionRef": false,
+        "hasCapturerRef": false,
+        "hasStopOperationRef": false,
+        "hasFrameBusyRef": false,
+        "session_nextImageInFlightPresent": false,
+        "session_requestPending": false,
+        "session_hasCapturerField": false,
+        "frameBusyKind": null
+      },
+      "diagnosticsAfterStop": {
+        "stopAttemptCount": 8,
+        "stopSuccessCount": 8,
+        "stopFailureCount": 0,
+        "stopUnderlyingCallCount": 8,
+        "activeCapturerSessionCount": 0,
+        "deliveredFrameCount": 8,
+        "presentedFrameCount": 8,
+        "nextImageSettledAfterStopCount": 0
+      },
+      "memBeforeAuth": {
+        "at": "2026-12-28T03:44:31.221Z",
+        "pid": 14790,
+        "uptimeSec": 214.388,
+        "node": {
+          "rss": 356659200,
+          "heapTotal": 12054528,
+          "heapUsed": 9373168,
+          "external": 3811720,
+          "arrayBuffers": 231137
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18472996,
+          "vmHwmKb": 402016,
+          "vmRssKb": 348300,
+          "rssanon": 192116,
+          "rssfile": 153768,
+          "rssshmem": 2416,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterAuth": {
+        "at": "2026-12-28T03:44:32.869Z",
+        "pid": 14790,
+        "uptimeSec": 216.036,
+        "node": {
+          "rss": 357011456,
+          "heapTotal": 12054528,
+          "heapUsed": 9491200,
+          "external": 4003389,
+          "arrayBuffers": 224627
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18473032,
+          "vmHwmKb": 402016,
+          "vmRssKb": 348644,
+          "rssanon": 192448,
+          "rssfile": 153768,
+          "rssshmem": 2428,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterFrame": {
+        "at": "2026-12-28T03:44:32.959Z",
+        "pid": 14790,
+        "uptimeSec": 216.127,
+        "node": {
+          "rss": 368222208,
+          "heapTotal": 12054528,
+          "heapUsed": 8710168,
+          "external": 4055991,
+          "arrayBuffers": 85560
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18488004,
+          "vmHwmKb": 402016,
+          "vmRssKb": 359592,
+          "rssanon": 199788,
+          "rssfile": 153768,
+          "rssshmem": 6036,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterStop": {
+        "at": "2026-12-28T03:44:33.042Z",
+        "pid": 14790,
+        "uptimeSec": 216.217,
+        "node": {
+          "rss": 357416960,
+          "heapTotal": 12054528,
+          "heapUsed": 9107344,
+          "external": 4154051,
+          "arrayBuffers": 183620
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18473364,
+          "vmHwmKb": 402016,
+          "vmRssKb": 349040,
+          "rssanon": 192856,
+          "rssfile": 153768,
+          "rssshmem": 2416,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "ok": true,
+      "hostCheckpoint": {
+        "acked": true,
+        "waitedMs": 843,
+        "timedOut": false
+      }
+    },
+    {
+      "cycle": 9,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:44:33.958Z",
+      "request": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-9"
+      },
+      "capturerIsObject": true,
+      "capturerPreviouslySeen": false,
+      "capturerReusedAcrossSessions": false,
+      "frame": {
+        "ok": true,
+        "frameSequence": 9,
+        "sessionId": "screen-session-9",
+        "frameArrivalTime": "2026-12-28T03:44:36.670Z",
+        "frameIntervalMs": null,
+        "getFrameWaitMs": 50.16294499998912,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 5.472362000029534,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "clockSource": "process.hrtime.bigint"
+      },
+      "handlerCalls": 1,
+      "handlerDims": {
+        "w": 720,
+        "h": 1280
+      },
+      "nextImageInFlightClearedBeforeStop": true,
+      "stopResult": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-9",
+        "state": "IDLE"
+      },
+      "statusAfterStop": {
+        "state": "IDLE",
+        "hasCapturer": false,
+        "sessionId": null,
+        "stopInProgress": false,
+        "frameBusy": false
+      },
+      "refsAfterStop": {
+        "state": "IDLE",
+        "sessionId": null,
+        "hasSessionRef": false,
+        "hasCapturerRef": false,
+        "hasStopOperationRef": false,
+        "hasFrameBusyRef": false,
+        "session_nextImageInFlightPresent": false,
+        "session_requestPending": false,
+        "session_hasCapturerField": false,
+        "frameBusyKind": null
+      },
+      "diagnosticsAfterStop": {
+        "stopAttemptCount": 9,
+        "stopSuccessCount": 9,
+        "stopFailureCount": 0,
+        "stopUnderlyingCallCount": 9,
+        "activeCapturerSessionCount": 0,
+        "deliveredFrameCount": 9,
+        "presentedFrameCount": 9,
+        "nextImageSettledAfterStopCount": 0
+      },
+      "memBeforeAuth": {
+        "at": "2026-12-28T03:44:34.961Z",
+        "pid": 14790,
+        "uptimeSec": 218.129,
+        "node": {
+          "rss": 356773888,
+          "heapTotal": 12054528,
+          "heapUsed": 8908248,
+          "external": 4285119,
+          "arrayBuffers": 134270
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18473320,
+          "vmHwmKb": 402016,
+          "vmRssKb": 348412,
+          "rssanon": 192180,
+          "rssfile": 153796,
+          "rssshmem": 2436,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterAuth": {
+        "at": "2026-12-28T03:44:36.609Z",
+        "pid": 14790,
+        "uptimeSec": 219.777,
+        "node": {
+          "rss": 357502976,
+          "heapTotal": 12054528,
+          "heapUsed": 9158024,
+          "external": 4499543,
+          "arrayBuffers": 177490
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18476980,
+          "vmHwmKb": 402016,
+          "vmRssKb": 349124,
+          "rssanon": 192876,
+          "rssfile": 153796,
+          "rssshmem": 2452,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterFrame": {
+        "at": "2026-12-28T03:44:36.715Z",
+        "pid": 14790,
+        "uptimeSec": 219.883,
+        "node": {
+          "rss": 368754688,
+          "heapTotal": 12054528,
+          "heapUsed": 9389920,
+          "external": 4556695,
+          "arrayBuffers": 234642
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18488132,
+          "vmHwmKb": 402016,
+          "vmRssKb": 360112,
+          "rssanon": 200260,
+          "rssfile": 153796,
+          "rssshmem": 6056,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterStop": {
+        "at": "2026-12-28T03:44:36.765Z",
+        "pid": 14790,
+        "uptimeSec": 219.933,
+        "node": {
+          "rss": 357691392,
+          "heapTotal": 12054528,
+          "heapUsed": 8918984,
+          "external": 4655663,
+          "arrayBuffers": 140118
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18473688,
+          "vmHwmKb": 402016,
+          "vmRssKb": 349308,
+          "rssanon": 193076,
+          "rssfile": 153796,
+          "rssshmem": 2436,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "ok": true,
+      "hostCheckpoint": {
+        "acked": true,
+        "waitedMs": 809,
+        "timedOut": false
+      }
+    },
+    {
+      "cycle": 10,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:44:37.622Z",
+      "request": {
+        "ok": true,
+        "state": "ACTIVE",
+        "sessionId": "screen-session-10"
+      },
+      "capturerIsObject": true,
+      "capturerPreviouslySeen": false,
+      "capturerReusedAcrossSessions": false,
+      "frame": {
+        "ok": true,
+        "frameSequence": 10,
+        "sessionId": "screen-session-10",
+        "frameArrivalTime": "2026-12-28T03:44:40.464Z",
+        "frameIntervalMs": null,
+        "getFrameWaitMs": 50.48382100043818,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 0.3861140003427863,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "clockSource": "process.hrtime.bigint"
+      },
+      "handlerCalls": 1,
+      "handlerDims": {
+        "w": 720,
+        "h": 1280
+      },
+      "nextImageInFlightClearedBeforeStop": true,
+      "stopResult": {
+        "ok": true,
+        "alreadyStopped": false,
+        "stoppedSessionId": "screen-session-10",
+        "state": "IDLE"
+      },
+      "statusAfterStop": {
+        "state": "IDLE",
+        "hasCapturer": false,
+        "sessionId": null,
+        "stopInProgress": false,
+        "frameBusy": false
+      },
+      "refsAfterStop": {
+        "state": "IDLE",
+        "sessionId": null,
+        "hasSessionRef": false,
+        "hasCapturerRef": false,
+        "hasStopOperationRef": false,
+        "hasFrameBusyRef": false,
+        "session_nextImageInFlightPresent": false,
+        "session_requestPending": false,
+        "session_hasCapturerField": false,
+        "frameBusyKind": null
+      },
+      "diagnosticsAfterStop": {
+        "stopAttemptCount": 10,
+        "stopSuccessCount": 10,
+        "stopFailureCount": 0,
+        "stopUnderlyingCallCount": 10,
+        "activeCapturerSessionCount": 0,
+        "deliveredFrameCount": 10,
+        "presentedFrameCount": 10,
+        "nextImageSettledAfterStopCount": 0
+      },
+      "memBeforeAuth": {
+        "at": "2026-12-28T03:44:38.627Z",
+        "pid": 14790,
+        "uptimeSec": 221.795,
+        "node": {
+          "rss": 357265408,
+          "heapTotal": 12054528,
+          "heapUsed": 8712152,
+          "external": 4800381,
+          "arrayBuffers": 100550
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18473680,
+          "vmHwmKb": 402016,
+          "vmRssKb": 348892,
+          "rssanon": 192660,
+          "rssfile": 153796,
+          "rssshmem": 2436,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterAuth": {
+        "at": "2026-12-28T03:44:40.405Z",
+        "pid": 14790,
+        "uptimeSec": 223.573,
+        "node": {
+          "rss": 357851136,
+          "heapTotal": 12054528,
+          "heapUsed": 8931128,
+          "external": 5045762,
+          "arrayBuffers": 155159
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18473700,
+          "vmHwmKb": 402016,
+          "vmRssKb": 349464,
+          "rssanon": 193220,
+          "rssfile": 153796,
+          "rssshmem": 2448,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterFrame": {
+        "at": "2026-12-28T03:44:40.489Z",
+        "pid": 14790,
+        "uptimeSec": 223.657,
+        "node": {
+          "rss": 369512448,
+          "heapTotal": 12054528,
+          "heapUsed": 9159848,
+          "external": 5107472,
+          "arrayBuffers": 216869
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18488672,
+          "vmHwmKb": 402016,
+          "vmRssKb": 360852,
+          "rssanon": 201004,
+          "rssfile": 153796,
+          "rssshmem": 6052,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "memAfterStop": {
+        "at": "2026-12-28T03:44:40.597Z",
+        "pid": 14790,
+        "uptimeSec": 223.765,
+        "node": {
+          "rss": 350932992,
+          "heapTotal": 12054528,
+          "heapUsed": 8743480,
+          "external": 5215557,
+          "arrayBuffers": 111743
+        },
+        "proc": {
+          "vmPeakKb": 18546496,
+          "vmSizeKb": 18473688,
+          "vmHwmKb": 402016,
+          "vmRssKb": 342708,
+          "rssanon": 190204,
+          "rssfile": 150068,
+          "rssshmem": 2436,
+          "threads": 66
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      },
+      "ok": true,
+      "hostCheckpoint": {
+        "acked": true,
+        "waitedMs": 880,
+        "timedOut": false
+      }
+    }
+  ],
+  "finalDiagnostics": {
+    "state": "IDLE",
+    "lastError": null,
+    "permissionRequestCount": 10,
+    "permissionSuccessCount": 10,
+    "permissionDeniedCount": 0,
+    "permissionTimeoutCount": 0,
+    "duplicateRequestRejectCount": 0,
+    "lateResolveCount": 0,
+    "lateRejectCount": 0,
+    "lateCapturerStopAttemptCount": 0,
+    "lateCapturerStopSuccessCount": 0,
+    "activeCapturerSessionCount": 0,
+    "stopAttemptCount": 10,
+    "stopSuccessCount": 10,
+    "stopFailureCount": 0,
+    "stopUnderlyingCallCount": 10,
+    "stopConcurrentJoinCount": 0,
+    "captureRequestCount": 0,
+    "captureSuccessCount": 0,
+    "captureFailureCount": 0,
+    "frameStream": {
+      "clockSource": "process.hrtime.bigint",
+      "presentedFrameCount": 10,
+      "deliveredFrameCount": 10,
+      "consumeRequestCount": 10,
+      "consumeSuccessCount": 10,
+      "consumeFailureCount": 0,
+      "consumerBusyRejectCount": 0,
+      "handlerAsyncRejectCount": 0,
+      "handlerErrorCount": 0,
+      "frameTimeoutCount": 0,
+      "nextImageErrorCount": 0,
+      "nextImageSettledAfterStopCount": 0,
+      "frameBusy": false,
+      "frameBusyKind": null,
+      "lastFrame": {
+        "ok": true,
+        "frameSequence": 10,
+        "sessionId": "screen-session-10",
+        "frameArrivalTime": "2026-12-28T03:44:40.464Z",
+        "frameArrivalMonotonicMs": 3015462.372173,
+        "frameIntervalMs": null,
+        "getFrameWaitMs": 50.48382100043818,
+        "imageWidth": 720,
+        "imageHeight": 1280,
+        "handlerDurationMs": 0.3861140003427863,
+        "droppedFrameCount": null,
+        "droppedFrameCountKnown": false,
+        "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+        "errorCount": 0,
+        "clockSource": "process.hrtime.bigint"
+      }
+    },
+    "dialogObservedCount": 0,
+    "dialogAcceptedCount": 0,
+    "dialogRejectedCount": 0,
+    "dialogClickAttemptCount": 0,
+    "dialogClickSuccessCount": 0,
+    "pollErrorCount": 0,
+    "internalErrorCount": 0,
+    "lastDialog": null,
+    "lastClick": null,
+    "lastLateResolve": null
+  },
+  "conditions": {
+    "cyclesCompleted": true,
+    "allCyclesOk": true,
+    "noErrors": true,
+    "waveSizes": true,
+    "waveCyclesOk": true,
+    "uniqueSessions": true,
+    "noCapturerReuse": true,
+    "sequencesStrict": true,
+    "eachHandlerOnce": true,
+    "eachStopOkIdle": true,
+    "eachDiagCounts": true,
+    "eachProviderRefsCleared": true,
+    "finalIdle": true,
+    "finalDiagCounts": true,
+    "allHostCheckpointsAcked": true
+  },
+  "resourceObservation": {
+    "note": "逐次 memAfterStop 见 cycles；是否释放不由脚本按 RSS 单独判定，需结合宿主 dumpsys display / Android RSS 证据。",
+    "rssSeries": [
+      394715136,
+      364236800,
+      362627072,
+      355999744,
+      357158912,
+      357126144,
+      357515264,
+      357416960,
+      357691392,
+      350932992
+    ],
+    "heapUsedSeries": [
+      12401088,
+      8969000,
+      9879480,
+      11164928,
+      9120352,
+      8883984,
+      8788552,
+      9107344,
+      8918984,
+      8743480
+    ],
+    "externalSeries": [
+      2642867,
+      2162844,
+      2364121,
+      2623658,
+      2933210,
+      3284631,
+      3694305,
+      4154051,
+      4655663,
+      5215557
+    ],
+    "arrayBuffersSeries": [
+      135597,
+      163516,
+      364793,
+      624330,
+      194764,
+      139927,
+      113722,
+      183620,
+      140118,
+      111743
+    ],
+    "procVmRssKbSeries": [
+      385496,
+      355700,
+      354140,
+      347656,
+      348788,
+      348572,
+      349136,
+      349040,
+      349308,
+      342708
+    ]
+  }
+}

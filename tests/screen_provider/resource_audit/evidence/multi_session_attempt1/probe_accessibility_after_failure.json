@@ -1,0 +1,40 @@
+{
+  "probe": "probe_accessibility",
+  "at": "2026-12-28T03:32:03.700Z",
+  "steps": [],
+  "currentPackage": "com.android.systemui",
+  "currentActivity": "org.botjs.app.IlvActivity",
+  "pkgErr": null,
+  "actErr": null,
+  "title": {
+    "className": "android.widget.TextView",
+    "packageName": "com.android.systemui",
+    "id": "dialog_title",
+    "text": "要开始使用Bot.js录制或投射内容吗？",
+    "clickable": false,
+    "enabled": true,
+    "bounds": [
+      98,
+      501,
+      622,
+      602
+    ]
+  },
+  "titleErr": null,
+  "button": {
+    "className": "android.widget.Button",
+    "packageName": "com.android.systemui",
+    "id": "button1",
+    "text": "立即开始",
+    "clickable": true,
+    "enabled": true,
+    "bounds": [
+      486,
+      783,
+      646,
+      879
+    ]
+  },
+  "buttonErr": null,
+  "finishedAt": "2026-12-28T03:32:04.185Z"
+}

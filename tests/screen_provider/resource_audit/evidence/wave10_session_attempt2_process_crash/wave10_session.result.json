@@ -1,0 +1,287 @@
+{
+  "test": "wave10_session",
+  "startedAt": "2026-12-28T03:39:17.306Z",
+  "finishedAt": null,
+  "durationMs": null,
+  "pid": 2165,
+  "steps": [
+    {
+      "t": "2026-12-28T03:39:17.324Z",
+      "ms": 18,
+      "step": "script_start",
+      "data": {
+        "note": "多会话释放测试：同一 Provider 1+3+5+10=19 次授权/真实新帧/stop；每次 stop 后宿主抓取系统 display/RSS",
+        "waves": [
+          10
+        ],
+        "mem": {
+          "at": "2026-12-28T03:39:17.323Z",
+          "pid": 2165,
+          "uptimeSec": 1628.879,
+          "node": {
+            "rss": 500486144,
+            "heapTotal": 8646656,
+            "heapUsed": 5310496,
+            "external": 1790388,
+            "arrayBuffers": 158639
+          },
+          "proc": {
+            "vmPeakKb": 18584420,
+            "vmSizeKb": 18564204,
+            "vmHwmKb": 503988,
+            "vmRssKb": 488756,
+            "rssanon": 332288,
+            "rssfile": 152352,
+            "rssshmem": 4116,
+            "threads": 66
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:39:18.034Z",
+      "ms": 728,
+      "step": "foreground",
+      "data": {
+        "needed": false,
+        "beforePkg": "org.botjs.app",
+        "beforeAct": "org.botjs.app.feature.workspace.MainActivity",
+        "afterPkg": "org.botjs.app"
+      }
+    },
+    {
+      "t": "2026-12-28T03:39:18.048Z",
+      "ms": 742,
+      "step": "wave_start",
+      "data": {
+        "waveIndex": 1,
+        "waveCount": 10,
+        "startCycle": 1
+      }
+    },
+    {
+      "t": "2026-12-28T03:39:18.195Z",
+      "ms": 889,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:39:18.209Z",
+      "ms": 903,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:39:18.245Z",
+      "ms": 939,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:39:19.049Z",
+      "ms": 1743,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-28T03:39:19.049Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:39:19.083Z",
+      "ms": 1777,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-28T03:39:19.060Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:39:19.448Z",
+      "ms": 2142,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:39:19.462Z",
+      "ms": 2156,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:39:19.592Z",
+      "ms": 2286,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "waitMs": 60.8742179996334,
+          "handlerDurationMs": 1.7370580001734197,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:39:19.688Z",
+      "ms": 2382,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:39:19.719Z",
+      "ms": 2413,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-1",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:39:19.733Z",
+      "ms": 2427,
+      "step": "cycle_done",
+      "data": {
+        "cycle": 1,
+        "waveIndex": 1,
+        "sessionId": "screen-session-1",
+        "seq": 1,
+        "waitMs": 60.8742179996334,
+        "capturerReused": false,
+        "stopOk": true,
+        "stopUnderlyingCallCount": 1,
+        "memAfterStop": {
+          "at": "2026-12-28T03:39:19.731Z",
+          "pid": 2165,
+          "uptimeSec": 1631.288,
+          "node": {
+            "rss": 513351680,
+            "heapTotal": 18608128,
+            "heapUsed": 11070120,
+            "external": 2651803,
+            "arrayBuffers": 66683
+          },
+          "proc": {
+            "vmPeakKb": 18604736,
+            "vmSizeKb": 18583096,
+            "vmHwmKb": 512200,
+            "vmRssKb": 501320,
+            "rssanon": 344184,
+            "rssfile": 153000,
+            "rssshmem": 4136,
+            "threads": 68
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:39:19.774Z",
+      "ms": 2468,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "cycle_01_after_stop",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/wave10_session.ack.cycle_01_after_stop.flag"
+      }
+    }
+  ],
+  "statuses": {},
+  "diagnostics": {},
+  "errors": [],
+  "summary": null,
+  "finalMemory": null,
+  "finalProcStatus": null
+}

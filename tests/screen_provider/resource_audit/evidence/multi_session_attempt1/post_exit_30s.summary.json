@@ -1,0 +1,68 @@
+{
+  "delaySec": 30,
+  "at": "2026-12-28T11:30:34.9395534+08:00",
+  "virtual": {
+    "virtualDisplayDeviceInfoCount": 15,
+    "virtualModeIds": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "virtualStates": [
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON"
+    ],
+    "virtualUniqueIds": [
+      "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+    ],
+    "allDisplayIds": [
+      0,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+    ]
+  },
+  "scriptPid": 2165,
+  "scriptRssKb": 415932,
+  "enginesList": {
+    "count": 0,
+    "executions": []
+  }
+}

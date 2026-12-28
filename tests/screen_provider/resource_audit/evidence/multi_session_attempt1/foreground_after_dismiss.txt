@@ -1,0 +1,4 @@
+  mCurrentFocus=null
+  mFocusedApp=null
+  mCurrentFocus=Window{9967a93 u0 org.botjs.app/org.botjs.app.feature.workspace.MainActivity}
+  mFocusedApp=ActivityRecord{9c27147 u0 org.botjs.app/.feature.workspace.MainActivity t309}

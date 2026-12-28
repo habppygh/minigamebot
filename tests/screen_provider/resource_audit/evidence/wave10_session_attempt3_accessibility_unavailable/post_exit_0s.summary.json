@@ -1,0 +1,19 @@
+{
+  "delaySec": 0,
+  "at": "2026-12-28T11:42:13.5309313+08:00",
+  "virtual": {
+    "virtualDisplayDeviceInfoCount": 0,
+    "virtualModeIds": [],
+    "virtualStates": [],
+    "virtualUniqueIds": [],
+    "allDisplayIds": [
+      0
+    ]
+  },
+  "scriptPid": 14790,
+  "scriptRssKb": 318448,
+  "enginesList": {
+    "count": 0,
+    "executions": []
+  }
+}

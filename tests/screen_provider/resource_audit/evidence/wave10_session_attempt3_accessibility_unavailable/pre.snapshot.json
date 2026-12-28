@@ -1,0 +1,35 @@
+{
+  "phase": "pre",
+  "at": "2026-12-28T11:40:45.2641156+08:00",
+  "virtual": {
+    "virtualDisplayDeviceInfoCount": 0,
+    "virtualModeIds": [],
+    "virtualStates": [],
+    "virtualUniqueIds": [],
+    "allDisplayIds": [
+      0
+    ]
+  },
+  "scriptPid": 14790,
+  "scriptRssKb": 272592,
+  "scriptProcLine": "14790  1096 272592 org.botjs.app:script",
+  "mainBotjsPid": 2496,
+  "processes": [
+    " 2496  1096 105584 org.botjs.app",
+    " 2778  1096  99736 org.botjs.app:inputmethod",
+    " 2815  1096 111304 org.botjs.app:remote",
+    " 3173  1096  57600 io.github.supermonster003.autojs6.plugin.three.color.picker",
+    " 3199  1096  70964 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+    " 3214  1096  59536 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+    " 5759  1096 116624 org.autojs.autojs6",
+    "14790  1096 272592 org.botjs.app:script"
+  ],
+  "logcatTail": null,
+  "files": {
+    "displayRelated": "pre.display.related.txt",
+    "displayFull": "pre.display.full.txt",
+    "processes": "pre.processes.txt",
+    "meminfo": "pre.meminfo_script.txt",
+    "logcat": "pre.logcat_pluto.txt"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "phase": "cycle_01_after_stop",
+  "at": "2026-12-28T11:28:05.7288212+08:00",
+  "virtual": {
+    "virtualDisplayDeviceInfoCount": 7,
+    "virtualModeIds": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "virtualStates": [
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON"
+    ],
+    "virtualUniqueIds": [
+      "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+    ],
+    "allDisplayIds": [
+      0,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ]
+  },
+  "scriptPid": 2165,
+  "scriptRssKb": 425108,
+  "scriptProcLine": "2165  1096 425108 org.botjs.app:script",
+  "mainBotjsPid": 2496,
+  "processes": [
+    " 2165  1096 425108 org.botjs.app:script",
+    " 2496  1096 105612 org.botjs.app",
+    " 2778  1096 102372 org.botjs.app:inputmethod",
+    " 2815  1096 111624 org.botjs.app:remote",
+    " 3173  1096  57728 io.github.supermonster003.autojs6.plugin.three.color.picker",
+    " 3199  1096  70924 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+    " 3214  1096  59640 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+    " 5759  1096 121052 org.autojs.autojs6"
+  ],
+  "logcatTail": null,
+  "files": {
+    "displayRelated": "cycle_01_after_stop.display.related.txt",
+    "displayFull": "cycle_01_after_stop.display.full.txt",
+    "processes": "cycle_01_after_stop.processes.txt",
+    "meminfo": "cycle_01_after_stop.meminfo_script.txt",
+    "logcat": "cycle_01_after_stop.logcat_pluto.txt"
+  }
+}

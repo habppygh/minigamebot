@@ -1,0 +1,30 @@
+12-28 11:12:13.262  2165  6052 D pluto.std:   "uptimeSec": 3.728997616,
+12-28 11:12:13.262  2165  6052 D pluto.std:   "cwd": "/storage/emulated/0/botjs/mcp",
+12-28 11:12:13.262  2165  6052 D pluto.std:   "version": "v16.14.0",
+12-28 11:12:13.262  2165  6052 D pluto.std:   "mem": {
+12-28 11:12:13.262  2165  6052 D pluto.std:     "rss": 270561280,
+12-28 11:12:13.262  2165  6052 D pluto.std:     "heapTotal": 8486912,
+12-28 11:12:13.262  2165  6052 D pluto.std:     "heapUsed": 4538792,
+12-28 11:12:13.262  2165  6052 D pluto.std:     "external": 1449299,
+12-28 11:12:13.262  2165  6052 D pluto.std:     "arrayBuffers": 36267
+12-28 11:12:13.262  2165  6052 D pluto.std:   },
+12-28 11:12:13.262  2165  6052 D pluto.std:   "globals": {
+12-28 11:12:13.262  2165  6052 D pluto.std:     "shell": "undefined",
+12-28 11:12:13.262  2165  6052 D pluto.std:     "$shell": "undefined",
+12-28 11:12:13.262  2165  6052 D pluto.std:     "execSync": "undefined",
+12-28 11:12:13.262  2165  6052 D pluto.std:     "accessibility": "undefined",
+12-28 11:12:13.262  2165  6052 D pluto.std:     "app": "undefined",
+12-28 11:12:13.262  2165  6052 D pluto.std:     "image": "undefined"
+12-28 11:12:13.262  2165  6052 D pluto.std:   },
+12-28 11:12:13.262  2165  6052 D pluto.std:   "modules": {
+12-28 11:12:13.262  2165  6052 D pluto.std:     "child_process": "available",
+12-28 11:12:13.262  2165  6052 D pluto.std:     "shell": "available",
+12-28 11:12:13.262  2165  6052 D pluto.std:     "accessibility": "available",
+12-28 11:12:13.262  2165  6052 D pluto.std:     "app": "available",
+12-28 11:12:13.262  2165  6052 D pluto.std:     "image": "available"
+12-28 11:12:13.262  2165  6052 D pluto.std:   },
+12-28 11:12:13.262  2165  6052 D pluto.std:   "finishedAt": "2026-12-28T03:12:13.235Z"
+12-28 11:12:13.262  2165  6052 D pluto.std: }
+12-28 11:12:13.268  2165  6052 D pluto.std: process exit: 0
+12-28 11:12:13.325  2165  6051 E PlutoV8 : 12 Object(s) still exist in runtime
+12-28 11:12:40.666  2165  6052 D pluto.std: process exit: 0

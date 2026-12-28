@@ -1,0 +1,297 @@
+{
+  "runName": "probe_handshake",
+  "scriptName": "probe_handshake.node.js",
+  "deviceScriptPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/probe_handshake.node.js",
+  "startedAt": "2026-12-28T11:25:01.5837778+08:00",
+  "finishedAt": "2026-12-28T11:25:07.3663311+08:00",
+  "lastHandledPhase": "finished",
+  "phaseFinishedSeen": true,
+  "jobCompletedNaturally": true,
+  "mcpResultSummary": {
+    "executionId": 6,
+    "scriptExecutionId": 6,
+    "name": "probe_handshake.node.js",
+    "engine": "node",
+    "status": "finished",
+    "waited": true,
+    "waitMs": 10000,
+    "durationMs": 2810,
+    "exception": null
+  },
+  "manualStopUsed": false,
+  "manualStopDetail": null,
+  "enginesListAfterJob": {
+    "count": 0,
+    "executions": []
+  },
+  "postExitSnapshots": [
+    {
+      "delaySec": 0,
+      "at": "2026-12-28T11:25:07.2772164+08:00",
+      "virtual": {
+        "virtualDisplayDeviceInfoCount": 3,
+        "virtualModeIds": [
+          7,
+          8,
+          9
+        ],
+        "virtualStates": [
+          "ON",
+          "ON",
+          "ON"
+        ],
+        "virtualUniqueIds": [
+          "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+        ],
+        "allDisplayIds": [
+          0,
+          7,
+          8,
+          9
+        ]
+      },
+      "scriptPid": 2165,
+      "scriptRssKb": 361780,
+      "enginesList": {
+        "count": 0,
+        "executions": []
+      }
+    }
+  ],
+  "hostEvents": [
+    {
+      "event": "pre_snapshot",
+      "at": "2026-12-28T11:25:01.5837778+08:00",
+      "snapshot": {
+        "phase": "pre",
+        "at": "2026-12-28T11:25:01.5615127+08:00",
+        "virtual": {
+          "virtualDisplayDeviceInfoCount": 3,
+          "virtualModeIds": [
+            7,
+            8,
+            9
+          ],
+          "virtualStates": [
+            "ON",
+            "ON",
+            "ON"
+          ],
+          "virtualUniqueIds": [
+            "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+          ],
+          "allDisplayIds": [
+            0,
+            7,
+            8,
+            9
+          ]
+        },
+        "scriptPid": 2165,
+        "scriptRssKb": 355880,
+        "scriptProcLine": "2165  1096 355880 org.botjs.app:script",
+        "mainBotjsPid": 2496,
+        "processes": [
+          " 2165  1096 355880 org.botjs.app:script",
+          " 2496  1096 105268 org.botjs.app",
+          " 2778  1096 102372 org.botjs.app:inputmethod",
+          " 2815  1096 111624 org.botjs.app:remote",
+          " 3173  1096  57728 io.github.supermonster003.autojs6.plugin.three.color.picker",
+          " 3199  1096  70816 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+          " 3214  1096  59640 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+          " 5759  1096 119116 org.autojs.autojs6"
+        ],
+        "logcatTail": null,
+        "files": {
+          "displayRelated": "pre.display.related.txt",
+          "displayFull": "pre.display.full.txt",
+          "processes": "pre.processes.txt",
+          "meminfo": "pre.meminfo_script.txt",
+          "logcat": "pre.logcat_pluto.txt"
+        }
+      }
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:25:01.9980951+08:00",
+      "pollCount": 1,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:25:02.2558332+08:00",
+      "pollCount": 2,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:25:02.4637182+08:00",
+      "pollCount": 3,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:25:02.6796006+08:00",
+      "pollCount": 4,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:25:02.9249773+08:00",
+      "pollCount": 5,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "host_checkpoint",
+      "at": "2026-12-28T11:25:04.5136942+08:00",
+      "phase": "hello_1",
+      "phasePid": 2165,
+      "extra": null,
+      "snapshot": {
+        "phase": "hello_1",
+        "at": "2026-12-28T11:25:04.3441218+08:00",
+        "virtual": {
+          "virtualDisplayDeviceInfoCount": 3,
+          "virtualModeIds": [
+            7,
+            8,
+            9
+          ],
+          "virtualStates": [
+            "ON",
+            "ON",
+            "ON"
+          ],
+          "virtualUniqueIds": [
+            "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+          ],
+          "allDisplayIds": [
+            0,
+            7,
+            8,
+            9
+          ]
+        },
+        "scriptPid": 2165,
+        "scriptRssKb": 373208,
+        "scriptProcLine": "2165  1096 373208 org.botjs.app:script",
+        "mainBotjsPid": 2496,
+        "processes": [
+          " 2165  1096 373208 org.botjs.app:script",
+          " 2496  1096 105268 org.botjs.app",
+          " 2778  1096 102372 org.botjs.app:inputmethod",
+          " 2815  1096 111624 org.botjs.app:remote",
+          " 3173  1096  57728 io.github.supermonster003.autojs6.plugin.three.color.picker",
+          " 3199  1096  70816 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+          " 3214  1096  59640 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+          " 5759  1096 119116 org.autojs.autojs6"
+        ],
+        "logcatTail": null,
+        "files": {
+          "displayRelated": "hello_1.display.related.txt",
+          "displayFull": null,
+          "processes": "hello_1.processes.txt",
+          "meminfo": "hello_1.meminfo_script.txt",
+          "logcat": "hello_1.logcat_pluto.txt"
+        }
+      },
+      "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/probe_handshake.ack.hello_1.flag",
+      "ackOk": true,
+      "touchOut": null
+    },
+    {
+      "event": "host_checkpoint",
+      "at": "2026-12-28T11:25:05.4788079+08:00",
+      "phase": "hello_2",
+      "phasePid": 2165,
+      "extra": null,
+      "snapshot": {
+        "phase": "hello_2",
+        "at": "2026-12-28T11:25:05.3236507+08:00",
+        "virtual": {
+          "virtualDisplayDeviceInfoCount": 3,
+          "virtualModeIds": [
+            7,
+            8,
+            9
+          ],
+          "virtualStates": [
+            "ON",
+            "ON",
+            "ON"
+          ],
+          "virtualUniqueIds": [
+            "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+          ],
+          "allDisplayIds": [
+            0,
+            7,
+            8,
+            9
+          ]
+        },
+        "scriptPid": 2165,
+        "scriptRssKb": 367060,
+        "scriptProcLine": "2165  1096 367060 org.botjs.app:script",
+        "mainBotjsPid": 2496,
+        "processes": [
+          " 2165  1096 367060 org.botjs.app:script",
+          " 2496  1096 105268 org.botjs.app",
+          " 2778  1096 102372 org.botjs.app:inputmethod",
+          " 2815  1096 111624 org.botjs.app:remote",
+          " 3173  1096  57728 io.github.supermonster003.autojs6.plugin.three.color.picker",
+          " 3199  1096  70816 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+          " 3214  1096  59640 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+          " 5759  1096 119116 org.autojs.autojs6"
+        ],
+        "logcatTail": null,
+        "files": {
+          "displayRelated": "hello_2.display.related.txt",
+          "displayFull": null,
+          "processes": "hello_2.processes.txt",
+          "meminfo": "hello_2.meminfo_script.txt",
+          "logcat": "hello_2.logcat_pluto.txt"
+        }
+      },
+      "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/probe_handshake.ack.hello_2.flag",
+      "ackOk": true,
+      "touchOut": null
+    },
+    {
+      "event": "phase_finished",
+      "at": "2026-12-28T11:25:05.7157629+08:00",
+      "pid": 2165,
+      "summary": {
+        "pass": true,
+        "cp1": {
+          "acked": true,
+          "waitedMs": 778,
+          "timedOut": false
+        },
+        "cp2": {
+          "acked": true,
+          "waitedMs": 933,
+          "timedOut": false
+        }
+      }
+    },
+    {
+      "event": "engines_list_after_job",
+      "at": "2026-12-28T11:25:06.3322065+08:00",
+      "engines": {
+        "count": 0,
+        "executions": []
+      }
+    }
+  ]
+}

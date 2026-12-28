@@ -1,0 +1,4 @@
+  mCurrentFocus=null
+  mFocusedApp=null
+  mCurrentFocus=Window{85729ee u0 Sys2009:com.android.systemui/com.android.systemui.media.MediaProjectionPermissionActivity}
+  mFocusedApp=ActivityRecord{665c397 u0 com.android.systemui/.media.MediaProjectionPermissionActivity t337}

@@ -1,0 +1,40 @@
+{
+  "executionId": 14,
+  "scriptExecutionId": 14,
+  "name": "wave10_session.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 90000,
+  "durationMs": 62320,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 53,
+      "time": 1798429030827,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js]",
+      "thread": "Script-14 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js]",
+      "threadName": "Script-14 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js",
+      "scriptExecutionId": 14
+    },
+    {
+      "id": 56,
+      "time": 1798429093076,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "\n------------\n[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js]运行结束，用时62.249000秒",
+      "thread": "Script-14 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js]",
+      "threadName": "Script-14 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js",
+      "scriptExecutionId": 14
+    }
+  ],
+  "consoleCount": 2,
+  "consoleTruncated": false
+}

@@ -1,0 +1,32 @@
+{
+  "delaySec": 5,
+  "at": "2026-12-28T11:23:21.2099025+08:00",
+  "virtual": {
+    "virtualDisplayDeviceInfoCount": 3,
+    "virtualModeIds": [
+      7,
+      8,
+      9
+    ],
+    "virtualStates": [
+      "ON",
+      "ON",
+      "ON"
+    ],
+    "virtualUniqueIds": [
+      "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+    ],
+    "allDisplayIds": [
+      0,
+      7,
+      8,
+      9
+    ]
+  },
+  "scriptPid": 2165,
+  "scriptRssKb": 351516,
+  "enginesList": {
+    "count": 0,
+    "executions": []
+  }
+}

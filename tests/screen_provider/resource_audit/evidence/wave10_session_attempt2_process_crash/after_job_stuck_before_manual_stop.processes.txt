@@ -1,0 +1,8 @@
+ 2496  1096 105280 org.botjs.app
+ 2778  1096  99912 org.botjs.app:inputmethod
+ 2815  1096 111508 org.botjs.app:remote
+ 3173  1096  57640 io.github.supermonster003.autojs6.plugin.three.color.picker
+ 3199  1096  71456 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server
+ 3214  1096  59556 io.github.supermonster003.autojs6.plugin.three.shell.terminal
+ 5759  1096 117996 org.autojs.autojs6
+14790  1096 105580 org.botjs.app:script

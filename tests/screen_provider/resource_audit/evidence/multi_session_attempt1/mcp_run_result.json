@@ -1,0 +1,29 @@
+{
+  "executionId": 10,
+  "scriptExecutionId": 10,
+  "name": "multi_session.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "running",
+  "waited": true,
+  "waitMs": 120000,
+  "durationMs": 120093,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 38,
+      "time": 1798428491711,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/multi_session.node.js]",
+      "thread": "Script-10 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/multi_session.node.js]",
+      "threadName": "Script-10 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/multi_session.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/multi_session.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/multi_session.node.js",
+      "scriptExecutionId": 10
+    }
+  ],
+  "consoleCount": 1,
+  "consoleTruncated": false,
+  "hint": "still running after 120000 ms; script_stop with executionId 10 stops it"
+}

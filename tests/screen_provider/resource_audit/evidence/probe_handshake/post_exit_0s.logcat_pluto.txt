@@ -1,0 +1,2 @@
+12-28 11:25:15.395  2165  6052 D pluto.std: [probe_handshake] {"resultFile":"/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/probe_handshake.result.json","summary":{"pass":true,"cp1":{"acked":true,"waitedMs":778,"timedOut":false},"cp2":{"acked":true,"waitedMs":933,"timedOut":false}},"errors":0}
+12-28 11:25:15.401  2165  6052 D pluto.std: process exit: 0

@@ -1,0 +1,25 @@
+12-28 11:08:35.160  1245  1293 W ProcessStats: Tracking association SourceState{628555f system/1000 BTopFgs #1488} whose proc state 2 is better than process ProcessState{a54bea2 org.botjs.app:script/10052 pkg=org.botjs.app} proc state 3 (51 skipped)
+12-28 11:08:48.006  1245  1293 W ProcessStats: Tracking association SourceState{628555f system/1000 BTopFgs #1504} whose proc state 2 is better than process ProcessState{a54bea2 org.botjs.app:script/10052 pkg=org.botjs.app} proc state 3 (25 skipped)
+12-28 11:09:13.838  1029  1039 D nemuinit: 4. T8/T9 的 RSS、PlutoV8 对象数和虚拟显示条目增长，是否有证据指向资源累积，以及报告有没有把风险说得过轻。
+12-28 11:09:13.839  1029  5874 D nemuinit: 4. T8/T9 的 RSS、PlutoV8 对象数和虚拟显示条目增长，是否有证据指向资源累积，以及报告有没有把风险说得过轻。
+12-28 11:09:13.839  1029  5874 D nemuinit: 4. T8/T9 的 RSS、PlutoV8 对象数和虚拟显示条目增长，是否有证据指向资源累积，以及报告有没有把风险说得过轻。
+12-28 11:09:13.840  1029  5874 D nemuinit: 4. T8/T9 的 RSS、PlutoV8 对象数和虚拟显示条目增长，是否有证据指向资源累积，以及报告有没有把风险说得过轻。
+12-28 11:09:14.101  1029  1039 D nemuinit: 4. T8/T9 的 RSS、PlutoV8 对象数和虚拟显示条目增长，是否有证据指向资源累积，以及报告有没有把风险说得过轻。
+
+12-28 11:09:14.102  1029  5875 D nemuinit: 4. T8/T9 的 RSS、PlutoV8 对象数和虚拟显示条目增长，是否有证据指向资源累积，以及报告有没有把风险说得过轻。
+
+12-28 11:09:14.102  1029  5875 D nemuinit: 4. T8/T9 的 RSS、PlutoV8 对象数和虚拟显示条目增长，是否有证据指向资源累积，以及报告有没有把风险说得过轻。
+
+12-28 11:09:14.102  1029  5875 D nemuinit: 4. T8/T9 的 RSS、PlutoV8 对象数和虚拟显示条目增长，是否有证据指向资源累积，以及报告有没有把风险说得过轻。
+
+12-28 11:09:30.437  1245  1245 W ProcessStats: Tracking association SourceState{628555f system/1000 BTopFgs #1506} whose proc state 2 is better than process ProcessState{a54bea2 org.botjs.app:script/10052 pkg=org.botjs.app} proc state 3 (3 skipped)
+12-28 11:09:48.306  1245  1293 W ProcessStats: Tracking association SourceState{628555f system/1000 BTopFgs #1511} whose proc state 2 is better than process ProcessState{a54bea2 org.botjs.app:script/10052 pkg=org.botjs.app} proc state 3 (9 skipped)
+12-28 11:09:59.614  2165  2165 I DefaultDispatch: type=1400 audit(0.0:6502): avc: denied { connectto } for path="/dev/socket/fwmarkd" scontext=u:r:untrusted_app:s0:c52,c256,c512,c768 tcontext=u:r:init:s0 tclass=unix_stream_socket permissive=1 app=org.botjs.app
+12-28 11:10:07.522  1245  1293 W ProcessStats: Tracking association SourceState{628555f system/1000 BTopFgs #1517} whose proc state 2 is better than process ProcessState{a54bea2 org.botjs.app:script/10052 pkg=org.botjs.app} proc state 3 (11 skipped)
+12-28 11:10:09.234  2165  2165 I otjs.app:script: type=1400 audit(0.0:6517): avc: denied { map } for path="/system/framework/framework-res.apk" dev="sda6" ino=2336 scontext=u:r:untrusted_app:s0:c52,c256,c512,c768 tcontext=u:object_r:unlabeled:s0 tclass=file permissive=1 app=org.botjs.app
+12-28 11:10:09.237  2165  2165 I otjs.app:script: type=1400 audit(0.0:6518): avc: denied { read } for path="/system/framework/framework-res.apk" dev="sda6" ino=2336 scontext=u:r:untrusted_app:s0:c52,c256,c512,c768 tcontext=u:object_r:unlabeled:s0 tclass=file permissive=1 app=org.botjs.app
+12-28 11:10:09.242  1245  1770 W AppOps  : Noting op not finished: uid 10052 pkg org.botjs.app code 24 startTime of in progress event=1798426500082
+12-28 11:10:09.274  2165  2165 I RenderThread: type=1400 audit(0.0:6520): avc: denied { ioctl } for path="/dev/vaddress" dev="tmpfs" ino=9783 ioctlcmd=0x4c19 scontext=u:r:untrusted_app:s0:c52,c256,c512,c768 tcontext=u:object_r:device:s0 tclass=chr_file permissive=1 app=org.botjs.app
+12-28 11:10:09.305  5759  5759 D ActivityInfoProvider: setLatestComponent: org.botjs.app/android.widget.LinearLayout /
+12-28 11:10:22.928  1245  1245 W ProcessStats: Tracking association SourceState{628555f system/1000 BTopFgs #1521} whose proc state 2 is better than process ProcessState{a54bea2 org.botjs.app:script/10052 pkg=org.botjs.app} proc state 3 (7 skipped)
+12-28 11:10:42.331  2496  2532 I org.botjs.app: Explicit concurrent copying GC freed 143473(7945KB) AllocSpace objects, 10(288KB) LOS objects, 50% free, 1531KB/3067KB, paused 25us,8us total 8.347ms

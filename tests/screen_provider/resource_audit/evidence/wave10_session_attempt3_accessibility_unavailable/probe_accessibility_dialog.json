@@ -1,0 +1,14 @@
+{
+  "probe": "probe_accessibility",
+  "at": "2026-12-28T03:43:12.344Z",
+  "steps": [],
+  "currentPackage": null,
+  "currentActivity": null,
+  "pkgErr": null,
+  "actErr": null,
+  "title": null,
+  "titleErr": null,
+  "button": null,
+  "buttonErr": null,
+  "finishedAt": "2026-12-28T03:43:12.792Z"
+}

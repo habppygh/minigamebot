@@ -1,0 +1,266 @@
+{
+  "runName": "single_run1",
+  "scriptName": "single_session.node.js",
+  "deviceScriptPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/single_session.node.js",
+  "startedAt": "2026-12-28T11:20:30.3365877+08:00",
+  "finishedAt": "2026-12-28T11:21:50.5777547+08:00",
+  "lastHandledPhase": "",
+  "phaseFinishedSeen": false,
+  "jobCompletedNaturally": true,
+  "mcpResultSummary": {
+    "executionId": 3,
+    "scriptExecutionId": 3,
+    "name": "single_session.node.js",
+    "engine": "node",
+    "status": "running",
+    "waited": true,
+    "waitMs": 30000,
+    "durationMs": 30012,
+    "exception": null
+  },
+  "manualStopUsed": false,
+  "manualStopDetail": {
+    "reason": "MCP run_file not finished or engine still listed after script result",
+    "screenshot": "adb_screenshot_stuck.png",
+    "enginesBefore": null,
+    "targetExecutionId": null,
+    "stopResponse": null,
+    "enginesAfterStop": null,
+    "stuckSnapshot": {
+      "phase": "after_job_stuck_before_manual_stop",
+      "at": "2026-12-28T11:21:03.4056010+08:00",
+      "virtual": {
+        "virtualDisplayDeviceInfoCount": 2,
+        "virtualModeIds": [
+          7,
+          8
+        ],
+        "virtualStates": [
+          "ON",
+          "ON"
+        ],
+        "virtualUniqueIds": [
+          "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+        ],
+        "allDisplayIds": [
+          0,
+          7,
+          8
+        ]
+      },
+      "scriptPid": 2165,
+      "scriptRssKb": 359096,
+      "scriptProcLine": "2165  1096 359096 org.botjs.app:script",
+      "mainBotjsPid": 2496,
+      "processes": [
+        " 2165  1096 359096 org.botjs.app:script",
+        " 2496  1096 100220 org.botjs.app",
+        " 2778  1096 102372 org.botjs.app:inputmethod",
+        " 2815  1096 111624 org.botjs.app:remote",
+        " 3173  1096  57736 io.github.supermonster003.autojs6.plugin.three.color.picker",
+        " 3199  1096  70436 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+        " 3214  1096  59648 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+        " 5759  1096 117572 org.autojs.autojs6"
+      ],
+      "logcatTail": null,
+      "files": {
+        "displayRelated": "after_job_stuck_before_manual_stop.display.related.txt",
+        "displayFull": "after_job_stuck_before_manual_stop.display.full.txt",
+        "processes": "after_job_stuck_before_manual_stop.processes.txt",
+        "meminfo": "after_job_stuck_before_manual_stop.meminfo_script.txt",
+        "logcat": "after_job_stuck_before_manual_stop.logcat_pluto.txt"
+      }
+    }
+  },
+  "enginesListAfterJob": null,
+  "postExitSnapshots": [
+    {
+      "delaySec": 0,
+      "at": "2026-12-28T11:21:20.3854664+08:00",
+      "virtual": {
+        "virtualDisplayDeviceInfoCount": 2,
+        "virtualModeIds": [
+          7,
+          8
+        ],
+        "virtualStates": [
+          "ON",
+          "ON"
+        ],
+        "virtualUniqueIds": [
+          "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+        ],
+        "allDisplayIds": [
+          0,
+          7,
+          8
+        ]
+      },
+      "scriptPid": 2165,
+      "scriptRssKb": 359684,
+      "enginesList": null
+    },
+    {
+      "delaySec": 5,
+      "at": "2026-12-28T11:21:25.3842836+08:00",
+      "virtual": {
+        "virtualDisplayDeviceInfoCount": 2,
+        "virtualModeIds": [
+          7,
+          8
+        ],
+        "virtualStates": [
+          "ON",
+          "ON"
+        ],
+        "virtualUniqueIds": [
+          "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+        ],
+        "allDisplayIds": [
+          0,
+          7,
+          8
+        ]
+      },
+      "scriptPid": 2165,
+      "scriptRssKb": 341292,
+      "enginesList": null
+    },
+    {
+      "delaySec": 30,
+      "at": "2026-12-28T11:21:50.3656578+08:00",
+      "virtual": {
+        "virtualDisplayDeviceInfoCount": 2,
+        "virtualModeIds": [
+          7,
+          8
+        ],
+        "virtualStates": [
+          "ON",
+          "ON"
+        ],
+        "virtualUniqueIds": [
+          "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+        ],
+        "allDisplayIds": [
+          0,
+          7,
+          8
+        ]
+      },
+      "scriptPid": 2165,
+      "scriptRssKb": 340696,
+      "enginesList": null
+    }
+  ],
+  "hostEvents": [
+    {
+      "event": "pre_snapshot",
+      "at": "2026-12-28T11:20:30.3365877+08:00",
+      "snapshot": {
+        "phase": "pre",
+        "at": "2026-12-28T11:20:30.3171873+08:00",
+        "virtual": {
+          "virtualDisplayDeviceInfoCount": 1,
+          "virtualModeIds": [
+            7
+          ],
+          "virtualStates": [
+            "ON"
+          ],
+          "virtualUniqueIds": [
+            "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+          ],
+          "allDisplayIds": [
+            0,
+            7
+          ]
+        },
+        "scriptPid": 2165,
+        "scriptRssKb": 335064,
+        "scriptProcLine": "2165  1096 335064 org.botjs.app:script",
+        "mainBotjsPid": 2496,
+        "processes": [
+          " 2165  1096 335064 org.botjs.app:script",
+          " 2496  1096 100396 org.botjs.app",
+          " 2778  1096 102408 org.botjs.app:inputmethod",
+          " 2815  1096 111664 org.botjs.app:remote",
+          " 3173  1096  57780 io.github.supermonster003.autojs6.plugin.three.color.picker",
+          " 3199  1096  70376 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+          " 3214  1096  59684 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+          " 5759  1096 119632 org.autojs.autojs6"
+        ],
+        "logcatTail": null,
+        "files": {
+          "displayRelated": "pre.display.related.txt",
+          "displayFull": "pre.display.full.txt",
+          "processes": "pre.processes.txt",
+          "meminfo": "pre.meminfo_script.txt",
+          "logcat": "pre.logcat_pluto.txt"
+        }
+      }
+    },
+    {
+      "event": "engines_list_after_job",
+      "at": "2026-12-28T11:21:02.3121535+08:00",
+      "engines": null
+    },
+    {
+      "event": "manual_recovery",
+      "at": "2026-12-28T11:21:19.8070926+08:00",
+      "detail": {
+        "reason": "MCP run_file not finished or engine still listed after script result",
+        "screenshot": "adb_screenshot_stuck.png",
+        "enginesBefore": null,
+        "targetExecutionId": null,
+        "stopResponse": null,
+        "enginesAfterStop": null,
+        "stuckSnapshot": {
+          "phase": "after_job_stuck_before_manual_stop",
+          "at": "2026-12-28T11:21:03.4056010+08:00",
+          "virtual": {
+            "virtualDisplayDeviceInfoCount": 2,
+            "virtualModeIds": [
+              7,
+              8
+            ],
+            "virtualStates": [
+              "ON",
+              "ON"
+            ],
+            "virtualUniqueIds": [
+              "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+            ],
+            "allDisplayIds": [
+              0,
+              7,
+              8
+            ]
+          },
+          "scriptPid": 2165,
+          "scriptRssKb": 359096,
+          "scriptProcLine": "2165  1096 359096 org.botjs.app:script",
+          "mainBotjsPid": 2496,
+          "processes": [
+            " 2165  1096 359096 org.botjs.app:script",
+            " 2496  1096 100220 org.botjs.app",
+            " 2778  1096 102372 org.botjs.app:inputmethod",
+            " 2815  1096 111624 org.botjs.app:remote",
+            " 3173  1096  57736 io.github.supermonster003.autojs6.plugin.three.color.picker",
+            " 3199  1096  70436 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+            " 3214  1096  59648 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+            " 5759  1096 117572 org.autojs.autojs6"
+          ],
+          "logcatTail": null,
+          "files": {
+            "displayRelated": "after_job_stuck_before_manual_stop.display.related.txt",
+            "displayFull": "after_job_stuck_before_manual_stop.display.full.txt",
+            "processes": "after_job_stuck_before_manual_stop.processes.txt",
+            "meminfo": "after_job_stuck_before_manual_stop.meminfo_script.txt",
+            "logcat": "after_job_stuck_before_manual_stop.logcat_pluto.txt"
+          }
+        }
+      }
+    }
+  ]
+}

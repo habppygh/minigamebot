@@ -1,0 +1,1283 @@
+{
+  "test": "wave10_session",
+  "startedAt": "2026-12-28T03:41:01.863Z",
+  "finishedAt": "2026-12-28T03:41:29.048Z",
+  "durationMs": 27185,
+  "pid": 14790,
+  "steps": [
+    {
+      "t": "2026-12-28T03:41:01.892Z",
+      "ms": 29,
+      "step": "script_start",
+      "data": {
+        "note": "多会话释放测试：同一 Provider 1+3+5+10=19 次授权/真实新帧/stop；每次 stop 后宿主抓取系统 display/RSS",
+        "waves": [
+          10
+        ],
+        "mem": {
+          "at": "2026-12-28T03:41:01.890Z",
+          "pid": 14790,
+          "uptimeSec": 5.058,
+          "node": {
+            "rss": 330563584,
+            "heapTotal": 8646656,
+            "heapUsed": 5396528,
+            "external": 1790388,
+            "arrayBuffers": 158639
+          },
+          "proc": {
+            "vmPeakKb": 18309516,
+            "vmSizeKb": 18307648,
+            "vmHwmKb": 323272,
+            "vmRssKb": 322816,
+            "rssanon": 152392,
+            "rssfile": 168764,
+            "rssshmem": 1660,
+            "threads": 64
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:03.083Z",
+      "ms": 1220,
+      "step": "foreground_restore_begin",
+      "data": {
+        "beforePkg": null,
+        "beforeAct": null
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:04.267Z",
+      "ms": 2406,
+      "step": "foreground_restore_end",
+      "data": {
+        "afterPkg": null,
+        "afterAct": null
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:04.307Z",
+      "ms": 2445,
+      "step": "foreground",
+      "data": {
+        "needed": true,
+        "beforePkg": null,
+        "beforeAct": null,
+        "afterPkg": null,
+        "afterAct": null
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:04.331Z",
+      "ms": 2468,
+      "step": "wave_start",
+      "data": {
+        "waveIndex": 1,
+        "waveCount": 10,
+        "startCycle": 1
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:04.456Z",
+      "ms": 2593,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:04.465Z",
+      "ms": 2602,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:04.557Z",
+      "ms": 2694,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:19.641Z",
+      "ms": 17778,
+      "step": "provider_warn",
+      "data": {
+        "message": "[screen-provider] caller_timeout",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "state": "AUTH_PENDING",
+          "requestPending": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:19.668Z",
+      "ms": 17806,
+      "step": "cycle_error",
+      "data": {
+        "cycle": 1,
+        "waveIndex": 1,
+        "error": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_PERMISSION_TIMEOUT",
+          "message": "requestPermission caller timed out after 15000ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+          "details": {
+            "timeoutMs": 15000,
+            "timeoutAt": "2026-12-28T03:41:19.629Z",
+            "sessionId": "screen-session-1",
+            "state": "AUTH_PENDING",
+            "underlyingPending": true,
+            "callerTimedOut": true,
+            "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+          },
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "stack": "ScreenProviderError: requestPermission caller timed out after 15000ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)\n    at Timeout._onTimeout (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:534:30)\n    at listOnTimeout (node:internal/timers:559:17)\n    at processTimers (node:internal/timers:502:7)"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:20.701Z",
+      "ms": 18838,
+      "step": "cycle_error",
+      "data": {
+        "cycle": 2,
+        "waveIndex": 1,
+        "error": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_REQUEST_PENDING",
+          "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+          "details": {
+            "state": "AUTH_PENDING",
+            "sessionId": "screen-session-1",
+            "requestPending": true,
+            "busy": true
+          },
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:21.738Z",
+      "ms": 19876,
+      "step": "cycle_error",
+      "data": {
+        "cycle": 3,
+        "waveIndex": 1,
+        "error": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_REQUEST_PENDING",
+          "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+          "details": {
+            "state": "AUTH_PENDING",
+            "sessionId": "screen-session-1",
+            "requestPending": true,
+            "busy": true
+          },
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:22.775Z",
+      "ms": 20912,
+      "step": "cycle_error",
+      "data": {
+        "cycle": 4,
+        "waveIndex": 1,
+        "error": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_REQUEST_PENDING",
+          "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+          "details": {
+            "state": "AUTH_PENDING",
+            "sessionId": "screen-session-1",
+            "requestPending": true,
+            "busy": true
+          },
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:23.844Z",
+      "ms": 21982,
+      "step": "cycle_error",
+      "data": {
+        "cycle": 5,
+        "waveIndex": 1,
+        "error": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_REQUEST_PENDING",
+          "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+          "details": {
+            "state": "AUTH_PENDING",
+            "sessionId": "screen-session-1",
+            "requestPending": true,
+            "busy": true
+          },
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:24.878Z",
+      "ms": 23015,
+      "step": "cycle_error",
+      "data": {
+        "cycle": 6,
+        "waveIndex": 1,
+        "error": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_REQUEST_PENDING",
+          "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+          "details": {
+            "state": "AUTH_PENDING",
+            "sessionId": "screen-session-1",
+            "requestPending": true,
+            "busy": true
+          },
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:25.909Z",
+      "ms": 24046,
+      "step": "cycle_error",
+      "data": {
+        "cycle": 7,
+        "waveIndex": 1,
+        "error": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_REQUEST_PENDING",
+          "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+          "details": {
+            "state": "AUTH_PENDING",
+            "sessionId": "screen-session-1",
+            "requestPending": true,
+            "busy": true
+          },
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:26.933Z",
+      "ms": 25070,
+      "step": "cycle_error",
+      "data": {
+        "cycle": 8,
+        "waveIndex": 1,
+        "error": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_REQUEST_PENDING",
+          "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+          "details": {
+            "state": "AUTH_PENDING",
+            "sessionId": "screen-session-1",
+            "requestPending": true,
+            "busy": true
+          },
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:27.972Z",
+      "ms": 26111,
+      "step": "cycle_error",
+      "data": {
+        "cycle": 9,
+        "waveIndex": 1,
+        "error": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_REQUEST_PENDING",
+          "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+          "details": {
+            "state": "AUTH_PENDING",
+            "sessionId": "screen-session-1",
+            "requestPending": true,
+            "busy": true
+          },
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:28.998Z",
+      "ms": 27135,
+      "step": "cycle_error",
+      "data": {
+        "cycle": 10,
+        "waveIndex": 1,
+        "error": {
+          "name": "ScreenProviderError",
+          "code": "SCREEN_REQUEST_PENDING",
+          "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+          "details": {
+            "state": "AUTH_PENDING",
+            "sessionId": "screen-session-1",
+            "requestPending": true,
+            "busy": true
+          },
+          "underlyingName": null,
+          "underlyingMessage": null,
+          "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:29.009Z",
+      "ms": 27147,
+      "step": "wave_done",
+      "data": {
+        "waveIndex": 1,
+        "waveCount": 10,
+        "startCycle": 1,
+        "endCycle": 10
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:29.028Z",
+      "ms": 27165,
+      "step": "provider_warn",
+      "data": {
+        "message": "[screen-provider] stop_blocked_pending_auth",
+        "extra": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:41:29.037Z",
+      "ms": 27174,
+      "step": "error_finally_stop",
+      "data": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_STOP_BLOCKED_PENDING_AUTH",
+        "message": "stop() cannot cancel a pending MediaProjection authorization request; wait for the user/system dialog to resolve",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "underlyingCancelApiAvailable": false
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: stop() cannot cancel a pending MediaProjection authorization request; wait for the user/system dialog to resolve\n    at ScreenProvider.stop (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:977:23)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:220:30)",
+        "stage": "finally_stop"
+      }
+    }
+  ],
+  "statuses": {
+    "final": {
+      "state": "AUTH_PENDING",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": true,
+      "sessionId": "screen-session-1",
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_TIMEOUT",
+        "message": "requestPermission caller timed out after 15000ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "timeoutMs": 15000,
+          "timeoutAt": "2026-12-28T03:41:19.629Z",
+          "sessionId": "screen-session-1",
+          "state": "AUTH_PENDING",
+          "underlyingPending": true,
+          "callerTimedOut": true,
+          "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+        }
+      },
+      "lastStateChangeTime": "2026-12-28T03:41:04.556Z",
+      "callerTimedOut": true,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "finally": {
+      "state": "AUTH_PENDING",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": true,
+      "sessionId": "screen-session-1",
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_TIMEOUT",
+        "message": "requestPermission caller timed out after 15000ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "timeoutMs": 15000,
+          "timeoutAt": "2026-12-28T03:41:19.629Z",
+          "sessionId": "screen-session-1",
+          "state": "AUTH_PENDING",
+          "underlyingPending": true,
+          "callerTimedOut": true,
+          "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+        }
+      },
+      "lastStateChangeTime": "2026-12-28T03:41:04.556Z",
+      "callerTimedOut": true,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    }
+  },
+  "diagnostics": {
+    "final": {
+      "state": "AUTH_PENDING",
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_TIMEOUT",
+        "message": "requestPermission caller timed out after 15000ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "timeoutMs": 15000,
+          "timeoutAt": "2026-12-28T03:41:19.629Z",
+          "sessionId": "screen-session-1",
+          "state": "AUTH_PENDING",
+          "underlyingPending": true,
+          "callerTimedOut": true,
+          "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+        }
+      },
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 0,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 1,
+      "duplicateRequestRejectCount": 9,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 0,
+      "stopSuccessCount": 0,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 0,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 0,
+        "deliveredFrameCount": 0,
+        "consumeRequestCount": 0,
+        "consumeSuccessCount": 0,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": null
+      },
+      "dialogObservedCount": 0,
+      "dialogAcceptedCount": 0,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 0,
+      "dialogClickSuccessCount": 0,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": null,
+      "lastClick": null,
+      "lastLateResolve": null
+    },
+    "finally": {
+      "state": "AUTH_PENDING",
+      "lastError": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_TIMEOUT",
+        "message": "requestPermission caller timed out after 15000ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "details": {
+          "timeoutMs": 15000,
+          "timeoutAt": "2026-12-28T03:41:19.629Z",
+          "sessionId": "screen-session-1",
+          "state": "AUTH_PENDING",
+          "underlyingPending": true,
+          "callerTimedOut": true,
+          "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+        }
+      },
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 0,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 1,
+      "duplicateRequestRejectCount": 9,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 0,
+      "stopSuccessCount": 0,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 0,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 0,
+        "deliveredFrameCount": 0,
+        "consumeRequestCount": 0,
+        "consumeSuccessCount": 0,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": null
+      },
+      "dialogObservedCount": 0,
+      "dialogAcceptedCount": 0,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 0,
+      "dialogClickSuccessCount": 0,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": null,
+      "lastClick": null,
+      "lastLateResolve": null
+    }
+  },
+  "errors": [
+    {
+      "cycle": 1,
+      "waveIndex": 1,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_TIMEOUT",
+        "message": "requestPermission caller timed out after 15000ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+        "details": {
+          "timeoutMs": 15000,
+          "timeoutAt": "2026-12-28T03:41:19.629Z",
+          "sessionId": "screen-session-1",
+          "state": "AUTH_PENDING",
+          "underlyingPending": true,
+          "callerTimedOut": true,
+          "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: requestPermission caller timed out after 15000ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)\n    at Timeout._onTimeout (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:534:30)\n    at listOnTimeout (node:internal/timers:559:17)\n    at processTimers (node:internal/timers:502:7)"
+      }
+    },
+    {
+      "cycle": 2,
+      "waveIndex": 1,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      }
+    },
+    {
+      "cycle": 3,
+      "waveIndex": 1,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      }
+    },
+    {
+      "cycle": 4,
+      "waveIndex": 1,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      }
+    },
+    {
+      "cycle": 5,
+      "waveIndex": 1,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      }
+    },
+    {
+      "cycle": 6,
+      "waveIndex": 1,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      }
+    },
+    {
+      "cycle": 7,
+      "waveIndex": 1,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      }
+    },
+    {
+      "cycle": 8,
+      "waveIndex": 1,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      }
+    },
+    {
+      "cycle": 9,
+      "waveIndex": 1,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      }
+    },
+    {
+      "cycle": 10,
+      "waveIndex": 1,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      }
+    },
+    {
+      "name": "ScreenProviderError",
+      "code": "SCREEN_STOP_BLOCKED_PENDING_AUTH",
+      "message": "stop() cannot cancel a pending MediaProjection authorization request; wait for the user/system dialog to resolve",
+      "details": {
+        "state": "AUTH_PENDING",
+        "sessionId": "screen-session-1",
+        "requestPending": true,
+        "underlyingCancelApiAvailable": false
+      },
+      "underlyingName": null,
+      "underlyingMessage": null,
+      "stack": "ScreenProviderError: stop() cannot cancel a pending MediaProjection authorization request; wait for the user/system dialog to resolve\n    at ScreenProvider.stop (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:977:23)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:220:30)",
+      "stage": "finally_stop"
+    }
+  ],
+  "summary": {
+    "pass": false,
+    "conditions": {
+      "cyclesCompleted": true,
+      "allCyclesOk": false,
+      "noErrors": false,
+      "waveSizes": true,
+      "waveCyclesOk": false,
+      "uniqueSessions": false,
+      "noCapturerReuse": true,
+      "sequencesStrict": false,
+      "eachHandlerOnce": false,
+      "eachStopOkIdle": false,
+      "eachDiagCounts": false,
+      "eachProviderRefsCleared": false,
+      "finalIdle": false,
+      "finalDiagCounts": false,
+      "allHostCheckpointsAcked": false
+    },
+    "cyclesOk": "0/10",
+    "waves": [
+      {
+        "waveIndex": 1,
+        "waveCount": 10,
+        "startCycle": 1,
+        "endCycle": 10,
+        "cyclesOk": 0
+      }
+    ],
+    "uniqueSessionIds": [],
+    "capturerReuseCount": 0,
+    "hostCheckpointsAcked": "0/10"
+  },
+  "finalMemory": {
+    "at": "2026-12-28T03:41:29.049Z",
+    "pid": 14790,
+    "uptimeSec": 32.217,
+    "node": {
+      "rss": 367030272,
+      "heapTotal": 11268096,
+      "heapUsed": 10609880,
+      "external": 2973208,
+      "arrayBuffers": 197217
+    },
+    "proc": {
+      "vmPeakKb": 18386500,
+      "vmSizeKb": 18382848,
+      "vmHwmKb": 363592,
+      "vmRssKb": 358428,
+      "rssanon": 170892,
+      "rssfile": 185816,
+      "rssshmem": 1720,
+      "threads": 62
+    },
+    "procStatusOk": true,
+    "procStatusError": null
+  },
+  "finalProcStatus": {
+    "vmPeakKb": 18386500,
+    "vmSizeKb": 18382848,
+    "vmHwmKb": 363592,
+    "vmRssKb": 358428,
+    "rssanon": 170892,
+    "rssfile": 185816,
+    "rssshmem": 1720,
+    "threads": 62
+  },
+  "waves": [
+    {
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startCycle": 1,
+      "endCycle": 10,
+      "cyclesOk": 0
+    }
+  ],
+  "cycles": [
+    {
+      "cycle": 1,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:41:04.344Z",
+      "ok": false,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_PERMISSION_TIMEOUT",
+        "message": "requestPermission caller timed out after 15000ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+        "details": {
+          "timeoutMs": 15000,
+          "timeoutAt": "2026-12-28T03:41:19.629Z",
+          "sessionId": "screen-session-1",
+          "state": "AUTH_PENDING",
+          "underlyingPending": true,
+          "callerTimedOut": true,
+          "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: requestPermission caller timed out after 15000ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)\n    at Timeout._onTimeout (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:534:30)\n    at listOnTimeout (node:internal/timers:559:17)\n    at processTimers (node:internal/timers:502:7)"
+      },
+      "hostCheckpoint": {
+        "acked": false,
+        "timedOut": true
+      }
+    },
+    {
+      "cycle": 2,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:41:19.692Z",
+      "ok": false,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      },
+      "hostCheckpoint": {
+        "acked": false,
+        "timedOut": true
+      }
+    },
+    {
+      "cycle": 3,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:41:20.717Z",
+      "ok": false,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      },
+      "hostCheckpoint": {
+        "acked": false,
+        "timedOut": true
+      }
+    },
+    {
+      "cycle": 4,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:41:21.767Z",
+      "ok": false,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      },
+      "hostCheckpoint": {
+        "acked": false,
+        "timedOut": true
+      }
+    },
+    {
+      "cycle": 5,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:41:22.785Z",
+      "ok": false,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      },
+      "hostCheckpoint": {
+        "acked": false,
+        "timedOut": true
+      }
+    },
+    {
+      "cycle": 6,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:41:23.860Z",
+      "ok": false,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      },
+      "hostCheckpoint": {
+        "acked": false,
+        "timedOut": true
+      }
+    },
+    {
+      "cycle": 7,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:41:24.904Z",
+      "ok": false,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      },
+      "hostCheckpoint": {
+        "acked": false,
+        "timedOut": true
+      }
+    },
+    {
+      "cycle": 8,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:41:25.916Z",
+      "ok": false,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      },
+      "hostCheckpoint": {
+        "acked": false,
+        "timedOut": true
+      }
+    },
+    {
+      "cycle": 9,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:41:26.947Z",
+      "ok": false,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      },
+      "hostCheckpoint": {
+        "acked": false,
+        "timedOut": true
+      }
+    },
+    {
+      "cycle": 10,
+      "waveIndex": 1,
+      "waveCount": 10,
+      "startedAt": "2026-12-28T03:41:27.988Z",
+      "ok": false,
+      "error": {
+        "name": "ScreenProviderError",
+        "code": "SCREEN_REQUEST_PENDING",
+        "message": "A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request",
+        "details": {
+          "state": "AUTH_PENDING",
+          "sessionId": "screen-session-1",
+          "requestPending": true,
+          "busy": true
+        },
+        "underlyingName": null,
+        "underlyingMessage": null,
+        "stack": "ScreenProviderError: A MediaProjection authorization request is already pending (state=AUTH_PENDING); refusing concurrent request\n    at ScreenProvider.requestPermission (/storage/emulated/0/botjs/mcp/MiniGameBot/platform/screen-provider.js:404:26)\n    at main (/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js:50:38)"
+      },
+      "hostCheckpoint": {
+        "acked": false,
+        "timedOut": true
+      }
+    }
+  ],
+  "finalDiagnostics": {
+    "state": "AUTH_PENDING",
+    "lastError": {
+      "name": "ScreenProviderError",
+      "code": "SCREEN_PERMISSION_TIMEOUT",
+      "message": "requestPermission caller timed out after 15000ms; underlying MediaProjection request is still pending (state=AUTH_PENDING)",
+      "underlyingName": null,
+      "underlyingMessage": null,
+      "details": {
+        "timeoutMs": 15000,
+        "timeoutAt": "2026-12-28T03:41:19.629Z",
+        "sessionId": "screen-session-1",
+        "state": "AUTH_PENDING",
+        "underlyingPending": true,
+        "callerTimedOut": true,
+        "note": "Caller timeout only stops waiting; it does not cancel the underlying Android MediaProjection request."
+      }
+    },
+    "permissionRequestCount": 1,
+    "permissionSuccessCount": 0,
+    "permissionDeniedCount": 0,
+    "permissionTimeoutCount": 1,
+    "duplicateRequestRejectCount": 9,
+    "lateResolveCount": 0,
+    "lateRejectCount": 0,
+    "lateCapturerStopAttemptCount": 0,
+    "lateCapturerStopSuccessCount": 0,
+    "activeCapturerSessionCount": 0,
+    "stopAttemptCount": 0,
+    "stopSuccessCount": 0,
+    "stopFailureCount": 0,
+    "stopUnderlyingCallCount": 0,
+    "stopConcurrentJoinCount": 0,
+    "captureRequestCount": 0,
+    "captureSuccessCount": 0,
+    "captureFailureCount": 0,
+    "frameStream": {
+      "clockSource": "process.hrtime.bigint",
+      "presentedFrameCount": 0,
+      "deliveredFrameCount": 0,
+      "consumeRequestCount": 0,
+      "consumeSuccessCount": 0,
+      "consumeFailureCount": 0,
+      "consumerBusyRejectCount": 0,
+      "handlerAsyncRejectCount": 0,
+      "handlerErrorCount": 0,
+      "frameTimeoutCount": 0,
+      "nextImageErrorCount": 0,
+      "nextImageSettledAfterStopCount": 0,
+      "frameBusy": false,
+      "frameBusyKind": null,
+      "lastFrame": null
+    },
+    "dialogObservedCount": 0,
+    "dialogAcceptedCount": 0,
+    "dialogRejectedCount": 0,
+    "dialogClickAttemptCount": 0,
+    "dialogClickSuccessCount": 0,
+    "pollErrorCount": 0,
+    "internalErrorCount": 0,
+    "lastDialog": null,
+    "lastClick": null,
+    "lastLateResolve": null
+  },
+  "conditions": {
+    "cyclesCompleted": true,
+    "allCyclesOk": false,
+    "noErrors": false,
+    "waveSizes": true,
+    "waveCyclesOk": false,
+    "uniqueSessions": false,
+    "noCapturerReuse": true,
+    "sequencesStrict": false,
+    "eachHandlerOnce": false,
+    "eachStopOkIdle": false,
+    "eachDiagCounts": false,
+    "eachProviderRefsCleared": false,
+    "finalIdle": false,
+    "finalDiagCounts": false,
+    "allHostCheckpointsAcked": false
+  },
+  "resourceObservation": {
+    "note": "逐次 memAfterStop 见 cycles；是否释放不由脚本按 RSS 单独判定，需结合宿主 dumpsys display / Android RSS 证据。",
+    "rssSeries": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "heapUsedSeries": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "externalSeries": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "arrayBuffersSeries": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "procVmRssKbSeries": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  }
+}

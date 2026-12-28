@@ -1,0 +1,1143 @@
+{
+  "test": "single_session",
+  "startedAt": "2026-12-28T03:27:11.962Z",
+  "finishedAt": "2026-12-28T03:27:18.190Z",
+  "durationMs": 6228,
+  "pid": 2165,
+  "steps": [
+    {
+      "t": "2026-12-28T03:27:11.978Z",
+      "ms": 16,
+      "step": "script_start",
+      "data": {
+        "note": "单次会话释放测试：授权 -> 一张真实新帧 -> stop -> 宿主抓取 display/RSS -> 再观察 2 秒",
+        "mem": {
+          "at": "2026-12-28T03:27:11.977Z",
+          "pid": 2165,
+          "uptimeSec": 903.533,
+          "node": {
+            "rss": 411910144,
+            "heapTotal": 8646656,
+            "heapUsed": 5309160,
+            "external": 1718261,
+            "arrayBuffers": 152048
+          },
+          "proc": {
+            "vmPeakKb": 18495904,
+            "vmSizeKb": 18467116,
+            "vmHwmKb": 429088,
+            "vmRssKb": 402256,
+            "rssanon": 247108,
+            "rssfile": 151680,
+            "rssshmem": 3468,
+            "threads": 67
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:12.553Z",
+      "ms": 591,
+      "step": "foreground",
+      "data": {
+        "needed": false,
+        "beforePkg": "org.botjs.app",
+        "beforeAct": "org.botjs.app.feature.workspace.MainActivity",
+        "afterPkg": "org.botjs.app"
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:12.574Z",
+      "ms": 612,
+      "step": "mem_before_auth",
+      "data": {
+        "at": "2026-12-28T03:27:12.573Z",
+        "pid": 2165,
+        "uptimeSec": 904.13,
+        "node": {
+          "rss": 423641088,
+          "heapTotal": 16773120,
+          "heapUsed": 9773080,
+          "external": 2468101,
+          "arrayBuffers": 32958
+        },
+        "proc": {
+          "vmPeakKb": 18495904,
+          "vmSizeKb": 18479216,
+          "vmHwmKb": 429088,
+          "vmRssKb": 413716,
+          "rssanon": 258568,
+          "rssfile": 151680,
+          "rssshmem": 3468,
+          "threads": 67
+        },
+        "procStatusOk": true,
+        "procStatusError": null
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:12.661Z",
+      "ms": 699,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "IDLE",
+          "to": "REQUESTING",
+          "reason": "requestPermission",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:12.668Z",
+      "ms": 706,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] requestScreenCapture_call",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "timeoutMs": 15000,
+          "autoClick": true,
+          "requestOptions": {
+            "orientation": 1
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:12.697Z",
+      "ms": 735,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "REQUESTING",
+          "to": "AUTH_PENDING",
+          "reason": "request_promise_created",
+          "sessionId": "screen-session-1",
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:13.281Z",
+      "ms": 1319,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_detected",
+        "extra": {
+          "at": "2026-12-28T03:27:13.281Z",
+          "ok": true,
+          "reasons": {
+            "activityOk": true,
+            "titleIdentityOk": true,
+            "textOk": true,
+            "classOk": true,
+            "pkgOk": true,
+            "shortIdOk": true,
+            "clickableOk": true,
+            "boundsOk": true,
+            "screenKnown": true,
+            "cancelOk": true
+          },
+          "pkg": "com.android.systemui",
+          "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+          "titleText": "要开始使用Bot.js录制或投射内容吗？",
+          "buttonText": "立即开始",
+          "buttonBounds": [
+            486,
+            783,
+            646,
+            879
+          ]
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:13.305Z",
+      "ms": 1343,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] auth_dialog_click_result",
+        "extra": {
+          "at": "2026-12-28T03:27:13.289Z",
+          "sessionId": "screen-session-1",
+          "target": "button1/立即开始",
+          "attempted": true,
+          "result": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:13.490Z",
+      "ms": 1528,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "AUTH_PENDING",
+          "to": "ACTIVE",
+          "reason": "request_resolved",
+          "sessionId": "screen-session-1",
+          "hasCapturer": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:13.508Z",
+      "ms": 1546,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] request_resolved",
+        "extra": {
+          "sessionId": "screen-session-1",
+          "capturerCtor": "ScreenCapturer"
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:13.535Z",
+      "ms": 1573,
+      "step": "after_auth",
+      "data": {
+        "auth": {
+          "ok": true,
+          "state": "ACTIVE",
+          "sessionId": "screen-session-1"
+        },
+        "mem": {
+          "at": "2026-12-28T03:27:13.534Z",
+          "pid": 2165,
+          "uptimeSec": 905.091,
+          "node": {
+            "rss": 422207488,
+            "heapTotal": 17559552,
+            "heapUsed": 12620728,
+            "external": 2535317,
+            "arrayBuffers": 100174
+          },
+          "proc": {
+            "vmPeakKb": 18495904,
+            "vmSizeKb": 18481060,
+            "vmHwmKb": 429088,
+            "vmRssKb": 412320,
+            "rssanon": 257116,
+            "rssfile": 151688,
+            "rssshmem": 3516,
+            "threads": 68
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:13.681Z",
+      "ms": 1719,
+      "step": "provider_debug",
+      "data": {
+        "message": "[screen-provider] frame_consumed",
+        "extra": {
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "waitMs": 96.45779700018466,
+          "handlerDurationMs": 5.68229900021106,
+          "frameIntervalMs": null,
+          "width": 720,
+          "height": 1280
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:13.699Z",
+      "ms": 1737,
+      "step": "after_frame",
+      "data": {
+        "frame": {
+          "ok": true,
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-28T03:27:13.674Z",
+          "frameIntervalMs": null,
+          "getFrameWaitMs": 96.45779700018466,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 5.68229900021106,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "clockSource": "process.hrtime.bigint"
+        },
+        "handlerCalls": 1,
+        "handlerDims": {
+          "w": 720,
+          "h": 1280
+        },
+        "handlerPixel": {
+          "_value": -3092520
+        },
+        "refs": {
+          "state": "ACTIVE",
+          "sessionId": "screen-session-1",
+          "hasSessionRef": true,
+          "hasCapturerRef": true,
+          "hasStopOperationRef": false,
+          "hasFrameBusyRef": false,
+          "session_nextImageInFlightPresent": false,
+          "session_requestPending": false,
+          "session_hasCapturerField": true,
+          "frameBusyKind": null
+        },
+        "frameStream": {
+          "clockSource": "process.hrtime.bigint",
+          "presentedFrameCount": 1,
+          "deliveredFrameCount": 1,
+          "consumeRequestCount": 1,
+          "consumeSuccessCount": 1,
+          "consumeFailureCount": 0,
+          "consumerBusyRejectCount": 0,
+          "handlerAsyncRejectCount": 0,
+          "handlerErrorCount": 0,
+          "frameTimeoutCount": 0,
+          "nextImageErrorCount": 0,
+          "nextImageSettledAfterStopCount": 0,
+          "frameBusy": false,
+          "frameBusyKind": null,
+          "lastFrame": {
+            "ok": true,
+            "frameSequence": 1,
+            "sessionId": "screen-session-1",
+            "frameArrivalTime": "2026-12-28T03:27:13.674Z",
+            "frameArrivalMonotonicMs": 1968671.100524,
+            "frameIntervalMs": null,
+            "getFrameWaitMs": 96.45779700018466,
+            "imageWidth": 720,
+            "imageHeight": 1280,
+            "handlerDurationMs": 5.68229900021106,
+            "droppedFrameCount": null,
+            "droppedFrameCountKnown": false,
+            "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+            "errorCount": 0,
+            "clockSource": "process.hrtime.bigint"
+          }
+        },
+        "mem": {
+          "at": "2026-12-28T03:27:13.699Z",
+          "pid": 2165,
+          "uptimeSec": 905.255,
+          "node": {
+            "rss": 434364416,
+            "heapTotal": 18345984,
+            "heapUsed": 10998968,
+            "external": 2565636,
+            "arrayBuffers": 40153
+          },
+          "proc": {
+            "vmPeakKb": 18506316,
+            "vmSizeKb": 18502712,
+            "vmHwmKb": 429088,
+            "vmRssKb": 424184,
+            "rssanon": 265368,
+            "rssfile": 151688,
+            "rssshmem": 7128,
+            "threads": 68
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:13.720Z",
+      "ms": 1758,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "active_after_frame",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/single_session.ack.active_after_frame.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:14.538Z",
+      "ms": 2576,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "active_after_frame",
+        "waitedMs": 810
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:14.566Z",
+      "ms": 2604,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] state_change",
+        "extra": {
+          "from": "ACTIVE",
+          "to": "IDLE",
+          "reason": "stop_succeeded",
+          "sessionId": null,
+          "hasCapturer": false
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:14.579Z",
+      "ms": 2617,
+      "step": "provider_info",
+      "data": {
+        "message": "[screen-provider] capturer_stopped",
+        "extra": {
+          "stoppedSessionId": "screen-session-1",
+          "previousState": "ACTIVE",
+          "underlyingCall": true
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:14.606Z",
+      "ms": 2644,
+      "step": "after_stop",
+      "data": {
+        "stopResult": {
+          "ok": true,
+          "alreadyStopped": false,
+          "stoppedSessionId": "screen-session-1",
+          "state": "IDLE"
+        },
+        "refs": {
+          "state": "IDLE",
+          "sessionId": null,
+          "hasSessionRef": false,
+          "hasCapturerRef": false,
+          "hasStopOperationRef": false,
+          "hasFrameBusyRef": false,
+          "session_nextImageInFlightPresent": false,
+          "session_requestPending": false,
+          "session_hasCapturerField": false,
+          "frameBusyKind": null
+        },
+        "stopDiagnostics": {
+          "stopUnderlyingCallCount": 1,
+          "activeCapturerSessionCount": 0,
+          "stopSuccessCount": 1,
+          "stopFailureCount": 0
+        },
+        "frameStream": {
+          "clockSource": "process.hrtime.bigint",
+          "presentedFrameCount": 1,
+          "deliveredFrameCount": 1,
+          "consumeRequestCount": 1,
+          "consumeSuccessCount": 1,
+          "consumeFailureCount": 0,
+          "consumerBusyRejectCount": 0,
+          "handlerAsyncRejectCount": 0,
+          "handlerErrorCount": 0,
+          "frameTimeoutCount": 0,
+          "nextImageErrorCount": 0,
+          "nextImageSettledAfterStopCount": 0,
+          "frameBusy": false,
+          "frameBusyKind": null,
+          "lastFrame": {
+            "ok": true,
+            "frameSequence": 1,
+            "sessionId": "screen-session-1",
+            "frameArrivalTime": "2026-12-28T03:27:13.674Z",
+            "frameArrivalMonotonicMs": 1968671.100524,
+            "frameIntervalMs": null,
+            "getFrameWaitMs": 96.45779700018466,
+            "imageWidth": 720,
+            "imageHeight": 1280,
+            "handlerDurationMs": 5.68229900021106,
+            "droppedFrameCount": null,
+            "droppedFrameCountKnown": false,
+            "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+            "errorCount": 0,
+            "clockSource": "process.hrtime.bigint"
+          }
+        },
+        "mem": {
+          "at": "2026-12-28T03:27:14.606Z",
+          "pid": 2165,
+          "uptimeSec": 906.162,
+          "node": {
+            "rss": 420298752,
+            "heapTotal": 19918848,
+            "heapUsed": 9069368,
+            "external": 2608848,
+            "arrayBuffers": 77695
+          },
+          "proc": {
+            "vmPeakKb": 18506740,
+            "vmSizeKb": 18486752,
+            "vmHwmKb": 440204,
+            "vmRssKb": 410448,
+            "rssanon": 255244,
+            "rssfile": 151688,
+            "rssshmem": 3516,
+            "threads": 68
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:14.634Z",
+      "ms": 2673,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "after_stop",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/single_session.ack.after_stop.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:15.450Z",
+      "ms": 3488,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "after_stop",
+        "waitedMs": 808
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:17.480Z",
+      "ms": 5518,
+      "step": "after_stop_2s",
+      "data": {
+        "mem": {
+          "at": "2026-12-28T03:27:17.476Z",
+          "pid": 2165,
+          "uptimeSec": 909.032,
+          "node": {
+            "rss": 420323328,
+            "heapTotal": 19918848,
+            "heapUsed": 9476872,
+            "external": 2691274,
+            "arrayBuffers": 160121
+          },
+          "proc": {
+            "vmPeakKb": 18506740,
+            "vmSizeKb": 18486788,
+            "vmHwmKb": 440204,
+            "vmRssKb": 410472,
+            "rssanon": 255268,
+            "rssfile": 151688,
+            "rssshmem": 3516,
+            "threads": 68
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        },
+        "frameStream": {
+          "clockSource": "process.hrtime.bigint",
+          "presentedFrameCount": 1,
+          "deliveredFrameCount": 1,
+          "consumeRequestCount": 1,
+          "consumeSuccessCount": 1,
+          "consumeFailureCount": 0,
+          "consumerBusyRejectCount": 0,
+          "handlerAsyncRejectCount": 0,
+          "handlerErrorCount": 0,
+          "frameTimeoutCount": 0,
+          "nextImageErrorCount": 0,
+          "nextImageSettledAfterStopCount": 0,
+          "frameBusy": false,
+          "frameBusyKind": null,
+          "lastFrame": {
+            "ok": true,
+            "frameSequence": 1,
+            "sessionId": "screen-session-1",
+            "frameArrivalTime": "2026-12-28T03:27:13.674Z",
+            "frameArrivalMonotonicMs": 1968671.100524,
+            "frameIntervalMs": null,
+            "getFrameWaitMs": 96.45779700018466,
+            "imageWidth": 720,
+            "imageHeight": 1280,
+            "handlerDurationMs": 5.68229900021106,
+            "droppedFrameCount": null,
+            "droppedFrameCountKnown": false,
+            "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+            "errorCount": 0,
+            "clockSource": "process.hrtime.bigint"
+          }
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:17.500Z",
+      "ms": 5538,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "after_stop_2s",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/single_session.ack.after_stop_2s.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:27:18.175Z",
+      "ms": 6213,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "after_stop_2s",
+        "waitedMs": 658
+      }
+    }
+  ],
+  "statuses": {
+    "after_auth": {
+      "state": "ACTIVE",
+      "isAuthorized": true,
+      "hasCapturer": true,
+      "requestPending": false,
+      "sessionId": "screen-session-1",
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-28T03:27:13.470Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "active_after_frame": {
+      "state": "ACTIVE",
+      "isAuthorized": true,
+      "hasCapturer": true,
+      "requestPending": false,
+      "sessionId": "screen-session-1",
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-28T03:27:13.470Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "after_stop": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-28T03:27:14.566Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "isAuthorized": false,
+      "hasCapturer": false,
+      "requestPending": false,
+      "sessionId": null,
+      "lastError": null,
+      "lastStateChangeTime": "2026-12-28T03:27:14.566Z",
+      "callerTimedOut": false,
+      "stopInProgress": false,
+      "frameBusy": false,
+      "frameBusyKind": null
+    }
+  },
+  "diagnostics": {
+    "after_frame": {
+      "state": "ACTIVE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 1,
+      "stopAttemptCount": 0,
+      "stopSuccessCount": 0,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 0,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 1,
+        "deliveredFrameCount": 1,
+        "consumeRequestCount": 1,
+        "consumeSuccessCount": 1,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-28T03:27:13.674Z",
+          "frameArrivalMonotonicMs": 1968671.100524,
+          "frameIntervalMs": null,
+          "getFrameWaitMs": 96.45779700018466,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 5.68229900021106,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-28T03:27:13.281Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-28T03:27:13.289Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "after_stop": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 1,
+        "deliveredFrameCount": 1,
+        "consumeRequestCount": 1,
+        "consumeSuccessCount": 1,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-28T03:27:13.674Z",
+          "frameArrivalMonotonicMs": 1968671.100524,
+          "frameIntervalMs": null,
+          "getFrameWaitMs": 96.45779700018466,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 5.68229900021106,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-28T03:27:13.281Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-28T03:27:13.289Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "after_stop_2s": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 1,
+        "deliveredFrameCount": 1,
+        "consumeRequestCount": 1,
+        "consumeSuccessCount": 1,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-28T03:27:13.674Z",
+          "frameArrivalMonotonicMs": 1968671.100524,
+          "frameIntervalMs": null,
+          "getFrameWaitMs": 96.45779700018466,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 5.68229900021106,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-28T03:27:13.281Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-28T03:27:13.289Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    },
+    "finally": {
+      "state": "IDLE",
+      "lastError": null,
+      "permissionRequestCount": 1,
+      "permissionSuccessCount": 1,
+      "permissionDeniedCount": 0,
+      "permissionTimeoutCount": 0,
+      "duplicateRequestRejectCount": 0,
+      "lateResolveCount": 0,
+      "lateRejectCount": 0,
+      "lateCapturerStopAttemptCount": 0,
+      "lateCapturerStopSuccessCount": 0,
+      "activeCapturerSessionCount": 0,
+      "stopAttemptCount": 1,
+      "stopSuccessCount": 1,
+      "stopFailureCount": 0,
+      "stopUnderlyingCallCount": 1,
+      "stopConcurrentJoinCount": 0,
+      "captureRequestCount": 0,
+      "captureSuccessCount": 0,
+      "captureFailureCount": 0,
+      "frameStream": {
+        "clockSource": "process.hrtime.bigint",
+        "presentedFrameCount": 1,
+        "deliveredFrameCount": 1,
+        "consumeRequestCount": 1,
+        "consumeSuccessCount": 1,
+        "consumeFailureCount": 0,
+        "consumerBusyRejectCount": 0,
+        "handlerAsyncRejectCount": 0,
+        "handlerErrorCount": 0,
+        "frameTimeoutCount": 0,
+        "nextImageErrorCount": 0,
+        "nextImageSettledAfterStopCount": 0,
+        "frameBusy": false,
+        "frameBusyKind": null,
+        "lastFrame": {
+          "ok": true,
+          "frameSequence": 1,
+          "sessionId": "screen-session-1",
+          "frameArrivalTime": "2026-12-28T03:27:13.674Z",
+          "frameArrivalMonotonicMs": 1968671.100524,
+          "frameIntervalMs": null,
+          "getFrameWaitMs": 96.45779700018466,
+          "imageWidth": 720,
+          "imageHeight": 1280,
+          "handlerDurationMs": 5.68229900021106,
+          "droppedFrameCount": null,
+          "droppedFrameCountKnown": false,
+          "droppedFrameCountNote": "Provider keeps no backlog queue; ScreenCapturer exposes no source frame sequence, so frames advanced during a slow handler are not countable as dropped.",
+          "errorCount": 0,
+          "clockSource": "process.hrtime.bigint"
+        }
+      },
+      "dialogObservedCount": 1,
+      "dialogAcceptedCount": 1,
+      "dialogRejectedCount": 0,
+      "dialogClickAttemptCount": 1,
+      "dialogClickSuccessCount": 1,
+      "pollErrorCount": 0,
+      "internalErrorCount": 0,
+      "lastDialog": {
+        "at": "2026-12-28T03:27:13.281Z",
+        "ok": true,
+        "reasons": {
+          "activityOk": true,
+          "titleIdentityOk": true,
+          "textOk": true,
+          "classOk": true,
+          "pkgOk": true,
+          "shortIdOk": true,
+          "clickableOk": true,
+          "boundsOk": true,
+          "screenKnown": true,
+          "cancelOk": true
+        },
+        "pkg": "com.android.systemui",
+        "act": "com.android.systemui.media.MediaProjectionPermissionActivity",
+        "titleText": "要开始使用Bot.js录制或投射内容吗？",
+        "buttonText": "立即开始",
+        "buttonBounds": [
+          486,
+          783,
+          646,
+          879
+        ]
+      },
+      "lastClick": {
+        "at": "2026-12-28T03:27:13.289Z",
+        "sessionId": "screen-session-1",
+        "target": "button1/立即开始",
+        "attempted": true,
+        "result": true,
+        "error": null
+      },
+      "lastLateResolve": null
+    }
+  },
+  "errors": [],
+  "summary": {
+    "pass": true,
+    "conditions": {
+      "authOk": true,
+      "frameOk": true,
+      "handlerCalledOnce": true,
+      "nextImageInFlightClearedBeforeStop": true,
+      "stopOkIdle": true,
+      "providerRefsClearedAfterStop": true,
+      "diagCounts": true,
+      "hostCheckpointsAcked": true,
+      "noProviderErrors": true
+    },
+    "sessionId": "screen-session-1",
+    "frameSequence": 1,
+    "memAfterStop": {
+      "at": "2026-12-28T03:27:14.606Z",
+      "pid": 2165,
+      "uptimeSec": 906.162,
+      "node": {
+        "rss": 420298752,
+        "heapTotal": 19918848,
+        "heapUsed": 9069368,
+        "external": 2608848,
+        "arrayBuffers": 77695
+      },
+      "proc": {
+        "vmPeakKb": 18506740,
+        "vmSizeKb": 18486752,
+        "vmHwmKb": 440204,
+        "vmRssKb": 410448,
+        "rssanon": 255244,
+        "rssfile": 151688,
+        "rssshmem": 3516,
+        "threads": 68
+      },
+      "procStatusOk": true,
+      "procStatusError": null
+    },
+    "memAfterStop2s": {
+      "at": "2026-12-28T03:27:17.476Z",
+      "pid": 2165,
+      "uptimeSec": 909.032,
+      "node": {
+        "rss": 420323328,
+        "heapTotal": 19918848,
+        "heapUsed": 9476872,
+        "external": 2691274,
+        "arrayBuffers": 160121
+      },
+      "proc": {
+        "vmPeakKb": 18506740,
+        "vmSizeKb": 18486788,
+        "vmHwmKb": 440204,
+        "vmRssKb": 410472,
+        "rssanon": 255268,
+        "rssfile": 151688,
+        "rssshmem": 3516,
+        "threads": 68
+      },
+      "procStatusOk": true,
+      "procStatusError": null
+    }
+  },
+  "finalMemory": {
+    "at": "2026-12-28T03:27:18.192Z",
+    "pid": 2165,
+    "uptimeSec": 909.749,
+    "node": {
+      "rss": 420376576,
+      "heapTotal": 19918848,
+      "heapUsed": 9950728,
+      "external": 2799529,
+      "arrayBuffers": 268376
+    },
+    "proc": {
+      "vmPeakKb": 18506740,
+      "vmSizeKb": 18486752,
+      "vmHwmKb": 440204,
+      "vmRssKb": 410524,
+      "rssanon": 255320,
+      "rssfile": 151688,
+      "rssshmem": 3516,
+      "threads": 68
+    },
+    "procStatusOk": true,
+    "procStatusError": null
+  },
+  "finalProcStatus": {
+    "vmPeakKb": 18506740,
+    "vmSizeKb": 18486752,
+    "vmHwmKb": 440204,
+    "vmRssKb": 410524,
+    "rssanon": 255320,
+    "rssfile": 151688,
+    "rssshmem": 3516,
+    "threads": 68
+  },
+  "conditions": {
+    "authOk": true,
+    "frameOk": true,
+    "handlerCalledOnce": true,
+    "nextImageInFlightClearedBeforeStop": true,
+    "stopOkIdle": true,
+    "providerRefsClearedAfterStop": true,
+    "diagCounts": true,
+    "hostCheckpointsAcked": true,
+    "noProviderErrors": true
+  }
+}

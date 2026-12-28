@@ -1,0 +1,386 @@
+{
+  "runName": "wave10_session",
+  "scriptName": "wave10_session.node.js",
+  "deviceScriptPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/wave10_session.node.js",
+  "startedAt": "2026-12-28T11:39:05.2330255+08:00",
+  "finishedAt": "2026-12-28T11:39:44.4412540+08:00",
+  "lastHandledPhase": "",
+  "phaseFinishedSeen": false,
+  "jobCompletedNaturally": false,
+  "mcpResultSummary": null,
+  "manualStopUsed": false,
+  "manualStopDetail": {
+    "reason": "MCP run_file not finished or engine still listed after script result",
+    "screenshot": "adb_screenshot_stuck.png",
+    "enginesBefore": null,
+    "targetExecutionId": null,
+    "stopResponse": null,
+    "enginesAfterStop": {
+      "count": 0,
+      "executions": []
+    },
+    "stuckSnapshot": {
+      "phase": "after_job_stuck_before_manual_stop",
+      "at": "2026-12-28T11:39:11.6827619+08:00",
+      "virtual": {
+        "virtualDisplayDeviceInfoCount": 3,
+        "virtualModeIds": [
+          17,
+          18,
+          27
+        ],
+        "virtualStates": [
+          "ON",
+          "ON",
+          "ON"
+        ],
+        "virtualUniqueIds": [
+          "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+        ],
+        "allDisplayIds": [
+          0,
+          17,
+          18,
+          27
+        ]
+      },
+      "scriptPid": 14790,
+      "scriptRssKb": 105580,
+      "scriptProcLine": "14790  1096 105580 org.botjs.app:script",
+      "mainBotjsPid": 2496,
+      "processes": [
+        " 2496  1096 105280 org.botjs.app",
+        " 2778  1096  99912 org.botjs.app:inputmethod",
+        " 2815  1096 111508 org.botjs.app:remote",
+        " 3173  1096  57640 io.github.supermonster003.autojs6.plugin.three.color.picker",
+        " 3199  1096  71456 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+        " 3214  1096  59556 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+        " 5759  1096 117996 org.autojs.autojs6",
+        "14790  1096 105580 org.botjs.app:script"
+      ],
+      "logcatTail": null,
+      "files": {
+        "displayRelated": "after_job_stuck_before_manual_stop.display.related.txt",
+        "displayFull": "after_job_stuck_before_manual_stop.display.full.txt",
+        "processes": "after_job_stuck_before_manual_stop.processes.txt",
+        "meminfo": "after_job_stuck_before_manual_stop.meminfo_script.txt",
+        "logcat": "after_job_stuck_before_manual_stop.logcat_pluto.txt"
+      }
+    }
+  },
+  "enginesListAfterJob": null,
+  "postExitSnapshots": [
+    {
+      "delaySec": 0,
+      "at": "2026-12-28T11:39:14.2151813+08:00",
+      "virtual": {
+        "virtualDisplayDeviceInfoCount": 0,
+        "virtualModeIds": [],
+        "virtualStates": [],
+        "virtualUniqueIds": [],
+        "allDisplayIds": [
+          0
+        ]
+      },
+      "scriptPid": 14790,
+      "scriptRssKb": 224816,
+      "enginesList": {
+        "count": 0,
+        "executions": []
+      }
+    },
+    {
+      "delaySec": 5,
+      "at": "2026-12-28T11:39:19.3036717+08:00",
+      "virtual": {
+        "virtualDisplayDeviceInfoCount": 0,
+        "virtualModeIds": [],
+        "virtualStates": [],
+        "virtualUniqueIds": [],
+        "allDisplayIds": [
+          0
+        ]
+      },
+      "scriptPid": 14790,
+      "scriptRssKb": 215540,
+      "enginesList": {
+        "count": 0,
+        "executions": []
+      }
+    },
+    {
+      "delaySec": 30,
+      "at": "2026-12-28T11:39:44.3330682+08:00",
+      "virtual": {
+        "virtualDisplayDeviceInfoCount": 0,
+        "virtualModeIds": [],
+        "virtualStates": [],
+        "virtualUniqueIds": [],
+        "allDisplayIds": [
+          0
+        ]
+      },
+      "scriptPid": 14790,
+      "scriptRssKb": 214376,
+      "enginesList": {
+        "count": 0,
+        "executions": []
+      }
+    }
+  ],
+  "hostEvents": [
+    {
+      "event": "pre_snapshot",
+      "at": "2026-12-28T11:39:05.2330255+08:00",
+      "snapshot": {
+        "phase": "pre",
+        "at": "2026-12-28T11:39:05.2142783+08:00",
+        "virtual": {
+          "virtualDisplayDeviceInfoCount": 32,
+          "virtualModeIds": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38
+          ],
+          "virtualStates": [
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON",
+            "ON"
+          ],
+          "virtualUniqueIds": [
+            "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+          ],
+          "allDisplayIds": [
+            0,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38
+          ]
+        },
+        "scriptPid": 2165,
+        "scriptRssKb": 472076,
+        "scriptProcLine": "2165  1096 472076 org.botjs.app:script",
+        "mainBotjsPid": 2496,
+        "processes": [
+          " 2165  1096 472076 org.botjs.app:script",
+          " 2496  1096 105460 org.botjs.app",
+          " 2778  1096 102356 org.botjs.app:inputmethod",
+          " 2815  1096 111608 org.botjs.app:remote",
+          " 3173  1096  57712 io.github.supermonster003.autojs6.plugin.three.color.picker",
+          " 3199  1096  71828 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+          " 3214  1096  59624 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+          " 5759  1096 121124 org.autojs.autojs6"
+        ],
+        "logcatTail": null,
+        "files": {
+          "displayRelated": "pre.display.related.txt",
+          "displayFull": "pre.display.full.txt",
+          "processes": "pre.processes.txt",
+          "meminfo": "pre.meminfo_script.txt",
+          "logcat": "pre.logcat_pluto.txt"
+        }
+      }
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:39:05.6286201+08:00",
+      "pollCount": 1,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:39:05.8844860+08:00",
+      "pollCount": 2,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:39:06.1192638+08:00",
+      "pollCount": 3,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:39:06.3451118+08:00",
+      "pollCount": 4,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "poll_debug",
+      "at": "2026-12-28T11:39:06.6695013+08:00",
+      "pollCount": 5,
+      "jobState": "Running",
+      "phaseTextLen": 0,
+      "phaseTextHead": ""
+    },
+    {
+      "event": "job_not_completed",
+      "at": "2026-12-28T11:39:09.8982289+08:00",
+      "jobState": "Failed",
+      "phaseFinishedSeen": false
+    },
+    {
+      "event": "engines_list_after_job",
+      "at": "2026-12-28T11:39:10.1762802+08:00",
+      "engines": null
+    },
+    {
+      "event": "manual_recovery",
+      "at": "2026-12-28T11:39:13.6256448+08:00",
+      "detail": {
+        "reason": "MCP run_file not finished or engine still listed after script result",
+        "screenshot": "adb_screenshot_stuck.png",
+        "enginesBefore": null,
+        "targetExecutionId": null,
+        "stopResponse": null,
+        "enginesAfterStop": {
+          "count": 0,
+          "executions": []
+        },
+        "stuckSnapshot": {
+          "phase": "after_job_stuck_before_manual_stop",
+          "at": "2026-12-28T11:39:11.6827619+08:00",
+          "virtual": {
+            "virtualDisplayDeviceInfoCount": 3,
+            "virtualModeIds": [
+              17,
+              18,
+              27
+            ],
+            "virtualStates": [
+              "ON",
+              "ON",
+              "ON"
+            ],
+            "virtualUniqueIds": [
+              "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+            ],
+            "allDisplayIds": [
+              0,
+              17,
+              18,
+              27
+            ]
+          },
+          "scriptPid": 14790,
+          "scriptRssKb": 105580,
+          "scriptProcLine": "14790  1096 105580 org.botjs.app:script",
+          "mainBotjsPid": 2496,
+          "processes": [
+            " 2496  1096 105280 org.botjs.app",
+            " 2778  1096  99912 org.botjs.app:inputmethod",
+            " 2815  1096 111508 org.botjs.app:remote",
+            " 3173  1096  57640 io.github.supermonster003.autojs6.plugin.three.color.picker",
+            " 3199  1096  71456 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+            " 3214  1096  59556 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+            " 5759  1096 117996 org.autojs.autojs6",
+            "14790  1096 105580 org.botjs.app:script"
+          ],
+          "logcatTail": null,
+          "files": {
+            "displayRelated": "after_job_stuck_before_manual_stop.display.related.txt",
+            "displayFull": "after_job_stuck_before_manual_stop.display.full.txt",
+            "processes": "after_job_stuck_before_manual_stop.processes.txt",
+            "meminfo": "after_job_stuck_before_manual_stop.meminfo_script.txt",
+            "logcat": "after_job_stuck_before_manual_stop.logcat_pluto.txt"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+12-28 11:23:25.083  2165  6052 D pluto.std: process exit: -9000
+12-28 11:23:25.095  2165  7471 E PlutoV8 : 84 Object(s) still exist in runtime

@@ -1,0 +1,127 @@
+{
+  "test": "probe_handshake",
+  "startedAt": "2026-12-28T03:25:13.495Z",
+  "finishedAt": "2026-12-28T03:25:15.323Z",
+  "durationMs": 1828,
+  "pid": 2165,
+  "steps": [
+    {
+      "t": "2026-12-28T03:25:13.508Z",
+      "ms": 13,
+      "step": "start",
+      "data": {
+        "pid": 2165,
+        "mem": {
+          "at": "2026-12-28T03:25:13.507Z",
+          "pid": 2165,
+          "uptimeSec": 785.063,
+          "node": {
+            "rss": 382087168,
+            "heapTotal": 8486912,
+            "heapUsed": 4713864,
+            "external": 1458053,
+            "arrayBuffers": 45021
+          },
+          "proc": {
+            "vmPeakKb": 18450680,
+            "vmSizeKb": 18434088,
+            "vmHwmKb": 387536,
+            "vmRssKb": 373132,
+            "rssanon": 218360,
+            "rssfile": 151576,
+            "rssshmem": 3196,
+            "threads": 67
+          },
+          "procStatusOk": true,
+          "procStatusError": null
+        }
+      }
+    },
+    {
+      "t": "2026-12-28T03:25:13.544Z",
+      "ms": 49,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "hello_1",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/probe_handshake.ack.hello_1.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:25:14.335Z",
+      "ms": 840,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "hello_1",
+        "waitedMs": 778
+      }
+    },
+    {
+      "t": "2026-12-28T03:25:14.367Z",
+      "ms": 872,
+      "step": "host_checkpoint_begin",
+      "data": {
+        "phase": "hello_2",
+        "ackPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/probe_handshake.ack.hello_2.flag"
+      }
+    },
+    {
+      "t": "2026-12-28T03:25:15.315Z",
+      "ms": 1820,
+      "step": "host_checkpoint_ack",
+      "data": {
+        "phase": "hello_2",
+        "waitedMs": 933
+      }
+    }
+  ],
+  "statuses": {},
+  "diagnostics": {},
+  "errors": [],
+  "summary": {
+    "pass": true,
+    "cp1": {
+      "acked": true,
+      "waitedMs": 778,
+      "timedOut": false
+    },
+    "cp2": {
+      "acked": true,
+      "waitedMs": 933,
+      "timedOut": false
+    }
+  },
+  "finalMemory": {
+    "at": "2026-12-28T03:25:15.326Z",
+    "pid": 2165,
+    "uptimeSec": 786.882,
+    "node": {
+      "rss": 375889920,
+      "heapTotal": 8486912,
+      "heapUsed": 4864080,
+      "external": 1482669,
+      "arrayBuffers": 69597
+    },
+    "proc": {
+      "vmPeakKb": 18450680,
+      "vmSizeKb": 18434028,
+      "vmHwmKb": 388696,
+      "vmRssKb": 367080,
+      "rssanon": 212308,
+      "rssfile": 151576,
+      "rssshmem": 3196,
+      "threads": 67
+    },
+    "procStatusOk": true,
+    "procStatusError": null
+  },
+  "finalProcStatus": {
+    "vmPeakKb": 18450680,
+    "vmSizeKb": 18434028,
+    "vmHwmKb": 388696,
+    "vmRssKb": 367080,
+    "rssanon": 212308,
+    "rssfile": 151576,
+    "rssshmem": 3196,
+    "threads": 67
+  }
+}

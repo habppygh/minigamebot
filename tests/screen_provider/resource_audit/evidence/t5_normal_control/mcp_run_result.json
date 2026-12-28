@@ -1,0 +1,28 @@
+{
+  "executionId": 12,
+  "scriptExecutionId": 12,
+  "name": "t5_normal_control.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 20000,
+  "durationMs": 4320,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 45,
+      "time": 1798428755428,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/t5_normal_control.node.js]",
+      "thread": "Script-12 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/t5_normal_control.node.js]",
+      "threadName": "Script-12 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/t5_normal_control.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/t5_normal_control.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/t5_normal_control.node.js",
+      "scriptExecutionId": 12
+    }
+  ],
+  "consoleCount": 1,
+  "consoleTruncated": false
+}

@@ -1,0 +1,32 @@
+{
+  "probe": "probe_engine_process",
+  "startedAt": "2026-12-28T03:12:12.172Z",
+  "pid": 2165,
+  "ppid": 1096,
+  "uptimeSec": 3.728997616,
+  "cwd": "/storage/emulated/0/botjs/mcp",
+  "version": "v16.14.0",
+  "mem": {
+    "rss": 270561280,
+    "heapTotal": 8486912,
+    "heapUsed": 4538792,
+    "external": 1449299,
+    "arrayBuffers": 36267
+  },
+  "globals": {
+    "shell": "undefined",
+    "$shell": "undefined",
+    "execSync": "undefined",
+    "accessibility": "undefined",
+    "app": "undefined",
+    "image": "undefined"
+  },
+  "modules": {
+    "child_process": "available",
+    "shell": "available",
+    "accessibility": "available",
+    "app": "available",
+    "image": "available"
+  },
+  "finishedAt": "2026-12-28T03:12:13.235Z"
+}

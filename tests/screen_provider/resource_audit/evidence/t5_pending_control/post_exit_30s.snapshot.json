@@ -1,0 +1,76 @@
+{
+  "phase": "post_exit_30s",
+  "at": "2026-12-28T11:46:47.2154534+08:00",
+  "virtual": {
+    "virtualDisplayDeviceInfoCount": 11,
+    "virtualModeIds": [
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "virtualStates": [
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON"
+    ],
+    "virtualUniqueIds": [
+      "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+    ],
+    "allDisplayIds": [
+      0,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ]
+  },
+  "scriptPid": 14790,
+  "scriptRssKb": 343548,
+  "scriptProcLine": "14790  1096 343548 org.botjs.app:script",
+  "mainBotjsPid": 2496,
+  "processes": [
+    " 2496  1096  99412 org.botjs.app",
+    " 2778  1096  97004 org.botjs.app:inputmethod",
+    " 2815  1096 108228 org.botjs.app:remote",
+    " 3173  1096  56116 io.github.supermonster003.autojs6.plugin.three.color.picker",
+    " 3199  1096  68308 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+    " 3214  1096  58204 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+    " 5759  1096 106220 org.autojs.autojs6",
+    "14790  1096 343548 org.botjs.app:script"
+  ],
+  "logcatTail": [
+    "12-28 11:46:15.395 14790 15163 D pluto.std: [t5_pending_control] {\"resultFile\":\"/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/t5_pending_control.result.json\",\"summary\":{\"pass\":true,\"conditions\":{\"authOk\":true,\"stopOkIdle\":true,\"statusDuringStopInProgress\":true,\"consumeRejectedSessionChanged\":true,\"underlyingPendingRecordedHonestly\":true,\"handlerNeverCalled\":true,\"noFrameDelivered\":true,\"providerRefsClearedAfterStop\":true,\"settleObservationsAt1s5s30s\":true,\"hostCheckpointsAcked\":true,\"finalStatusIdle\":true,\"noProviderErrors\":true},\"stopResult\":{\"ok\":true,\"state\":\"IDLE\",\"stoppedSessionId\":\"screen-session-1\"},\"consumeCode\":\"SCREEN_SESSION_CHANGED\",\"underlyingNextImagePendingAtReject\":true,\"observations\":[{\"targetMs\":1000,\"actualElapsedMsSinceStopReturned\":2256,\"nextImageSettledAfterStopCount\":0,\"underlyingNextImageSettledObserved\":false},{\"targetMs\":5000,\"actualElapsedMsSinceStopReturned\":5005,\"nextImageSettledAfterStopCount\":0,\"underlyingNextImageSettledObserved\":false},{\"targetMs\":30000,\"actualElapsedMsSinceStopReturned\":30001,\"nextImageSettledAfterStopCount\":0,\"underlyingNextImageSettledObserved\":false}],\"note\":\"底层 nextImage 是否取消由观测计数决定；脚本结束后的引擎退出/人工回收由宿主记录，不计为 Provider 正常退出。\"},\"errors\":0}",
+    "12-28 11:46:25.912 14790 15163 D pluto.std: process exit: -9000",
+    "12-28 11:46:25.934 14790 18177 E PlutoV8 : 101 Object(s) still exist in runtime"
+  ],
+  "files": {
+    "displayRelated": "post_exit_30s.display.related.txt",
+    "displayFull": "post_exit_30s.display.full.txt",
+    "processes": "post_exit_30s.processes.txt",
+    "meminfo": "post_exit_30s.meminfo_script.txt",
+    "logcat": "post_exit_30s.logcat_pluto.txt"
+  }
+}

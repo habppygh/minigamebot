@@ -1,0 +1,28 @@
+{
+  "executionId": 7,
+  "scriptExecutionId": 7,
+  "name": "single_session.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 30000,
+  "durationMs": 8226,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 26,
+      "time": 1798428333756,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/single_session.node.js]",
+      "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/single_session.node.js]",
+      "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/single_session.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/single_session.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/single_session.node.js",
+      "scriptExecutionId": 7
+    }
+  ],
+  "consoleCount": 1,
+  "consoleTruncated": false
+}

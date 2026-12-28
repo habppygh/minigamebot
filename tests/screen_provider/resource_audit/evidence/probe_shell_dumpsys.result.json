@@ -1,0 +1,49 @@
+{
+  "probe": "probe_shell_dumpsys",
+  "startedAt": "2026-12-28T03:12:40.358Z",
+  "pid": 2165,
+  "steps": [
+    {
+      "cmd": "id",
+      "ok": true,
+      "exitCode": 0,
+      "bytes": 239,
+      "head": "uid=10052(u0_a52) gid=10052(u0_a52) groups=10052(u0_a52),1077(external_storage),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),9997(everybody),20052(u0_a52_cache),50052(all_a52) context=u:r:untrusted_app:s0:c52,c256,c512,c768\n",
+      "error": null
+    },
+    {
+      "cmd": "dumpsys display | grep -i 'org.autojs.screen_capture' | head -5",
+      "ok": true,
+      "exitCode": 0,
+      "bytes": 0,
+      "head": "",
+      "error": null
+    },
+    {
+      "cmd": "dumpsys display | grep -E 'Display [0-9]+:|uniqueId=' | head -10",
+      "ok": true,
+      "exitCode": 0,
+      "bytes": 0,
+      "head": "",
+      "error": null
+    },
+    {
+      "cmd": "logcat -d -t 50 | grep -E 'PlutoV8|process exit' | tail -5",
+      "ok": true,
+      "exitCode": 0,
+      "bytes": 139,
+      "head": "12-28 11:12:13.268  2165  6052 D pluto.std: process exit: 0\n12-28 11:12:13.325  2165  6051 E PlutoV8 : 12 Object(s) still exist in runtime\n",
+      "error": null
+    },
+    {
+      "cmd": "cat /proc/self/status | grep -E \"Name:|VmRSS|VmSize|Threads:\"",
+      "ok": true,
+      "exitCode": 0,
+      "bytes": 60,
+      "head": "Name:\tcat\nVmSize:\t10818544 kB\nVmRSS:\t    6224 kB\nThreads:\t1\n",
+      "error": null
+    }
+  ],
+  "procStatus": "Name:\totjs.app:script\nUmask:\t0077\nState:\tS (sleeping)\nTgid:\t2165\nNgid:\t0\nPid:\t2165\nPPid:\t1096\nTracerPid:\t0\nUid:\t10052\t10052\t10052\t10052\nGid:\t10052\t10052\t10052\t10052\nFDSize:\t256\nGroups:\t1077 1079 3001 3002 3003 9997 20052 50052 \nVmPeak:\t18309284 kB\nVmSize:\t18303536 kB\nVmLck:\t       0 kB\nVmPin:\t       0 kB\nVmHWM:\t  300412 kB\nVmRSS:\t  300312 kB\nRssAnon:\t  171928 kB\nRssFile:\t  126664 kB\nRssShmem:\t    1720 kB\nVmData:\t 1745284 kB\nVmStk:\t    8192 kB\nVmExe:\t      16 kB\nVmLib:\t  146368 kB\nVmPTE:\t    2296 kB\nVmSwap:\t       0 kB\nCoreDumping:\t0\nTHP_enabled:\t0\nThreads:\t61\nSigQ:\t0/15741\nSigPnd:\t0000000000000000\nShdPnd:\t0000000000000000\nSigBlk:\t0000000080001204\nSigIgn:\t0000000000000005\nSigCgt:\t4000006e400084f8\nCapInh:\t0000000000000000\nCapPrm:\t0000000000000000\nCapEff:\t0000000000000000\nCapBnd:\t0000000000000000\nCapAmb:\t0000000000000000\nNoNewPrivs:\t0\nSeccomp:\t0\nSpeculation_Store_Bypass:\tvulnerable\nCpus_allowed:\t3\nCpus_allowed_list:\t0-1\nMems_allowed:\t1\nMems_allowed_list:\t0\nvoluntary_ctxt_switches:\t19545\nnonvoluntary_ctxt_switches:\t7194\n",
+  "finishedAt": "2026-12-28T03:12:40.645Z"
+}

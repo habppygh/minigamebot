@@ -1,0 +1,7 @@
+# 审计脚本运行目录 / 宿主握手文件 / 诊断截图不入库（仅 JSON/TXT 证据入库）
+out/
+evidence/**/*.png
+evidence/**/*.jpg
+evidence/**/*.jpeg
+*.tmp
+*.flag

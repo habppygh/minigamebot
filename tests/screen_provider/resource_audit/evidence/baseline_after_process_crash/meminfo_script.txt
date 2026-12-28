@@ -1,0 +1,55 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 2781295 Realtime: 2781295
+
+** MEMINFO in pid 14790 [org.botjs.app:script] **
+                   Pss  Private  Private     Swap      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    14654    14632        0        0    15488    24212     7807    11507
+  Dalvik Heap    12082    12040        0        0    13200    20743    10372    10371
+ Dalvik Other    26667    26300        0        0    28468                           
+        Stack     1344     1344        0        0     1356                           
+       Ashmem       26        0        0        0      332                           
+    Other dev       20        0       20        0      312                           
+     .so mmap    25519     1940    17244        0    55908                           
+    .jar mmap     8532        0     3384        0    27416                           
+    .apk mmap     2614        0     1180        0     4640                           
+    .ttf mmap      270        0      256        0      312                           
+    .dex mmap    21854        4    20620        0    23700                           
+    .oat mmap     2985        0      896        0    14820                           
+    .art mmap     2640     1924       16        0    19908                           
+   Other mmap     1429        8     1132        0     2596                           
+      Unknown     9261     9252        0        0     9616                           
+        TOTAL   129897    67444    44748        0   218072    44955    18179    21878
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    13980                          33108
+         Native Heap:    14632                          15488
+                Code:    45536                         127500
+               Stack:     1344                           1356
+            Graphics:        0                              0
+       Private Other:    36700
+              System:    17705
+             Unknown:                                   40620
+ 
+           TOTAL PSS:   129897            TOTAL RSS:   218072      TOTAL SWAP (KB):        0
+ 
+ Objects
+               Views:       23         ViewRootImpl:        2
+         AppContexts:        8           Activities:        0
+              Assets:        4        AssetManagers:        0
+       Local Binders:       42        Proxy Binders:       38
+       Parcel memory:        7         Parcel count:       30
+    Death Recipients:        1      OpenSSL Sockets:        1
+            WebViews:        0
+ 
+ SQL
+         MEMORY_USED:      153
+  PAGECACHE_OVERFLOW:       33          MALLOC_SIZE:       46
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b)          cache  Dbname
+         4       20             53         2/26/3  /data/user/0/org.botjs.app/databases/IntentTaskDatabase.db
+         4       20             41         1/25/2  /data/user/0/org.botjs.app/databases/TimedTaskDatabase.db

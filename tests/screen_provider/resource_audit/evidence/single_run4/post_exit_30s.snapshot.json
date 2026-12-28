@@ -1,0 +1,58 @@
+{
+  "phase": "post_exit_30s",
+  "at": "2026-12-28T11:26:58.5408410+08:00",
+  "virtual": {
+    "virtualDisplayDeviceInfoCount": 5,
+    "virtualModeIds": [
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "virtualStates": [
+      "ON",
+      "ON",
+      "ON",
+      "ON",
+      "ON"
+    ],
+    "virtualUniqueIds": [
+      "virtual:org.botjs.app,10052,org.autojs.screen_capture,0"
+    ],
+    "allDisplayIds": [
+      0,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "scriptPid": 2165,
+  "scriptRssKb": 382820,
+  "scriptProcLine": "2165  1096 382820 org.botjs.app:script",
+  "mainBotjsPid": 2496,
+  "processes": [
+    " 2165  1096 382820 org.botjs.app:script",
+    " 2496  1096 105308 org.botjs.app",
+    " 2778  1096 102372 org.botjs.app:inputmethod",
+    " 2815  1096 111624 org.botjs.app:remote",
+    " 3173  1096  57728 io.github.supermonster003.autojs6.plugin.three.color.picker",
+    " 3199  1096  70844 io.github.supermonster003.autojs6.plugin.mcp.server:mcp_server",
+    " 3214  1096  59640 io.github.supermonster003.autojs6.plugin.three.shell.terminal",
+    " 5759  1096 119444 org.autojs.autojs6"
+  ],
+  "logcatTail": [
+    "12-28 11:26:37.269  2165  6052 D pluto.std: [single_session] {\"resultFile\":\"/storage/emulated/0/botjs/mcp/MiniGameBot/tests/screen_provider/resource_audit/out/single_session.result.json\",\"summary\":{\"pass\":true,\"conditions\":{\"authOk\":true,\"frameOk\":true,\"handlerCalledOnce\":true,\"nextImageInFlightClearedBeforeStop\":true,\"stopOkIdle\":true,\"providerRefsClearedAfterStop\":true,\"diagCounts\":true,\"hostCheckpointsAcked\":true,\"noProviderErrors\":true},\"sessionId\":\"screen-session-1\",\"frameSequence\":1,\"memAfterStop\":{\"at\":\"2026-12-28T03:26:33.396Z\",\"pid\":2165,\"uptimeSec\":864.952,\"node\":{\"rss\":409042944,\"heapTotal\":20180992,\"heapUsed\":9159904,\"external\":2608871,\"arrayBuffers\":129713},\"proc\":{\"vmPeakKb\":18495904,\"vmSizeKb\":18474036,\"vmHwmKb\":429088,\"vmRssKb\":399456,\"rssanon\":244424,\"rssfile\":151680,\"rssshmem\":3352,\"threads\":68},\"procStatusOk\":true,\"procStatusError\":null},\"memAfterStop2s\":{\"at\":\"2026-12-28T03:26:36.415Z\",\"pid\":2165,\"uptimeSec\":867.972,\"node\":{\"rss\":409100288,\"heapTotal\":20180992,\"heapUsed\":9602064,\"external\":2691303,\"arrayBuffers\":212145},\"proc\":{\"vmPeakKb\":18495904,\"vmSizeKb\":18474036,\"vmHwmKb\":429088,\"vmRssKb\":399512,\"rssanon\":244480,\"rssfile\":151680,\"rssshmem\":3352,\"threads\":68},\"procStatusOk\":true,\"procStatusError\":null}},\"errors\":0}",
+    "12-28 11:26:37.278  2165  6052 D pluto.std: process exit: 0",
+    "12-28 11:26:37.306  2165  8712 E PlutoV8 : 85 Object(s) still exist in runtime"
+  ],
+  "files": {
+    "displayRelated": "post_exit_30s.display.related.txt",
+    "displayFull": "post_exit_30s.display.full.txt",
+    "processes": "post_exit_30s.processes.txt",
+    "meminfo": "post_exit_30s.meminfo_script.txt",
+    "logcat": "post_exit_30s.logcat_pluto.txt"
+  }
+}
