@@ -1,0 +1,2 @@
+ro.build.version.sdk=32
+ro.build.version.release=12

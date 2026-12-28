@@ -1,0 +1,142 @@
+{
+  "tool": {
+    "python": "3.13.16",
+    "androguard": "4.1.4",
+    "decoder": "androguard.core.axml.AXMLPrinter",
+    "dexParser": "androguard.core.dex.DEX",
+    "note": "Binary Android XML decoded with AXMLPrinter; no APK bytes were modified."
+  },
+  "extraction": {
+    "tempDir": "D:\\botjs\\audit\\capability_static\\extracted_run1",
+    "entries": [
+      {
+        "zipEntry": "AndroidManifest.xml",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\AndroidManifest.xml",
+        "sizeBytes": 176796,
+        "sha256": "43ee7c60c40c317089ce027afc1b769c9b941d7a7322233c3d6111f7439e8d83"
+      },
+      {
+        "zipEntry": "resources.arsc",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\resources.arsc",
+        "sizeBytes": 1785356,
+        "sha256": "af5d809c91013732b63ff995751c3eda715bf3f555da83ee253abe3e688076dd"
+      },
+      {
+        "zipEntry": "res/-N.xml",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\res\\-N.xml",
+        "sizeBytes": 720,
+        "sha256": "1cbf669a522583358114919458ca0920ef3c2ca76b4d539f2da60465a4b461e0"
+      },
+      {
+        "zipEntry": "assets/v8/built_in_modules/accessibility.js",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\assets\\v8\\built_in_modules\\accessibility.js",
+        "sizeBytes": 42450,
+        "sha256": "47f4d62b9f25cd5457564d07fd83c6dba321880f5345e438a7656c9bbc7c0561"
+      },
+      {
+        "zipEntry": "classes.dex",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\classes.dex",
+        "sizeBytes": 8359648,
+        "sha256": "30e0b9c4f5bb58749d7a741c2702eccaaa48f94e184ca7e7c34eb7dd2e5c012b"
+      },
+      {
+        "zipEntry": "classes2.dex",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\classes2.dex",
+        "sizeBytes": 9172940,
+        "sha256": "cb497b3b95b713bc8ddbca0e5f3665226dc53f9955128cd3b550ba5e471f8ecb"
+      },
+      {
+        "zipEntry": "classes3.dex",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\classes3.dex",
+        "sizeBytes": 7196860,
+        "sha256": "5dda933cd84c9ce11ccbf42ab5413539a30dfae81de5ecfe437f0551391d80e3"
+      },
+      {
+        "zipEntry": "classes4.dex",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\classes4.dex",
+        "sizeBytes": 7117016,
+        "sha256": "479e0513b4b1e2b6bac6db224b05f503fcbeb3132cfafa8f8f6d69d108ffa744"
+      },
+      {
+        "zipEntry": "classes5.dex",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\classes5.dex",
+        "sizeBytes": 2989020,
+        "sha256": "7426ff42846d2fab8fea68578606de95020ac2562e6b9d7f80e7044606249394"
+      },
+      {
+        "zipEntry": "classes6.dex",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\classes6.dex",
+        "sizeBytes": 2893736,
+        "sha256": "8fd27a1b6b6547d6a682d191eea687754444a40589dfb17bc2189e5f94e0df04"
+      },
+      {
+        "zipEntry": "classes7.dex",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\classes7.dex",
+        "sizeBytes": 7739272,
+        "sha256": "5833d68102e3564ff8a7cdf83e7809583f72308584b0f459aa5c0a8dcfb6c213"
+      },
+      {
+        "zipEntry": "classes8.dex",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\classes8.dex",
+        "sizeBytes": 6265944,
+        "sha256": "7da2ae8aa6ef7b2ce37b12349e4dfa6567864e6dff9d920d666c1f3c0d737bf1"
+      },
+      {
+        "zipEntry": "classes9.dex",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\classes9.dex",
+        "sizeBytes": 3534844,
+        "sha256": "53e85dfc7aa8ab618419e98f5edaaf2f66ad86417c41f00d0a1f251aaef32d45"
+      },
+      {
+        "zipEntry": "classes10.dex",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\classes10.dex",
+        "sizeBytes": 5144788,
+        "sha256": "6da8b26a27ab86f4a4827da28cafc06cff48e2acc2e7c46c3c466c79c40ef658"
+      },
+      {
+        "zipEntry": "classes11.dex",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\classes11.dex",
+        "sizeBytes": 5649104,
+        "sha256": "0b9accb530e7a4c0348c9c78ff18620870eaed2f72717abea03d699bcc0b153b"
+      },
+      {
+        "zipEntry": "classes12.dex",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\classes12.dex",
+        "sizeBytes": 4527464,
+        "sha256": "de0d24db043d730fd28f92ec520db09f899e741c7a07b7b89b8c3f3903f4b98f"
+      },
+      {
+        "zipEntry": "classes13.dex",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\classes13.dex",
+        "sizeBytes": 3455324,
+        "sha256": "c9a4b6833f0bcea200d259ce12708ab1c4827b11072c8ae209f4fb6c5da7c0b8"
+      },
+      {
+        "zipEntry": "classes14.dex",
+        "tempPath": "D:\\botjs\\audit\\capability_static\\extracted_run1\\classes14.dex",
+        "sizeBytes": 2890744,
+        "sha256": "77e50a6c8d6b8a14ceb6f130f3464e500b84afdba777c987bd7b6ccabe3b92a5"
+      }
+    ]
+  },
+  "binaryXml": {
+    "AndroidManifest.xml": {
+      "zipEntry": "AndroidManifest.xml",
+      "sizeBytes": 176796,
+      "sha256Raw": "43ee7c60c40c317089ce027afc1b769c9b941d7a7322233c3d6111f7439e8d83",
+      "decoder": "androguard.core.axml.AXMLPrinter",
+      "decodedEvidenceFile": "manifest_decoded.xml",
+      "decodedSha256": "ddebfbfa25f068659549ce1175d1e66d847aac31e0c722f4a07fb4bdf4c4bc6a"
+    },
+    "res/-N.xml": {
+      "zipEntry": "res/-N.xml",
+      "resourceId": "0x7F140000",
+      "resourceName": "@org.botjs.app:xml/accessibility_service_config",
+      "sizeBytes": 720,
+      "sha256Raw": "1cbf669a522583358114919458ca0920ef3c2ca76b4d539f2da60465a4b461e0",
+      "decoder": "androguard.core.axml.AXMLPrinter",
+      "decodedEvidenceFile": "accessibility_service_metadata.xml",
+      "decodedSha256": "820e1d5b6e8d119976e0a261a07220e02048a86db1c2bf2116648af2f7b8f0f4"
+    }
+  }
+}

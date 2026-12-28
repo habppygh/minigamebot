@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-28T20:47:08.5302124+08:00",
+  "stage": "Phase 2B.2.3.5",
+  "package": "org.botjs.app",
+  "expectedPackage": "org.botjs.app",
+  "installedVersionName": "1.0.4",
+  "installedVersionCode": "10004",
+  "expectedVersionName": "1.0.4",
+  "expectedVersionCode": "10004",
+  "installedApkPath": "/data/app/~~grhHZGlcIL6DKAgN6cFMaQ==/org.botjs.app-oxMWFIesF4pTIpTcNk0PJA==/base.apk",
+  "installedApkSizeBytes": 199859307,
+  "installedApkSha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+  "localAuditApkPath": "D:\\botjs\\audit\\org.botjs.app-1.0.4-base.apk",
+  "localAuditApkSizeBytes": 199859307,
+  "localAuditApkSha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+  "expectedApkSizeBytes": 199859307,
+  "expectedApkSha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+  "accessibilityServiceComponent": "org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+  "androidSdk": "32",
+  "androidRelease": "12",
+  "checks": {
+    "packageMatches": true,
+    "versionNameMatches": true,
+    "versionCodeMatches": true,
+    "deviceAndLocalSizeMatch": true,
+    "deviceAndLocalSha256Match": true,
+    "matchesPhase2B2_3_4T0": true,
+    "identityPass": true
+  },
+  "rawEvidence": [
+    "adb_devices.txt",
+    "t1_sdk.txt",
+    "t1_pm_path.txt",
+    "t1_dumpsys_package_filtered.txt",
+    "t1_dumpsys_package_org.botjs.app.txt",
+    "t1_apk_stat.txt",
+    "t1_apk_sha256.txt"
+  ],
+  "note": "Read-only identity check. If identityPass is false, the audit stops and does not reuse prior static evidence."
+}

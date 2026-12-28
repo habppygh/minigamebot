@@ -1,0 +1,21 @@
+{
+  "category": "A",
+  "confidence": "CONFIRMED",
+  "statement": "Bot.js 1.0.4 APK 的 accessibility service metadata 缺少 android:canTakeScreenshot=\"true\"。运行时 capabilities=41 不含 CAPABILITY_CAN_TAKE_SCREENSHOT (128)。",
+  "basis": [
+    "manifest_service_findings.metadata.canTakeScreenshotAttributePresent=false",
+    "metadata decoded from res/-N.xml (resource 0x7F140000, @org.botjs.app:xml/accessibility_service_config)",
+    "service_dex_findings.selectToSpeakService.summary.modifiesCapabilities=false",
+    "service_dex_findings.selectToSpeakService.summary.touchesOnlyFlagsField=true",
+    "only plaintext DEX setServiceInfo call is SelectToSpeakService.onServiceConnected()V and changes flags only"
+  ],
+  "excluded": {
+    "B": "Metadata 未声明 canTakeScreenshot，不存在“已声明但运行时被覆盖”的前提；唯一明文 setServiceInfo 路径仅读写 AccessibilityServiceInfo.flags。",
+    "C": "APK metadata 未声明 canTakeScreenshot，不存在“声明正确但系统绑定后未授予”的前提。",
+    "D": "静态 XML、DEX 与运行时 capabilities=41 三方一致；证据足以确认 A。"
+  },
+  "limitations": [
+    "SelectToSpeakService 的父类 com.stardust.view.accessibility.AccessibilityService 未在明文 classes*.dex 中定义；APK 内 assets/baiduprotect*.jar 为加密载荷（非 ZIP），本阶段未解密或反编译，父类实现未逐条审计。",
+    "该限制不改变根因 A 的确认：Manifest 引用的 metadata XML 明确缺少 android:canTakeScreenshot=\"true\"，运行时 capabilities=41 不含 128，且唯一明文 setServiceInfo 路径仅读写 AccessibilityServiceInfo.flags，不修改 capabilities。"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "tool": {
+    "python": "3.13.16",
+    "androguard": "4.1.4",
+    "decoder": "androguard.core.axml.AXMLPrinter",
+    "dexParser": "androguard.core.dex.DEX",
+    "note": "Binary Android XML decoded with AXMLPrinter; no APK bytes were modified."
+  },
+  "apk": {
+    "path": "D:\\botjs\\audit\\org.botjs.app-1.0.4-base.apk",
+    "sizeBytes": 199859307,
+    "sha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+    "package": "org.botjs.app",
+    "versionName": "1.0.4",
+    "versionCode": "10004"
+  },
+  "manifest": {
+    "zipEntry": "AndroidManifest.xml",
+    "sizeBytes": 176796,
+    "sha256Raw": "43ee7c60c40c317089ce027afc1b769c9b941d7a7322233c3d6111f7439e8d83",
+    "decodedEvidenceFile": "manifest_decoded.xml",
+    "decodedSha256": "ddebfbfa25f068659549ce1175d1e66d847aac31e0c722f4a07fb4bdf4c4bc6a"
+  },
+  "servicesTotal": 22,
+  "accessibilityServicesCount": 1,
+  "accessibilityServices": [
+    {
+      "name": "com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+      "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+      "exported": "true",
+      "process": ":script",
+      "metadata": [
+        {
+          "android:name": "android.accessibilityservice",
+          "android:resource": "@7F140000"
+        }
+      ],
+      "intentFilterActions": [
+        "android.accessibilityservice.AccessibilityService",
+        "android.intent.action.TTS_SERVICE"
+      ]
+    }
+  ],
+  "botjsAccessibilityService": {
+    "component": "org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+    "serviceName": "com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+    "permission": "android.permission.BIND_ACCESSIBILITY_SERVICE",
+    "exported": "true",
+    "process": ":script",
+    "metadataName": "android.accessibilityservice",
+    "metadataResourceRef": "@7F140000",
+    "rawServiceXmlSnippet": "<service android:name=\"com.google.android.accessibility.selecttospeak.SelectToSpeakService\" android:permission=\"android.permission.BIND_ACCESSIBILITY_SERVICE\" android:exported=\"true\" android:process=\":script\">\n      <intent-filter>\n        <action android:name=\"android.accessibilityservice.AccessibilityService\"/>\n        <action android:name=\"android.intent.action.TTS_SERVICE\"/>\n      </intent-filter>\n      <meta-data android:name=\"android.accessibilityservice\" android:resource=\"@7F140000\"/>\n    </service>"
+  },
+  "metadata": {
+    "resourceRef": "@7F140000",
+    "resourceId": "0x7F140000",
+    "resourceName": "@org.botjs.app:xml/accessibility_service_config",
+    "resolvedZipEntries": [
+      "res/-N.xml"
+    ],
+    "zipEntry": "res/-N.xml",
+    "sizeBytes": 720,
+    "sha256Raw": "1cbf669a522583358114919458ca0920ef3c2ca76b4d539f2da60465a4b461e0",
+    "decodedEvidenceFile": "accessibility_service_metadata.xml",
+    "decodedSha256": "820e1d5b6e8d119976e0a261a07220e02048a86db1c2bf2116648af2f7b8f0f4",
+    "rootTag": "accessibility-service",
+    "attributes": {
+      "android:description": "@7F1100BE",
+      "android:accessibilityEventTypes": "0xFFFFFFFF",
+      "android:accessibilityFeedbackType": "0xFFFFFFFF",
+      "android:notificationTimeout": "0",
+      "android:accessibilityFlags": "0x0000007A",
+      "android:canRetrieveWindowContent": "true",
+      "android:canRequestEnhancedWebAccessibility": "true",
+      "android:canRequestFilterKeyEvents": "true",
+      "android:canPerformGestures": "true"
+    },
+    "canTakeScreenshotAttributePresent": false,
+    "canTakeScreenshotValue": null,
+    "canTakeScreenshotEffective": false,
+    "capabilityRelatedAttributes": {
+      "android:canRetrieveWindowContent": "true",
+      "android:canRequestEnhancedWebAccessibility": "true",
+      "android:canRequestFilterKeyEvents": "true",
+      "android:canPerformGestures": "true",
+      "android:canRequestTouchExplorationMode": null,
+      "android:canRequestFingerprintGestures": null,
+      "android:canControlMagnification": null,
+      "android:canTakeScreenshot": null
+    }
+  }
+}

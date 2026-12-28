@@ -1,0 +1,104 @@
+{
+  "checkedAt": "2026-12-28T20:47:48.9201802+08:00",
+  "stage": "Phase 2B.2.3.5",
+  "device": {
+    "serial": "emulator-5554",
+    "androidRelease": "12",
+    "androidSdk": "32",
+    "apkPath": "/data/app/~~grhHZGlcIL6DKAgN6cFMaQ==/org.botjs.app-oxMWFIesF4pTIpTcNk0PJA==/base.apk",
+    "apkSizeBytes": 199859307,
+    "apkSha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+    "apkUnchangedDuringAudit": true
+  },
+  "settings": {
+    "enabled_accessibility_services_raw": "org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
+    "enabled_accessibility_services": [
+      "org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+      "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+    ],
+    "accessibility_enabled_raw": "1",
+    "accessibility_enabled": true
+  },
+  "enabledServiceComponents": [
+    "org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+    "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+  ],
+  "expectedComponents": {
+    "botjs": "org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+    "autojs6": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+  },
+  "boundServices": [
+    {
+      "label": "AutoJs6",
+      "capabilitiesDecimal": 169,
+      "capabilitiesHex": "0xA9",
+      "capabilitiesBinary8": "0b10101001",
+      "capabilityNames": [
+        "CAPABILITY_CAN_RETRIEVE_WINDOW_CONTENT",
+        "CAPABILITY_CAN_REQUEST_FILTER_KEY_EVENTS",
+        "CAPABILITY_CAN_PERFORM_GESTURES",
+        "CAPABILITY_CAN_TAKE_SCREENSHOT"
+      ],
+      "hasScreenshotCapability128": true
+    },
+    {
+      "label": "Bot.js",
+      "capabilitiesDecimal": 41,
+      "capabilitiesHex": "0x29",
+      "capabilitiesBinary8": "0b00101001",
+      "capabilityNames": [
+        "CAPABILITY_CAN_RETRIEVE_WINDOW_CONTENT",
+        "CAPABILITY_CAN_REQUEST_FILTER_KEY_EVENTS",
+        "CAPABILITY_CAN_PERFORM_GESTURES"
+      ],
+      "hasScreenshotCapability128": false
+    }
+  ],
+  "botjs": {
+    "component": "org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+    "label": "Bot.js",
+    "bound": true,
+    "inEnabledServices": true,
+    "capabilitiesDecimal": 41,
+    "capabilitiesHex": "0x29",
+    "capabilitiesBinary8": "0b00101001",
+    "capabilityNames": [
+      "CAPABILITY_CAN_RETRIEVE_WINDOW_CONTENT",
+      "CAPABILITY_CAN_REQUEST_FILTER_KEY_EVENTS",
+      "CAPABILITY_CAN_PERFORM_GESTURES"
+    ],
+    "hasScreenshotCapability128": false
+  },
+  "autojs6": {
+    "component": "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher",
+    "label": "AutoJs6",
+    "bound": true,
+    "inEnabledServices": true,
+    "capabilitiesDecimal": 169,
+    "capabilitiesHex": "0xA9",
+    "capabilitiesBinary8": "0b10101001",
+    "capabilityNames": [
+      "CAPABILITY_CAN_RETRIEVE_WINDOW_CONTENT",
+      "CAPABILITY_CAN_REQUEST_FILTER_KEY_EVENTS",
+      "CAPABILITY_CAN_PERFORM_GESTURES",
+      "CAPABILITY_CAN_TAKE_SCREENSHOT"
+    ],
+    "hasScreenshotCapability128": true
+  },
+  "staticComparison": {
+    "manifestMetadataCanTakeScreenshotAttributePresent": false,
+    "manifestMetadataCanTakeScreenshotEffective": false,
+    "botjsRuntimeHasScreenshotCapability128": false,
+    "screenshotCapabilityConsistentBetweenStaticMetadataAndRuntime": true,
+    "interpretation": "Static metadata lacks android:canTakeScreenshot=\"true\"; runtime Bot.js capabilities=41 does not include bit 128. AutoJs6 runtime capabilities=169 includes bit 128."
+  },
+  "rawEvidence": [
+    "t4_dumpsys_accessibility.txt",
+    "t4_dumpsys_package_org.botjs.app.txt",
+    "t4_pm_path.txt",
+    "t4_apk_stat.txt",
+    "t4_apk_sha256.txt",
+    "t4_enabled_accessibility_services.txt",
+    "t4_accessibility_enabled.txt"
+  ]
+}

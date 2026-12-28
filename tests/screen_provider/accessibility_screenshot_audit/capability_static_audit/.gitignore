@@ -1,0 +1,5 @@
+# 临时审计提取目录（不提交 APK/DEX/PNG）
+tmp/
+*.apk
+*.png
+evidence/**/*.png

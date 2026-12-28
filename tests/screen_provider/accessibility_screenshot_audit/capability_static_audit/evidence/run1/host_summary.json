@@ -1,0 +1,73 @@
+{
+  "stage": "Phase 2B.2.3.5",
+  "runName": "run1",
+  "finishedAt": "2026-12-28T20:47:48.9734335+08:00",
+  "baselineHead": "7b80ffff1a028e9cb8678d35128e55c2de37fadd",
+  "safety": {
+    "pureReadOnlyAudit": true,
+    "screenshotApiCalls": 0,
+    "accessibilityModuleTakeScreenshotCalls": 0,
+    "accessibilityInstanceTakeScreenshotCalls": 0,
+    "singleFrameContinuousOrConcurrentScreenshotRuns": 0,
+    "mediaProjectionOrScreenCapturerCalls": 0,
+    "settingsModified": false,
+    "accessibilityServiceStateModified": false,
+    "accessibilityServiceRestarted": false,
+    "botjsOrAndroidOrMumuRestarted": false,
+    "apkModified": false,
+    "apkRepackedSignedInstalledOrOverwritten": false,
+    "formalProviderOrDeviceOrMainModified": false,
+    "mcpCalls": 0,
+    "adbCommandsReadOnly": true
+  },
+  "results": {
+    "t1ApkIdentity": "PASS",
+    "t2ManifestAndMetadata": "PASS",
+    "t3DexStaticAudit": "PASS",
+    "t4RuntimeCapabilities": "PASS",
+    "t5RootCauseCategory": "A",
+    "t5RootCauseConfidence": "CONFIRMED"
+  },
+  "keyValues": {
+    "botjsCapabilitiesDecimal": 41,
+    "botjsCapabilitiesHex": "0x29",
+    "botjsHasScreenshotCapability128": false,
+    "autojs6CapabilitiesDecimal": 169,
+    "autojs6HasScreenshotCapability128": true,
+    "metadataCanTakeScreenshotAttributePresent": false,
+    "metadataCanTakeScreenshotEffective": false
+  },
+  "evidenceFiles": [
+    "accessibility_service_metadata.xml",
+    "adb_devices.txt",
+    "apk_hash.json",
+    "binary_xml_provenance.json",
+    "host_summary.json",
+    "manifest_decoded.xml",
+    "manifest_service_findings.json",
+    "root_cause_classification.json",
+    "runtime_capabilities.json",
+    "script_hashes.txt",
+    "service_dex_findings.json",
+    "static_audit_stdout.txt",
+    "t1_androguard_version.txt",
+    "t1_apk_sha256.txt",
+    "t1_apk_stat.txt",
+    "t1_dumpsys_package_filtered.txt",
+    "t1_dumpsys_package_org.botjs.app.txt",
+    "t1_pm_path.txt",
+    "t1_python_version.txt",
+    "t1_sdk.txt",
+    "t4_accessibility_enabled.txt",
+    "t4_apk_sha256.txt",
+    "t4_apk_stat.txt",
+    "t4_dumpsys_accessibility.txt",
+    "t4_dumpsys_package_org.botjs.app.txt",
+    "t4_enabled_accessibility_services.txt",
+    "t4_pm_path.txt"
+  ],
+  "scriptHashes": {
+    "audit_capability.ps1": "6186ab401eff286cc3380ef6e062b4345b0bee68ace79c9ae177769a228a14b8",
+    "audit_apk_capability.py": "ade5c5005c45242935f3f216cb5141446c6b6a4c8ae4e6bbfbcdafa58eed248e"
+  }
+}

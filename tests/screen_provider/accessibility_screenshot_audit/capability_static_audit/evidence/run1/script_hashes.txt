@@ -1,0 +1,2 @@
+6186ab401eff286cc3380ef6e062b4345b0bee68ace79c9ae177769a228a14b8  audit_capability.ps1
+ade5c5005c45242935f3f216cb5141446c6b6a4c8ae4e6bbfbcdafa58eed248e  audit_apk_capability.py

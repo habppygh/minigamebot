@@ -1,0 +1,1188 @@
+{
+  "tool": {
+    "python": "3.13.16",
+    "androguard": "4.1.4",
+    "decoder": "androguard.core.axml.AXMLPrinter",
+    "dexParser": "androguard.core.dex.DEX",
+    "note": "Binary Android XML decoded with AXMLPrinter; no APK bytes were modified."
+  },
+  "apk": {
+    "path": "D:\\botjs\\audit\\org.botjs.app-1.0.4-base.apk",
+    "sizeBytes": 199859307,
+    "sha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+    "package": "org.botjs.app",
+    "versionName": "1.0.4",
+    "versionCode": "10004"
+  },
+  "plaintextDexFiles": [
+    {
+      "dexFile": "classes.dex",
+      "sizeBytes": 8359648,
+      "sha256": "30e0b9c4f5bb58749d7a741c2702eccaaa48f94e184ca7e7c34eb7dd2e5c012b"
+    },
+    {
+      "dexFile": "classes2.dex",
+      "sizeBytes": 9172940,
+      "sha256": "cb497b3b95b713bc8ddbca0e5f3665226dc53f9955128cd3b550ba5e471f8ecb"
+    },
+    {
+      "dexFile": "classes3.dex",
+      "sizeBytes": 7196860,
+      "sha256": "5dda933cd84c9ce11ccbf42ab5413539a30dfae81de5ecfe437f0551391d80e3"
+    },
+    {
+      "dexFile": "classes4.dex",
+      "sizeBytes": 7117016,
+      "sha256": "479e0513b4b1e2b6bac6db224b05f503fcbeb3132cfafa8f8f6d69d108ffa744"
+    },
+    {
+      "dexFile": "classes5.dex",
+      "sizeBytes": 2989020,
+      "sha256": "7426ff42846d2fab8fea68578606de95020ac2562e6b9d7f80e7044606249394"
+    },
+    {
+      "dexFile": "classes6.dex",
+      "sizeBytes": 2893736,
+      "sha256": "8fd27a1b6b6547d6a682d191eea687754444a40589dfb17bc2189e5f94e0df04"
+    },
+    {
+      "dexFile": "classes7.dex",
+      "sizeBytes": 7739272,
+      "sha256": "5833d68102e3564ff8a7cdf83e7809583f72308584b0f459aa5c0a8dcfb6c213"
+    },
+    {
+      "dexFile": "classes8.dex",
+      "sizeBytes": 6265944,
+      "sha256": "7da2ae8aa6ef7b2ce37b12349e4dfa6567864e6dff9d920d666c1f3c0d737bf1"
+    },
+    {
+      "dexFile": "classes9.dex",
+      "sizeBytes": 3534844,
+      "sha256": "53e85dfc7aa8ab618419e98f5edaaf2f66ad86417c41f00d0a1f251aaef32d45"
+    },
+    {
+      "dexFile": "classes10.dex",
+      "sizeBytes": 5144788,
+      "sha256": "6da8b26a27ab86f4a4827da28cafc06cff48e2acc2e7c46c3c466c79c40ef658"
+    },
+    {
+      "dexFile": "classes11.dex",
+      "sizeBytes": 5649104,
+      "sha256": "0b9accb530e7a4c0348c9c78ff18620870eaed2f72717abea03d699bcc0b153b"
+    },
+    {
+      "dexFile": "classes12.dex",
+      "sizeBytes": 4527464,
+      "sha256": "de0d24db043d730fd28f92ec520db09f899e741c7a07b7b89b8c3f3903f4b98f"
+    },
+    {
+      "dexFile": "classes13.dex",
+      "sizeBytes": 3455324,
+      "sha256": "c9a4b6833f0bcea200d259ce12708ab1c4827b11072c8ae209f4fb6c5da7c0b8"
+    },
+    {
+      "dexFile": "classes14.dex",
+      "sizeBytes": 2890744,
+      "sha256": "77e50a6c8d6b8a14ceb6f130f3464e500b84afdba777c987bd7b6ccabe3b92a5"
+    }
+  ],
+  "globalReferenceScan": {
+    "scannedDexFiles": [
+      "classes3.dex",
+      "classes6.dex",
+      "classes8.dex"
+    ],
+    "skippedDexFilesWithoutNeedle": [
+      "classes.dex",
+      "classes2.dex",
+      "classes4.dex",
+      "classes5.dex",
+      "classes7.dex",
+      "classes9.dex",
+      "classes10.dex",
+      "classes11.dex",
+      "classes12.dex",
+      "classes13.dex",
+      "classes14.dex"
+    ],
+    "dexStringPoolHits": {
+      "setServiceInfo": [
+        "classes3.dex"
+      ],
+      "setCapabilities": [
+        "classes6.dex"
+      ],
+      "canTakeScreenshot": [],
+      "takeScreenshot": [
+        "classes6.dex",
+        "classes8.dex"
+      ]
+    },
+    "instructionHits": {
+      "setServiceInfo": [
+        {
+          "dexFile": "classes3.dex",
+          "class": "Lcom/google/android/accessibility/selecttospeak/SelectToSpeakService;",
+          "method": "onServiceConnected()V",
+          "opcode": "invoke-virtual",
+          "instruction": "v5, v0, Landroid/accessibilityservice/AccessibilityService;->setServiceInfo(Landroid/accessibilityservice/AccessibilityServiceInfo;)V"
+        }
+      ],
+      "setCapabilities": [
+        {
+          "dexFile": "classes6.dex",
+          "class": "Lcom/sun/mail/imap/protocol/IMAPProtocol;",
+          "method": "authlogin(Ljava/lang/String; Ljava/lang/String;)V",
+          "opcode": "invoke-virtual",
+          "instruction": "v12, v4, Lcom/sun/mail/imap/protocol/IMAPProtocol;->setCapabilities(Lcom/sun/mail/iap/Response;)V"
+        },
+        {
+          "dexFile": "classes6.dex",
+          "class": "Lcom/sun/mail/imap/protocol/IMAPProtocol;",
+          "method": "authntlm(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V",
+          "opcode": "invoke-virtual",
+          "instruction": "v1, v0, Lcom/sun/mail/imap/protocol/IMAPProtocol;->setCapabilities(Lcom/sun/mail/iap/Response;)V"
+        },
+        {
+          "dexFile": "classes6.dex",
+          "class": "Lcom/sun/mail/imap/protocol/IMAPProtocol;",
+          "method": "authoauth2(Ljava/lang/String; Ljava/lang/String;)V",
+          "opcode": "invoke-virtual",
+          "instruction": "v9, v0, Lcom/sun/mail/imap/protocol/IMAPProtocol;->setCapabilities(Lcom/sun/mail/iap/Response;)V"
+        },
+        {
+          "dexFile": "classes6.dex",
+          "class": "Lcom/sun/mail/imap/protocol/IMAPProtocol;",
+          "method": "authplain(Ljava/lang/String; Ljava/lang/String; Ljava/lang/String;)V",
+          "opcode": "invoke-virtual",
+          "instruction": "v11, v3, Lcom/sun/mail/imap/protocol/IMAPProtocol;->setCapabilities(Lcom/sun/mail/iap/Response;)V"
+        },
+        {
+          "dexFile": "classes6.dex",
+          "class": "Lcom/sun/mail/imap/protocol/IMAPProtocol;",
+          "method": "login(Ljava/lang/String; Ljava/lang/String;)V",
+          "opcode": "invoke-virtual",
+          "instruction": "v3, v4, Lcom/sun/mail/imap/protocol/IMAPProtocol;->setCapabilities(Lcom/sun/mail/iap/Response;)V"
+        },
+        {
+          "dexFile": "classes6.dex",
+          "class": "Lcom/sun/mail/imap/protocol/IMAPProtocol;",
+          "method": "processGreeting(Lcom/sun/mail/iap/Response;)V",
+          "opcode": "invoke-virtual",
+          "instruction": "v3, v4, Lcom/sun/mail/imap/protocol/IMAPProtocol;->setCapabilities(Lcom/sun/mail/iap/Response;)V"
+        },
+        {
+          "dexFile": "classes6.dex",
+          "class": "Lcom/sun/mail/imap/protocol/IMAPProtocol;",
+          "method": "processGreeting(Lcom/sun/mail/iap/Response;)V",
+          "opcode": "invoke-virtual",
+          "instruction": "v3, v4, Lcom/sun/mail/imap/protocol/IMAPProtocol;->setCapabilities(Lcom/sun/mail/iap/Response;)V"
+        },
+        {
+          "dexFile": "classes6.dex",
+          "class": "Lcom/sun/mail/pop3/POP3Store;",
+          "method": "getPort(Lcom/sun/mail/pop3/POP3Folder;)Lcom/sun/mail/pop3/Protocol;",
+          "opcode": "invoke-virtual",
+          "instruction": "v1, v0, Lcom/sun/mail/pop3/Protocol;->setCapabilities(Ljava/io/InputStream;)V"
+        },
+        {
+          "dexFile": "classes6.dex",
+          "class": "Lcom/sun/mail/pop3/Protocol;",
+          "method": "<init>(Ljava/lang/String; I Lcom/sun/mail/util/MailLogger; Ljava/util/Properties; Ljava/lang/String; Z)V",
+          "opcode": "invoke-virtual",
+          "instruction": "v9, v10, Lcom/sun/mail/pop3/Protocol;->setCapabilities(Ljava/io/InputStream;)V"
+        }
+      ],
+      "canTakeScreenshot": [],
+      "takeScreenshot": [
+        {
+          "dexFile": "classes6.dex",
+          "class": "Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;",
+          "method": "invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+          "opcode": "invoke-virtual",
+          "instruction": "v6, v1, v4, v3, Landroid/accessibilityservice/AccessibilityService;->takeScreenshot(I Ljava/util/concurrent/Executor; Landroid/accessibilityservice/AccessibilityService$TakeScreenshotCallback;)V"
+        }
+      ]
+    },
+    "counts": {
+      "setServiceInfo": 1,
+      "setCapabilities": 9,
+      "canTakeScreenshot": 0,
+      "takeScreenshot": 1
+    },
+    "setServiceInfoAccessibilityHits": [
+      {
+        "dexFile": "classes3.dex",
+        "class": "Lcom/google/android/accessibility/selecttospeak/SelectToSpeakService;",
+        "method": "onServiceConnected()V",
+        "opcode": "invoke-virtual",
+        "instruction": "v5, v0, Landroid/accessibilityservice/AccessibilityService;->setServiceInfo(Landroid/accessibilityservice/AccessibilityServiceInfo;)V"
+      }
+    ],
+    "takeScreenshotAccessibilityHits": [
+      {
+        "dexFile": "classes6.dex",
+        "class": "Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;",
+        "method": "invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;",
+        "opcode": "invoke-virtual",
+        "instruction": "v6, v1, v4, v3, Landroid/accessibilityservice/AccessibilityService;->takeScreenshot(I Ljava/util/concurrent/Executor; Landroid/accessibilityservice/AccessibilityService$TakeScreenshotCallback;)V"
+      }
+    ],
+    "accessibilitySetCapabilitiesHits": []
+  },
+  "selectToSpeakService": {
+    "classFound": true,
+    "dexFile": "classes3.dex",
+    "dexSha256": "5dda933cd84c9ce11ccbf42ab5413539a30dfae81de5ecfe437f0551391d80e3",
+    "class": "Lcom/google/android/accessibility/selecttospeak/SelectToSpeakService;",
+    "classAccess": "public final",
+    "superclass": "Lcom/stardust/view/accessibility/AccessibilityService;",
+    "interfaces": [],
+    "fields": [],
+    "methods": [
+      {
+        "name": "<init>",
+        "descriptor": "()V",
+        "access": "public constructor",
+        "instructionCount": 2
+      },
+      {
+        "name": "getRootInActiveWindow",
+        "descriptor": "()Landroid/view/accessibility/AccessibilityNodeInfo;",
+        "access": "public",
+        "instructionCount": 16
+      },
+      {
+        "name": "hasCodeString",
+        "descriptor": "()Ljava/lang/String;",
+        "access": "public final",
+        "instructionCount": 9
+      },
+      {
+        "name": "onCreate",
+        "descriptor": "()V",
+        "access": "public",
+        "instructionCount": 16
+      },
+      {
+        "name": "onDestroy",
+        "descriptor": "()V",
+        "access": "public",
+        "instructionCount": 16
+      },
+      {
+        "name": "onServiceConnected",
+        "descriptor": "()V",
+        "access": "public",
+        "instructionCount": 41
+      }
+    ],
+    "methodEvidence": {
+      "<init>()V": [
+        {
+          "opcode": "invoke-direct",
+          "instruction": "v0, Lcom/stardust/view/accessibility/AccessibilityService;-><init>()V"
+        },
+        {
+          "opcode": "return-void",
+          "instruction": ""
+        }
+      ],
+      "getRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;": [
+        {
+          "opcode": "invoke-super",
+          "instruction": "v2, Lcom/stardust/view/accessibility/AccessibilityService;->getRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v2"
+        },
+        {
+          "opcode": "if-eqz",
+          "instruction": "v2, +019h"
+        },
+        {
+          "opcode": "sget-object",
+          "instruction": "v0, Lcom/stardust/obf/bot_d2/a;->b Lcom/stardust/obf/bot_d2/a;"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v2, Landroid/view/accessibility/AccessibilityNodeInfo;->getPackageName()Ljava/lang/CharSequence;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v1"
+        },
+        {
+          "opcode": "if-eqz",
+          "instruction": "v1, +008h"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v1, Ljava/lang/Object;->toString()Ljava/lang/String;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v1"
+        },
+        {
+          "opcode": "if-nez",
+          "instruction": "v1, +004h"
+        },
+        {
+          "opcode": "const-string",
+          "instruction": "v1, \"\""
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v0, v1, Lcom/stardust/obf/bot_d2/a;->a(Ljava/lang/String;)Z"
+        },
+        {
+          "opcode": "move-result",
+          "instruction": "v0"
+        },
+        {
+          "opcode": "if-eqz",
+          "instruction": "v0, +003h"
+        },
+        {
+          "opcode": "const/4",
+          "instruction": "v2, 0"
+        },
+        {
+          "opcode": "return-object",
+          "instruction": "v2"
+        }
+      ],
+      "hasCodeString()Ljava/lang/String;": [
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v1, Ljava/lang/Object;->hashCode()I"
+        },
+        {
+          "opcode": "move-result",
+          "instruction": "v1"
+        },
+        {
+          "opcode": "const/16",
+          "instruction": "v0, 16"
+        },
+        {
+          "opcode": "invoke-static",
+          "instruction": "v0, Lcom/stardust/obf/bot_d4/e;->v(I)I"
+        },
+        {
+          "opcode": "invoke-static",
+          "instruction": "v1, v0, Ljava/lang/Integer;->toString(I I)Ljava/lang/String;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v1"
+        },
+        {
+          "opcode": "const-string",
+          "instruction": "v0, \"toString(this, checkRadix(radix))\""
+        },
+        {
+          "opcode": "invoke-static",
+          "instruction": "v1, v0, Lcom/stardust/obf/bot_k/b;->m(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "opcode": "return-object",
+          "instruction": "v1"
+        }
+      ],
+      "onCreate()V": [
+        {
+          "opcode": "invoke-super",
+          "instruction": "v3, Lcom/stardust/view/accessibility/AccessibilityService;->onCreate()V"
+        },
+        {
+          "opcode": "invoke-static",
+          "instruction": "Lcom/stardust/autojs/AutoJs;->getInstance()Lcom/stardust/autojs/AutoJs;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v0"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v0, Lcom/stardust/autojs/AutoJs;->getGlobalConsole()Lcom/stardust/autojs/core/console/GlobalConsole;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v0"
+        },
+        {
+          "opcode": "sget",
+          "instruction": "v1, Lcom/stardust/obf/bot_r1/i;->log_accessibility_service_created I"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v3, Lcom/google/android/accessibility/selecttospeak/SelectToSpeakService;->hasCodeString()Ljava/lang/String;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v2"
+        },
+        {
+          "opcode": "filled-new-array",
+          "instruction": "v2, [Ljava/lang/Object;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v2"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v3, v1, v2, Landroid/content/Context;->getString(I [Ljava/lang/Object;)Ljava/lang/String;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v3"
+        },
+        {
+          "opcode": "const/4",
+          "instruction": "v1, 0"
+        },
+        {
+          "opcode": "new-array",
+          "instruction": "v1, v1, [Ljava/lang/Object;"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v0, v3, v1, Lcom/stardust/autojs/runtime/api/AbstractConsole;->verbose(Ljava/lang/Object; [Ljava/lang/Object;)V"
+        },
+        {
+          "opcode": "return-void",
+          "instruction": ""
+        }
+      ],
+      "onDestroy()V": [
+        {
+          "opcode": "invoke-super",
+          "instruction": "v3, Lcom/stardust/view/accessibility/AccessibilityService;->onDestroy()V"
+        },
+        {
+          "opcode": "invoke-static",
+          "instruction": "Lcom/stardust/autojs/AutoJs;->getInstance()Lcom/stardust/autojs/AutoJs;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v0"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v0, Lcom/stardust/autojs/AutoJs;->getGlobalConsole()Lcom/stardust/autojs/core/console/GlobalConsole;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v0"
+        },
+        {
+          "opcode": "sget",
+          "instruction": "v1, Lcom/stardust/obf/bot_r1/i;->log_accessibility_service_destroyed I"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v3, Lcom/google/android/accessibility/selecttospeak/SelectToSpeakService;->hasCodeString()Ljava/lang/String;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v2"
+        },
+        {
+          "opcode": "filled-new-array",
+          "instruction": "v2, [Ljava/lang/Object;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v2"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v3, v1, v2, Landroid/content/Context;->getString(I [Ljava/lang/Object;)Ljava/lang/String;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v3"
+        },
+        {
+          "opcode": "const/4",
+          "instruction": "v1, 0"
+        },
+        {
+          "opcode": "new-array",
+          "instruction": "v1, v1, [Ljava/lang/Object;"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v0, v3, v1, Lcom/stardust/autojs/runtime/api/AbstractConsole;->verbose(Ljava/lang/Object; [Ljava/lang/Object;)V"
+        },
+        {
+          "opcode": "return-void",
+          "instruction": ""
+        }
+      ],
+      "onServiceConnected()V": [
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v5, Landroid/accessibilityservice/AccessibilityService;->getServiceInfo()Landroid/accessibilityservice/AccessibilityServiceInfo;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v0"
+        },
+        {
+          "opcode": "sget-object",
+          "instruction": "v1, Lcom/stardust/autojs/core/pref/Pref;->INSTANCE Lcom/stardust/autojs/core/pref/Pref;"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v1, Lcom/stardust/autojs/core/pref/Pref;->isStableModeEnabled()Z"
+        },
+        {
+          "opcode": "move-result",
+          "instruction": "v2"
+        },
+        {
+          "opcode": "iget",
+          "instruction": "v3, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags I"
+        },
+        {
+          "opcode": "if-eqz",
+          "instruction": "v2, +005h"
+        },
+        {
+          "opcode": "and-int/lit8",
+          "instruction": "v3, v3, -3"
+        },
+        {
+          "opcode": "goto",
+          "instruction": "+3h"
+        },
+        {
+          "opcode": "or-int/lit8",
+          "instruction": "v3, v3, 2"
+        },
+        {
+          "opcode": "iput",
+          "instruction": "v3, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags I"
+        },
+        {
+          "opcode": "sget",
+          "instruction": "v3, Landroid/os/Build$VERSION;->SDK_INT I"
+        },
+        {
+          "opcode": "const/16",
+          "instruction": "v4, 26"
+        },
+        {
+          "opcode": "if-lt",
+          "instruction": "v3, v4, +011h"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v1, Lcom/stardust/autojs/core/pref/Pref;->isGestureObservingEnabled()Z"
+        },
+        {
+          "opcode": "move-result",
+          "instruction": "v1"
+        },
+        {
+          "opcode": "iget",
+          "instruction": "v3, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags I"
+        },
+        {
+          "opcode": "if-eqz",
+          "instruction": "v1, +005h"
+        },
+        {
+          "opcode": "or-int/lit8",
+          "instruction": "v1, v3, 4"
+        },
+        {
+          "opcode": "goto",
+          "instruction": "+3h"
+        },
+        {
+          "opcode": "and-int/lit8",
+          "instruction": "v1, v3, -5"
+        },
+        {
+          "opcode": "iput",
+          "instruction": "v1, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags I"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v5, v0, Landroid/accessibilityservice/AccessibilityService;->setServiceInfo(Landroid/accessibilityservice/AccessibilityServiceInfo;)V"
+        },
+        {
+          "opcode": "invoke-static",
+          "instruction": "Lcom/stardust/autojs/AutoJs;->getInstance()Lcom/stardust/autojs/AutoJs;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v0"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v0, Lcom/stardust/autojs/AutoJs;->getGlobalConsole()Lcom/stardust/autojs/core/console/GlobalConsole;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v0"
+        },
+        {
+          "opcode": "sget",
+          "instruction": "v1, Lcom/stardust/obf/bot_r1/i;->log_accessibility_service_connected I"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v5, Lcom/google/android/accessibility/selecttospeak/SelectToSpeakService;->hasCodeString()Ljava/lang/String;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v3"
+        },
+        {
+          "opcode": "invoke-static",
+          "instruction": "v2, Ljava/lang/String;->valueOf(Z)Ljava/lang/String;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v2"
+        },
+        {
+          "opcode": "filled-new-array",
+          "instruction": "v3, v2, [Ljava/lang/Object;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v2"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v5, v1, v2, Landroid/content/Context;->getString(I [Ljava/lang/Object;)Ljava/lang/String;"
+        },
+        {
+          "opcode": "move-result-object",
+          "instruction": "v1"
+        },
+        {
+          "opcode": "const/4",
+          "instruction": "v2, 0"
+        },
+        {
+          "opcode": "new-array",
+          "instruction": "v2, v2, [Ljava/lang/Object;"
+        },
+        {
+          "opcode": "invoke-virtual",
+          "instruction": "v0, v1, v2, Lcom/stardust/autojs/runtime/api/AbstractConsole;->verbose(Ljava/lang/Object; [Ljava/lang/Object;)V"
+        },
+        {
+          "opcode": "invoke-super",
+          "instruction": "v5, Lcom/stardust/view/accessibility/AccessibilityService;->onServiceConnected()V"
+        },
+        {
+          "opcode": "return-void",
+          "instruction": ""
+        }
+      ]
+    },
+    "superclassDefinedInPlaintextDex": false,
+    "summary": {
+      "overridesOnServiceConnected": true,
+      "callsGetServiceInfo": true,
+      "callsSetServiceInfo": true,
+      "callsSuperOnServiceConnected": true,
+      "AccessibilityServiceInfoFieldsRead": [
+        "flags"
+      ],
+      "AccessibilityServiceInfoFieldsWritten": [
+        "flags"
+      ],
+      "modifiesCapabilities": false,
+      "touchesOnlyFlagsField": true,
+      "referencesSetCapabilities": false,
+      "referencesTakeScreenshot": false,
+      "containsCanTakeScreenshotString": false,
+      "exactSetServiceInfoCall": {
+        "opcode": "invoke-virtual",
+        "instruction": "v5, v0, Landroid/accessibilityservice/AccessibilityService;->setServiceInfo(Landroid/accessibilityservice/AccessibilityServiceInfo;)V"
+      },
+      "exactGetServiceInfoCall": {
+        "opcode": "invoke-virtual",
+        "instruction": "v5, Landroid/accessibilityservice/AccessibilityService;->getServiceInfo()Landroid/accessibilityservice/AccessibilityServiceInfo;"
+      },
+      "flagsModificationEvidence": [
+        {
+          "opcode": "iget",
+          "instruction": "v3, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags I"
+        },
+        {
+          "opcode": "and-int/lit8",
+          "instruction": "v3, v3, -3"
+        },
+        {
+          "opcode": "or-int/lit8",
+          "instruction": "v3, v3, 2"
+        },
+        {
+          "opcode": "iput",
+          "instruction": "v3, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags I"
+        },
+        {
+          "opcode": "iget",
+          "instruction": "v3, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags I"
+        },
+        {
+          "opcode": "or-int/lit8",
+          "instruction": "v1, v3, 4"
+        },
+        {
+          "opcode": "and-int/lit8",
+          "instruction": "v1, v3, -5"
+        },
+        {
+          "opcode": "iput",
+          "instruction": "v1, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags I"
+        }
+      ]
+    }
+  },
+  "accessibilityGlobals": {
+    "dexFile": "classes6.dex",
+    "dexSha256": "8fd27a1b6b6547d6a682d191eea687754444a40589dfb17bc2189e5f94e0df04",
+    "classes": {
+      "Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;": [
+        {
+          "name": "invokeSuspend",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "instructions": [
+            {
+              "opcode": "sget-object",
+              "instruction": "v0, Lcom/stardust/obf/bot_v3/a;->e Lcom/stardust/obf/bot_v3/a;"
+            },
+            {
+              "opcode": "iget",
+              "instruction": "v1, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->e I"
+            },
+            {
+              "opcode": "const/4",
+              "instruction": "v2, 1"
+            },
+            {
+              "opcode": "if-eqz",
+              "instruction": "v1, +011h"
+            },
+            {
+              "opcode": "if-ne",
+              "instruction": "v1, v2, +008h"
+            },
+            {
+              "opcode": "invoke-static",
+              "instruction": "v6, Lcom/stardust/obf/bot_k/b;->l0(Ljava/lang/Object;)V"
+            },
+            {
+              "opcode": "goto",
+              "instruction": "+3bh"
+            },
+            {
+              "opcode": "move-exception",
+              "instruction": "v6"
+            },
+            {
+              "opcode": "goto",
+              "instruction": "+4fh"
+            },
+            {
+              "opcode": "const-string",
+              "instruction": "v5, \"call to 'resume' before 'invoke' with coroutine\""
+            },
+            {
+              "opcode": "invoke-static",
+              "instruction": "v5, Lkt;->a(Ljava/lang/String;)V"
+            },
+            {
+              "opcode": "const/4",
+              "instruction": "v5, 0"
+            },
+            {
+              "opcode": "return-object",
+              "instruction": "v5"
+            },
+            {
+              "opcode": "invoke-static",
+              "instruction": "v6, Lcom/stardust/obf/bot_k/b;->l0(Ljava/lang/Object;)V"
+            },
+            {
+              "opcode": "iget-object",
+              "instruction": "v6, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->f Lcom/stardust/view/accessibility/AccessibilityService;"
+            },
+            {
+              "opcode": "iget",
+              "instruction": "v1, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->g I"
+            },
+            {
+              "opcode": "iput",
+              "instruction": "v2, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->e I"
+            },
+            {
+              "opcode": "sget-object",
+              "instruction": "v2, Lcom/stardust/obf/bot_a/b;->a Lcom/stardust/obf/bot_s3/g;"
+            },
+            {
+              "opcode": "new-instance",
+              "instruction": "v2, Lcom/stardust/obf/bot_u3/i;"
+            },
+            {
+              "opcode": "invoke-static",
+              "instruction": "v5, Lcom/stardust/obf/bot_f/k;->B(Lcom/stardust/obf/bot_u3/d;)Lcom/stardust/obf/bot_u3/d;"
+            },
+            {
+              "opcode": "move-result-object",
+              "instruction": "v3"
+            },
+            {
+              "opcode": "invoke-direct",
+              "instruction": "v2, v3, Lcom/stardust/obf/bot_u3/i;-><init>(Lcom/stardust/obf/bot_u3/d;)V"
+            },
+            {
+              "opcode": "new-instance",
+              "instruction": "v3, Landroid/os/Handler;"
+            },
+            {
+              "opcode": "invoke-static",
+              "instruction": "Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;"
+            },
+            {
+              "opcode": "move-result-object",
+              "instruction": "v4"
+            },
+            {
+              "opcode": "invoke-direct",
+              "instruction": "v3, v4, Landroid/os/Handler;-><init>(Landroid/os/Looper;)V"
+            },
+            {
+              "opcode": "new-instance",
+              "instruction": "v4, Lcom/stardust/obf/bot_a/c;"
+            },
+            {
+              "opcode": "invoke-direct",
+              "instruction": "v4, v3, Lcom/stardust/obf/bot_a/c;-><init>(Landroid/os/Handler;)V"
+            },
+            {
+              "opcode": "new-instance",
+              "instruction": "v3, Lcom/stardust/obf/bot_a/d;"
+            },
+            {
+              "opcode": "invoke-direct",
+              "instruction": "v3, v2, Lcom/stardust/obf/bot_a/d;-><init>(Lcom/stardust/obf/bot_u3/d;)V"
+            },
+            {
+              "opcode": "invoke-virtual",
+              "instruction": "v6, v1, v4, v3, Landroid/accessibilityservice/AccessibilityService;->takeScreenshot(I Ljava/util/concurrent/Executor; Landroid/accessibilityservice/AccessibilityService$TakeScreenshotCallback;)V"
+            },
+            {
+              "opcode": "invoke-virtual",
+              "instruction": "v2, Lcom/stardust/obf/bot_u3/i;->a()Ljava/lang/Object;"
+            },
+            {
+              "opcode": "move-result-object",
+              "instruction": "v6"
+            },
+            {
+              "opcode": "if-ne",
+              "instruction": "v6, v0, +003h"
+            },
+            {
+              "opcode": "return-object",
+              "instruction": "v0"
+            },
+            {
+              "opcode": "invoke-static",
+              "instruction": "v6, Lm1;->a(Ljava/lang/Object;)Landroid/accessibilityservice/AccessibilityService$ScreenshotResult;"
+            },
+            {
+              "opcode": "move-result-object",
+              "instruction": "v6"
+            },
+            {
+              "opcode": "iget-object",
+              "instruction": "v5, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->h Lorg/autojs/autojspro/v8/util/V8Promise;"
+            },
+            {
+              "opcode": "invoke-virtual",
+              "instruction": "v6, Landroid/accessibilityservice/AccessibilityService$ScreenshotResult;->getHardwareBuffer()Landroid/hardware/HardwareBuffer;"
+            },
+            {
+              "opcode": "move-result-object",
+              "instruction": "v0"
+            },
+            {
+              "opcode": "invoke-virtual",
+              "instruction": "v6, Landroid/accessibilityservice/AccessibilityService$ScreenshotResult;->getColorSpace()Landroid/graphics/ColorSpace;"
+            },
+            {
+              "opcode": "move-result-object",
+              "instruction": "v6"
+            },
+            {
+              "opcode": "invoke-static",
+              "instruction": "v0, v6, Landroid/graphics/Bitmap;->wrapHardwareBuffer(Landroid/hardware/HardwareBuffer; Landroid/graphics/ColorSpace;)Landroid/graphics/Bitmap;"
+            },
+            {
+              "opcode": "move-result-object",
+              "instruction": "v6"
+            },
+            {
+              "opcode": "invoke-virtual",
+              "instruction": "v5, v6, Lorg/autojs/autojspro/v8/util/V8Promise;->resolve(Ljava/lang/Object;)V"
+            },
+            {
+              "opcode": "goto",
+              "instruction": "+6h"
+            },
+            {
+              "opcode": "iget-object",
+              "instruction": "v5, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;->h Lorg/autojs/autojspro/v8/util/V8Promise;"
+            },
+            {
+              "opcode": "invoke-virtual",
+              "instruction": "v5, v6, Lorg/autojs/autojspro/v8/util/V8Promise;->reject(Ljava/lang/Object;)V"
+            },
+            {
+              "opcode": "sget-object",
+              "instruction": "v5, Lcom/stardust/obf/bot_s3/h;->a Lcom/stardust/obf/bot_s3/h;"
+            },
+            {
+              "opcode": "return-object",
+              "instruction": "v5"
+            }
+          ]
+        }
+      ],
+      "Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;": [
+        {
+          "name": "getBridge",
+          "descriptor": "()Lcom/stardust/autojs/core/accessibility/AccessibilityBridge;",
+          "instructions": [
+            {
+              "opcode": "invoke-static",
+              "instruction": "Lcom/stardust/autojs/AutoJs;->getInstance()Lcom/stardust/autojs/AutoJs;"
+            },
+            {
+              "opcode": "move-result-object",
+              "instruction": "v1"
+            },
+            {
+              "opcode": "invoke-virtual",
+              "instruction": "v1, Lcom/stardust/autojs/AutoJs;->getAccessibilityBridge()Lcom/stardust/autojs/core/accessibility/AccessibilityBridge;"
+            },
+            {
+              "opcode": "move-result-object",
+              "instruction": "v1"
+            },
+            {
+              "opcode": "const-string",
+              "instruction": "v0, \"getInstance().accessibilityBridge\""
+            },
+            {
+              "opcode": "invoke-static",
+              "instruction": "v1, v0, Lcom/stardust/obf/bot_k/b;->m(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "opcode": "return-object",
+              "instruction": "v1"
+            }
+          ]
+        },
+        {
+          "name": "getService",
+          "descriptor": "()Lcom/stardust/view/accessibility/AccessibilityService;",
+          "instructions": [
+            {
+              "opcode": "sget-object",
+              "instruction": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->Companion Lcom/stardust/view/accessibility/AccessibilityService$Companion;"
+            },
+            {
+              "opcode": "invoke-virtual",
+              "instruction": "v0, Lcom/stardust/view/accessibility/AccessibilityService$Companion;->getInstance()Lcom/stardust/view/accessibility/AccessibilityService;"
+            },
+            {
+              "opcode": "move-result-object",
+              "instruction": "v0"
+            },
+            {
+              "opcode": "return-object",
+              "instruction": "v0"
+            }
+          ]
+        },
+        {
+          "name": "takeScreenshot",
+          "descriptor": "(Lcom/stardust/view/accessibility/AccessibilityService; I)Lorg/autojs/autojspro/v8/util/V8Promise;",
+          "instructions": [
+            {
+              "opcode": "const-string",
+              "instruction": "v0, \"service\""
+            },
+            {
+              "opcode": "invoke-static",
+              "instruction": "v6, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "opcode": "iget-object",
+              "instruction": "v0, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;->plutoJS Lorg/autojs/autojspro/v8/PlutoJS;"
+            },
+            {
+              "opcode": "iget-object",
+              "instruction": "v0, v0, Lorg/autojs/autojspro/v8/PlutoJS;->e Lcom/stardust/obf/bot_l5/i;"
+            },
+            {
+              "opcode": "new-instance",
+              "instruction": "v1, Lorg/autojs/autojspro/v8/util/V8Promise;"
+            },
+            {
+              "opcode": "const/4",
+              "instruction": "v2, 0"
+            },
+            {
+              "opcode": "const/4",
+              "instruction": "v3, 2"
+            },
+            {
+              "opcode": "const/4",
+              "instruction": "v4, 0"
+            },
+            {
+              "opcode": "invoke-direct",
+              "instruction": "v1, v0, v2, v3, v4, Lorg/autojs/autojspro/v8/util/V8Promise;-><init>(Lcom/stardust/obf/bot_l5/i; Z I Lcom/stardust/obf/bot_d4/f;)V"
+            },
+            {
+              "opcode": "iget-object",
+              "instruction": "v5, v5, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;->plutoJS Lorg/autojs/autojspro/v8/PlutoJS;"
+            },
+            {
+              "opcode": "iget-object",
+              "instruction": "v5, v5, Lorg/autojs/autojspro/v8/PlutoJS;->e Lcom/stardust/obf/bot_l5/i;"
+            },
+            {
+              "opcode": "new-instance",
+              "instruction": "v0, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;"
+            },
+            {
+              "opcode": "invoke-direct",
+              "instruction": "v0, v6, v7, v1, v4, Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals$b;-><init>(Lcom/stardust/view/accessibility/AccessibilityService; I Lorg/autojs/autojspro/v8/util/V8Promise; Lcom/stardust/obf/bot_u3/d;)V"
+            },
+            {
+              "opcode": "const/4",
+              "instruction": "v6, 3"
+            },
+            {
+              "opcode": "invoke-static",
+              "instruction": "v5, v4, v2, v0, v6, Lcom/stardust/obf/bot_k/b;->H(Lcom/stardust/obf/bot_m4/a0; Lcom/stardust/obf/bot_u3/f; I Lcom/stardust/obf/bot_c4/p; I)Lcom/stardust/obf/bot_m4/a1;"
+            },
+            {
+              "opcode": "return-object",
+              "instruction": "v1"
+            }
+          ]
+        }
+      ]
+    },
+    "takeScreenshotInstruction": "v6, v1, v4, v3, Landroid/accessibilityservice/AccessibilityService;->takeScreenshot(I Ljava/util/concurrent/Executor; Landroid/accessibilityservice/AccessibilityService$TakeScreenshotCallback;)V",
+    "moduleLevelUsesBoundAccessibilityService": true
+  },
+  "jsAccessibilityModule": {
+    "zipEntry": "assets/v8/built_in_modules/accessibility.js",
+    "sha256": "47f4d62b9f25cd5457564d07fd83c6dba321880f5345e438a7656c9bbc7c0561",
+    "matches": [
+      {
+        "pattern": "const accessibilityGlobals = $autojs.__internals.accessibilityGlobals;",
+        "line": 34,
+        "text": "const accessibilityGlobals = $autojs.__internals.accessibilityGlobals;"
+      },
+      {
+        "pattern": "function takeScreenshot(",
+        "line": 823,
+        "text": "function takeScreenshot(displayId = 0) {"
+      },
+      {
+        "pattern": "requiresService(message",
+        "line": 360,
+        "text": "requiresService(message = 'accessibility service is not enabled') {"
+      },
+      {
+        "pattern": "const service = accessibilityInternal.requiresService();",
+        "line": 553,
+        "text": "const service = accessibilityInternal.requiresService();"
+      },
+      {
+        "pattern": "accessibilityGlobals.takeScreenshot(service, displayId)",
+        "line": 827,
+        "text": "const bitmap = yield accessibilityGlobals.takeScreenshot(service, displayId);"
+      },
+      {
+        "pattern": "exports.takeScreenshot = takeScreenshot",
+        "line": 836,
+        "text": "exports.takeScreenshot = takeScreenshot;"
+      },
+      {
+        "pattern": "get service()",
+        "line": 332,
+        "text": "get service() {"
+      },
+      {
+        "pattern": "return accessibilityGlobals.getService();",
+        "line": 333,
+        "text": "return accessibilityGlobals.getService();"
+      }
+    ]
+  },
+  "limitations": {
+    "superclassDefinedInPlaintextDex": false,
+    "plaintextDexNote": "com.stardust.view.accessibility.AccessibilityService is referenced by SelectToSpeakService but is not defined in the plaintext classes*.dex files. Protected APK payload assets (assets/baiduprotect*.jar) are non-ZIP encrypted files and were not decrypted or modified.",
+    "protectedJarEntries": [
+      "assets/baiduprotect1.jar",
+      "assets/baiduprotect10.jar",
+      "assets/baiduprotect2.jar",
+      "assets/baiduprotect3.jar",
+      "assets/baiduprotect4.jar",
+      "assets/baiduprotect5.jar",
+      "assets/baiduprotect6.jar",
+      "assets/baiduprotect7.jar",
+      "assets/baiduprotect8.jar",
+      "assets/baiduprotect9.jar"
+    ],
+    "protectedJarHeaderSamplesHex": {
+      "assets/baiduprotect1.jar": "bd6850a755aee916",
+      "assets/baiduprotect10.jar": "bd6880c6594eb204",
+      "assets/baiduprotect2.jar": "bd6830ac3546ab16"
+    },
+    "scope": "Static inspection only; no device code executed, no screenshot API called, no APK modified."
+  },
+  "rootCauseAssessment": {
+    "category": "A",
+    "confidence": "CONFIRMED",
+    "statement": "Bot.js 1.0.4 APK 的 accessibility service metadata 缺少 android:canTakeScreenshot=\"true\"。运行时 capabilities=41 不含 CAPABILITY_CAN_TAKE_SCREENSHOT (128)。",
+    "basis": [
+      "manifest_service_findings.metadata.canTakeScreenshotAttributePresent=false",
+      "metadata decoded from res/-N.xml (resource 0x7F140000, @org.botjs.app:xml/accessibility_service_config)",
+      "service_dex_findings.selectToSpeakService.summary.modifiesCapabilities=false",
+      "service_dex_findings.selectToSpeakService.summary.touchesOnlyFlagsField=true",
+      "only plaintext DEX setServiceInfo call is SelectToSpeakService.onServiceConnected()V and changes flags only"
+    ],
+    "excluded": {
+      "B": "Metadata 未声明 canTakeScreenshot，不存在“已声明但运行时被覆盖”的前提；唯一明文 setServiceInfo 路径仅读写 AccessibilityServiceInfo.flags。",
+      "C": "APK metadata 未声明 canTakeScreenshot，不存在“声明正确但系统绑定后未授予”的前提。",
+      "D": "静态 XML、DEX 与运行时 capabilities=41 三方一致；证据足以确认 A。"
+    },
+    "limitations": [
+      "SelectToSpeakService 的父类 com.stardust.view.accessibility.AccessibilityService 未在明文 classes*.dex 中定义；APK 内 assets/baiduprotect*.jar 为加密载荷（非 ZIP），本阶段未解密或反编译，父类实现未逐条审计。",
+      "该限制不改变根因 A 的确认：Manifest 引用的 metadata XML 明确缺少 android:canTakeScreenshot=\"true\"，运行时 capabilities=41 不含 128，且唯一明文 setServiceInfo 路径仅读写 AccessibilityServiceInfo.flags，不修改 capabilities。"
+    ]
+  }
+}
