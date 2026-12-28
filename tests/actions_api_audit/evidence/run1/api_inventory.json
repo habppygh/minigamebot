@@ -4,7 +4,7 @@
     "package": "org.botjs.app",
     "version_name": "1.0.4",
     "version_code": 10004,
-    "apk_sha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527dedded74e974175",
+    "apk_sha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
     "runtime": "Node.js second-generation API, Android 12 / SDK 32, 720x1280, 15 FPS",
     "execution_boundary": "Static audit only; no input action, shell input command, MCP call, accessibility screenshot, MediaProjection or ScreenCapturer call was executed."
   },

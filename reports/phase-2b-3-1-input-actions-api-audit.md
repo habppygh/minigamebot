@@ -24,7 +24,7 @@
 | versionName / versionCode | `1.0.4` / `10004` | STATIC_CONFIRMED |
 | minSdk / targetSdk | 24 / 33 | STATIC_CONFIRMED |
 | APK 大小 | `199,859,307` bytes | STATIC_CONFIRMED |
-| APK SHA-256 | `07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527dedded74e974175` | STATIC_CONFIRMED |
+| APK SHA-256 | `07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175` | STATIC_CONFIRMED |
 | 设备与 Phase 2B.2.3.5 对照 | T1 只读核对结果与本地审计副本一致，且与 Phase 2B.2.3.5 的 `runtime_capabilities.json` 记录一致（`emulator-5554`，Android 12 / SDK 32） | STATIC_CONFIRMED（历史只读记录） |
 
 本阶段本地脚本重新计算了本地审计副本的大小与 SHA-256，见 `evidence/run1/apk_identity.json`；没有复制 APK 或 DEX 二进制到仓库。
