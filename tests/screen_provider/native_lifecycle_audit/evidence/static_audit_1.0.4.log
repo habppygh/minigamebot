@@ -1,0 +1,794 @@
+{
+  "audit": "phase-2b-2-2-botjs-native-lifecycle",
+  "generated_at_utc": "2026-12-28T04:46:35.161194+00:00",
+  "read_only": true,
+  "apk": {
+    "path": "D:\\botjs\\audit\\org.botjs.app-1.0.4-base.apk",
+    "size_bytes": 199859307,
+    "sha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+    "expected_sha256": "07E947D7AE2A22226842E316E29D9962AFD031A725EE211BD527DED74E974175",
+    "sha256_matches_expected": true
+  },
+  "assets": {
+    "media_projection.js": {
+      "found": true,
+      "apk_path": "assets/v8/built_in_modules/media_projection.js",
+      "size_bytes": 14744,
+      "sha256": "cc43716e86109658b9265c1250a7ccfa5ad7a6a1d092c5056dd31aa64b96eebe",
+      "expected_sha256": "cc43716e86109658b9265c1250a7ccfa5ad7a6a1d092c5056dd31aa64b96eebe",
+      "sha256_matches_expected": true
+    },
+    "accessibility.js": {
+      "found": true,
+      "apk_path": "assets/v8/built_in_modules/accessibility.js",
+      "size_bytes": 42450,
+      "sha256": "47f4d62b9f25cd5457564d07fd83c6dba321880f5345e438a7656c9bbc7c0561",
+      "expected_sha256": null,
+      "sha256_matches_expected": true
+    },
+    "libautojs9.d.ts": {
+      "found": true,
+      "apk_path": "assets/flutter_assets/assets/project_templates/nodejs_empty/node_modules/@autojs/types-pro9/libautojs9.d.ts",
+      "size_bytes": 579417,
+      "sha256": "fce91658df321dd30d6a7a8062a4f8ac1cffecb72a7ce7a1096c3c4eb80be3ab",
+      "expected_sha256": "fce91658df321dd30d6a7a8062a4f8ac1cffecb72a7ce7a1096c3c4eb80be3ab",
+      "sha256_matches_expected": true
+    },
+    "api_index.json": {
+      "found": true,
+      "apk_path": "assets/docs/api_index.json",
+      "size_bytes": 18232,
+      "sha256": "e41bf587424d7721a66bdb149a86b64eeeee07d7fe641a1c2d7d95b370d5e916",
+      "expected_sha256": "e41bf587424d7721a66bdb149a86b64eeeee07d7fe641a1c2d7d95b370d5e916",
+      "sha256_matches_expected": true
+    }
+  },
+  "media_projection_js": {
+    "checks": {
+      "class_ScreenCapturer_found": true,
+      "stop_method_found": true,
+      "stop_calls_mediaProjection_stop": true,
+      "stop_releases_image_data": true,
+      "stop_recycles_cached_image": true,
+      "stop_has_no_image_available_cleanup": true,
+      "nextImage_found": true,
+      "nextImage_only_resolve_no_reject": true,
+      "nextImage_uses_keepRunning": true,
+      "nextImage_removes_listener_only_after_image": true,
+      "latestImageOrNull_uses_acquireLatestImage": true,
+      "request_uses_ScreenCaptureRequester": true,
+      "request_uses_ScreenCapturer_fromIntent": true,
+      "constructor_uses_NativeMediaProjection_fromIntent": true,
+      "constructor_calls_initVirtualDisplay": true,
+      "refreshVirtualDisplay_calls_native_initVirtualDisplay": true,
+      "native_class_literal_createVirtualDisplay": true
+    },
+    "methods": {
+      "stop": {
+        "found": true,
+        "line_start": 261,
+        "line_end": 271,
+        "snippet": "stop() {\n        var _a;\n        process.removeListener('exit', this.onExit);\n        if (this._imageData) {\n            this.mediaProjection.releaseImage(this._imageData);\n        }\n        this._imageData = undefined;\n        this.mediaProjection.stop();\n        (_a = this._image) === null || _a === void 0 ? void 0 : _a.recycle();\n        this._image = undefined;\n    }"
+      },
+      "nextImage": {
+        "found": true,
+        "line_start": 216,
+        "line_end": 234,
+        "snippet": "nextImage() {\n        return __awaiter(this, void 0, void 0, function* () {\n            if (this._imageOutdated) {\n                return this.latestImage();\n            }\n            const id = $autojs.keepRunning();\n            return new Promise((resolve) => {\n                const listener = () => {\n                    const img = this.latestImageOrNull();\n                    if (img != null) {\n                        this.removeListener('image_available', listener);\n                        $autojs.cancelKeepRunning(id);\n                        resolve(img);\n                    }\n                };\n                this.on('image_available', listener);\n            });\n        });\n    }"
+      },
+      "latestImageOrNull": {
+        "found": true,
+        "line_start": 190,
+        "line_end": 205,
+        "snippet": "latestImageOrNull() {\n        var _a, _b, _c;\n        if (this._imageOutdated) {\n            this._imageOutdated = false;\n            this._imageData = this.mediaProjection.acquireLatestImage();\n            if (!this._imageData) {\n                return (_a = this._image) !== null && _a !== void 0 ? _a : null;\n            }\n            const mat = opencv_1.Mat.__fromImageData(this._imageData, cv.CV_8UC4);\n            if (mat != null) {\n                (_b = this._image) === null || _b === void 0 ? void 0 : _b.recycle();\n                this._image = new image_1.Image(mat);\n            }\n        }\n        return (_c = this._image) !== null && _c !== void 0 ? _c : null;\n    }"
+      },
+      "refreshVirtualDisplay": {
+        "found": true,
+        "line_start": 272,
+        "line_end": 277,
+        "snippet": "refreshVirtualDisplay(orientation) {\n        var _a, _b;\n        const { width, height, densityDpi, maxImages, format } = this.getVirtualDisplayConfig(orientation);\n        const virtualDisplayFlags = (_b = (_a = this.options) === null || _a === void 0 ? void 0 : _a.virtualDisplayFlags) !== null && _b !== void 0 ? _b : VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR;\n        this.mediaProjection.initVirtualDisplay(width, height, densityDpi, virtualDisplayFlags, format, maxImages);\n    }"
+      },
+      "initVirtualDisplay": {
+        "found": true,
+        "line_start": 278,
+        "line_end": 284,
+        "snippet": "initVirtualDisplay(orientation) {\n        var _a, _b;\n        this._orientation = orientation;\n        const { width, height, densityDpi, maxImages, format } = this.getVirtualDisplayConfig(orientation);\n        const virtualDisplayFlags = (_b = (_a = this.options) === null || _a === void 0 ? void 0 : _a.virtualDisplayFlags) !== null && _b !== void 0 ? _b : VIRTUAL_DISPLAY_FLAG_AUTO_MIRROR;\n        this.mediaProjection.initVirtualDisplay(width, height, densityDpi, virtualDisplayFlags, format, maxImages);\n    }"
+      },
+      "requestScreenCapture": {
+        "found": true,
+        "line_start": 363,
+        "line_end": 390,
+        "snippet": "function requestScreenCapture(options, context) {\n    var _a;\n    $autojs.__internals.scriptService.setForeground(true);\n    const ctx = context !== null && context !== void 0 ? context : $autojs.androidContext;\n    const mergedOptions = Object.assign(Object.assign({}, options), { orientation: (_a = options === null || options === void 0 ? void 0 : options.orientation) !== null && _a !== void 0 ? _a : Orientation.AUTO });\n    return (0, lang_1.promise)((resolve, reject) => {\n        new ScreenCaptureRequester().request(ctx, $java.wrap({\n            onRequestResult: (result, data) => {\n                if (result != RESULT_OK) {\n                    reject(new ScreenCaptureRequestError(`code = ${result}`));\n                    return;\n                }\n                let screenCapturer;\n                try {\n                    screenCapturer = ScreenCapturer.fromIntent(data, mergedOptions);\n                }\n                catch (e) {\n                    reject(e);\n                    return;\n                }\n                resolve(screenCapturer);\n            },\n            onRequestError: (error) => {\n                reject(error);\n            },\n        }));\n    });\n}"
+      }
+    }
+  },
+  "type_declarations": {
+    "module_found": true,
+    "module_lines": [
+      9819,
+      10050
+    ],
+    "export_screen_capture": true,
+    "public_methods": [
+      {
+        "name": "latestImage",
+        "present": true
+      },
+      {
+        "name": "latestImageOrNull",
+        "present": true
+      },
+      {
+        "name": "nextImage",
+        "present": true
+      },
+      {
+        "name": "awaitForImageAvailable",
+        "present": true
+      },
+      {
+        "name": "stop",
+        "present": true
+      }
+    ],
+    "cancel_or_release_api_tokens_in_module": {
+      "cancelNextImage": false,
+      "cancelWait": false,
+      "abort": false,
+      "AbortSignal": false,
+      "releaseVirtualDisplay": false,
+      "dispose": false,
+      "close": false
+    },
+    "stop_only_capture_release_api": true,
+    "snippet_module_header": "declare module \"media_projection\" {\n    import { EventEmitter } from 'events';\n    import { Image } from \"image\";\n    export class ScreenCaptureRequestError extends Error {\n        constructor(message: string);\n    }\n    export class ImageUnavailableError extends Error {\n        constructor(message: string);\n    }\n    /**\n     * @中文\n     *\n     * 截图方向。\n     *\n     * @eng\n     *\n     * Screen capture orientation.\n     */\n    export enum Orientation {\n        /**\n         * @中文\n         *\n         * 当前屏幕方向，也即请求截图权限时，设备的屏幕方向。\n         *\n         * @eng\n         *\n         * Current screen orientation, which is the screen orientation of the device when requesting screen capture permission.\n         */\n        CURRENT = 0,\n        /**\n         * @中文\n         *\n         * 根据设备方向动态调整截图方向。\n         *\n         * @eng\n         *\n         * Adjust screen capture orientation dynamically and automatically according to device orientation.\n         */\n        AUTO = 1,\n        /**\n         * @中文\n         *\n         * 横屏截图。\n         *\n         * @eng\n         *\n         * Landscape screen capture.\n         */\n        LANDSCAPE = 2,\n        /**\n         * @中文\n         *\n         * 竖屏截图。\n         *\n         * @eng\n         *\n         * Portrait screen capture.\n         */\n        PORTRAIT = 3\n    }\n    /**\n     * @中文\n     *\n     * 截图选项。\n     *\n     * @eng\n     *\n     * Screen capture options.\n     *\n     * @see {@link requestScreenCapture}\n     */\n    export interface ScreenCaptureOptions {\n        /**\n         * @中文\n         *\n         * 截图的宽度。默认为屏幕宽度。\n         *\n         * @eng\n         *\n         * Screen capture width. Default is screen width.\n         */\n        width?: number;\n        /**\n         * @中文\n         *\n         * 截图的高度。默认为屏幕高度。\n         *\n         * @eng\n         *\n    "
+  },
+  "accessibility_js_takeScreenshot": {
+    "takeScreenshot_found": true,
+    "uses_accessibilityGlobals_takeScreenshot": true,
+    "requires_android_11": true,
+    "returns_image_of_bitmap": true,
+    "snippet": "function takeScreenshot(displayId = 0) {\n    return __awaiter(this, void 0, void 0, function* () {\n        device_1.OS.requiresAndroidVersion(device_1.OS.ANDROID_R);\n        const service = accessibilityInternal.requiresService();\n        const bitmap = yield accessibilityGlobals.takeScreenshot(service, displayId);\n        if (!bitmap) {\n            throw new Error(\"bitmap is null\");\n        }\n        const image = image_1.Image.ofBitmap(bitmap);\n        bitmap.recycle();\n        return image;\n    });\n}\nexports.takeScreenshot = takeScreenshot;\n/**\n * @中文\n *\n * 返回当前获得焦点或活跃的窗口包名，需要注意的是，这包括悬浮窗等情况（也即如果悬浮窗获得焦点，将返回悬浮窗的包名）。没有焦点/活跃窗口或没有无障碍权限时，返回`null`。\n *\n * @param clearCache 是否清除缓存\n *\n * @eng\n *\n * Returns the package name of the currently focused or active window. It should be noted that this includes situations such as floating windows (that is, if the floating window gains focus, the package"
+  },
+  "dex": {
+    "dex_name": "classes6.dex",
+    "dex_sha256": "8fd27a1b6b6547d6a682d191eea687754444a40589dfb17bc2189e5f94e0df04",
+    "class": "Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;",
+    "superclass": "Landroid/hardware/display/VirtualDisplay$Callback;",
+    "interfaces": [
+      "Landroid/media/ImageReader$OnImageAvailableListener;"
+    ],
+    "fields": [
+      {
+        "name": "Companion",
+        "descriptor": "Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection$a;",
+        "access": "public static final"
+      },
+      {
+        "name": "handler",
+        "descriptor": "Landroid/os/Handler;",
+        "access": "private"
+      },
+      {
+        "name": "imageAvailableListener",
+        "descriptor": "Lorg/autojs/autojspro/v8/api/media/OnImageAvailableListener;",
+        "access": "private bridge"
+      },
+      {
+        "name": "imageReader",
+        "descriptor": "Landroid/media/ImageReader;",
+        "access": "private"
+      },
+      {
+        "name": "images",
+        "descriptor": "Ljava/util/HashMap;",
+        "access": "private final"
+      },
+      {
+        "name": "latestImage",
+        "descriptor": "J",
+        "access": "private"
+      },
+      {
+        "name": "mediaProjection",
+        "descriptor": "Landroid/media/projection/MediaProjection;",
+        "access": "private final"
+      },
+      {
+        "name": "orientationChangedListener",
+        "descriptor": "Lorg/autojs/autojspro/v8/api/media/OnOrientationChangedListener;",
+        "access": "private bridge"
+      },
+      {
+        "name": "stopped",
+        "descriptor": "Z",
+        "access": "private"
+      },
+      {
+        "name": "virtualDisplay",
+        "descriptor": "Landroid/hardware/display/VirtualDisplay;",
+        "access": "private"
+      }
+    ],
+    "field_refs": [
+      {
+        "method": "ensureState",
+        "offset": 0,
+        "opcode": "iget-object",
+        "output": "v0, v0, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->virtualDisplay Landroid/hardware/display/VirtualDisplay;"
+      },
+      {
+        "method": "initVirtualDisplay",
+        "offset": 0,
+        "opcode": "iget-object",
+        "output": "v0, v11, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->virtualDisplay Landroid/hardware/display/VirtualDisplay;"
+      },
+      {
+        "method": "refreshVirtualDisplay",
+        "offset": 0,
+        "opcode": "iget-object",
+        "output": "v0, v2, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->virtualDisplay Landroid/hardware/display/VirtualDisplay;"
+      },
+      {
+        "method": "stop",
+        "offset": 74,
+        "opcode": "iget-object",
+        "output": "v1, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->virtualDisplay Landroid/hardware/display/VirtualDisplay;"
+      },
+      {
+        "method": "stop",
+        "offset": 88,
+        "opcode": "iput-object",
+        "output": "v0, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->virtualDisplay Landroid/hardware/display/VirtualDisplay;"
+      }
+    ],
+    "release_refs": [
+      {
+        "method": "stop",
+        "offset": 82,
+        "opcode": "invoke-virtual",
+        "output": "v1, Landroid/hardware/display/VirtualDisplay;->release()V"
+      }
+    ],
+    "non_null_virtualDisplay_writes": [],
+    "createVirtualDisplay_context": [
+      {
+        "offset": 28,
+        "opcode": "if-nez",
+        "output": "v0, +003h"
+      },
+      {
+        "offset": 32,
+        "opcode": "return",
+        "output": "v1"
+      },
+      {
+        "offset": 34,
+        "opcode": "iget-object",
+        "output": "v2, v11, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->mediaProjection Landroid/media/projection/MediaProjection;"
+      },
+      {
+        "offset": 38,
+        "opcode": "invoke-virtual",
+        "output": "v0, Landroid/media/ImageReader;->getSurface()Landroid/view/Surface;"
+      },
+      {
+        "offset": 44,
+        "opcode": "move-result-object",
+        "output": "v8"
+      },
+      {
+        "offset": 46,
+        "opcode": "const/4",
+        "output": "v9, 0"
+      },
+      {
+        "offset": 48,
+        "opcode": "const/4",
+        "output": "v10, 0"
+      },
+      {
+        "offset": 50,
+        "opcode": "const-string",
+        "output": "v3, \"org.autojs.screen_capture\""
+      },
+      {
+        "offset": 54,
+        "opcode": "move",
+        "output": "v4, v12"
+      },
+      {
+        "offset": 56,
+        "opcode": "move",
+        "output": "v5, v13"
+      },
+      {
+        "offset": 58,
+        "opcode": "move",
+        "output": "v6, v14"
+      },
+      {
+        "offset": 60,
+        "opcode": "move",
+        "output": "v7, v15"
+      },
+      {
+        "offset": 62,
+        "opcode": "invoke-virtual/range",
+        "output": "v2 ... v10, Landroid/media/projection/MediaProjection;->createVirtualDisplay(Ljava/lang/String; I I I I Landroid/view/Surface; Landroid/hardware/display/VirtualDisplay$Callback; Landroid/os/Handler;)Landroid/hardware/display/VirtualDisplay;"
+      },
+      {
+        "offset": 68,
+        "opcode": "const/4",
+        "output": "v11, 1"
+      },
+      {
+        "offset": 70,
+        "opcode": "return",
+        "output": "v11"
+      },
+      {
+        "offset": 72,
+        "opcode": "const-string",
+        "output": "v11, \"Check failed.\""
+      },
+      {
+        "offset": 76,
+        "opcode": "invoke-static",
+        "output": "v11, Lkt;->a(Ljava/lang/String;)V"
+      },
+      {
+        "offset": 82,
+        "opcode": "return",
+        "output": "v1"
+      }
+    ],
+    "createVirtualDisplay_raw_bytes": {
+      "hex": "74 09 83 00 02 00 12 1b 0f 0b 1a 0b",
+      "code_offset": 62
+    },
+    "stop_release_context": [
+      {
+        "offset": 56,
+        "opcode": "iget-object",
+        "output": "v1, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->imageReader Landroid/media/ImageReader;"
+      },
+      {
+        "offset": 60,
+        "opcode": "if-eqz",
+        "output": "v1, +005h"
+      },
+      {
+        "offset": 64,
+        "opcode": "invoke-virtual",
+        "output": "v1, Landroid/media/ImageReader;->close()V"
+      },
+      {
+        "offset": 70,
+        "opcode": "iput-object",
+        "output": "v0, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->imageReader Landroid/media/ImageReader;"
+      },
+      {
+        "offset": 74,
+        "opcode": "iget-object",
+        "output": "v1, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->virtualDisplay Landroid/hardware/display/VirtualDisplay;"
+      },
+      {
+        "offset": 78,
+        "opcode": "if-eqz",
+        "output": "v1, +005h"
+      },
+      {
+        "offset": 82,
+        "opcode": "invoke-virtual",
+        "output": "v1, Landroid/hardware/display/VirtualDisplay;->release()V"
+      },
+      {
+        "offset": 88,
+        "opcode": "iput-object",
+        "output": "v0, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->virtualDisplay Landroid/hardware/display/VirtualDisplay;"
+      },
+      {
+        "offset": 92,
+        "opcode": "iget-object",
+        "output": "v0, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->mediaProjection Landroid/media/projection/MediaProjection;"
+      },
+      {
+        "offset": 96,
+        "opcode": "invoke-virtual",
+        "output": "v0, Landroid/media/projection/MediaProjection;->stop()V"
+      },
+      {
+        "offset": 102,
+        "opcode": "iget-object",
+        "output": "v0, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->images Ljava/util/HashMap;"
+      },
+      {
+        "offset": 106,
+        "opcode": "invoke-virtual",
+        "output": "v0, Ljava/util/HashMap;->isEmpty()Z"
+      }
+    ],
+    "fromIntent_flow": [
+      {
+        "offset": 82,
+        "opcode": "invoke-virtual",
+        "output": "v0, v1, v2, Landroid/media/projection/MediaProjectionManager;->getMediaProjection(I Landroid/content/Intent;)Landroid/media/projection/MediaProjection;"
+      },
+      {
+        "offset": 104,
+        "opcode": "invoke-direct",
+        "output": "v0, v2, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;-><init>(Landroid/media/projection/MediaProjection;)V"
+      }
+    ],
+    "register_callback_refs": [
+      {
+        "method": "initVirtualDisplay",
+        "offset": 62,
+        "opcode": "invoke-virtual/range",
+        "output": "v2 ... v10, Landroid/media/projection/MediaProjection;->createVirtualDisplay(Ljava/lang/String; I I I I Landroid/view/Surface; Landroid/hardware/display/VirtualDisplay$Callback; Landroid/os/Handler;)Landroid/hardware/display/VirtualDisplay;"
+      }
+    ],
+    "instruction_counts": {
+      "<clinit>()V": 4,
+      "<init>(Landroid/media/projection/MediaProjection;)V": 11,
+      "access$nativeReleaseImageData(J)V": 2,
+      "access$nativeToImageData(I I I I Ljava/nio/ByteBuffer;)J": 3,
+      "ensureState()V": 6,
+      "fromIntent(Landroid/content/Intent;)Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;": 26,
+      "acquireLatestImage()Ljava/lang/String;": 45,
+      "getHandler()Landroid/os/Handler;": 2,
+      "getImageAvailableListener()Lorg/autojs/autojspro/v8/api/media/OnImageAvailableListener;": 2,
+      "getOrientationChangedListener()Lorg/autojs/autojspro/v8/api/media/OnOrientationChangedListener;": 2,
+      "initVirtualDisplay(I I I I I I)Z": 25,
+      "isStopped()Z": 2,
+      "onConfigurationChanged(Landroid/content/res/Configuration;)V": 7,
+      "onImageAvailable(Landroid/media/ImageReader;)V": 4,
+      "refreshImageReader(I I I I)V": 9,
+      "refreshVirtualDisplay(I I I I I)Z": 16,
+      "releaseImage(J)V": 17,
+      "releaseImage(Ljava/lang/String;)V": 10,
+      "setHandler(Landroid/os/Handler;)V": 2,
+      "setImageAvailableListener(Lorg/autojs/autojspro/v8/api/media/OnImageAvailableListener;)V": 2,
+      "setOrientationChangedListener(Lorg/autojs/autojspro/v8/api/media/OnOrientationChangedListener;)V": 2,
+      "stop()V": 34
+    },
+    "key_method_instructions": {
+      "stop()V": [
+        {
+          "offset": 0,
+          "opcode": "iget-boolean",
+          "output": "v0, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->stopped Z"
+        },
+        {
+          "offset": 4,
+          "opcode": "if-eqz",
+          "output": "v0, +003h"
+        },
+        {
+          "offset": 8,
+          "opcode": "return-void",
+          "output": ""
+        },
+        {
+          "offset": 10,
+          "opcode": "const/4",
+          "output": "v0, 0"
+        },
+        {
+          "offset": 12,
+          "opcode": "iput-object",
+          "output": "v0, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->imageAvailableListener Lorg/autojs/autojspro/v8/api/media/OnImageAvailableListener;"
+        },
+        {
+          "offset": 16,
+          "opcode": "iput-object",
+          "output": "v0, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->orientationChangedListener Lorg/autojs/autojspro/v8/api/media/OnOrientationChangedListener;"
+        },
+        {
+          "offset": 20,
+          "opcode": "invoke-static",
+          "output": "Lcom/stardust/obf/bot_u5/c;->b()Lcom/stardust/obf/bot_u5/c;"
+        },
+        {
+          "offset": 26,
+          "opcode": "move-result-object",
+          "output": "v1"
+        },
+        {
+          "offset": 28,
+          "opcode": "invoke-virtual",
+          "output": "v1, v5, Lcom/stardust/obf/bot_u5/c;->l(Ljava/lang/Object;)V"
+        },
+        {
+          "offset": 34,
+          "opcode": "iget-wide",
+          "output": "v1, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->latestImage J"
+        },
+        {
+          "offset": 38,
+          "opcode": "const-wide/16",
+          "output": "v3, 0"
+        },
+        {
+          "offset": 42,
+          "opcode": "cmp-long",
+          "output": "v3, v1, v3"
+        },
+        {
+          "offset": 46,
+          "opcode": "if-eqz",
+          "output": "v3, +005h"
+        },
+        {
+          "offset": 50,
+          "opcode": "invoke-virtual",
+          "output": "v5, v1, v2, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->releaseImage(J)V"
+        },
+        {
+          "offset": 56,
+          "opcode": "iget-object",
+          "output": "v1, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->imageReader Landroid/media/ImageReader;"
+        },
+        {
+          "offset": 60,
+          "opcode": "if-eqz",
+          "output": "v1, +005h"
+        },
+        {
+          "offset": 64,
+          "opcode": "invoke-virtual",
+          "output": "v1, Landroid/media/ImageReader;->close()V"
+        },
+        {
+          "offset": 70,
+          "opcode": "iput-object",
+          "output": "v0, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->imageReader Landroid/media/ImageReader;"
+        },
+        {
+          "offset": 74,
+          "opcode": "iget-object",
+          "output": "v1, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->virtualDisplay Landroid/hardware/display/VirtualDisplay;"
+        },
+        {
+          "offset": 78,
+          "opcode": "if-eqz",
+          "output": "v1, +005h"
+        },
+        {
+          "offset": 82,
+          "opcode": "invoke-virtual",
+          "output": "v1, Landroid/hardware/display/VirtualDisplay;->release()V"
+        },
+        {
+          "offset": 88,
+          "opcode": "iput-object",
+          "output": "v0, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->virtualDisplay Landroid/hardware/display/VirtualDisplay;"
+        },
+        {
+          "offset": 92,
+          "opcode": "iget-object",
+          "output": "v0, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->mediaProjection Landroid/media/projection/MediaProjection;"
+        },
+        {
+          "offset": 96,
+          "opcode": "invoke-virtual",
+          "output": "v0, Landroid/media/projection/MediaProjection;->stop()V"
+        },
+        {
+          "offset": 102,
+          "opcode": "iget-object",
+          "output": "v0, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->images Ljava/util/HashMap;"
+        },
+        {
+          "offset": 106,
+          "opcode": "invoke-virtual",
+          "output": "v0, Ljava/util/HashMap;->isEmpty()Z"
+        },
+        {
+          "offset": 112,
+          "opcode": "move-result",
+          "output": "v0"
+        },
+        {
+          "offset": 114,
+          "opcode": "if-eqz",
+          "output": "v0, +006h"
+        },
+        {
+          "offset": 118,
+          "opcode": "const/4",
+          "output": "v0, 1"
+        },
+        {
+          "offset": 120,
+          "opcode": "iput-boolean",
+          "output": "v0, v5, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->stopped Z"
+        },
+        {
+          "offset": 124,
+          "opcode": "return-void",
+          "output": ""
+        },
+        {
+          "offset": 126,
+          "opcode": "const-string",
+          "output": "v5, \"Check failed.\""
+        },
+        {
+          "offset": 130,
+          "opcode": "invoke-static",
+          "output": "v5, Lkt;->a(Ljava/lang/String;)V"
+        },
+        {
+          "offset": 136,
+          "opcode": "return-void",
+          "output": ""
+        }
+      ],
+      "fromIntent(Landroid/content/Intent;)Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;": [
+        {
+          "offset": 0,
+          "opcode": "sget-object",
+          "output": "v0, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;->Companion Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection$a;"
+        },
+        {
+          "offset": 4,
+          "opcode": "invoke-static",
+          "output": "v0, Ljava/util/Objects;->requireNonNull(Ljava/lang/Object;)Ljava/lang/Object;"
+        },
+        {
+          "offset": 10,
+          "opcode": "const-string",
+          "output": "v0, \"data\""
+        },
+        {
+          "offset": 14,
+          "opcode": "invoke-static",
+          "output": "v2, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 20,
+          "opcode": "sget-object",
+          "output": "v0, Lcom/stardust/obf/bot_q1/g;->a Lcom/stardust/obf/bot_q1/g;"
+        },
+        {
+          "offset": 24,
+          "opcode": "invoke-virtual",
+          "output": "v0, Lcom/stardust/obf/bot_q1/g;->a()Landroid/app/Application;"
+        },
+        {
+          "offset": 30,
+          "opcode": "move-result-object",
+          "output": "v0"
+        },
+        {
+          "offset": 32,
+          "opcode": "const-string",
+          "output": "v1, \"media_projection\""
+        },
+        {
+          "offset": 36,
+          "opcode": "invoke-virtual",
+          "output": "v0, v1, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;"
+        },
+        {
+          "offset": 42,
+          "opcode": "move-result-object",
+          "output": "v0"
+        },
+        {
+          "offset": 44,
+          "opcode": "const-string",
+          "output": "v1, \"null cannot be cast to non-null type android.media.projection.MediaProjectionManager\""
+        },
+        {
+          "offset": 48,
+          "opcode": "invoke-static",
+          "output": "v0, v1, Lcom/stardust/obf/bot_k/b;->l(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 54,
+          "opcode": "check-cast",
+          "output": "v0, Landroid/media/projection/MediaProjectionManager;"
+        },
+        {
+          "offset": 58,
+          "opcode": "invoke-virtual",
+          "output": "v2, Landroid/content/Intent;->clone()Ljava/lang/Object;"
+        },
+        {
+          "offset": 64,
+          "opcode": "move-result-object",
+          "output": "v2"
+        },
+        {
+          "offset": 66,
+          "opcode": "const-string",
+          "output": "v1, \"null cannot be cast to non-null type android.content.Intent\""
+        },
+        {
+          "offset": 70,
+          "opcode": "invoke-static",
+          "output": "v2, v1, Lcom/stardust/obf/bot_k/b;->l(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 76,
+          "opcode": "const/4",
+          "output": "v1, -1"
+        },
+        {
+          "offset": 78,
+          "opcode": "check-cast",
+          "output": "v2, Landroid/content/Intent;"
+        },
+        {
+          "offset": 82,
+          "opcode": "invoke-virtual",
+          "output": "v0, v1, v2, Landroid/media/projection/MediaProjectionManager;->getMediaProjection(I Landroid/content/Intent;)Landroid/media/projection/MediaProjection;"
+        },
+        {
+          "offset": 88,
+          "opcode": "move-result-object",
+          "output": "v2"
+        },
+        {
+          "offset": 90,
+          "opcode": "const-string",
+          "output": "v0, \"mediaProjection\""
+        },
+        {
+          "offset": 94,
+          "opcode": "invoke-static",
+          "output": "v2, v0, Lcom/stardust/obf/bot_k/b;->m(Ljava/lang/Object; Ljava/lang/String;)V"
+        },
+        {
+          "offset": 100,
+          "opcode": "new-instance",
+          "output": "v0, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;"
+        },
+        {
+          "offset": 104,
+          "opcode": "invoke-direct",
+          "output": "v0, v2, Lorg/autojs/autojspro/v8/api/media/NativeMediaProjection;-><init>(Landroid/media/projection/MediaProjection;)V"
+        },
+        {
+          "offset": 110,
+          "opcode": "return-object",
+          "output": "v0"
+        }
+      ]
+    },
+    "checks": {
+      "target_class_found": true,
+      "virtualDisplay_field_exists": true,
+      "only_virtualDisplay_store_is_null_in_stop": true,
+      "initVirtualDisplay_calls_createVirtualDisplay": true,
+      "createVirtualDisplay_return_discarded": true,
+      "any_virtualDisplay_release_instruction_exists": true,
+      "stop_guards_release_with_field_null_check": true,
+      "mediaProjection_registerCallback_absent": true,
+      "fromIntent_gets_MediaProjection_then_constructs": true,
+      "native_stop_calls_mediaProjection_stop": true,
+      "native_stop_closes_ImageReader": true
+    },
+    "skipped": false
+  },
+  "checks": {
+    "apk_sha256_matches": true,
+    "media_js_sha256_matches": true,
+    "types_sha256_matches": true,
+    "api_index_sha256_matches": true,
+    "dex_target_class_found": true,
+    "dex_virtualDisplay_field_exists": true,
+    "dex_only_virtualDisplay_store_is_null_in_stop": true,
+    "dex_initVirtualDisplay_calls_createVirtualDisplay": true,
+    "dex_createVirtualDisplay_return_discarded": true,
+    "dex_any_virtualDisplay_release_instruction_exists": true,
+    "dex_stop_guards_release_with_field_null_check": true,
+    "dex_mediaProjection_registerCallback_absent": true,
+    "dex_fromIntent_gets_MediaProjection_then_constructs": true,
+    "dex_native_stop_calls_mediaProjection_stop": true,
+    "dex_native_stop_closes_ImageReader": true
+  }
+}

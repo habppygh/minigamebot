@@ -1,0 +1,53 @@
+{
+  "collected_at": "2026-12-28T12:50:05.0521310+08:00",
+  "read_only": true,
+  "capture_session_started": false,
+  "device_serial": "emulator-5554",
+  "package": "org.botjs.app",
+  "version_name": "1.0.4",
+  "version_code": "10004",
+  "first_install_time": "2026-12-23 20:35:36",
+  "last_update_time": "2026-12-23 20:35:36",
+  "apk_paths": [
+    "/data/app/~~grhHZGlcIL6DKAgN6cFMaQ==/org.botjs.app-oxMWFIesF4pTIpTcNk0PJA==/base.apk"
+  ],
+  "apk_size_bytes": 199859307,
+  "apk_sha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+  "virtual_display_device_info_count": 11,
+  "virtual_display_ids": [
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "display_states_count_including_primary": 12,
+  "display_state_ids": [
+    0,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+  ],
+  "script_pid": "14790",
+  "botjs_processes": [
+    "u0_a52        2496  1096 13787676 98288 0                   0 S org.botjs.app",
+    "u0_a52        2778  1096 13769884 95372 0                   0 S org.botjs.app:inputmethod",
+    "u0_a52        2815  1096 13787376 108504 0                  0 S org.botjs.app:remote",
+    "u0_a52       14790  1096 14136772 250496 0                  0 S org.botjs.app:script"
+  ],
+  "note": "Read-only dumpsys/pm/stat/sha256sum observation; no capture request or stop was invoked by this script."
+}
