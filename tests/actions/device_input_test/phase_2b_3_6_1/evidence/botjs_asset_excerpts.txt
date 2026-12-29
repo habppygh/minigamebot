@@ -1,0 +1,242 @@
+Static excerpts from Bot.js APK asset: assets/v8/built_in_modules/accessibility.js
+APK SHA-256: 07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175
+Asset bytes: 42450; Asset SHA-256: 47f4d62b9f25cd5457564d07fd83c6dba321880f5345e438a7656c9bbc7c0561
+Full asset is read-only from the APK; only selected line-numbered excerpts are reproduced here.
+
+=== globals_and_callback_class (lines 33-36) ===
+33: const android = rhino_1.Packages.android;
+34: const accessibilityGlobals = $autojs.__internals.accessibilityGlobals;
+35: const context = $autojs.androidContext;
+36: const $java = $autojs.java;
+
+=== GestureResultCallback_lookup (lines 57-59) ===
+57:     get GestureResultCallback() {
+58:         return $java.findClass('org.autojs.autojspro.v8.api.accessibility.GestureResultCallback');
+59:     }
+
+=== root/service/requiresService (lines 330-366) ===
+330:         });
+331:     }
+332:     get service() {
+333:         return accessibilityGlobals.getService();
+334:     }
+335:     get enabled() {
+336:         return this.service != null;
+337:     }
+338:     goToSettings() {
+339:         context.startActivity(new classes.Intent(classes.Settings.ACTION_ACCESSIBILITY_SETTINGS)
+340:             .addFlags(classes.Intent.FLAG_ACTIVITY_NEW_TASK));
+341:     }
+342:     enableKeyEvents() {
+343:         if (this.keyEventsEnabled) {
+344:             return this;
+345:         }
+346:         const service = this.requiresService();
+347:         service.getOnKeyObserver().addListener(this.keyListener);
+348:         this.keyEventsEnabled = true;
+349:         return this;
+350:     }
+351:     disableKeyEvents() {
+352:         var _a, _b;
+353:         if (!this.keyEventsEnabled) {
+354:             return this;
+355:         }
+356:         (_b = (_a = this.service) === null || _a === void 0 ? void 0 : _a.getOnKeyObserver()) === null || _b === void 0 ? void 0 : _b.removeListener(this.keyListener);
+357:         this.keyEventsEnabled = false;
+358:         return this;
+359:     }
+360:     requiresService(message = 'accessibility service is not enabled') {
+361:         const service = this.service;
+362:         if (!service) {
+363:             throw new Error(message);
+364:         }
+365:         return service;
+366:     }
+
+=== TAB_TIMEOUT_and_click (lines 412-433) ===
+412: const TAB_TIMEOUT = android.view.ViewConfiguration.getTapTimeout() + 50;
+413: /**
+414:  * @中文
+415:  *
+416:  * 点击屏幕上指定位置。坐标以屏幕左上角为原点，向右下增加。最大值一般等同于设备分辨率。
+417:  *
+418:  * @param x X坐标
+419:  * @param y Y坐标
+420:  *
+421:  * @eng
+422:  *
+423:  * Click on the screen at the specified position. The origin is the top left corner. The maximum value is the screen resolution.
+424:  *
+425:  * @param x X coordinate
+426:  * @param y Y coordinate
+427:  */
+428: function click(x, y) {
+429:     return __awaiter(this, void 0, void 0, function* () {
+430:         return yield press(x, y, TAB_TIMEOUT);
+431:     });
+432: }
+433: exports.click = click;
+
+=== longClick_and_press (lines 434-480) ===
+434: const LONG_PRESS_TIMEOUT = android.view.ViewConfiguration.getLongPressTimeout() + 100;
+435: /**
+436:  * @中文
+437:  *
+438:  * 长按屏幕指定位置。
+439:  *
+440:  * @param x X坐标
+441:  * @param y Y坐标
+442:  *
+443:  * @eng
+444:  *
+445:  * Long press the screen at the specified position.
+446:  *
+447:  * @param x X coordinate
+448:  * @param y Y coordinate
+449:  */
+450: function longClick(x, y) {
+451:     return __awaiter(this, void 0, void 0, function* () {
+452:         return yield press(x, y, LONG_PRESS_TIMEOUT);
+453:     });
+454: }
+455: exports.longClick = longClick;
+456: /**
+457:  * @中文
+458:  *
+459:  * 按住屏幕指定位置一段时间。
+460:  *
+461:  * @param x X坐标
+462:  * @param y Y坐标
+463:  * @param duration 按住时长，单位毫秒
+464:  * @returns 返回是否运行成功的Promise。运行完成时触发。
+465:  *
+466:  * @eng
+467:  *
+468:  * Press the screen at the specified position for a certain time.
+469:  *
+470:  * @param x X coordinate
+471:  * @param y Y coordinate
+472:  * @param duration Press time, in milliseconds
+473:  * @returns A Promise that resolves to whether the gesture is successful.
+474:  */
+475: function press(x, y, duration) {
+476:     return __awaiter(this, void 0, void 0, function* () {
+477:         return yield performGesture([{ x, y }], duration);
+478:     });
+479: }
+480: exports.press = press;
+
+=== swipe_performGesture_performGestures (lines 504-573) ===
+504: function swipe(x1, y1, x2, y2, duration) {
+505:     return __awaiter(this, void 0, void 0, function* () {
+506:         return yield performGesture([{ x: x1, y: y1 }, { x: x2, y: y2 }], duration);
+507:     });
+508: }
+509: exports.swipe = swipe;
+510: /**
+511:  * @中文
+512:  *
+513:  * 模拟手势。依次滑动多个点的折线路径，可通过大量点来模拟曲线。
+514:  *
+515:  * @param points 路径，由点的数组构成。
+516:  * @param duration 滑动时长，单位毫秒。
+517:  * @param delay 滑动开始延迟，单位毫秒。
+518:  * @returns 返回是否运行成功的Promise。
+519:  *
+520:  * @eng
+521:  *
+522:  * Simulate gesture.
+523:  *
+524:  * @param points Path, represented by an array of points.
+525:  * @param duration Swipe time, in milliseconds.
+526:  * @param delay Swipe start delay, in milliseconds.
+527:  * @returns A Promise that resolves to whether the gesture is successful.
+528:  */
+529: function performGesture(points, duration, delay = 0) {
+530:     return __awaiter(this, void 0, void 0, function* () {
+531:         return yield performGestures([new StrokeDescription(points, duration, delay)]);
+532:     });
+533: }
+534: exports.performGesture = performGesture;
+535: /**
+536:  * @中文
+537:  *
+538:  * 同时模拟多个手势。
+539:  *
+540:  * @param gestures 手势数组。
+541:  *
+542:  * @eng
+543:  *
+544:  * Simulate multiple gestures.
+545:  *
+546:  * @param gestures Gesture array.
+547:  */
+548: function performGestures(gestures) {
+549:     device_1.OS.requiresAndroidVersion(device_1.OS.ANDROID_N);
+550:     if (gestures.length === 0) {
+551:         throw new Error('gestures must be non-empty');
+552:     }
+553:     const service = accessibilityInternal.requiresService();
+554:     const builder = new android.accessibilityservice.GestureDescription.Builder();
+555:     gestures.forEach(gesture => {
+556:         builder.addStroke(gesture.toAndroidStrokeDescription());
+557:     });
+558:     const gestureDescription = builder.build();
+559:     return (0, lang_1.promise)((resolve) => {
+560:         const succeed = service.dispatchGesture(gestureDescription, new classes.GestureResultCallback({
+561:             onCompleted: function () {
+562:                 resolve(true);
+563:             },
+564:             onCancelled: function () {
+565:                 resolve(false);
+566:             }
+567:         }), (0, engines_1.myEngine)().handler);
+568:         if (!succeed) {
+569:             resolve(false);
+570:         }
+571:     });
+572: }
+573: exports.performGestures = performGestures;
+
+=== performGlobalAction (lines 589-597) ===
+589: function performGlobalAction(action) {
+590:     const service = accessibilityInternal.requiresService();
+591:     if (typeof (action) === 'number') {
+592:         return service.performGlobalAction(action);
+593:     }
+594:     const actionUpperCase = action.toUpperCase();
+595:     return service.performGlobalAction(android.accessibilityservice.AccessibilityService[`GLOBAL_ACTION_${actionUpperCase}`]);
+596: }
+597: exports.performGlobalAction = performGlobalAction;
+
+=== StrokeDescription (lines 1176-1205) ===
+1176:     constructor(points, duration, delay = 0) {
+1177:         if (points.length === 0) {
+1178:             throw new Error('points array must be non-empty');
+1179:         }
+1180:         this.points = points;
+1181:         this.duration = duration;
+1182:         this.delay = delay;
+1183:     }
+1184:     /**
+1185:      * @中文
+1186:      *
+1187:      * 转换为安卓手势描述
+1188:      *
+1189:      * @returns 安卓手势描述
+1190:      *
+1191:      * @eng
+1192:      *
+1193:      * Convert to Android gesture description
+1194:      *
+1195:      * @returns Android gesture description
+1196:      */
+1197:     toAndroidStrokeDescription() {
+1198:         const path = new android.graphics.Path();
+1199:         path.moveTo(this.points[0].x, this.points[0].y);
+1200:         for (let i = 1; i < this.points.length; i++) {
+1201:             const point = this.points[i];
+1202:             path.lineTo(point.x, point.y);
+1203:         }
+1204:         return new android.accessibilityservice.GestureDescription.StrokeDescription(path, this.delay, this.duration);
+1205:     }

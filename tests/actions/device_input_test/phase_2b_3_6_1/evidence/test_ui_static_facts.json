@@ -1,0 +1,272 @@
+{
+  "source_files": {
+    "tests\\actions\\device_readiness_audit\\phase_2b_3_5\\app\\src\\main\\java\\org\\minigamebot\\testui\\SafetyTestActivity.java": "b3ed101159decbc2d94e4adef09ca1d85e1c76f00f68d1c88906108f829df068",
+    "tests\\actions\\device_readiness_audit\\phase_2b_3_5\\app\\src\\main\\res\\layout\\activity_safety_test.xml": "88111d51858844ec1a89494ee28a28169e511081705aa46720f30e86457b40ab",
+    "tests\\actions\\device_readiness_audit\\phase_2b_3_5\\app\\src\\main\\AndroidManifest.xml": "004375d0492326fcb1d30962573e0f23e78072525156438e13a81fffc5a9eae9",
+    "tests\\actions\\device_readiness_audit\\phase_2b_3_5\\apk_manifest_audit.json": "84d1c84ac43810d06abaf6ff5610ca0518f3bf1667b96c6f17f491b602504db8",
+    "tests\\actions\\device_readiness_audit\\phase_2b_3_5\\apk_static_audit.md": "369c894bdf187523d93d4a18113edefa70828bedfd1daec8032a18dc4c161741",
+    "tests\\actions\\device_readiness_audit\\phase_2b_3_5\\app\\build\\outputs\\apk\\release\\app-release.apk": "3b82f10eb8c06a95f1e20d3c34875678ae71f5e5c09e56a3543f0b2f740cc666",
+    "tests/actions/device_readiness_audit/phase_2b_3_5/ui_tree_readonly_result.json": "abd8e37c3ee421c1e72b3903696a98289f0425cecb416ce8e832ce3b02f9615c"
+  },
+  "recorded_target": {
+    "id": "btnClick",
+    "bounds": {
+      "left": 48,
+      "top": 184,
+      "right": 672,
+      "bottom": 296
+    },
+    "point": {
+      "x": 360,
+      "y": 240
+    },
+    "pointInsideBounds": true,
+    "isCenter": true,
+    "preflightTarget": {
+      "targetId": "btnClick",
+      "targetCount": 1,
+      "missingTargets": [],
+      "duplicateTargets": [],
+      "targetBounds": {
+        "left": 48,
+        "top": 184,
+        "right": 672,
+        "bottom": 296,
+        "width": 624,
+        "height": 112,
+        "centerX": 360,
+        "centerY": 240
+      },
+      "boundsExact": true,
+      "point": {
+        "x": 360,
+        "y": 240
+      },
+      "pointInsideAllowedBounds": true,
+      "clickable": true,
+      "longClickable": false,
+      "enabled": true,
+      "visibleToUser": true,
+      "initialClick0": true,
+      "initialLastEventNone": true,
+      "otherCountsZero": true
+    },
+    "finalTarget": {
+      "text": "CLICK TARGET\nCLICK_COUNT=0",
+      "contentDescription": "btnClick CLICK_COUNT=0",
+      "bounds": {
+        "left": 48,
+        "top": 184,
+        "right": 672,
+        "bottom": 296,
+        "width": 624,
+        "height": 112,
+        "centerX": 360,
+        "centerY": 240
+      },
+      "clickable": true,
+      "enabled": true,
+      "visibleToUser": true
+    }
+  },
+  "source_review": {
+    "listener_snippet_lines_72_79": "72:         btnClick.setOnClickListener(new View.OnClickListener() {\n73:             @Override\n74:             public void onClick(View v) {\n75:                 clickCount += 1;\n76:                 lastEvent = \"CLICK\";\n77:                 renderState();\n78:             }\n79:         });",
+    "renderState_snippet_lines_276_303": "276:     private void renderState() {\n277:         String clickStr = \"CLICK_COUNT=\" + clickCount;\n278:         String longStr = \"LONG_COUNT=\" + longCount;\n279:         String pressStr = pressStatsText();\n280:         String gestureStr = gestureStatsText();\n281:         String statusStr = statusText();\n282: \n283:         tvStatus.setText(statusStr);\n284:         tvStatus.setContentDescription(\"tvStatus \" + statusStr);\n285: \n286:         btnClick.setText(\"CLICK TARGET\\n\" + clickStr);\n287:         btnClick.setContentDescription(\"btnClick \" + clickStr);\n288:         tvClickCount.setText(clickStr);\n289:         tvClickCount.setContentDescription(\"tvClickCount \" + clickStr);\n290: \n291:         btnLongPress.setText(\"LONG PRESS TARGET\\n\" + longStr);\n292:         btnLongPress.setContentDescription(\"btnLongPress \" + longStr);\n293:         tvLongCount.setText(longStr);\n294:         tvLongCount.setContentDescription(\"tvLongCount \" + longStr);\n295: \n296:         viewPressPad.setContentDescription(\"viewPressPad \" + pressStr);\n297:         tvPressStats.setText(pressStr);\n298:         tvPressStats.setContentDescription(\"tvPressStats \" + pressStr);\n299: \n300:         viewGesturePad.setContentDescription(\"viewGesturePad \" + gestureStr);\n301:         tvGestureStats.setText(gestureStr);\n302:         tvGestureStats.setContentDescription(\"tvGestureStats \" + gestureStr);\n303:     }",
+    "xml_btnClick_lines_30_41": "30:     <Button\n31:         android:id=\"@+id/btnClick\"\n32:         android:layout_width=\"match_parent\"\n33:         android:layout_height=\"56dp\"\n34:         android:paddingTop=\"4dp\"\n35:         android:paddingBottom=\"4dp\"\n36:         android:textSize=\"13sp\"\n37:         android:textAllCaps=\"false\"\n38:         android:clickable=\"true\"\n39:         android:focusable=\"true\"\n40:         android:text=\"CLICK TARGET&#10;CLICK_COUNT=0\"\n41:         android:contentDescription=\"btnClick CLICK_COUNT=0\" />",
+    "manifest_lines_1_17": "1: <?xml version=\"1.0\" encoding=\"utf-8\"?>\n2: <manifest xmlns:android=\"http://schemas.android.com/apk/res/android\">\n3: \n4:     <application\n5:         android:allowBackup=\"false\"\n6:         android:label=\"@string/app_name\"\n7:         android:supportsRtl=\"true\"\n8:         android:theme=\"@android:style/Theme.Material.Light.NoActionBar\"\n9:         android:usesCleartextTraffic=\"false\">\n10:         <activity\n11:             android:name=\".SafetyTestActivity\"\n12:             android:exported=\"true\"\n13:             android:label=\"@string/app_name\"\n14:             android:screenOrientation=\"portrait\" />\n15:     </application>\n16: \n17: </manifest>",
+    "patterns": {
+      "setOnClickListener_count": 2,
+      "setOnTouchListener_count": 2,
+      "setEnabled_false_present": false,
+      "setVisibility_present": false,
+      "WindowManager_present": false,
+      "dispatchGesture_present": false,
+      "performAction_present": false,
+      "MotionEvent_obtain_or_inject_present": false
+    },
+    "listenerLocations": {
+      "btnClick_setOnClickListener": "SafetyTestActivity.java lines 72-79",
+      "btnLongPress_setOnLongClickListener": "SafetyTestActivity.java lines 81-89",
+      "btnLongPress_setOnClickListener": "SafetyTestActivity.java lines 91-98",
+      "viewPressPad_setOnTouchListener": "SafetyTestActivity.java lines 100-131",
+      "viewGesturePad_setOnTouchListener": "SafetyTestActivity.java lines 133-221",
+      "root_or_parent_touch_listener": "none in source"
+    }
+  },
+  "apk_static_audit": {
+    "apkSha256": "3b82f10eb8c06a95f1e20d3c34875678ae71f5e5c09e56a3543f0b2f740cc666",
+    "apkSizeBytes": 13004,
+    "overallStatus": "PASS",
+    "checks": [
+      {
+        "id": "PKG",
+        "item": "package 与 whitelist 一致",
+        "expected": "org.minigamebot.testui",
+        "actual": "org.minigamebot.testui",
+        "result": "PASS"
+      },
+      {
+        "id": "VER",
+        "item": "versionCode/versionName 可读且非空",
+        "expected": "versionCode=1, versionName=1.0.0",
+        "actual": {
+          "versionCode": 1,
+          "versionName": "1.0.0"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "SDK",
+        "item": "minSdk / targetSdk 符合设计",
+        "expected": "minSdk=24, targetSdk=32, compileSdk=34",
+        "actual": {
+          "minSdk": 24,
+          "targetSdk": 32,
+          "compileSdk": 34
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "PERM",
+        "item": "无任何 uses-permission 声明",
+        "expected": "[]",
+        "actual": {
+          "permissions": [],
+          "usesPermissionElements": 0
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "NET",
+        "item": "无 INTERNET 权限",
+        "expected": false,
+        "actual": false,
+        "result": "PASS"
+      },
+      {
+        "id": "DANGER",
+        "item": "无危险权限",
+        "expected": "[]",
+        "actual": [],
+        "result": "PASS"
+      },
+      {
+        "id": "COMP",
+        "item": "无 service / receiver / provider",
+        "expected": "0/0/0",
+        "actual": {
+          "services": 0,
+          "receivers": 0,
+          "providers": 0
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "ACT",
+        "item": "仅一个 Activity 且为唯一 whitelist Activity",
+        "expected": "org.minigamebot.testui.SafetyTestActivity",
+        "actual": {
+          "activityElements": 1,
+          "activityName": "org.minigamebot.testui.SafetyTestActivity"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "EXPORT",
+        "item": "唯一 Activity exported=true（供显式启动）",
+        "expected": "1 exported true",
+        "actual": {
+          "exportedTrueCount": 1,
+          "exportedFalseCount": 0
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "HARDEN",
+        "item": "release 非 debuggable，allowBackup=false，cleartext=false",
+        "expected": "debuggable=false, allowBackup=false, cleartext=false",
+        "actual": {
+          "debuggable": false,
+          "allowBackup": false,
+          "cleartext": false
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "DEPS",
+        "item": "无运行时第三方依赖",
+        "expected": "No dependencies",
+        "actual": [],
+        "result": "PASS"
+      },
+      {
+        "id": "CONTENT",
+        "item": "APK 条目仅含最小原生应用内容，无 native libs、无额外资产/组件",
+        "expected": "no lib/, no unexpected entries",
+        "actual": {
+          "entries": [
+            "META-INF/com/android/build/gradle/app-metadata.properties",
+            "META-INF/version-control-info.textproto",
+            "classes.dex",
+            "AndroidManifest.xml",
+            "res/9f.xml",
+            "resources.arsc"
+          ],
+          "hasNativeLibs": false,
+          "hasUnexpectedEntries": false
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "SIGN",
+        "item": "APK 签名验证通过（本地测试用 debug 证书）",
+        "expected": "verified v2; Android Debug cert",
+        "actual": {
+          "signatureVerified": true,
+          "v1": false,
+          "v2": true,
+          "v3": false,
+          "signerDN": "C=US, O=Android, CN=Android Debug",
+          "certSha256": "3ad30c88f09abf122c7e6b46f1f75e4ad52c26e04256b2f6118d10b62ecc707a"
+        },
+        "result": "PASS"
+      },
+      {
+        "id": "SHA",
+        "item": "APK SHA-256 已记录",
+        "expected": "64 hex chars",
+        "actual": "3b82f10eb8c06a95f1e20d3c34875678ae71f5e5c09e56a3543f0b2f740cc666",
+        "result": "PASS"
+      }
+    ],
+    "manifest": {
+      "activities": [
+        {
+          "name": "org.minigamebot.testui.SafetyTestActivity",
+          "exported": true,
+          "screenOrientation": "portrait",
+          "screenOrientationCode": 1
+        }
+      ],
+      "activityElementCount": 1,
+      "exportedTrueCount": 1,
+      "exportedFalseCount": 0,
+      "services": [],
+      "receivers": [],
+      "providers": [],
+      "permissions": [],
+      "usesPermissionElementCount": 0,
+      "internetPermissionDeclared": false,
+      "debuggable": false,
+      "allowBackup": false,
+      "usesCleartextTraffic": false
+    },
+    "sourceSafetyReview": {
+      "language": "Java",
+      "framework": "Android SDK native views only",
+      "externalDependencies": "none",
+      "networkOrPersistenceOrBackgroundInputSourceFound": false,
+      "note": "仅使用 android.app.Activity、android.view.View/MotionEvent、android.widget.Button/TextView；未发现网络、存储、SharedPreferences、SQLite、后台服务、悬浮窗或输入注入代码；无自动触摸/手势。"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "androidJarEntry": "assets/aapt/android.jar",
+  "androidJarSizeBytes": 26467929,
+  "androidJarSha256": "cdc1846376a14b0370cc63454a129606b4a52cc50ada75ef0d4cf956b1ad2daa",
+  "note": "Capability constants and final method flags are parsed from the APK-bundled compile stub android.jar.",
+  "AccessibilityServiceInfo_capabilities": {
+    "CAPABILITY_CAN_CONTROL_MAGNIFICATION": 16,
+    "CAPABILITY_CAN_PERFORM_GESTURES": 32,
+    "CAPABILITY_CAN_REQUEST_ENHANCED_WEB_ACCESSIBILITY": 4,
+    "CAPABILITY_CAN_REQUEST_FILTER_KEY_EVENTS": 8,
+    "CAPABILITY_CAN_REQUEST_FINGERPRINT_GESTURES": 64,
+    "CAPABILITY_CAN_REQUEST_TOUCH_EXPLORATION": 2,
+    "CAPABILITY_CAN_RETRIEVE_WINDOW_CONTENT": 1
+  },
+  "AccessibilityService_gesture_related_methods": {
+    "onGesture(I)Z": {
+      "access_flags_hex": "0x4",
+      "final": false
+    },
+    "getRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;": {
+      "access_flags_hex": "0x1",
+      "final": false
+    },
+    "getFingerprintGestureController()Landroid/accessibilityservice/FingerprintGestureController;": {
+      "access_flags_hex": "0x11",
+      "final": true
+    },
+    "dispatchGesture(Landroid/accessibilityservice/GestureDescription;Landroid/accessibilityservice/AccessibilityService$GestureResultCallback;Landroid/os/Handler;)Z": {
+      "access_flags_hex": "0x11",
+      "final": true
+    },
+    "performGlobalAction(I)Z": {
+      "access_flags_hex": "0x11",
+      "final": true
+    }
+  },
+  "dumpsys_phase_2b_3_6": {
+    "source": "tests\\actions\\device_input_test\\phase_2b_3_6\\evidence\\run1\\pre_dumpsys_accessibility_relevant.txt",
+    "source_sha256": "8e7d303e3cb8491021acd9e0eb05fe9027b3a3693285efcd9710d95ace3b768b",
+    "botjs_line": "                     Service[label=Bot.js, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=41, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
+    "botjs_capabilities_decimal": 41,
+    "botjs_capabilities_hex": "0x29",
+    "CAPABILITY_CAN_PERFORM_GESTURES_constant": 32,
+    "capabilities_has_canPerformGestures": true
+  }
+}

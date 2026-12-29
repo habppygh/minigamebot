@@ -1,0 +1,60 @@
+{
+  "phase": "Phase 2B.3.6.1 — Accessibility Click Static Root-Cause Investigation",
+  "analysisMode": "STATIC_ONLY_NO_DEVICE",
+  "baselineCommit": "830a2a783c5abfc985818b27edd34829d43e849e",
+  "botjs": {
+    "apkPath": "D:\\botjs\\audit\\org.botjs.app-1.0.4-base.apk",
+    "apkSizeBytes": 199859307,
+    "apkSha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+    "versionName": "1.0.4",
+    "versionCode": 10004,
+    "assetEntry": "assets/v8/built_in_modules/accessibility.js",
+    "assetSizeBytes": 42450,
+    "assetSha256": "47f4d62b9f25cd5457564d07fd83c6dba321880f5345e438a7656c9bbc7c0561",
+    "priorExtractedCopyPath": "D:\\botjs\\audit\\binding\\accessibility.js",
+    "priorExtractedCopySha256": "47f4d62b9f25cd5457564d07fd83c6dba321880f5345e438a7656c9bbc7c0561",
+    "priorExtractedCopyMatchesApkAsset": true,
+    "rootDexFiles": [
+      "classes.dex",
+      "classes2.dex",
+      "classes3.dex",
+      "classes4.dex",
+      "classes5.dex",
+      "classes6.dex",
+      "classes7.dex",
+      "classes8.dex",
+      "classes9.dex",
+      "classes10.dex",
+      "classes11.dex",
+      "classes12.dex",
+      "classes13.dex",
+      "classes14.dex"
+    ],
+    "rootDexCount": 14
+  },
+  "bundledTemplateApk": {
+    "entry": "assets/template/template.apk",
+    "sizeBytes": 24787236,
+    "sha256": "94d1587ae7ec1a328e4626a197ff5bfda5ce0b32b65ef570035527be22cbd4a8",
+    "package": "com.template.cn",
+    "versionName": "1.0.1"
+  },
+  "androidJar": {
+    "entry": "assets/aapt/android.jar",
+    "sizeBytes": 26467929,
+    "sha256": "cdc1846376a14b0370cc63454a129606b4a52cc50ada75ef0d4cf956b1ad2daa"
+  },
+  "repoBaselineFileHashes": {
+    "platform/actions.js": "7b0589ec53f531c652a9ef085c05eeca730613821f58e6046bc977c91afb800d",
+    "platform/device.js": "1c2e5e7889147c19e73cb1bc8ffa62030365e6f2f994ee67781e962084bfc920"
+  },
+  "phase2b35TestUiApk": {
+    "path": "tests\\actions\\device_readiness_audit\\phase_2b_3_5\\app\\build\\outputs\\apk\\release\\app-release.apk",
+    "sizeBytes": 13004,
+    "sha256": "3b82f10eb8c06a95f1e20d3c34875678ae71f5e5c09e56a3543f0b2f740cc666",
+    "matchesPhase2b35Audit": true
+  },
+  "generatedBy": "evidence/collect_static_evidence.py",
+  "deviceAccess": "NONE",
+  "inputApiCalls": "NONE"
+}

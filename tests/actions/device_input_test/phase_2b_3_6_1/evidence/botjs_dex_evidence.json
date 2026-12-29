@@ -1,0 +1,3009 @@
+{
+  "apk_sha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+  "root_dex": {
+    "dex_files": [
+      {
+        "dex": "classes.dex",
+        "size_bytes": 8359648,
+        "sha256": "30e0b9c4f5bb58749d7a741c2702eccaaa48f94e184ca7e7c34eb7dd2e5c012b",
+        "class_count": 4657
+      },
+      {
+        "dex": "classes2.dex",
+        "size_bytes": 9172940,
+        "sha256": "cb497b3b95b713bc8ddbca0e5f3665226dc53f9955128cd3b550ba5e471f8ecb",
+        "class_count": 5765
+      },
+      {
+        "dex": "classes3.dex",
+        "size_bytes": 7196860,
+        "sha256": "5dda933cd84c9ce11ccbf42ab5413539a30dfae81de5ecfe437f0551391d80e3",
+        "class_count": 4342
+      },
+      {
+        "dex": "classes4.dex",
+        "size_bytes": 7117016,
+        "sha256": "479e0513b4b1e2b6bac6db224b05f503fcbeb3132cfafa8f8f6d69d108ffa744",
+        "class_count": 4957
+      },
+      {
+        "dex": "classes5.dex",
+        "size_bytes": 2989020,
+        "sha256": "7426ff42846d2fab8fea68578606de95020ac2562e6b9d7f80e7044606249394",
+        "class_count": 1207
+      },
+      {
+        "dex": "classes6.dex",
+        "size_bytes": 2893736,
+        "sha256": "8fd27a1b6b6547d6a682d191eea687754444a40589dfb17bc2189e5f94e0df04",
+        "class_count": 1569
+      },
+      {
+        "dex": "classes7.dex",
+        "size_bytes": 7739272,
+        "sha256": "5833d68102e3564ff8a7cdf83e7809583f72308584b0f459aa5c0a8dcfb6c213",
+        "class_count": 5359
+      },
+      {
+        "dex": "classes8.dex",
+        "size_bytes": 6265944,
+        "sha256": "7da2ae8aa6ef7b2ce37b12349e4dfa6567864e6dff9d920d666c1f3c0d737bf1",
+        "class_count": 3487
+      },
+      {
+        "dex": "classes9.dex",
+        "size_bytes": 3534844,
+        "sha256": "53e85dfc7aa8ab618419e98f5edaaf2f66ad86417c41f00d0a1f251aaef32d45",
+        "class_count": 2757
+      },
+      {
+        "dex": "classes10.dex",
+        "size_bytes": 5144788,
+        "sha256": "6da8b26a27ab86f4a4827da28cafc06cff48e2acc2e7c46c3c466c79c40ef658",
+        "class_count": 4984
+      },
+      {
+        "dex": "classes11.dex",
+        "size_bytes": 5649104,
+        "sha256": "0b9accb530e7a4c0348c9c78ff18620870eaed2f72717abea03d699bcc0b153b",
+        "class_count": 5670
+      },
+      {
+        "dex": "classes12.dex",
+        "size_bytes": 4527464,
+        "sha256": "de0d24db043d730fd28f92ec520db09f899e741c7a07b7b89b8c3f3903f4b98f",
+        "class_count": 4611
+      },
+      {
+        "dex": "classes13.dex",
+        "size_bytes": 3455324,
+        "sha256": "c9a4b6833f0bcea200d259ce12708ab1c4827b11072c8ae209f4fb6c5da7c0b8",
+        "class_count": 3648
+      },
+      {
+        "dex": "classes14.dex",
+        "size_bytes": 2890744,
+        "sha256": "77e50a6c8d6b8a14ceb6f130f3464e500b84afdba777c987bd7b6ccabe3b92a5",
+        "class_count": 5059
+      }
+    ],
+    "classes_defining_dispatchGesture": [],
+    "classes_defining_stardust_AccessibilityService": [],
+    "dex_entries_referencing_stardust_AccessibilityService": [
+      "classes.dex",
+      "classes3.dex",
+      "classes6.dex",
+      "classes7.dex",
+      "classes8.dex"
+    ],
+    "classes_defining_GestureResultCallback": [
+      "classes7.dex"
+    ],
+    "classes_defining_NoMemoryLeakAccessibilityService": [
+      "classes.dex"
+    ]
+  },
+  "classes": {
+    "NoMemoryLeakAccessibilityService": {
+      "dex_file": "classes.dex",
+      "class": "Landroid/accessibilityservice/NoMemoryLeakAccessibilityService;",
+      "superclass": "Landroid/accessibilityservice/AccessibilityService;",
+      "methods": {
+        "<init>()V": {
+          "name": "<init>",
+          "descriptor": "()V",
+          "access": "public constructor",
+          "instruction_count": 25,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-direct",
+              "output": "v3, Landroid/accessibilityservice/AccessibilityService;-><init>()V"
+            },
+            {
+              "index": 1,
+              "opcode": "const-class",
+              "output": "v0, Landroid/accessibilityservice/AccessibilityService;"
+            },
+            {
+              "index": 2,
+              "opcode": "const-string",
+              "output": "v1, \"mGestureStatusCallbackSequence\""
+            },
+            {
+              "index": 3,
+              "opcode": "invoke-virtual",
+              "output": "v0, v1, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;"
+            },
+            {
+              "index": 4,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 5,
+              "opcode": "iput-object",
+              "output": "v1, v3, Landroid/accessibilityservice/NoMemoryLeakAccessibilityService;->mGestureStatusCallbackSequence Ljava/lang/reflect/Field;"
+            },
+            {
+              "index": 6,
+              "opcode": "const/4",
+              "output": "v2, 1"
+            },
+            {
+              "index": 7,
+              "opcode": "invoke-virtual",
+              "output": "v1, v2, Ljava/lang/reflect/AccessibleObject;->setAccessible(Z)V"
+            },
+            {
+              "index": 8,
+              "opcode": "const-string",
+              "output": "v1, \"mGestureStatusCallbackInfos\""
+            },
+            {
+              "index": 9,
+              "opcode": "invoke-virtual",
+              "output": "v0, v1, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;"
+            },
+            {
+              "index": 10,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 11,
+              "opcode": "iput-object",
+              "output": "v1, v3, Landroid/accessibilityservice/NoMemoryLeakAccessibilityService;->mGestureStatusCallbackInfos Ljava/lang/reflect/Field;"
+            },
+            {
+              "index": 12,
+              "opcode": "invoke-virtual",
+              "output": "v1, v2, Ljava/lang/reflect/AccessibleObject;->setAccessible(Z)V"
+            },
+            {
+              "index": 13,
+              "opcode": "const-string",
+              "output": "v1, \"mLock\""
+            },
+            {
+              "index": 14,
+              "opcode": "invoke-virtual",
+              "output": "v0, v1, Ljava/lang/Class;->getDeclaredField(Ljava/lang/String;)Ljava/lang/reflect/Field;"
+            },
+            {
+              "index": 15,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 16,
+              "opcode": "invoke-virtual",
+              "output": "v0, v2, Ljava/lang/reflect/AccessibleObject;->setAccessible(Z)V"
+            },
+            {
+              "index": 17,
+              "opcode": "invoke-virtual",
+              "output": "v0, v3, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;"
+            },
+            {
+              "index": 18,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 19,
+              "opcode": "goto",
+              "output": "+6h"
+            },
+            {
+              "index": 20,
+              "opcode": "move-exception",
+              "output": "v0"
+            },
+            {
+              "index": 21,
+              "opcode": "invoke-virtual",
+              "output": "v0, Ljava/lang/Throwable;->printStackTrace()V"
+            },
+            {
+              "index": 22,
+              "opcode": "const/4",
+              "output": "v0, 0"
+            },
+            {
+              "index": 23,
+              "opcode": "iput-object",
+              "output": "v0, v3, Landroid/accessibilityservice/NoMemoryLeakAccessibilityService;->mLock Ljava/lang/Object;"
+            },
+            {
+              "index": 24,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "dispatchGestureNoMemoryLeak(Ljava/lang/Object; Ljava/lang/Object; Landroid/os/Handler;)I": {
+          "name": "dispatchGestureNoMemoryLeak",
+          "descriptor": "(Ljava/lang/Object; Ljava/lang/Object; Landroid/os/Handler;)I",
+          "access": "public synchronized",
+          "instruction_count": 35,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "monitor-enter",
+              "output": "v2"
+            },
+            {
+              "index": 1,
+              "opcode": "iget-object",
+              "output": "v0, v2, Landroid/accessibilityservice/NoMemoryLeakAccessibilityService;->mLock Ljava/lang/Object;"
+            },
+            {
+              "index": 2,
+              "opcode": "const/4",
+              "output": "v1, -1"
+            },
+            {
+              "index": 3,
+              "opcode": "if-nez",
+              "output": "v0, +00dh"
+            },
+            {
+              "index": 4,
+              "opcode": "check-cast",
+              "output": "v3, Landroid/accessibilityservice/GestureDescription;"
+            },
+            {
+              "index": 5,
+              "opcode": "check-cast",
+              "output": "v4, Landroid/accessibilityservice/AccessibilityService$GestureResultCallback;"
+            },
+            {
+              "index": 6,
+              "opcode": "invoke-virtual",
+              "output": "v2, v3, v4, v5, Landroid/accessibilityservice/AccessibilityService;->dispatchGesture(Landroid/accessibilityservice/GestureDescription; Landroid/accessibilityservice/AccessibilityService$GestureResultCallback; Landroid/os/Handler;)Z"
+            },
+            {
+              "index": 7,
+              "opcode": "monitor-exit",
+              "output": "v2"
+            },
+            {
+              "index": 8,
+              "opcode": "return",
+              "output": "v1"
+            },
+            {
+              "index": 9,
+              "opcode": "move-exception",
+              "output": "v3"
+            },
+            {
+              "index": 10,
+              "opcode": "goto",
+              "output": "+23h"
+            },
+            {
+              "index": 11,
+              "opcode": "monitor-enter",
+              "output": "v0"
+            },
+            {
+              "index": 12,
+              "opcode": "check-cast",
+              "output": "v3, Landroid/accessibilityservice/GestureDescription;"
+            },
+            {
+              "index": 13,
+              "opcode": "check-cast",
+              "output": "v4, Landroid/accessibilityservice/AccessibilityService$GestureResultCallback;"
+            },
+            {
+              "index": 14,
+              "opcode": "invoke-virtual",
+              "output": "v2, v3, v4, v5, Landroid/accessibilityservice/AccessibilityService;->dispatchGesture(Landroid/accessibilityservice/GestureDescription; Landroid/accessibilityservice/AccessibilityService$GestureResultCallback; Landroid/os/Handler;)Z"
+            },
+            {
+              "index": 15,
+              "opcode": "iget-object",
+              "output": "v3, v2, Landroid/accessibilityservice/NoMemoryLeakAccessibilityService;->mGestureStatusCallbackSequence Ljava/lang/reflect/Field;"
+            },
+            {
+              "index": 16,
+              "opcode": "invoke-virtual",
+              "output": "v3, v2, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;"
+            },
+            {
+              "index": 17,
+              "opcode": "move-result-object",
+              "output": "v3"
+            },
+            {
+              "index": 18,
+              "opcode": "check-cast",
+              "output": "v3, Ljava/lang/Integer;"
+            },
+            {
+              "index": 19,
+              "opcode": "invoke-virtual",
+              "output": "v3, Ljava/lang/Integer;->intValue()I"
+            },
+            {
+              "index": 20,
+              "opcode": "move-result",
+              "output": "v3"
+            },
+            {
+              "index": 21,
+              "opcode": "monitor-exit",
+              "output": "v0"
+            },
+            {
+              "index": 22,
+              "opcode": "monitor-exit",
+              "output": "v2"
+            },
+            {
+              "index": 23,
+              "opcode": "return",
+              "output": "v3"
+            },
+            {
+              "index": 24,
+              "opcode": "move-exception",
+              "output": "v3"
+            },
+            {
+              "index": 25,
+              "opcode": "goto",
+              "output": "+8h"
+            },
+            {
+              "index": 26,
+              "opcode": "move-exception",
+              "output": "v3"
+            },
+            {
+              "index": 27,
+              "opcode": "invoke-virtual",
+              "output": "v3, Ljava/lang/Throwable;->printStackTrace()V"
+            },
+            {
+              "index": 28,
+              "opcode": "monitor-exit",
+              "output": "v0"
+            },
+            {
+              "index": 29,
+              "opcode": "monitor-exit",
+              "output": "v2"
+            },
+            {
+              "index": 30,
+              "opcode": "return",
+              "output": "v1"
+            },
+            {
+              "index": 31,
+              "opcode": "monitor-exit",
+              "output": "v0"
+            },
+            {
+              "index": 32,
+              "opcode": "throw",
+              "output": "v3"
+            },
+            {
+              "index": 33,
+              "opcode": "monitor-exit",
+              "output": "v2"
+            },
+            {
+              "index": 34,
+              "opcode": "throw",
+              "output": "v3"
+            }
+          ]
+        },
+        "nativeDispatchGesture(Ljava/lang/Object; Ljava/lang/Object; Landroid/os/Handler; J)I": {
+          "name": "nativeDispatchGesture",
+          "descriptor": "(Ljava/lang/Object; Ljava/lang/Object; Landroid/os/Handler; J)I",
+          "access": "public synchronized native",
+          "instruction_count": 0,
+          "instructions": []
+        },
+        "removeGestureCallbackInfo(I)V": {
+          "name": "removeGestureCallbackInfo",
+          "descriptor": "(I)V",
+          "access": "public synchronized",
+          "instruction_count": 29,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "monitor-enter",
+              "output": "v2"
+            },
+            {
+              "index": 1,
+              "opcode": "const/4",
+              "output": "v0, -1"
+            },
+            {
+              "index": 2,
+              "opcode": "if-ne",
+              "output": "v3, v0, +004h"
+            },
+            {
+              "index": 3,
+              "opcode": "monitor-exit",
+              "output": "v2"
+            },
+            {
+              "index": 4,
+              "opcode": "return-void",
+              "output": ""
+            },
+            {
+              "index": 5,
+              "opcode": "iget-object",
+              "output": "v0, v2, Landroid/accessibilityservice/NoMemoryLeakAccessibilityService;->mLock Ljava/lang/Object;"
+            },
+            {
+              "index": 6,
+              "opcode": "if-nez",
+              "output": "v0, +004h"
+            },
+            {
+              "index": 7,
+              "opcode": "monitor-exit",
+              "output": "v2"
+            },
+            {
+              "index": 8,
+              "opcode": "return-void",
+              "output": ""
+            },
+            {
+              "index": 9,
+              "opcode": "monitor-enter",
+              "output": "v0"
+            },
+            {
+              "index": 10,
+              "opcode": "iget-object",
+              "output": "v1, v2, Landroid/accessibilityservice/NoMemoryLeakAccessibilityService;->mGestureStatusCallbackInfos Ljava/lang/reflect/Field;"
+            },
+            {
+              "index": 11,
+              "opcode": "invoke-virtual",
+              "output": "v1, v2, Ljava/lang/reflect/Field;->get(Ljava/lang/Object;)Ljava/lang/Object;"
+            },
+            {
+              "index": 12,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 13,
+              "opcode": "check-cast",
+              "output": "v1, Landroid/util/SparseArray;"
+            },
+            {
+              "index": 14,
+              "opcode": "if-eqz",
+              "output": "v1, +00ch"
+            },
+            {
+              "index": 15,
+              "opcode": "invoke-virtual",
+              "output": "v1, v3, Landroid/util/SparseArray;->remove(I)V"
+            },
+            {
+              "index": 16,
+              "opcode": "goto",
+              "output": "+7h"
+            },
+            {
+              "index": 17,
+              "opcode": "move-exception",
+              "output": "v3"
+            },
+            {
+              "index": 18,
+              "opcode": "goto",
+              "output": "+8h"
+            },
+            {
+              "index": 19,
+              "opcode": "move-exception",
+              "output": "v3"
+            },
+            {
+              "index": 20,
+              "opcode": "invoke-virtual",
+              "output": "v3, Ljava/lang/Throwable;->printStackTrace()V"
+            },
+            {
+              "index": 21,
+              "opcode": "monitor-exit",
+              "output": "v0"
+            },
+            {
+              "index": 22,
+              "opcode": "monitor-exit",
+              "output": "v2"
+            },
+            {
+              "index": 23,
+              "opcode": "return-void",
+              "output": ""
+            },
+            {
+              "index": 24,
+              "opcode": "monitor-exit",
+              "output": "v0"
+            },
+            {
+              "index": 25,
+              "opcode": "throw",
+              "output": "v3"
+            },
+            {
+              "index": 26,
+              "opcode": "move-exception",
+              "output": "v3"
+            },
+            {
+              "index": 27,
+              "opcode": "monitor-exit",
+              "output": "v2"
+            },
+            {
+              "index": 28,
+              "opcode": "throw",
+              "output": "v3"
+            }
+          ]
+        }
+      }
+    },
+    "SelectToSpeakService": {
+      "dex_file": "classes3.dex",
+      "class": "Lcom/google/android/accessibility/selecttospeak/SelectToSpeakService;",
+      "superclass": "Lcom/stardust/view/accessibility/AccessibilityService;",
+      "methods": {
+        "<init>()V": {
+          "name": "<init>",
+          "descriptor": "()V",
+          "access": "public constructor",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-direct",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;-><init>()V"
+            },
+            {
+              "index": 1,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "getRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;": {
+          "name": "getRootInActiveWindow",
+          "descriptor": "()Landroid/view/accessibility/AccessibilityNodeInfo;",
+          "access": "public",
+          "instruction_count": 16,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-super",
+              "output": "v2, Lcom/stardust/view/accessibility/AccessibilityService;->getRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;"
+            },
+            {
+              "index": 1,
+              "opcode": "move-result-object",
+              "output": "v2"
+            },
+            {
+              "index": 2,
+              "opcode": "if-eqz",
+              "output": "v2, +019h"
+            },
+            {
+              "index": 3,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/obf/bot_d2/a;->b Lcom/stardust/obf/bot_d2/a;"
+            },
+            {
+              "index": 4,
+              "opcode": "invoke-virtual",
+              "output": "v2, Landroid/view/accessibility/AccessibilityNodeInfo;->getPackageName()Ljava/lang/CharSequence;"
+            },
+            {
+              "index": 5,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 6,
+              "opcode": "if-eqz",
+              "output": "v1, +008h"
+            },
+            {
+              "index": 7,
+              "opcode": "invoke-virtual",
+              "output": "v1, Ljava/lang/Object;->toString()Ljava/lang/String;"
+            },
+            {
+              "index": 8,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 9,
+              "opcode": "if-nez",
+              "output": "v1, +004h"
+            },
+            {
+              "index": 10,
+              "opcode": "const-string",
+              "output": "v1, \"\""
+            },
+            {
+              "index": 11,
+              "opcode": "invoke-virtual",
+              "output": "v0, v1, Lcom/stardust/obf/bot_d2/a;->a(Ljava/lang/String;)Z"
+            },
+            {
+              "index": 12,
+              "opcode": "move-result",
+              "output": "v0"
+            },
+            {
+              "index": 13,
+              "opcode": "if-eqz",
+              "output": "v0, +003h"
+            },
+            {
+              "index": 14,
+              "opcode": "const/4",
+              "output": "v2, 0"
+            },
+            {
+              "index": 15,
+              "opcode": "return-object",
+              "output": "v2"
+            }
+          ]
+        },
+        "hasCodeString()Ljava/lang/String;": {
+          "name": "hasCodeString",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "public final",
+          "instruction_count": 9,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-virtual",
+              "output": "v1, Ljava/lang/Object;->hashCode()I"
+            },
+            {
+              "index": 1,
+              "opcode": "move-result",
+              "output": "v1"
+            },
+            {
+              "index": 2,
+              "opcode": "const/16",
+              "output": "v0, 16"
+            },
+            {
+              "index": 3,
+              "opcode": "invoke-static",
+              "output": "v0, Lcom/stardust/obf/bot_d4/e;->v(I)I"
+            },
+            {
+              "index": 4,
+              "opcode": "invoke-static",
+              "output": "v1, v0, Ljava/lang/Integer;->toString(I I)Ljava/lang/String;"
+            },
+            {
+              "index": 5,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 6,
+              "opcode": "const-string",
+              "output": "v0, \"toString(this, checkRadix(radix))\""
+            },
+            {
+              "index": 7,
+              "opcode": "invoke-static",
+              "output": "v1, v0, Lcom/stardust/obf/bot_k/b;->m(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "index": 8,
+              "opcode": "return-object",
+              "output": "v1"
+            }
+          ]
+        },
+        "onCreate()V": {
+          "name": "onCreate",
+          "descriptor": "()V",
+          "access": "public",
+          "instruction_count": 16,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-super",
+              "output": "v3, Lcom/stardust/view/accessibility/AccessibilityService;->onCreate()V"
+            },
+            {
+              "index": 1,
+              "opcode": "invoke-static",
+              "output": "Lcom/stardust/autojs/AutoJs;->getInstance()Lcom/stardust/autojs/AutoJs;"
+            },
+            {
+              "index": 2,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 3,
+              "opcode": "invoke-virtual",
+              "output": "v0, Lcom/stardust/autojs/AutoJs;->getGlobalConsole()Lcom/stardust/autojs/core/console/GlobalConsole;"
+            },
+            {
+              "index": 4,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 5,
+              "opcode": "sget",
+              "output": "v1, Lcom/stardust/obf/bot_r1/i;->log_accessibility_service_created I"
+            },
+            {
+              "index": 6,
+              "opcode": "invoke-virtual",
+              "output": "v3, Lcom/google/android/accessibility/selecttospeak/SelectToSpeakService;->hasCodeString()Ljava/lang/String;"
+            },
+            {
+              "index": 7,
+              "opcode": "move-result-object",
+              "output": "v2"
+            },
+            {
+              "index": 8,
+              "opcode": "filled-new-array",
+              "output": "v2, [Ljava/lang/Object;"
+            },
+            {
+              "index": 9,
+              "opcode": "move-result-object",
+              "output": "v2"
+            },
+            {
+              "index": 10,
+              "opcode": "invoke-virtual",
+              "output": "v3, v1, v2, Landroid/content/Context;->getString(I [Ljava/lang/Object;)Ljava/lang/String;"
+            },
+            {
+              "index": 11,
+              "opcode": "move-result-object",
+              "output": "v3"
+            },
+            {
+              "index": 12,
+              "opcode": "const/4",
+              "output": "v1, 0"
+            },
+            {
+              "index": 13,
+              "opcode": "new-array",
+              "output": "v1, v1, [Ljava/lang/Object;"
+            },
+            {
+              "index": 14,
+              "opcode": "invoke-virtual",
+              "output": "v0, v3, v1, Lcom/stardust/autojs/runtime/api/AbstractConsole;->verbose(Ljava/lang/Object; [Ljava/lang/Object;)V"
+            },
+            {
+              "index": 15,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "onDestroy()V": {
+          "name": "onDestroy",
+          "descriptor": "()V",
+          "access": "public",
+          "instruction_count": 16,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-super",
+              "output": "v3, Lcom/stardust/view/accessibility/AccessibilityService;->onDestroy()V"
+            },
+            {
+              "index": 1,
+              "opcode": "invoke-static",
+              "output": "Lcom/stardust/autojs/AutoJs;->getInstance()Lcom/stardust/autojs/AutoJs;"
+            },
+            {
+              "index": 2,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 3,
+              "opcode": "invoke-virtual",
+              "output": "v0, Lcom/stardust/autojs/AutoJs;->getGlobalConsole()Lcom/stardust/autojs/core/console/GlobalConsole;"
+            },
+            {
+              "index": 4,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 5,
+              "opcode": "sget",
+              "output": "v1, Lcom/stardust/obf/bot_r1/i;->log_accessibility_service_destroyed I"
+            },
+            {
+              "index": 6,
+              "opcode": "invoke-virtual",
+              "output": "v3, Lcom/google/android/accessibility/selecttospeak/SelectToSpeakService;->hasCodeString()Ljava/lang/String;"
+            },
+            {
+              "index": 7,
+              "opcode": "move-result-object",
+              "output": "v2"
+            },
+            {
+              "index": 8,
+              "opcode": "filled-new-array",
+              "output": "v2, [Ljava/lang/Object;"
+            },
+            {
+              "index": 9,
+              "opcode": "move-result-object",
+              "output": "v2"
+            },
+            {
+              "index": 10,
+              "opcode": "invoke-virtual",
+              "output": "v3, v1, v2, Landroid/content/Context;->getString(I [Ljava/lang/Object;)Ljava/lang/String;"
+            },
+            {
+              "index": 11,
+              "opcode": "move-result-object",
+              "output": "v3"
+            },
+            {
+              "index": 12,
+              "opcode": "const/4",
+              "output": "v1, 0"
+            },
+            {
+              "index": 13,
+              "opcode": "new-array",
+              "output": "v1, v1, [Ljava/lang/Object;"
+            },
+            {
+              "index": 14,
+              "opcode": "invoke-virtual",
+              "output": "v0, v3, v1, Lcom/stardust/autojs/runtime/api/AbstractConsole;->verbose(Ljava/lang/Object; [Ljava/lang/Object;)V"
+            },
+            {
+              "index": 15,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "onServiceConnected()V": {
+          "name": "onServiceConnected",
+          "descriptor": "()V",
+          "access": "public",
+          "instruction_count": 41,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-virtual",
+              "output": "v5, Landroid/accessibilityservice/AccessibilityService;->getServiceInfo()Landroid/accessibilityservice/AccessibilityServiceInfo;"
+            },
+            {
+              "index": 1,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 2,
+              "opcode": "sget-object",
+              "output": "v1, Lcom/stardust/autojs/core/pref/Pref;->INSTANCE Lcom/stardust/autojs/core/pref/Pref;"
+            },
+            {
+              "index": 3,
+              "opcode": "invoke-virtual",
+              "output": "v1, Lcom/stardust/autojs/core/pref/Pref;->isStableModeEnabled()Z"
+            },
+            {
+              "index": 4,
+              "opcode": "move-result",
+              "output": "v2"
+            },
+            {
+              "index": 5,
+              "opcode": "iget",
+              "output": "v3, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags I"
+            },
+            {
+              "index": 6,
+              "opcode": "if-eqz",
+              "output": "v2, +005h"
+            },
+            {
+              "index": 7,
+              "opcode": "and-int/lit8",
+              "output": "v3, v3, -3"
+            },
+            {
+              "index": 8,
+              "opcode": "goto",
+              "output": "+3h"
+            },
+            {
+              "index": 9,
+              "opcode": "or-int/lit8",
+              "output": "v3, v3, 2"
+            },
+            {
+              "index": 10,
+              "opcode": "iput",
+              "output": "v3, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags I"
+            },
+            {
+              "index": 11,
+              "opcode": "sget",
+              "output": "v3, Landroid/os/Build$VERSION;->SDK_INT I"
+            },
+            {
+              "index": 12,
+              "opcode": "const/16",
+              "output": "v4, 26"
+            },
+            {
+              "index": 13,
+              "opcode": "if-lt",
+              "output": "v3, v4, +011h"
+            },
+            {
+              "index": 14,
+              "opcode": "invoke-virtual",
+              "output": "v1, Lcom/stardust/autojs/core/pref/Pref;->isGestureObservingEnabled()Z"
+            },
+            {
+              "index": 15,
+              "opcode": "move-result",
+              "output": "v1"
+            },
+            {
+              "index": 16,
+              "opcode": "iget",
+              "output": "v3, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags I"
+            },
+            {
+              "index": 17,
+              "opcode": "if-eqz",
+              "output": "v1, +005h"
+            },
+            {
+              "index": 18,
+              "opcode": "or-int/lit8",
+              "output": "v1, v3, 4"
+            },
+            {
+              "index": 19,
+              "opcode": "goto",
+              "output": "+3h"
+            },
+            {
+              "index": 20,
+              "opcode": "and-int/lit8",
+              "output": "v1, v3, -5"
+            },
+            {
+              "index": 21,
+              "opcode": "iput",
+              "output": "v1, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags I"
+            },
+            {
+              "index": 22,
+              "opcode": "invoke-virtual",
+              "output": "v5, v0, Landroid/accessibilityservice/AccessibilityService;->setServiceInfo(Landroid/accessibilityservice/AccessibilityServiceInfo;)V"
+            },
+            {
+              "index": 23,
+              "opcode": "invoke-static",
+              "output": "Lcom/stardust/autojs/AutoJs;->getInstance()Lcom/stardust/autojs/AutoJs;"
+            },
+            {
+              "index": 24,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 25,
+              "opcode": "invoke-virtual",
+              "output": "v0, Lcom/stardust/autojs/AutoJs;->getGlobalConsole()Lcom/stardust/autojs/core/console/GlobalConsole;"
+            },
+            {
+              "index": 26,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 27,
+              "opcode": "sget",
+              "output": "v1, Lcom/stardust/obf/bot_r1/i;->log_accessibility_service_connected I"
+            },
+            {
+              "index": 28,
+              "opcode": "invoke-virtual",
+              "output": "v5, Lcom/google/android/accessibility/selecttospeak/SelectToSpeakService;->hasCodeString()Ljava/lang/String;"
+            },
+            {
+              "index": 29,
+              "opcode": "move-result-object",
+              "output": "v3"
+            },
+            {
+              "index": 30,
+              "opcode": "invoke-static",
+              "output": "v2, Ljava/lang/String;->valueOf(Z)Ljava/lang/String;"
+            },
+            {
+              "index": 31,
+              "opcode": "move-result-object",
+              "output": "v2"
+            },
+            {
+              "index": 32,
+              "opcode": "filled-new-array",
+              "output": "v3, v2, [Ljava/lang/Object;"
+            },
+            {
+              "index": 33,
+              "opcode": "move-result-object",
+              "output": "v2"
+            },
+            {
+              "index": 34,
+              "opcode": "invoke-virtual",
+              "output": "v5, v1, v2, Landroid/content/Context;->getString(I [Ljava/lang/Object;)Ljava/lang/String;"
+            },
+            {
+              "index": 35,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 36,
+              "opcode": "const/4",
+              "output": "v2, 0"
+            },
+            {
+              "index": 37,
+              "opcode": "new-array",
+              "output": "v2, v2, [Ljava/lang/Object;"
+            },
+            {
+              "index": 38,
+              "opcode": "invoke-virtual",
+              "output": "v0, v1, v2, Lcom/stardust/autojs/runtime/api/AbstractConsole;->verbose(Ljava/lang/Object; [Ljava/lang/Object;)V"
+            },
+            {
+              "index": 39,
+              "opcode": "invoke-super",
+              "output": "v5, Lcom/stardust/view/accessibility/AccessibilityService;->onServiceConnected()V"
+            },
+            {
+              "index": 40,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        }
+      }
+    },
+    "AccessibilityGlobals": {
+      "dex_file": "classes6.dex",
+      "class": "Lorg/autojs/autojspro/v8/api/accessibility/AccessibilityGlobals;",
+      "superclass": "Ljava/lang/Object;",
+      "methods": {
+        "getService()Lcom/stardust/view/accessibility/AccessibilityService;": {
+          "name": "getService",
+          "descriptor": "()Lcom/stardust/view/accessibility/AccessibilityService;",
+          "access": "public final",
+          "instruction_count": 4,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->Companion Lcom/stardust/view/accessibility/AccessibilityService$Companion;"
+            },
+            {
+              "index": 1,
+              "opcode": "invoke-virtual",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService$Companion;->getInstance()Lcom/stardust/view/accessibility/AccessibilityService;"
+            },
+            {
+              "index": 2,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 3,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        }
+      }
+    },
+    "GestureResultCallback": {
+      "dex_file": "classes7.dex",
+      "class": "Lorg/autojs/autojspro/v8/api/accessibility/GestureResultCallback;",
+      "superclass": "Landroid/accessibilityservice/AccessibilityService$GestureResultCallback;",
+      "methods": {
+        "<init>(Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;)V": {
+          "name": "<init>",
+          "descriptor": "(Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;)V",
+          "access": "public constructor",
+          "instruction_count": 5,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "const-string",
+              "output": "v0, \"callback\""
+            },
+            {
+              "index": 1,
+              "opcode": "invoke-static",
+              "output": "v2, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "index": 2,
+              "opcode": "invoke-direct",
+              "output": "v1, Landroid/accessibilityservice/AccessibilityService$GestureResultCallback;-><init>()V"
+            },
+            {
+              "index": 3,
+              "opcode": "iput-object",
+              "output": "v2, v1, Lorg/autojs/autojspro/v8/api/accessibility/GestureResultCallback;->callback Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;"
+            },
+            {
+              "index": 4,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "onCancelled(Landroid/accessibilityservice/GestureDescription;)V": {
+          "name": "onCancelled",
+          "descriptor": "(Landroid/accessibilityservice/GestureDescription;)V",
+          "access": "public",
+          "instruction_count": 5,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "const-string",
+              "output": "v0, \"gestureDescription\""
+            },
+            {
+              "index": 1,
+              "opcode": "invoke-static",
+              "output": "v2, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "index": 2,
+              "opcode": "iget-object",
+              "output": "v1, v1, Lorg/autojs/autojspro/v8/api/accessibility/GestureResultCallback;->callback Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;"
+            },
+            {
+              "index": 3,
+              "opcode": "invoke-interface",
+              "output": "v1, v2, Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;->onCancelled(Landroid/accessibilityservice/GestureDescription;)V"
+            },
+            {
+              "index": 4,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "onCompleted(Landroid/accessibilityservice/GestureDescription;)V": {
+          "name": "onCompleted",
+          "descriptor": "(Landroid/accessibilityservice/GestureDescription;)V",
+          "access": "public",
+          "instruction_count": 5,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "const-string",
+              "output": "v0, \"gestureDescription\""
+            },
+            {
+              "index": 1,
+              "opcode": "invoke-static",
+              "output": "v2, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "index": 2,
+              "opcode": "iget-object",
+              "output": "v1, v1, Lorg/autojs/autojspro/v8/api/accessibility/GestureResultCallback;->callback Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;"
+            },
+            {
+              "index": 3,
+              "opcode": "invoke-interface",
+              "output": "v1, v2, Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;->onCompleted(Landroid/accessibilityservice/GestureDescription;)V"
+            },
+            {
+              "index": 4,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        }
+      }
+    },
+    "IGestureResultCallback": {
+      "dex_file": "classes7.dex",
+      "class": "Lorg/autojs/autojspro/v8/api/accessibility/IGestureResultCallback;",
+      "superclass": "Ljava/lang/Object;",
+      "methods": {
+        "onCancelled(Landroid/accessibilityservice/GestureDescription;)V": {
+          "name": "onCancelled",
+          "descriptor": "(Landroid/accessibilityservice/GestureDescription;)V",
+          "access": "public abstract",
+          "instruction_count": 0,
+          "instructions": []
+        },
+        "onCompleted(Landroid/accessibilityservice/GestureDescription;)V": {
+          "name": "onCompleted",
+          "descriptor": "(Landroid/accessibilityservice/GestureDescription;)V",
+          "access": "public abstract",
+          "instruction_count": 0,
+          "instructions": []
+        }
+      }
+    }
+  },
+  "template_apk": {
+    "entry": "assets/template/template.apk",
+    "size_bytes": 24787236,
+    "sha256": "94d1587ae7ec1a328e4626a197ff5bfda5ce0b32b65ef570035527be22cbd4a8",
+    "note": "Bundled template APK (version 1.0.1) is not the Bot.js 1.0.4 base DEX; used only as supporting evidence for the stardust runtime superclass absent from the unencrypted base root DEX.",
+    "package": "com.template.cn",
+    "versionName": "1.0.1",
+    "stardust_AccessibilityService": {
+      "dex_file": "classes3.dex",
+      "class": "Lcom/stardust/view/accessibility/AccessibilityService;",
+      "superclass": "Landroid/accessibilityservice/NoMemoryLeakAccessibilityService;",
+      "methods": {
+        "<clinit>()V": {
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "access": "public static constructor",
+          "instruction_count": 43,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "new-instance",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService$Companion;"
+            },
+            {
+              "index": 1,
+              "opcode": "const/4",
+              "output": "v1, 0"
+            },
+            {
+              "index": 2,
+              "opcode": "invoke-direct",
+              "output": "v0, v1, Lcom/stardust/view/accessibility/AccessibilityService$Companion;-><init>(Lcom/stardust/obf/bot_d4/f;)V"
+            },
+            {
+              "index": 3,
+              "opcode": "sput-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->Companion Lcom/stardust/view/accessibility/AccessibilityService$Companion;"
+            },
+            {
+              "index": 4,
+              "opcode": "const-string",
+              "output": "v0, \"AccessibilityService\""
+            },
+            {
+              "index": 5,
+              "opcode": "sput-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->TAG Ljava/lang/String;"
+            },
+            {
+              "index": 6,
+              "opcode": "const-class",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;"
+            },
+            {
+              "index": 7,
+              "opcode": "invoke-virtual",
+              "output": "v0, Ljava/lang/Class;->getName()Ljava/lang/String;"
+            },
+            {
+              "index": 8,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 9,
+              "opcode": "const-string",
+              "output": "v2, \".action.state_change\""
+            },
+            {
+              "index": 10,
+              "opcode": "invoke-virtual",
+              "output": "v1, v2, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;"
+            },
+            {
+              "index": 11,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 12,
+              "opcode": "sput-object",
+              "output": "v1, Lcom/stardust/view/accessibility/AccessibilityService;->ACTION_SET_STATE Ljava/lang/String;"
+            },
+            {
+              "index": 13,
+              "opcode": "invoke-virtual",
+              "output": "v0, Ljava/lang/Class;->getName()Ljava/lang/String;"
+            },
+            {
+              "index": 14,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 15,
+              "opcode": "invoke-virtual",
+              "output": "v1, v2, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;"
+            },
+            {
+              "index": 16,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 17,
+              "opcode": "sput-object",
+              "output": "v1, Lcom/stardust/view/accessibility/AccessibilityService;->ACTION_STATE_CHANGE Ljava/lang/String;"
+            },
+            {
+              "index": 18,
+              "opcode": "invoke-virtual",
+              "output": "v0, Ljava/lang/Class;->getName()Ljava/lang/String;"
+            },
+            {
+              "index": 19,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 20,
+              "opcode": "const-string",
+              "output": "v1, \".extra.state\""
+            },
+            {
+              "index": 21,
+              "opcode": "invoke-virtual",
+              "output": "v0, v1, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;"
+            },
+            {
+              "index": 22,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 23,
+              "opcode": "sput-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->EXTRA_STATE Ljava/lang/String;"
+            },
+            {
+              "index": 24,
+              "opcode": "new-instance",
+              "output": "v0, Ljava/util/TreeMap;"
+            },
+            {
+              "index": 25,
+              "opcode": "invoke-direct",
+              "output": "v0, Ljava/util/TreeMap;-><init>()V"
+            },
+            {
+              "index": 26,
+              "opcode": "sput-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->delegates Ljava/util/TreeMap;"
+            },
+            {
+              "index": 27,
+              "opcode": "new-instance",
+              "output": "v0, Ljava/util/concurrent/locks/ReentrantLock;"
+            },
+            {
+              "index": 28,
+              "opcode": "invoke-direct",
+              "output": "v0, Ljava/util/concurrent/locks/ReentrantLock;-><init>()V"
+            },
+            {
+              "index": 29,
+              "opcode": "sput-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->LOCK Ljava/util/concurrent/locks/ReentrantLock;"
+            },
+            {
+              "index": 30,
+              "opcode": "invoke-virtual",
+              "output": "v0, Ljava/util/concurrent/locks/ReentrantLock;->newCondition()Ljava/util/concurrent/locks/Condition;"
+            },
+            {
+              "index": 31,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 32,
+              "opcode": "sput-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->ENABLED Ljava/util/concurrent/locks/Condition;"
+            },
+            {
+              "index": 33,
+              "opcode": "new-instance",
+              "output": "v0, Lcom/stardust/view/accessibility/OnKeyListener$Observer;"
+            },
+            {
+              "index": 34,
+              "opcode": "invoke-direct",
+              "output": "v0, Lcom/stardust/view/accessibility/OnKeyListener$Observer;-><init>()V"
+            },
+            {
+              "index": 35,
+              "opcode": "sput-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->stickOnKeyObserver Lcom/stardust/view/accessibility/OnKeyListener$Observer;"
+            },
+            {
+              "index": 36,
+              "opcode": "new-instance",
+              "output": "v0, Ljava/util/HashSet;"
+            },
+            {
+              "index": 37,
+              "opcode": "invoke-direct",
+              "output": "v0, Ljava/util/HashSet;-><init>()V"
+            },
+            {
+              "index": 38,
+              "opcode": "sput-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->eventTypes Ljava/util/HashSet;"
+            },
+            {
+              "index": 39,
+              "opcode": "new-instance",
+              "output": "v0, Ljava/util/ArrayList;"
+            },
+            {
+              "index": 40,
+              "opcode": "invoke-direct",
+              "output": "v0, Ljava/util/ArrayList;-><init>()V"
+            },
+            {
+              "index": 41,
+              "opcode": "sput-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->enableCallbacks Ljava/util/ArrayList;"
+            },
+            {
+              "index": 42,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "<init>()V": {
+          "name": "<init>",
+          "descriptor": "()V",
+          "access": "public constructor",
+          "instruction_count": 11,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-direct",
+              "output": "v1, Landroid/accessibilityservice/NoMemoryLeakAccessibilityService;-><init>()V"
+            },
+            {
+              "index": 1,
+              "opcode": "new-instance",
+              "output": "v0, Lcom/stardust/view/accessibility/OnKeyListener$Observer;"
+            },
+            {
+              "index": 2,
+              "opcode": "invoke-direct",
+              "output": "v0, Lcom/stardust/view/accessibility/OnKeyListener$Observer;-><init>()V"
+            },
+            {
+              "index": 3,
+              "opcode": "iput-object",
+              "output": "v0, v1, Lcom/stardust/view/accessibility/AccessibilityService;->onKeyObserver Lcom/stardust/view/accessibility/OnKeyListener$Observer;"
+            },
+            {
+              "index": 4,
+              "opcode": "new-instance",
+              "output": "v0, Lcom/stardust/view/accessibility/KeyInterceptor$Observer;"
+            },
+            {
+              "index": 5,
+              "opcode": "invoke-direct",
+              "output": "v0, Lcom/stardust/view/accessibility/KeyInterceptor$Observer;-><init>()V"
+            },
+            {
+              "index": 6,
+              "opcode": "iput-object",
+              "output": "v0, v1, Lcom/stardust/view/accessibility/AccessibilityService;->keyInterrupterObserver Lcom/stardust/view/accessibility/KeyInterceptor$Observer;"
+            },
+            {
+              "index": 7,
+              "opcode": "new-instance",
+              "output": "v0, Lcom/stardust/obf/bot_o2/a;"
+            },
+            {
+              "index": 8,
+              "opcode": "invoke-direct",
+              "output": "v0, Lcom/stardust/obf/bot_o2/a;-><init>()V"
+            },
+            {
+              "index": 9,
+              "opcode": "iput-object",
+              "output": "v0, v1, Lcom/stardust/view/accessibility/AccessibilityService;->gestureEventDispatcher Lcom/stardust/obf/bot_o2/a;"
+            },
+            {
+              "index": 10,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "a(Lcom/stardust/view/accessibility/AccessibilityService; I Lcom/stardust/view/accessibility/AccessibilityService$GestureListener;)V": {
+          "name": "a",
+          "descriptor": "(Lcom/stardust/view/accessibility/AccessibilityService; I Lcom/stardust/view/accessibility/AccessibilityService$GestureListener;)V",
+          "access": "public static synthetic",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-static",
+              "output": "v0, v1, v2, Lcom/stardust/view/accessibility/AccessibilityService;->onGesture$lambda-5$lambda-4(Lcom/stardust/view/accessibility/AccessibilityService; I Lcom/stardust/view/accessibility/AccessibilityService$GestureListener;)V"
+            },
+            {
+              "index": 1,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "access$getACTION_SET_STATE$cp()Ljava/lang/String;": {
+          "name": "access$getACTION_SET_STATE$cp",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "public static final synthetic",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->ACTION_SET_STATE Ljava/lang/String;"
+            },
+            {
+              "index": 1,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "access$getACTION_STATE_CHANGE$cp()Ljava/lang/String;": {
+          "name": "access$getACTION_STATE_CHANGE$cp",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "public static final synthetic",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->ACTION_STATE_CHANGE Ljava/lang/String;"
+            },
+            {
+              "index": 1,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "access$getDelegates$cp()Ljava/util/TreeMap;": {
+          "name": "access$getDelegates$cp",
+          "descriptor": "()Ljava/util/TreeMap;",
+          "access": "public static final synthetic",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->delegates Ljava/util/TreeMap;"
+            },
+            {
+              "index": 1,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "access$getENABLED$cp()Ljava/util/concurrent/locks/Condition;": {
+          "name": "access$getENABLED$cp",
+          "descriptor": "()Ljava/util/concurrent/locks/Condition;",
+          "access": "public static final synthetic",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->ENABLED Ljava/util/concurrent/locks/Condition;"
+            },
+            {
+              "index": 1,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "access$getEXTRA_STATE$cp()Ljava/lang/String;": {
+          "name": "access$getEXTRA_STATE$cp",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "public static final synthetic",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->EXTRA_STATE Ljava/lang/String;"
+            },
+            {
+              "index": 1,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "access$getEnableCallbacks$cp()Ljava/util/ArrayList;": {
+          "name": "access$getEnableCallbacks$cp",
+          "descriptor": "()Ljava/util/ArrayList;",
+          "access": "public static final synthetic",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->enableCallbacks Ljava/util/ArrayList;"
+            },
+            {
+              "index": 1,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "access$getEventTypes$cp()Ljava/util/HashSet;": {
+          "name": "access$getEventTypes$cp",
+          "descriptor": "()Ljava/util/HashSet;",
+          "access": "public static final synthetic",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->eventTypes Ljava/util/HashSet;"
+            },
+            {
+              "index": 1,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "access$getInstance$cp()Lcom/stardust/view/accessibility/AccessibilityService;": {
+          "name": "access$getInstance$cp",
+          "descriptor": "()Lcom/stardust/view/accessibility/AccessibilityService;",
+          "access": "public static final synthetic",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->instance Lcom/stardust/view/accessibility/AccessibilityService;"
+            },
+            {
+              "index": 1,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "access$getLOCK$cp()Ljava/util/concurrent/locks/ReentrantLock;": {
+          "name": "access$getLOCK$cp",
+          "descriptor": "()Ljava/util/concurrent/locks/ReentrantLock;",
+          "access": "public static final synthetic",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->LOCK Ljava/util/concurrent/locks/ReentrantLock;"
+            },
+            {
+              "index": 1,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "access$getStickOnKeyObserver$cp()Lcom/stardust/view/accessibility/OnKeyListener$Observer;": {
+          "name": "access$getStickOnKeyObserver$cp",
+          "descriptor": "()Lcom/stardust/view/accessibility/OnKeyListener$Observer;",
+          "access": "public static final synthetic",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->stickOnKeyObserver Lcom/stardust/view/accessibility/OnKeyListener$Observer;"
+            },
+            {
+              "index": 1,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "access$setContainsAllEventTypes$cp(Z)V": {
+          "name": "access$setContainsAllEventTypes$cp",
+          "descriptor": "(Z)V",
+          "access": "public static final synthetic",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "sput-boolean",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->containsAllEventTypes Z"
+            },
+            {
+              "index": 1,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "b(Lcom/stardust/view/accessibility/AccessibilityService; I)V": {
+          "name": "b",
+          "descriptor": "(Lcom/stardust/view/accessibility/AccessibilityService; I)V",
+          "access": "public static synthetic",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-static",
+              "output": "v0, v1, Lcom/stardust/view/accessibility/AccessibilityService;->onGesture$lambda-5(Lcom/stardust/view/accessibility/AccessibilityService; I)V"
+            },
+            {
+              "index": 1,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "c(Landroid/view/KeyEvent; Lcom/stardust/view/accessibility/AccessibilityService;)V": {
+          "name": "c",
+          "descriptor": "(Landroid/view/KeyEvent; Lcom/stardust/view/accessibility/AccessibilityService;)V",
+          "access": "public static synthetic",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-static",
+              "output": "v0, v1, Lcom/stardust/view/accessibility/AccessibilityService;->onKeyEvent$lambda-3(Landroid/view/KeyEvent; Lcom/stardust/view/accessibility/AccessibilityService;)V"
+            },
+            {
+              "index": 1,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "getEventExecutor()Ljava/util/concurrent/ExecutorService;": {
+          "name": "getEventExecutor",
+          "descriptor": "()Ljava/util/concurrent/ExecutorService;",
+          "access": "private final",
+          "instruction_count": 8,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "iget-object",
+              "output": "v0, v1, Lcom/stardust/view/accessibility/AccessibilityService;->mEventExecutor Ljava/util/concurrent/ExecutorService;"
+            },
+            {
+              "index": 1,
+              "opcode": "if-nez",
+              "output": "v0, +00dh"
+            },
+            {
+              "index": 2,
+              "opcode": "invoke-static",
+              "output": "Ljava/util/concurrent/Executors;->newSingleThreadExecutor()Ljava/util/concurrent/ExecutorService;"
+            },
+            {
+              "index": 3,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 4,
+              "opcode": "iput-object",
+              "output": "v0, v1, Lcom/stardust/view/accessibility/AccessibilityService;->mEventExecutor Ljava/util/concurrent/ExecutorService;"
+            },
+            {
+              "index": 5,
+              "opcode": "const-string",
+              "output": "v1, \"run {\n                va…   executor\n            }\""
+            },
+            {
+              "index": 6,
+              "opcode": "invoke-static",
+              "output": "v0, v1, Lcom/stardust/obf/bot_k/b;->m(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "index": 7,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "onAccessibilityEvent$lambda-2(Lcom/stardust/obf/bot_s3/c;)Landroid/view/accessibility/AccessibilityEvent;": {
+          "name": "onAccessibilityEvent$lambda-2",
+          "descriptor": "(Lcom/stardust/obf/bot_s3/c;)Landroid/view/accessibility/AccessibilityEvent;",
+          "access": "private static final",
+          "instruction_count": 4,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-interface",
+              "output": "v0, Lcom/stardust/obf/bot_s3/c;->getValue()Ljava/lang/Object;"
+            },
+            {
+              "index": 1,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 2,
+              "opcode": "check-cast",
+              "output": "v0, Landroid/view/accessibility/AccessibilityEvent;"
+            },
+            {
+              "index": 3,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "onGesture$lambda-5(Lcom/stardust/view/accessibility/AccessibilityService; I)V": {
+          "name": "onGesture$lambda-5",
+          "descriptor": "(Lcom/stardust/view/accessibility/AccessibilityService; I)V",
+          "access": "private static final",
+          "instruction_count": 15,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "const-string",
+              "output": "v0, \"this$0\""
+            },
+            {
+              "index": 1,
+              "opcode": "invoke-static",
+              "output": "v2, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "index": 2,
+              "opcode": "iget-object",
+              "output": "v0, v2, Lcom/stardust/view/accessibility/AccessibilityService;->gestureEventDispatcher Lcom/stardust/obf/bot_o2/a;"
+            },
+            {
+              "index": 3,
+              "opcode": "iget-object",
+              "output": "v0, v0, Lcom/stardust/obf/bot_o2/a;->a Ljava/util/concurrent/CopyOnWriteArrayList;"
+            },
+            {
+              "index": 4,
+              "opcode": "invoke-virtual",
+              "output": "v0, Ljava/util/concurrent/CopyOnWriteArrayList;->iterator()Ljava/util/Iterator;"
+            },
+            {
+              "index": 5,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 6,
+              "opcode": "invoke-interface",
+              "output": "v0, Ljava/util/Iterator;->hasNext()Z"
+            },
+            {
+              "index": 7,
+              "opcode": "move-result",
+              "output": "v1"
+            },
+            {
+              "index": 8,
+              "opcode": "if-eqz",
+              "output": "v1, +00ch"
+            },
+            {
+              "index": 9,
+              "opcode": "invoke-interface",
+              "output": "v0, Ljava/util/Iterator;->next()Ljava/lang/Object;"
+            },
+            {
+              "index": 10,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 11,
+              "opcode": "check-cast",
+              "output": "v1, Lcom/stardust/view/accessibility/AccessibilityService$GestureListener;"
+            },
+            {
+              "index": 12,
+              "opcode": "invoke-static",
+              "output": "v2, v3, v1, Lcom/stardust/view/accessibility/AccessibilityService;->a(Lcom/stardust/view/accessibility/AccessibilityService; I Lcom/stardust/view/accessibility/AccessibilityService$GestureListener;)V"
+            },
+            {
+              "index": 13,
+              "opcode": "goto",
+              "output": "-fh"
+            },
+            {
+              "index": 14,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "onGesture$lambda-5$lambda-4(Lcom/stardust/view/accessibility/AccessibilityService; I Lcom/stardust/view/accessibility/AccessibilityService$GestureListener;)V": {
+          "name": "onGesture$lambda-5$lambda-4",
+          "descriptor": "(Lcom/stardust/view/accessibility/AccessibilityService; I Lcom/stardust/view/accessibility/AccessibilityService$GestureListener;)V",
+          "access": "private static final",
+          "instruction_count": 4,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "const-string",
+              "output": "v2, \"this$0\""
+            },
+            {
+              "index": 1,
+              "opcode": "invoke-static",
+              "output": "v0, v2, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "index": 2,
+              "opcode": "invoke-virtual",
+              "output": "v0, v1, Lcom/stardust/view/accessibility/AccessibilityService;->onGesture(I)Z"
+            },
+            {
+              "index": 3,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "onKeyEvent$lambda-3(Landroid/view/KeyEvent; Lcom/stardust/view/accessibility/AccessibilityService;)V": {
+          "name": "onKeyEvent$lambda-3",
+          "descriptor": "(Landroid/view/KeyEvent; Lcom/stardust/view/accessibility/AccessibilityService;)V",
+          "access": "private static final",
+          "instruction_count": 13,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "const-string",
+              "output": "v0, \"$event\""
+            },
+            {
+              "index": 1,
+              "opcode": "invoke-static",
+              "output": "v2, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "index": 2,
+              "opcode": "const-string",
+              "output": "v0, \"this$0\""
+            },
+            {
+              "index": 3,
+              "opcode": "invoke-static",
+              "output": "v3, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "index": 4,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->stickOnKeyObserver Lcom/stardust/view/accessibility/OnKeyListener$Observer;"
+            },
+            {
+              "index": 5,
+              "opcode": "invoke-virtual",
+              "output": "v2, Landroid/view/KeyEvent;->getKeyCode()I"
+            },
+            {
+              "index": 6,
+              "opcode": "move-result",
+              "output": "v1"
+            },
+            {
+              "index": 7,
+              "opcode": "invoke-virtual",
+              "output": "v0, v1, v2, Lcom/stardust/view/accessibility/OnKeyListener$Observer;->onKeyEvent(I Landroid/view/KeyEvent;)V"
+            },
+            {
+              "index": 8,
+              "opcode": "iget-object",
+              "output": "v3, v3, Lcom/stardust/view/accessibility/AccessibilityService;->onKeyObserver Lcom/stardust/view/accessibility/OnKeyListener$Observer;"
+            },
+            {
+              "index": 9,
+              "opcode": "invoke-virtual",
+              "output": "v2, Landroid/view/KeyEvent;->getKeyCode()I"
+            },
+            {
+              "index": 10,
+              "opcode": "move-result",
+              "output": "v0"
+            },
+            {
+              "index": 11,
+              "opcode": "invoke-virtual",
+              "output": "v3, v0, v2, Lcom/stardust/view/accessibility/OnKeyListener$Observer;->onKeyEvent(I Landroid/view/KeyEvent;)V"
+            },
+            {
+              "index": 12,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "fastRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;": {
+          "name": "fastRootInActiveWindow",
+          "descriptor": "()Landroid/view/accessibility/AccessibilityNodeInfo;",
+          "access": "public final",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "iget-object",
+              "output": "v0, v0, Lcom/stardust/view/accessibility/AccessibilityService;->mFastRootInActiveWindow Landroid/view/accessibility/AccessibilityNodeInfo;"
+            },
+            {
+              "index": 1,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "getGestureEventDispatcher()Lcom/stardust/obf/bot_o2/a;": {
+          "name": "getGestureEventDispatcher",
+          "descriptor": "()Lcom/stardust/obf/bot_o2/a;",
+          "access": "public final",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "iget-object",
+              "output": "v0, v0, Lcom/stardust/view/accessibility/AccessibilityService;->gestureEventDispatcher Lcom/stardust/obf/bot_o2/a;"
+            },
+            {
+              "index": 1,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "getKeyInterrupterObserver()Lcom/stardust/view/accessibility/KeyInterceptor$Observer;": {
+          "name": "getKeyInterrupterObserver",
+          "descriptor": "()Lcom/stardust/view/accessibility/KeyInterceptor$Observer;",
+          "access": "public final",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "iget-object",
+              "output": "v0, v0, Lcom/stardust/view/accessibility/AccessibilityService;->keyInterrupterObserver Lcom/stardust/view/accessibility/KeyInterceptor$Observer;"
+            },
+            {
+              "index": 1,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "getOnKeyObserver()Lcom/stardust/view/accessibility/OnKeyListener$Observer;": {
+          "name": "getOnKeyObserver",
+          "descriptor": "()Lcom/stardust/view/accessibility/OnKeyListener$Observer;",
+          "access": "public final",
+          "instruction_count": 2,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "iget-object",
+              "output": "v0, v0, Lcom/stardust/view/accessibility/AccessibilityService;->onKeyObserver Lcom/stardust/view/accessibility/OnKeyListener$Observer;"
+            },
+            {
+              "index": 1,
+              "opcode": "return-object",
+              "output": "v0"
+            }
+          ]
+        },
+        "getRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;": {
+          "name": "getRootInActiveWindow",
+          "descriptor": "()Landroid/view/accessibility/AccessibilityNodeInfo;",
+          "access": "public",
+          "instruction_count": 17,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "const-string",
+              "output": "v0, \"123456\""
+            },
+            {
+              "index": 1,
+              "opcode": "invoke-super",
+              "output": "v2, Landroid/accessibilityservice/AccessibilityService;->getRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;"
+            },
+            {
+              "index": 2,
+              "opcode": "move-result-object",
+              "output": "v2"
+            },
+            {
+              "index": 3,
+              "opcode": "invoke-virtual",
+              "output": "v2, Landroid/view/accessibility/AccessibilityNodeInfo;->getPackageName()Ljava/lang/CharSequence;"
+            },
+            {
+              "index": 4,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 5,
+              "opcode": "invoke-static",
+              "output": "v1, v0, Lcom/stardust/obf/bot_k/b;->h(Ljava/lang/Object; Ljava/lang/Object;)Z"
+            },
+            {
+              "index": 6,
+              "opcode": "move-result",
+              "output": "v1"
+            },
+            {
+              "index": 7,
+              "opcode": "if-nez",
+              "output": "v1, +00eh"
+            },
+            {
+              "index": 8,
+              "opcode": "invoke-virtual",
+              "output": "v2, Landroid/view/accessibility/AccessibilityNodeInfo;->getPackageName()Ljava/lang/CharSequence;"
+            },
+            {
+              "index": 9,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 10,
+              "opcode": "invoke-static",
+              "output": "v1, v0, Lcom/stardust/obf/bot_k/b;->h(Ljava/lang/Object; Ljava/lang/Object;)Z"
+            },
+            {
+              "index": 11,
+              "opcode": "move-result",
+              "output": "v0"
+            },
+            {
+              "index": 12,
+              "opcode": "if-eqz",
+              "output": "v0, +003h"
+            },
+            {
+              "index": 13,
+              "opcode": "goto",
+              "output": "+2h"
+            },
+            {
+              "index": 14,
+              "opcode": "return-object",
+              "output": "v2"
+            },
+            {
+              "index": 15,
+              "opcode": "const/4",
+              "output": "v2, 0"
+            },
+            {
+              "index": 16,
+              "opcode": "return-object",
+              "output": "v2"
+            }
+          ]
+        },
+        "onAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V": {
+          "name": "onAccessibilityEvent",
+          "descriptor": "(Landroid/view/accessibility/AccessibilityEvent;)V",
+          "access": "public",
+          "instruction_count": 65,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "const-string",
+              "output": "v0, \"event\""
+            },
+            {
+              "index": 1,
+              "opcode": "invoke-static",
+              "output": "v6, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "index": 2,
+              "opcode": "sget-boolean",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->containsAllEventTypes Z"
+            },
+            {
+              "index": 3,
+              "opcode": "if-nez",
+              "output": "v0, +013h"
+            },
+            {
+              "index": 4,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->eventTypes Ljava/util/HashSet;"
+            },
+            {
+              "index": 5,
+              "opcode": "invoke-virtual",
+              "output": "v6, Landroid/view/accessibility/AccessibilityEvent;->getEventType()I"
+            },
+            {
+              "index": 6,
+              "opcode": "move-result",
+              "output": "v1"
+            },
+            {
+              "index": 7,
+              "opcode": "invoke-static",
+              "output": "v1, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;"
+            },
+            {
+              "index": 8,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 9,
+              "opcode": "invoke-virtual",
+              "output": "v0, v1, Ljava/util/HashSet;->contains(Ljava/lang/Object;)Z"
+            },
+            {
+              "index": 10,
+              "opcode": "move-result",
+              "output": "v0"
+            },
+            {
+              "index": 11,
+              "opcode": "if-nez",
+              "output": "v0, +003h"
+            },
+            {
+              "index": 12,
+              "opcode": "goto",
+              "output": "+65h"
+            },
+            {
+              "index": 13,
+              "opcode": "invoke-virtual",
+              "output": "v6, Landroid/view/accessibility/AccessibilityEvent;->getEventType()I"
+            },
+            {
+              "index": 14,
+              "opcode": "move-result",
+              "output": "v0"
+            },
+            {
+              "index": 15,
+              "opcode": "const/16",
+              "output": "v1, 8"
+            },
+            {
+              "index": 16,
+              "opcode": "if-eq",
+              "output": "v0, v1, +007h"
+            },
+            {
+              "index": 17,
+              "opcode": "const/16",
+              "output": "v1, 32"
+            },
+            {
+              "index": 18,
+              "opcode": "if-eq",
+              "output": "v0, v1, +003h"
+            },
+            {
+              "index": 19,
+              "opcode": "goto",
+              "output": "+9h"
+            },
+            {
+              "index": 20,
+              "opcode": "invoke-virtual",
+              "output": "v5, Lcom/stardust/view/accessibility/AccessibilityService;->getRootInActiveWindow()Landroid/view/accessibility/AccessibilityNodeInfo;"
+            },
+            {
+              "index": 21,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 22,
+              "opcode": "if-eqz",
+              "output": "v0, +004h"
+            },
+            {
+              "index": 23,
+              "opcode": "iput-object",
+              "output": "v0, v5, Lcom/stardust/view/accessibility/AccessibilityService;->mFastRootInActiveWindow Landroid/view/accessibility/AccessibilityNodeInfo;"
+            },
+            {
+              "index": 24,
+              "opcode": "new-instance",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService$onAccessibilityEvent$eventCopy$2;"
+            },
+            {
+              "index": 25,
+              "opcode": "invoke-direct",
+              "output": "v0, v6, Lcom/stardust/view/accessibility/AccessibilityService$onAccessibilityEvent$eventCopy$2;-><init>(Landroid/view/accessibility/AccessibilityEvent;)V"
+            },
+            {
+              "index": 26,
+              "opcode": "invoke-static",
+              "output": "v0, Lcom/stardust/obf/bot_k/b;->I(Lcom/stardust/obf/bot_c4/a;)Lcom/stardust/obf/bot_s3/c;"
+            },
+            {
+              "index": 27,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 28,
+              "opcode": "sget-object",
+              "output": "v1, Lcom/stardust/view/accessibility/AccessibilityService;->delegates Ljava/util/TreeMap;"
+            },
+            {
+              "index": 29,
+              "opcode": "invoke-interface",
+              "output": "v1, Ljava/util/Map;->entrySet()Ljava/util/Set;"
+            },
+            {
+              "index": 30,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 31,
+              "opcode": "invoke-interface",
+              "output": "v1, Ljava/util/Set;->iterator()Ljava/util/Iterator;"
+            },
+            {
+              "index": 32,
+              "opcode": "move-result-object",
+              "output": "v1"
+            },
+            {
+              "index": 33,
+              "opcode": "invoke-interface",
+              "output": "v1, Ljava/util/Iterator;->hasNext()Z"
+            },
+            {
+              "index": 34,
+              "opcode": "move-result",
+              "output": "v2"
+            },
+            {
+              "index": 35,
+              "opcode": "if-eqz",
+              "output": "v2, +038h"
+            },
+            {
+              "index": 36,
+              "opcode": "invoke-interface",
+              "output": "v1, Ljava/util/Iterator;->next()Ljava/lang/Object;"
+            },
+            {
+              "index": 37,
+              "opcode": "move-result-object",
+              "output": "v2"
+            },
+            {
+              "index": 38,
+              "opcode": "check-cast",
+              "output": "v2, Ljava/util/Map$Entry;"
+            },
+            {
+              "index": 39,
+              "opcode": "invoke-interface",
+              "output": "v2, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;"
+            },
+            {
+              "index": 40,
+              "opcode": "move-result-object",
+              "output": "v2"
+            },
+            {
+              "index": 41,
+              "opcode": "check-cast",
+              "output": "v2, Lcom/stardust/view/accessibility/AccessibilityDelegate;"
+            },
+            {
+              "index": 42,
+              "opcode": "invoke-interface",
+              "output": "v2, Lcom/stardust/view/accessibility/AccessibilityDelegate;->getEventTypes()Ljava/util/Set;"
+            },
+            {
+              "index": 43,
+              "opcode": "move-result-object",
+              "output": "v3"
+            },
+            {
+              "index": 44,
+              "opcode": "if-eqz",
+              "output": "v3, +011h"
+            },
+            {
+              "index": 45,
+              "opcode": "invoke-virtual",
+              "output": "v6, Landroid/view/accessibility/AccessibilityEvent;->getEventType()I"
+            },
+            {
+              "index": 46,
+              "opcode": "move-result",
+              "output": "v4"
+            },
+            {
+              "index": 47,
+              "opcode": "invoke-static",
+              "output": "v4, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;"
+            },
+            {
+              "index": 48,
+              "opcode": "move-result-object",
+              "output": "v4"
+            },
+            {
+              "index": 49,
+              "opcode": "invoke-interface",
+              "output": "v3, v4, Ljava/util/Set;->contains(Ljava/lang/Object;)Z"
+            },
+            {
+              "index": 50,
+              "opcode": "move-result",
+              "output": "v3"
+            },
+            {
+              "index": 51,
+              "opcode": "if-nez",
+              "output": "v3, +003h"
+            },
+            {
+              "index": 52,
+              "opcode": "goto",
+              "output": "-26h"
+            },
+            {
+              "index": 53,
+              "opcode": "instance-of",
+              "output": "v3, v2, Lcom/stardust/view/accessibility/AsyncAccessibilityDelegate;"
+            },
+            {
+              "index": 54,
+              "opcode": "if-eqz",
+              "output": "v3, +007h"
+            },
+            {
+              "index": 55,
+              "opcode": "invoke-static",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->onAccessibilityEvent$lambda-2(Lcom/stardust/obf/bot_s3/c;)Landroid/view/accessibility/AccessibilityEvent;"
+            },
+            {
+              "index": 56,
+              "opcode": "move-result-object",
+              "output": "v3"
+            },
+            {
+              "index": 57,
+              "opcode": "goto",
+              "output": "+2h"
+            },
+            {
+              "index": 58,
+              "opcode": "move-object",
+              "output": "v3, v6"
+            },
+            {
+              "index": 59,
+              "opcode": "const-string",
+              "output": "v4, \"e\""
+            },
+            {
+              "index": 60,
+              "opcode": "invoke-static",
+              "output": "v3, v4, Lcom/stardust/obf/bot_k/b;->m(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "index": 61,
+              "opcode": "invoke-interface",
+              "output": "v2, v5, v3, Lcom/stardust/view/accessibility/AccessibilityDelegate;->onAccessibilityEvent(Landroid/accessibilityservice/AccessibilityService; Landroid/view/accessibility/AccessibilityEvent;)Z"
+            },
+            {
+              "index": 62,
+              "opcode": "move-result",
+              "output": "v2"
+            },
+            {
+              "index": 63,
+              "opcode": "if-eqz",
+              "output": "v2, -03ah"
+            },
+            {
+              "index": 64,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "onCreate()V": {
+          "name": "onCreate",
+          "descriptor": "()V",
+          "access": "public",
+          "instruction_count": 3,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-super",
+              "output": "v0, Landroid/app/Service;->onCreate()V"
+            },
+            {
+              "index": 1,
+              "opcode": "sput-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->instance Lcom/stardust/view/accessibility/AccessibilityService;"
+            },
+            {
+              "index": 2,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "onDestroy()V": {
+          "name": "onDestroy",
+          "descriptor": "()V",
+          "access": "public",
+          "instruction_count": 11,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->instance Lcom/stardust/view/accessibility/AccessibilityService;"
+            },
+            {
+              "index": 1,
+              "opcode": "invoke-static",
+              "output": "v0, Ljava/util/Objects;->toString(Ljava/lang/Object;)Ljava/lang/String;"
+            },
+            {
+              "index": 2,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->instance Lcom/stardust/view/accessibility/AccessibilityService;"
+            },
+            {
+              "index": 3,
+              "opcode": "if-ne",
+              "output": "v0, v1, +005h"
+            },
+            {
+              "index": 4,
+              "opcode": "const/4",
+              "output": "v0, 0"
+            },
+            {
+              "index": 5,
+              "opcode": "sput-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->instance Lcom/stardust/view/accessibility/AccessibilityService;"
+            },
+            {
+              "index": 6,
+              "opcode": "iget-object",
+              "output": "v0, v1, Lcom/stardust/view/accessibility/AccessibilityService;->mEventExecutor Ljava/util/concurrent/ExecutorService;"
+            },
+            {
+              "index": 7,
+              "opcode": "if-eqz",
+              "output": "v0, +005h"
+            },
+            {
+              "index": 8,
+              "opcode": "invoke-interface",
+              "output": "v0, Ljava/util/concurrent/ExecutorService;->shutdownNow()Ljava/util/List;"
+            },
+            {
+              "index": 9,
+              "opcode": "invoke-super",
+              "output": "v1, Landroid/app/Service;->onDestroy()V"
+            },
+            {
+              "index": 10,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "onGesture(I)Z": {
+          "name": "onGesture",
+          "descriptor": "(I)Z",
+          "access": "public",
+          "instruction_count": 8,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-direct",
+              "output": "v3, Lcom/stardust/view/accessibility/AccessibilityService;->getEventExecutor()Ljava/util/concurrent/ExecutorService;"
+            },
+            {
+              "index": 1,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 2,
+              "opcode": "new-instance",
+              "output": "v1, Lcom/stardust/autojs/core/ui/dialog/i;"
+            },
+            {
+              "index": 3,
+              "opcode": "const/4",
+              "output": "v2, 1"
+            },
+            {
+              "index": 4,
+              "opcode": "invoke-direct",
+              "output": "v1, v3, v4, v2, Lcom/stardust/autojs/core/ui/dialog/i;-><init>(Ljava/lang/Object; I I)V"
+            },
+            {
+              "index": 5,
+              "opcode": "invoke-interface",
+              "output": "v0, v1, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V"
+            },
+            {
+              "index": 6,
+              "opcode": "const/4",
+              "output": "v3, 0"
+            },
+            {
+              "index": 7,
+              "opcode": "return",
+              "output": "v3"
+            }
+          ]
+        },
+        "onInterrupt()V": {
+          "name": "onInterrupt",
+          "descriptor": "()V",
+          "access": "public",
+          "instruction_count": 1,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "return-void",
+              "output": ""
+            }
+          ]
+        },
+        "onKeyEvent(Landroid/view/KeyEvent;)Z": {
+          "name": "onKeyEvent",
+          "descriptor": "(Landroid/view/KeyEvent;)Z",
+          "access": "public",
+          "instruction_count": 12,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "const-string",
+              "output": "v0, \"event\""
+            },
+            {
+              "index": 1,
+              "opcode": "invoke-static",
+              "output": "v4, v0, Lcom/stardust/obf/bot_k/b;->n(Ljava/lang/Object; Ljava/lang/String;)V"
+            },
+            {
+              "index": 2,
+              "opcode": "invoke-direct",
+              "output": "v3, Lcom/stardust/view/accessibility/AccessibilityService;->getEventExecutor()Ljava/util/concurrent/ExecutorService;"
+            },
+            {
+              "index": 3,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 4,
+              "opcode": "new-instance",
+              "output": "v1, Landroidx/core/content/res/a;"
+            },
+            {
+              "index": 5,
+              "opcode": "const/4",
+              "output": "v2, 6"
+            },
+            {
+              "index": 6,
+              "opcode": "invoke-direct",
+              "output": "v1, v4, v3, v2, Landroidx/core/content/res/a;-><init>(Ljava/lang/Object; Ljava/lang/Object; I)V"
+            },
+            {
+              "index": 7,
+              "opcode": "invoke-interface",
+              "output": "v0, v1, Ljava/util/concurrent/Executor;->execute(Ljava/lang/Runnable;)V"
+            },
+            {
+              "index": 8,
+              "opcode": "iget-object",
+              "output": "v3, v3, Lcom/stardust/view/accessibility/AccessibilityService;->keyInterrupterObserver Lcom/stardust/view/accessibility/KeyInterceptor$Observer;"
+            },
+            {
+              "index": 9,
+              "opcode": "invoke-virtual",
+              "output": "v3, v4, Lcom/stardust/view/accessibility/KeyInterceptor$Observer;->onInterceptKeyEvent(Landroid/view/KeyEvent;)Z"
+            },
+            {
+              "index": 10,
+              "opcode": "move-result",
+              "output": "v3"
+            },
+            {
+              "index": 11,
+              "opcode": "return",
+              "output": "v3"
+            }
+          ]
+        },
+        "onServiceConnected()V": {
+          "name": "onServiceConnected",
+          "descriptor": "()V",
+          "access": "public",
+          "instruction_count": 32,
+          "instructions": [
+            {
+              "index": 0,
+              "opcode": "invoke-virtual",
+              "output": "v5, Landroid/accessibilityservice/AccessibilityService;->getServiceInfo()Landroid/accessibilityservice/AccessibilityServiceInfo;"
+            },
+            {
+              "index": 1,
+              "opcode": "move-result-object",
+              "output": "v0"
+            },
+            {
+              "index": 2,
+              "opcode": "invoke-static",
+              "output": "v0, Ljava/util/Objects;->toString(Ljava/lang/Object;)Ljava/lang/String;"
+            },
+            {
+              "index": 3,
+              "opcode": "sput-object",
+              "output": "v5, Lcom/stardust/view/accessibility/AccessibilityService;->instance Lcom/stardust/view/accessibility/AccessibilityService;"
+            },
+            {
+              "index": 4,
+              "opcode": "invoke-super",
+              "output": "v5, Landroid/accessibilityservice/AccessibilityService;->onServiceConnected()V"
+            },
+            {
+              "index": 5,
+              "opcode": "sget-object",
+              "output": "v0, Lcom/stardust/view/accessibility/AccessibilityService;->LOCK Ljava/util/concurrent/locks/ReentrantLock;"
+            },
+            {
+              "index": 6,
+              "opcode": "invoke-interface",
+              "output": "v0, Ljava/util/concurrent/locks/Lock;->lock()V"
+            },
+            {
+              "index": 7,
+              "opcode": "sget-object",
+              "output": "v1, Lcom/stardust/view/accessibility/AccessibilityService;->ENABLED Ljava/util/concurrent/locks/Condition;"
+            },
+            {
+              "index": 8,
+              "opcode": "invoke-interface",
+              "output": "v1, Ljava/util/concurrent/locks/Condition;->signalAll()V"
+            },
+            {
+              "index": 9,
+              "opcode": "sget-object",
+              "output": "v1, Lcom/stardust/view/accessibility/AccessibilityService;->enableCallbacks Ljava/util/ArrayList;"
+            },
+            {
+              "index": 10,
+              "opcode": "invoke-virtual",
+              "output": "v1, Ljava/util/ArrayList;->size()I"
+            },
+            {
+              "index": 11,
+              "opcode": "move-result",
+              "output": "v2"
+            },
+            {
+              "index": 12,
+              "opcode": "const/4",
+              "output": "v3, 0"
+            },
+            {
+              "index": 13,
+              "opcode": "if-ge",
+              "output": "v3, v2, +018h"
+            },
+            {
+              "index": 14,
+              "opcode": "invoke-virtual",
+              "output": "v1, v3, Ljava/util/ArrayList;->get(I)Ljava/lang/Object;"
+            },
+            {
+              "index": 15,
+              "opcode": "move-result-object",
+              "output": "v4"
+            },
+            {
+              "index": 16,
+              "opcode": "add-int/lit8",
+              "output": "v3, v3, 1"
+            },
+            {
+              "index": 17,
+              "opcode": "check-cast",
+              "output": "v4, Ljava/lang/ref/WeakReference;"
+            },
+            {
+              "index": 18,
+              "opcode": "invoke-virtual",
+              "output": "v4, Ljava/lang/ref/Reference;->get()Ljava/lang/Object;"
+            },
+            {
+              "index": 19,
+              "opcode": "move-result-object",
+              "output": "v4"
+            },
+            {
+              "index": 20,
+              "opcode": "check-cast",
+              "output": "v4, Lcom/stardust/obf/bot_t2/c;"
+            },
+            {
+              "index": 21,
+              "opcode": "if-eqz",
+              "output": "v4, -010h"
+            },
+            {
+              "index": 22,
+              "opcode": "invoke-interface",
+              "output": "v4, v5, Lcom/stardust/obf/bot_t2/c;->call(Ljava/lang/Object;)V"
+            },
+            {
+              "index": 23,
+              "opcode": "goto",
+              "output": "-15h"
+            },
+            {
+              "index": 24,
+              "opcode": "move-exception",
+              "output": "v5"
+            },
+            {
+              "index": 25,
+              "opcode": "goto",
+              "output": "+ah"
+            },
+            {
+              "index": 26,
+              "opcode": "sget-object",
+              "output": "v5, Lcom/stardust/view/accessibility/AccessibilityService;->enableCallbacks Ljava/util/ArrayList;"
+            },
+            {
+              "index": 27,
+              "opcode": "invoke-virtual",
+              "output": "v5, Ljava/util/ArrayList;->clear()V"
+            },
+            {
+              "index": 28,
+              "opcode": "invoke-interface",
+              "output": "v0, Ljava/util/concurrent/locks/Lock;->unlock()V"
+            },
+            {
+              "index": 29,
+              "opcode": "return-void",
+              "output": ""
+            },
+            {
+              "index": 30,
+              "opcode": "invoke-interface",
+              "output": "v0, Ljava/util/concurrent/locks/Lock;->unlock()V"
+            },
+            {
+              "index": 31,
+              "opcode": "throw",
+              "output": "v5"
+            }
+          ]
+        }
+      },
+      "dex_sha256": "6160e21db1eb643333f3b5758f39a7e18f7dc25938785977c9910adbf12dace3"
+    },
+    "stardust_defines_dispatchGesture": false
+  },
+  "notes": [
+    "Only apk classes*.dex root files are used for absence checks.",
+    "com.stardust.view.accessibility.AccessibilityService is referenced in root DEX but not defined there; exact definition in the protected Bot.js runtime is not present in unencrypted root DEX.",
+    "The bundled template APK definition is labeled as supporting evidence, not exact Bot.js 1.0.4 protected bytecode."
+  ]
+}

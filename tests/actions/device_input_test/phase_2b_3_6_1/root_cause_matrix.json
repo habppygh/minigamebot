@@ -1,0 +1,125 @@
+{
+  "phase": "Phase 2B.3.6.1 — Accessibility Click Static Root-Cause Investigation",
+  "analysisMode": "STATIC_ONLY_NO_DEVICE",
+  "baselineCommit": "830a2a783c5abfc985818b27edd34829d43e849e",
+  "observedFailure": {
+    "phase": "Phase 2B.3.6",
+    "call": "actions.click(360, 240, { timeoutMs: 5000 })",
+    "apiResult": "ok=true, result=true, kind=tap",
+    "backendStateAfter": "BACKEND_IDLE",
+    "uiObservation": "12 snapshots (30-2926ms) and final tree (~3062ms): CLICK_COUNT=0, lastEvent=NONE",
+    "verdict": "FAIL"
+  },
+  "rootCauseSummary": {
+    "confirmedLayer": "Bot.js accessibility.click 的 true 返回值语义只绑定 GestureResultCallback.onCompleted，不能证明目标 UI 收到或消费点击；Actions 也没有目标效果确认。",
+    "finalRootCause": "UNKNOWN",
+    "statement": "静态证据可确认 API 层返回值语义缺口并排除若干封装/坐标/UI/权限候选，但无法静态确定系统回调完成而目标 UI 未点击的最终原因。"
+  },
+  "candidates": [
+    {
+      "id": "RC1",
+      "candidate": "Actions 封装错误（调用转发、参数或结果映射错误）",
+      "verdict": "EXCLUDED",
+      "basis": "platform/actions.js 的 tap 分支直接把 (360,240) 传给 accessibility.click；invoke 原样 apply；finish 仅把 true 记为 resolved_true。未发现调用错方法、改坐标或把 false 写成 true 的路径。",
+      "evidence": [
+        "actions_semantics_review.md",
+        "evidence/phase_2b_3_6_recorded_state.json"
+      ],
+      "note": "缺少目标效果确认是独立的语义缺口，属于 Bot.js 返回值语义与 Actions 结果分层问题，不是本次调用映射错误。"
+    },
+    {
+      "id": "RC2",
+      "candidate": "Bot.js click 返回值语义（true 被当作点击成功）",
+      "verdict": "CONFIRMED",
+      "basis": "accessibility.js 第 548-572 行仅在 GestureResultCallback.onCompleted 回调中 resolve(true)，onCancelled 或 dispatchGesture 同步返回 false 时 resolve(false)；无任何目标 UI 状态读取。DEX 中 GestureResultCallback.onCompleted 直接转发到 IGestureResultCallback.onCompleted，无额外逻辑。Actions finish 将 true 记为 resolved_true/succeeded。",
+      "evidence": [
+        "botjs_click_call_chain.md",
+        "botjs_click_return_semantics.md",
+        "evidence/botjs_asset_excerpts.txt",
+        "evidence/botjs_dex_evidence.json",
+        "actions_semantics_review.md"
+      ],
+      "note": "该候选确认的是返回值语义事实：true 来自 onCompleted 回调，不是目标 View 点击成功证明。"
+    },
+    {
+      "id": "RC3",
+      "candidate": "dispatchGesture 派发失败（同步返回 false 或 onCancelled）",
+      "verdict": "EXCLUDED",
+      "basis": "Phase 2B.3.6 记录 Actions API result=true，Promise 正常 resolve；若 dispatchGesture 同步返回 false 或触发 onCancelled，JS 会 resolve(false)，Actions 应记 resolved_false 而非 resolved_true。未观察到异常或取消。",
+      "evidence": [
+        "botjs_click_return_semantics.md",
+        "evidence/botjs_asset_excerpts.txt",
+        "evidence/phase_2b_3_6_recorded_state.json"
+      ],
+      "note": "排除的是 JS/API 层的同步失败或 onCancelled 路径；不排除系统/框架内部已接受手势但目标未收到触摸。"
+    },
+    {
+      "id": "RC4",
+      "candidate": "坐标转换错误（dp/px、偏移、旋转或窗口坐标错误）",
+      "verdict": "EXCLUDED",
+      "basis": "Actions normalizeRequest 只保留 x,y，validateBounds 只做范围检查；tap 原样转发；Bot.js click/press/performGesture/StrokeDescription 直接 path.moveTo(x,y)，无换算或偏移。测试 UI btnClick bounds 为 48,184,672,296，中心恰为 (360,240)；屏幕 720x1280、ROTATION_0。",
+      "evidence": [
+        "coordinate_and_window_analysis.md",
+        "test_ui_static_review.md",
+        "evidence/botjs_asset_excerpts.txt",
+        "evidence/phase_2b_3_6_recorded_state.json"
+      ]
+    },
+    {
+      "id": "RC5",
+      "candidate": "系统窗口遮挡目标点 (360,240)",
+      "verdict": "EXCLUDED",
+      "basis": "Phase 2B.3.6 preflight 与动作后 final 窗口列表相同：4 个 TYPE_SYSTEM 窗口（id 8/4/18/17）均不包含 (360,240)；active 的全屏 TYPE_APPLICATION 窗口 id=21 是测试 UI 自身。id=8 与 id=18 仅分别与按钮右侧/顶部边缘部分重叠，不覆盖中心点。",
+      "evidence": [
+        "coordinate_and_window_analysis.md",
+        "evidence/phase_2b_3_6_recorded_state.json"
+      ],
+      "note": "窗口仅在动作前后采样，动作执行瞬间未单独采样；静态证据不能证明动作毫秒期间绝无瞬态覆盖。"
+    },
+    {
+      "id": "RC6",
+      "candidate": "测试 UI 监听器或渲染逻辑问题",
+      "verdict": "EXCLUDED",
+      "basis": "SafetyTestActivity.java 第 72-79 行 btnClick OnClickListener 无条件下 clickCount += 1、lastEvent=\"CLICK\"、renderState()；第 276-303 行同步更新 TextView/Button 的 text 与 contentDescription；无 disabled/不可见切换、无 btnClick/父容器触摸拦截、无覆盖层或输入注入代码。APK 14/14 PASS 且 SHA-256 与审计一致。",
+      "evidence": [
+        "test_ui_static_review.md",
+        "evidence/test_ui_static_facts.json"
+      ]
+    },
+    {
+      "id": "RC7",
+      "candidate": "Accessibility 权限或能力不足",
+      "verdict": "EXCLUDED",
+      "basis": "Phase 2B.3.6 dumpsys 记录 accessibility_enabled=1；enabled_accessibility_services 含 org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService；Bot.js bound service capabilities=41 (0x29)，包含 CAPABILITY_CAN_PERFORM_GESTURES=0x20；JS requiresService 未抛错且调用返回 true。",
+      "evidence": [
+        "evidence/android_api_evidence.json",
+        "evidence/phase_2b_3_6_recorded_state.json",
+        "botjs_click_call_chain.md"
+      ]
+    },
+    {
+      "id": "RC8",
+      "candidate": "UI 树缓存或观察延迟（未观察到迟到的点击结果）",
+      "verdict": "EXCLUDED",
+      "basis": "Phase 2B.3.6 观察循环每次调用新的 inst.rootOrNull() 并只读遍历节点；12 个快照覆盖偏移 30-2926ms（actualOffsetMs: 30,291,532,770,1007,1252,1713,2279,2471,2638,2780,2926），全部 ok=true、CLICK_COUNT=0、lastEvent=NONE；最终完整树约 3062ms 仍为 0/NONE。",
+      "evidence": [
+        "evidence/phase_2b_3_6_recorded_state.json",
+        "test_ui_static_review.md"
+      ]
+    },
+    {
+      "id": "RC9",
+      "candidate": "系统输入注入、目标窗口触摸送达或 Android 框架运行时行为（残余候选）",
+      "verdict": "UNKNOWN",
+      "basis": "静态证据只能确认 JS 调用了最终方法 dispatchGesture，且 onCompleted 回调已返回；无法静态验证 Android 系统输入层是否将 MotionEvent 送达测试 UI 的 btnClick 或窗口，也无法查看 Bot.js 受保护运行时的全部内部行为。窗口/UI 树采样不是动作瞬间的输入事件跟踪。",
+      "evidence": [
+        "botjs_click_call_chain.md",
+        "botjs_click_return_semantics.md",
+        "coordinate_and_window_analysis.md",
+        "evidence/botjs_dex_evidence.json",
+        "evidence/android_api_evidence.json"
+      ],
+      "note": "这是最终根因保持 UNKNOWN 的残余候选；需架构师另行批准设备验证或更多运行时证据后才能缩小范围。"
+    }
+  ]
+}
