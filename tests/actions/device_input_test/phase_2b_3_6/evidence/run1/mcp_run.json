@@ -1,0 +1,28 @@
+{
+  "executionId": 6,
+  "scriptExecutionId": 6,
+  "name": "device_single_tap.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 25000,
+  "durationMs": 7289,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 31,
+      "time": 1798519575158,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_6/device_single_tap.node.js]",
+      "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_6/device_single_tap.node.js]",
+      "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_6/device_single_tap.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_6/device_single_tap.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_6/device_single_tap.node.js",
+      "scriptExecutionId": 6
+    }
+  ],
+  "consoleCount": 1,
+  "consoleTruncated": false
+}

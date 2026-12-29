@@ -1,0 +1,56 @@
+{
+  "backendName": "accessibility",
+  "clockSource": "process.hrtime.bigint",
+  "backendState": "BACKEND_IDLE",
+  "backendElapsedMs": null,
+  "stuckThresholdMs": 30000,
+  "stuckDiagnosed": false,
+  "idle": true,
+  "inFlight": null,
+  "queueLength": 0,
+  "blockedByPending": false,
+  "blockedForMs": null,
+  "underlyingSettled": null,
+  "cancelRequested": false,
+  "cancelConfirmed": false,
+  "counters": {
+    "enqueued": 1,
+    "started": 1,
+    "succeeded": 1,
+    "failed": 0,
+    "timedOutQueued": 0,
+    "timedOutInFlight": 0,
+    "lateSettled": 0
+  },
+  "lastAction": {
+    "actionId": 1,
+    "kind": "tap",
+    "outcome": "resolved_true",
+    "code": null,
+    "error": null,
+    "enqueuedAt": "2026-12-29T04:46:18.691Z",
+    "startedAt": "2026-12-29T04:46:18.705Z",
+    "finishedAt": "2026-12-29T04:46:18.997Z",
+    "timedOutAt": null,
+    "queueWaitMs": 13.587632999755442,
+    "backendDurationMs": 290.96428399998695,
+    "totalDurationMs": 304.5519169997424,
+    "backendDispatched": true,
+    "underlyingPending": false,
+    "underlyingSettled": true,
+    "callerTimedOut": false,
+    "cancelRequested": false,
+    "cancelConfirmed": false,
+    "screen": {
+      "width": 720,
+      "height": 1280,
+      "orientation": "portrait"
+    },
+    "request": {
+      "kind": "tap",
+      "x": 360,
+      "y": 240
+    }
+  },
+  "lastLateSettle": null
+}

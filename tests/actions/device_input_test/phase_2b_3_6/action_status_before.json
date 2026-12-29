@@ -1,0 +1,27 @@
+{
+  "backendName": "accessibility",
+  "clockSource": "process.hrtime.bigint",
+  "backendState": "BACKEND_IDLE",
+  "backendElapsedMs": null,
+  "stuckThresholdMs": 30000,
+  "stuckDiagnosed": false,
+  "idle": true,
+  "inFlight": null,
+  "queueLength": 0,
+  "blockedByPending": false,
+  "blockedForMs": null,
+  "underlyingSettled": null,
+  "cancelRequested": false,
+  "cancelConfirmed": false,
+  "counters": {
+    "enqueued": 0,
+    "started": 0,
+    "succeeded": 0,
+    "failed": 0,
+    "timedOutQueued": 0,
+    "timedOutInFlight": 0,
+    "lateSettled": 0
+  },
+  "lastAction": null,
+  "lastLateSettle": null
+}

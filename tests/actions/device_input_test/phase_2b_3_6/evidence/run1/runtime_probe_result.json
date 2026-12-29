@@ -1,0 +1,39 @@
+{
+  "test": "phase_2b_3_6_readonly_runtime_probe",
+  "note": "Read-only probe. No input API called. No actions instance action method called.",
+  "startedAt": "2026-12-29T04:43:14.330Z",
+  "nodeVersion": "v16.14.0",
+  "v8Version": "9.4.146.24-node.20",
+  "requireResolvedActions": "/storage/emulated/0/botjs/mcp/MiniGameBot/platform/actions.js",
+  "actionsExports": [
+    "ACTION_KINDS",
+    "ActionsError",
+    "BACKEND_STATES",
+    "DEFAULT_OPTIONS",
+    "ERROR_CODES",
+    "createAccessibilityBackend",
+    "createActions"
+  ],
+  "actionsStatus": {
+    "backendName": "accessibility",
+    "backendState": "BACKEND_IDLE",
+    "idle": true,
+    "inFlight": null,
+    "queueLength": 0,
+    "blockedByPending": false,
+    "underlyingSettled": null,
+    "counters": {
+      "enqueued": 0,
+      "started": 0,
+      "succeeded": 0,
+      "failed": 0,
+      "timedOutQueued": 0,
+      "timedOutInFlight": 0,
+      "lateSettled": 0
+    },
+    "lastAction": null
+  },
+  "asyncWaitCompleted": true,
+  "finishedAt": "2026-12-29T04:43:14.972Z",
+  "durationMs": 642
+}
