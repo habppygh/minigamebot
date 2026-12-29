@@ -1,0 +1,7 @@
+Starting: Intent { cmp=org.minigamebot.testui/.SafetyTestActivity }
+Status: ok
+LaunchState: COLD
+Activity: org.minigamebot.testui/.SafetyTestActivity
+TotalTime: 1332
+WaitTime: 1348
+Complete

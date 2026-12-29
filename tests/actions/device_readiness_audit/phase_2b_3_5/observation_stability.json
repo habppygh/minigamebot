@@ -1,0 +1,859 @@
+{
+  "phase": "2B.3.5",
+  "test": "observation_stability_readonly_ui_tree",
+  "generatedAt": "2026-12-29T03:18:20.223Z",
+  "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+  "readCount": 3,
+  "targetIds": [
+    "tvStatus",
+    "btnClick",
+    "tvClickCount",
+    "btnLongPress",
+    "tvLongCount",
+    "viewPressPad",
+    "tvPressStats",
+    "viewGesturePad",
+    "tvGestureStats"
+  ],
+  "readIntervalPolicy": "3 read-only reads; host sleep 1000 ms after each host read summary before next pre-check",
+  "intervalBetweenReadStartsMs": [
+    12292,
+    11294
+  ],
+  "gapFromPreviousHostFinishedMs": [
+    1048,
+    1034
+  ],
+  "reads": [
+    {
+      "readIndex": 1,
+      "status": "PASS",
+      "startedAt": "2026-12-29T03:16:44.514Z",
+      "finishedAt": "2026-12-29T03:16:46.536Z",
+      "durationMs": 2021,
+      "runtime": {
+        "nodeVersion": "v16.14.0",
+        "v8Version": "9.4.146.24-node.20",
+        "autojsproVersion": "Pro 9.3.11-0",
+        "pid": 2263,
+        "procCmdline": "org.botjs.app:script"
+      },
+      "service": {
+        "moduleLoaded": true,
+        "enabled": true,
+        "enabledTypeOf": "boolean",
+        "servicePresent": true,
+        "serviceTypeOf": "object",
+        "serviceError": null
+      },
+      "windowsCount": 5,
+      "targetWindow": {
+        "index": 4,
+        "id": 21,
+        "title": "MiniGameBot Safety Test UI",
+        "type": 1,
+        "typeName": "TYPE_APPLICATION",
+        "active": true,
+        "layer": 0,
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        }
+      },
+      "rootOrNull": {
+        "returnType": "object",
+        "isNull": false,
+        "className": "android.widget.FrameLayout",
+        "packageName": "org.minigamebot.testui",
+        "windowId": 21,
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        },
+        "childCount": 2
+      },
+      "nodeCount": 14,
+      "maxDepthReached": 4,
+      "targetNodeCount": 9,
+      "targetIds": [
+        "tvStatus",
+        "btnClick",
+        "tvClickCount",
+        "btnLongPress",
+        "tvLongCount",
+        "viewPressPad",
+        "tvPressStats",
+        "viewGesturePad",
+        "tvGestureStats"
+      ],
+      "initialChecksPassed": true,
+      "initialChecksCount": 59,
+      "initialCheckFailures": 0,
+      "resultFile": "evidence/ui_tree/read1/device_readonly_ui_tree.result.json",
+      "resultSha256": "10af1f4143fee0f54767b80f5e1c619920906f71001f321a58804b1b8ba968e3",
+      "host": {
+        "mcpStatus": "finished",
+        "naturalExit": true,
+        "enginesBeforeCount": 0,
+        "enginesAfterCount": 0,
+        "preForegroundIsTestActivity": true,
+        "postForegroundIsTestActivity": true,
+        "preScreenOk": true,
+        "postScreenOk": true,
+        "orientationUnchanged": true,
+        "accessibilitySettingsUnchanged": true,
+        "foregroundActivity": "org.minigamebot.testui/.SafetyTestActivity"
+      }
+    },
+    {
+      "readIndex": 2,
+      "status": "PASS",
+      "startedAt": "2026-12-29T03:16:56.806Z",
+      "finishedAt": "2026-12-29T03:16:58.671Z",
+      "durationMs": 1865,
+      "runtime": {
+        "nodeVersion": "v16.14.0",
+        "v8Version": "9.4.146.24-node.20",
+        "autojsproVersion": "Pro 9.3.11-0",
+        "pid": 2263,
+        "procCmdline": "org.botjs.app:script"
+      },
+      "service": {
+        "moduleLoaded": true,
+        "enabled": true,
+        "enabledTypeOf": "boolean",
+        "servicePresent": true,
+        "serviceTypeOf": "object",
+        "serviceError": null
+      },
+      "windowsCount": 5,
+      "targetWindow": {
+        "index": 4,
+        "id": 21,
+        "title": "MiniGameBot Safety Test UI",
+        "type": 1,
+        "typeName": "TYPE_APPLICATION",
+        "active": true,
+        "layer": 0,
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        }
+      },
+      "rootOrNull": {
+        "returnType": "object",
+        "isNull": false,
+        "className": "android.widget.FrameLayout",
+        "packageName": "org.minigamebot.testui",
+        "windowId": 21,
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        },
+        "childCount": 2
+      },
+      "nodeCount": 14,
+      "maxDepthReached": 4,
+      "targetNodeCount": 9,
+      "targetIds": [
+        "tvStatus",
+        "btnClick",
+        "tvClickCount",
+        "btnLongPress",
+        "tvLongCount",
+        "viewPressPad",
+        "tvPressStats",
+        "viewGesturePad",
+        "tvGestureStats"
+      ],
+      "initialChecksPassed": true,
+      "initialChecksCount": 59,
+      "initialCheckFailures": 0,
+      "resultFile": "evidence/ui_tree/read2/device_readonly_ui_tree.result.json",
+      "resultSha256": "b8b14ad3c1f6f442e85b0df7acc5b623a3b80f4f6afdb140abafa5f6e2035c60",
+      "host": {
+        "mcpStatus": "finished",
+        "naturalExit": true,
+        "enginesBeforeCount": 0,
+        "enginesAfterCount": 0,
+        "preForegroundIsTestActivity": true,
+        "postForegroundIsTestActivity": true,
+        "preScreenOk": true,
+        "postScreenOk": true,
+        "orientationUnchanged": true,
+        "accessibilitySettingsUnchanged": true,
+        "foregroundActivity": "org.minigamebot.testui/.SafetyTestActivity"
+      }
+    },
+    {
+      "readIndex": 3,
+      "status": "PASS",
+      "startedAt": "2026-12-29T03:17:08.100Z",
+      "finishedAt": "2026-12-29T03:17:10.597Z",
+      "durationMs": 2497,
+      "runtime": {
+        "nodeVersion": "v16.14.0",
+        "v8Version": "9.4.146.24-node.20",
+        "autojsproVersion": "Pro 9.3.11-0",
+        "pid": 2263,
+        "procCmdline": "org.botjs.app:script"
+      },
+      "service": {
+        "moduleLoaded": true,
+        "enabled": true,
+        "enabledTypeOf": "boolean",
+        "servicePresent": true,
+        "serviceTypeOf": "object",
+        "serviceError": null
+      },
+      "windowsCount": 5,
+      "targetWindow": {
+        "index": 4,
+        "id": 21,
+        "title": "MiniGameBot Safety Test UI",
+        "type": 1,
+        "typeName": "TYPE_APPLICATION",
+        "active": true,
+        "layer": 0,
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        }
+      },
+      "rootOrNull": {
+        "returnType": "object",
+        "isNull": false,
+        "className": "android.widget.FrameLayout",
+        "packageName": "org.minigamebot.testui",
+        "windowId": 21,
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        },
+        "childCount": 2
+      },
+      "nodeCount": 14,
+      "maxDepthReached": 4,
+      "targetNodeCount": 9,
+      "targetIds": [
+        "tvStatus",
+        "btnClick",
+        "tvClickCount",
+        "btnLongPress",
+        "tvLongCount",
+        "viewPressPad",
+        "tvPressStats",
+        "viewGesturePad",
+        "tvGestureStats"
+      ],
+      "initialChecksPassed": true,
+      "initialChecksCount": 59,
+      "initialCheckFailures": 0,
+      "resultFile": "evidence/ui_tree/read3/device_readonly_ui_tree.result.json",
+      "resultSha256": "189a86607fafb9382b84f5bcf9a022a9c0c60633d8f3163d3ab455534fb60e75",
+      "host": {
+        "mcpStatus": "finished",
+        "naturalExit": true,
+        "enginesBeforeCount": 0,
+        "enginesAfterCount": 0,
+        "preForegroundIsTestActivity": true,
+        "postForegroundIsTestActivity": true,
+        "preScreenOk": true,
+        "postScreenOk": true,
+        "orientationUnchanged": true,
+        "accessibilitySettingsUnchanged": true,
+        "foregroundActivity": "org.minigamebot.testui/.SafetyTestActivity"
+      }
+    }
+  ],
+  "comparisons": {
+    "nodeCount": {
+      "values": [
+        14,
+        14,
+        14
+      ],
+      "identical": true
+    },
+    "maxDepthReached": {
+      "values": [
+        4,
+        4,
+        4
+      ],
+      "identical": true
+    },
+    "windows": {
+      "fieldsCompared": [
+        "count",
+        "targetWindowCount",
+        "targetWindow"
+      ],
+      "values": [
+        {
+          "count": 5,
+          "targetWindowCount": 1,
+          "targetWindow": {
+            "index": 4,
+            "id": 21,
+            "title": "MiniGameBot Safety Test UI",
+            "type": 1,
+            "typeName": "TYPE_APPLICATION",
+            "active": true,
+            "layer": 0,
+            "bounds": {
+              "left": 0,
+              "top": 0,
+              "right": 720,
+              "bottom": 1280,
+              "width": 720,
+              "height": 1280,
+              "centerX": 360,
+              "centerY": 640
+            }
+          }
+        },
+        {
+          "count": 5,
+          "targetWindowCount": 1,
+          "targetWindow": {
+            "index": 4,
+            "id": 21,
+            "title": "MiniGameBot Safety Test UI",
+            "type": 1,
+            "typeName": "TYPE_APPLICATION",
+            "active": true,
+            "layer": 0,
+            "bounds": {
+              "left": 0,
+              "top": 0,
+              "right": 720,
+              "bottom": 1280,
+              "width": 720,
+              "height": 1280,
+              "centerX": 360,
+              "centerY": 640
+            }
+          }
+        },
+        {
+          "count": 5,
+          "targetWindowCount": 1,
+          "targetWindow": {
+            "index": 4,
+            "id": 21,
+            "title": "MiniGameBot Safety Test UI",
+            "type": 1,
+            "typeName": "TYPE_APPLICATION",
+            "active": true,
+            "layer": 0,
+            "bounds": {
+              "left": 0,
+              "top": 0,
+              "right": 720,
+              "bottom": 1280,
+              "width": 720,
+              "height": 1280,
+              "centerX": 360,
+              "centerY": 640
+            }
+          }
+        }
+      ],
+      "identical": true,
+      "diffs": []
+    },
+    "rootOrNull": {
+      "fieldsCompared": [
+        "className",
+        "packageName",
+        "windowId",
+        "text",
+        "contentDescription",
+        "resourceId",
+        "bounds",
+        "clickable",
+        "longClickable",
+        "enabled",
+        "childCount"
+      ],
+      "values": [
+        {
+          "called": true,
+          "returnType": "object",
+          "isNull": false,
+          "error": null,
+          "className": "android.widget.FrameLayout",
+          "packageName": "org.minigamebot.testui",
+          "windowId": 21,
+          "text": "",
+          "contentDescription": "",
+          "resourceId": "",
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1280,
+            "centerX": 360,
+            "centerY": 640
+          },
+          "clickable": false,
+          "longClickable": false,
+          "enabled": true,
+          "childCount": 2
+        },
+        {
+          "called": true,
+          "returnType": "object",
+          "isNull": false,
+          "error": null,
+          "className": "android.widget.FrameLayout",
+          "packageName": "org.minigamebot.testui",
+          "windowId": 21,
+          "text": "",
+          "contentDescription": "",
+          "resourceId": "",
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1280,
+            "centerX": 360,
+            "centerY": 640
+          },
+          "clickable": false,
+          "longClickable": false,
+          "enabled": true,
+          "childCount": 2
+        },
+        {
+          "called": true,
+          "returnType": "object",
+          "isNull": false,
+          "error": null,
+          "className": "android.widget.FrameLayout",
+          "packageName": "org.minigamebot.testui",
+          "windowId": 21,
+          "text": "",
+          "contentDescription": "",
+          "resourceId": "",
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1280,
+            "centerX": 360,
+            "centerY": 640
+          },
+          "clickable": false,
+          "longClickable": false,
+          "enabled": true,
+          "childCount": 2
+        }
+      ],
+      "identical": true,
+      "diffs": []
+    },
+    "targetNodePresence": {
+      "perRead": [
+        [
+          "btnClick",
+          "btnLongPress",
+          "tvClickCount",
+          "tvGestureStats",
+          "tvLongCount",
+          "tvPressStats",
+          "tvStatus",
+          "viewGesturePad",
+          "viewPressPad"
+        ],
+        [
+          "btnClick",
+          "btnLongPress",
+          "tvClickCount",
+          "tvGestureStats",
+          "tvLongCount",
+          "tvPressStats",
+          "tvStatus",
+          "viewGesturePad",
+          "viewPressPad"
+        ],
+        [
+          "btnClick",
+          "btnLongPress",
+          "tvClickCount",
+          "tvGestureStats",
+          "tvLongCount",
+          "tvPressStats",
+          "tvStatus",
+          "viewGesturePad",
+          "viewPressPad"
+        ]
+      ],
+      "missingPerRead": [
+        [],
+        [],
+        []
+      ],
+      "identical": true
+    },
+    "targetNodes": {
+      "perTarget": {
+        "tvStatus": {
+          "presentInAllReads": true,
+          "fieldsCompared": [
+            "text",
+            "contentDescription",
+            "className",
+            "resourceId",
+            "shortId",
+            "bounds",
+            "clickable",
+            "longClickable",
+            "enabled",
+            "focusable",
+            "visibleToUser",
+            "depth",
+            "childCount",
+            "windowId"
+          ],
+          "identical": true,
+          "diffs": []
+        },
+        "btnClick": {
+          "presentInAllReads": true,
+          "fieldsCompared": [
+            "text",
+            "contentDescription",
+            "className",
+            "resourceId",
+            "shortId",
+            "bounds",
+            "clickable",
+            "longClickable",
+            "enabled",
+            "focusable",
+            "visibleToUser",
+            "depth",
+            "childCount",
+            "windowId"
+          ],
+          "identical": true,
+          "diffs": []
+        },
+        "tvClickCount": {
+          "presentInAllReads": true,
+          "fieldsCompared": [
+            "text",
+            "contentDescription",
+            "className",
+            "resourceId",
+            "shortId",
+            "bounds",
+            "clickable",
+            "longClickable",
+            "enabled",
+            "focusable",
+            "visibleToUser",
+            "depth",
+            "childCount",
+            "windowId"
+          ],
+          "identical": true,
+          "diffs": []
+        },
+        "btnLongPress": {
+          "presentInAllReads": true,
+          "fieldsCompared": [
+            "text",
+            "contentDescription",
+            "className",
+            "resourceId",
+            "shortId",
+            "bounds",
+            "clickable",
+            "longClickable",
+            "enabled",
+            "focusable",
+            "visibleToUser",
+            "depth",
+            "childCount",
+            "windowId"
+          ],
+          "identical": true,
+          "diffs": []
+        },
+        "tvLongCount": {
+          "presentInAllReads": true,
+          "fieldsCompared": [
+            "text",
+            "contentDescription",
+            "className",
+            "resourceId",
+            "shortId",
+            "bounds",
+            "clickable",
+            "longClickable",
+            "enabled",
+            "focusable",
+            "visibleToUser",
+            "depth",
+            "childCount",
+            "windowId"
+          ],
+          "identical": true,
+          "diffs": []
+        },
+        "viewPressPad": {
+          "presentInAllReads": true,
+          "fieldsCompared": [
+            "text",
+            "contentDescription",
+            "className",
+            "resourceId",
+            "shortId",
+            "bounds",
+            "clickable",
+            "longClickable",
+            "enabled",
+            "focusable",
+            "visibleToUser",
+            "depth",
+            "childCount",
+            "windowId"
+          ],
+          "identical": true,
+          "diffs": []
+        },
+        "tvPressStats": {
+          "presentInAllReads": true,
+          "fieldsCompared": [
+            "text",
+            "contentDescription",
+            "className",
+            "resourceId",
+            "shortId",
+            "bounds",
+            "clickable",
+            "longClickable",
+            "enabled",
+            "focusable",
+            "visibleToUser",
+            "depth",
+            "childCount",
+            "windowId"
+          ],
+          "identical": true,
+          "diffs": []
+        },
+        "viewGesturePad": {
+          "presentInAllReads": true,
+          "fieldsCompared": [
+            "text",
+            "contentDescription",
+            "className",
+            "resourceId",
+            "shortId",
+            "bounds",
+            "clickable",
+            "longClickable",
+            "enabled",
+            "focusable",
+            "visibleToUser",
+            "depth",
+            "childCount",
+            "windowId"
+          ],
+          "identical": true,
+          "diffs": []
+        },
+        "tvGestureStats": {
+          "presentInAllReads": true,
+          "fieldsCompared": [
+            "text",
+            "contentDescription",
+            "className",
+            "resourceId",
+            "shortId",
+            "bounds",
+            "clickable",
+            "longClickable",
+            "enabled",
+            "focusable",
+            "visibleToUser",
+            "depth",
+            "childCount",
+            "windowId"
+          ],
+          "identical": true,
+          "diffs": []
+        }
+      },
+      "identical": true,
+      "diffs": []
+    },
+    "fullNodeTree": {
+      "nodeCounts": [
+        14,
+        14,
+        14
+      ],
+      "identical": true,
+      "diffs": []
+    },
+    "initialStateChecks": {
+      "passed": [
+        true,
+        true,
+        true
+      ],
+      "failures": [
+        0,
+        0,
+        0
+      ],
+      "checksCount": [
+        59,
+        59,
+        59
+      ],
+      "identicalChecks": true,
+      "allPassed": true
+    },
+    "foregroundActivity": {
+      "values": [
+        {
+          "pre": true,
+          "post": true,
+          "preFocus": [
+            "  mCurrentFocus=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+            "  mFocusedApp=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+            "    mShowingDream=false mDreamingLockscreen=false",
+            "    mTopFullscreenOpaqueWindowState=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}"
+          ],
+          "postFocus": [
+            "  mCurrentFocus=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+            "  mFocusedApp=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+            "    mShowingDream=false mDreamingLockscreen=false",
+            "    mTopFullscreenOpaqueWindowState=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}"
+          ],
+          "preResumed": [
+            "    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+            "  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}"
+          ],
+          "postResumed": [
+            "    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+            "  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}"
+          ]
+        },
+        {
+          "pre": true,
+          "post": true,
+          "preFocus": [
+            "  mCurrentFocus=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+            "  mFocusedApp=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+            "    mShowingDream=false mDreamingLockscreen=false",
+            "    mTopFullscreenOpaqueWindowState=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}"
+          ],
+          "postFocus": [
+            "  mCurrentFocus=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+            "  mFocusedApp=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+            "    mShowingDream=false mDreamingLockscreen=false",
+            "    mTopFullscreenOpaqueWindowState=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}"
+          ],
+          "preResumed": [
+            "    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+            "  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}"
+          ],
+          "postResumed": [
+            "    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+            "  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}"
+          ]
+        },
+        {
+          "pre": true,
+          "post": true,
+          "preFocus": [
+            "  mCurrentFocus=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+            "  mFocusedApp=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+            "    mShowingDream=false mDreamingLockscreen=false",
+            "    mTopFullscreenOpaqueWindowState=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}"
+          ],
+          "postFocus": [
+            "  mCurrentFocus=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+            "  mFocusedApp=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+            "    mShowingDream=false mDreamingLockscreen=false",
+            "    mTopFullscreenOpaqueWindowState=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}"
+          ],
+          "preResumed": [
+            "    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+            "  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}"
+          ],
+          "postResumed": [
+            "    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+            "  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}"
+          ]
+        }
+      ],
+      "allTestActivity": true,
+      "identicalForegroundActivity": true
+    },
+    "hostGuards": {
+      "completedRunCount": 3,
+      "allReadStatusPass": true,
+      "enginesBeforeAllZero": true,
+      "enginesAfterAllZero": true,
+      "naturalExitAll": true,
+      "screenUnchangedAll": true,
+      "accessibilitySettingsUnchangedAll": true,
+      "finalForegroundIsTestActivity": true,
+      "finalScreenOk": true,
+      "finalOrientationUnchanged": true,
+      "finalAccessibilitySettingsUnchanged": true
+    }
+  },
+  "unexpectedChanges": [],
+  "conclusion": "PASS"
+}

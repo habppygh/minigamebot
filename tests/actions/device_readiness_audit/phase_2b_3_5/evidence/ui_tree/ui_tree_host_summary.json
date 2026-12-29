@@ -1,0 +1,271 @@
+{
+  "phase": "2B.3.5",
+  "test": "readonly_ui_tree_observation",
+  "startedAt": "2026-12-29T11:16:17.2762716+08:00",
+  "finishedAt": "2026-12-29T11:17:01.9825965+08:00",
+  "adbSerial": "127.0.0.1:7555",
+  "requestedRunCount": 3,
+  "intervalMs": 1000,
+  "completedRunCount": 3,
+  "overallStatus": "PASS",
+  "stopReason": null,
+  "baseline": {
+    "foregroundIsTestActivity": true,
+    "screenIs720x1280_320": true,
+    "accessibilitySettings": [
+      "accessibility_enabled=1",
+      "enabled_accessibility_services=org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+    ],
+    "wmSize": "Physical size: 720x1280",
+    "wmDensity": "Physical density: 320"
+  },
+  "deviceScript": {
+    "localPath": "D:\\MiniGameBot\\tests\\actions\\device_readiness_audit\\phase_2b_3_5\\evidence\\device_readonly_ui_tree.node.js",
+    "devicePath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_5/evidence/device_readonly_ui_tree.node.js",
+    "deviceResultPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_5/evidence/device_readonly_ui_tree.result.json",
+    "pushed": true,
+    "deviceSha256": "50f360a8afa3d4ae303e4c1f2edb60196f66dad2429d72f324369bcb46db936f",
+    "localSha256": "50f360a8afa3d4ae303e4c1f2edb60196f66dad2429d72f324369bcb46db936f"
+  },
+  "reads": [
+    {
+      "readIndex": 1,
+      "startedAt": "2026-12-29T11:16:23.0192854+08:00",
+      "finishedAt": "2026-12-29T11:16:36.2322149+08:00",
+      "status": "PASS",
+      "reason": null,
+      "pre": {
+        "foregroundIsTestActivity": true,
+        "screenIs720x1280_320": true,
+        "accessibilitySettings": [
+          "accessibility_enabled=1",
+          "enabled_accessibility_services=org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+        ],
+        "focus": [
+          "  mCurrentFocus=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+          "  mFocusedApp=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+          "    mShowingDream=false mDreamingLockscreen=false",
+          "    mTopFullscreenOpaqueWindowState=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}"
+        ],
+        "resumed": [
+          "    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+          "  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}"
+        ]
+      },
+      "enginesBeforeCount": 0,
+      "enginesAfterCount": 0,
+      "mcpStatus": "finished",
+      "mcpRunError": null,
+      "naturalExit": true,
+      "hang": false,
+      "hostDurationMs": 6624,
+      "resultPulled": true,
+      "resultFile": "D:\\MiniGameBot\\tests\\actions\\device_readiness_audit\\phase_2b_3_5\\evidence\\ui_tree\\read1\\device_readonly_ui_tree.result.json",
+      "resultSha256": "10af1f4143fee0f54767b80f5e1c619920906f71001f321a58804b1b8ba968e3",
+      "resultBytes": 40590,
+      "deviceResultStatus": "PASS",
+      "post": {
+        "foregroundIsTestActivity": true,
+        "screenIs720x1280_320": true,
+        "orientationUnchanged": true,
+        "accessibilitySettingsUnchanged": true,
+        "accessibilitySettings": [
+          "accessibility_enabled=1",
+          "enabled_accessibility_services=org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+        ],
+        "focus": [
+          "  mCurrentFocus=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+          "  mFocusedApp=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+          "    mShowingDream=false mDreamingLockscreen=false",
+          "    mTopFullscreenOpaqueWindowState=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}"
+        ],
+        "resumed": [
+          "    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+          "  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}"
+        ]
+      },
+      "checks": {
+        "preForegroundOk": true,
+        "preScreenOk": true,
+        "engineCountBeforeZero": true,
+        "mcpStatusFinished": true,
+        "naturalExit": true,
+        "resultPulled": true,
+        "deviceResultStatusPass": true,
+        "postForegroundOk": true,
+        "postScreenOk": true,
+        "orientationUnchanged": true,
+        "accessibilitySettingsUnchanged": true
+      }
+    },
+    {
+      "readIndex": 2,
+      "startedAt": "2026-12-29T11:16:37.2801459+08:00",
+      "finishedAt": "2026-12-29T11:16:48.3779860+08:00",
+      "status": "PASS",
+      "reason": null,
+      "pre": {
+        "foregroundIsTestActivity": true,
+        "screenIs720x1280_320": true,
+        "accessibilitySettings": [
+          "accessibility_enabled=1",
+          "enabled_accessibility_services=org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+        ],
+        "focus": [
+          "  mCurrentFocus=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+          "  mFocusedApp=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+          "    mShowingDream=false mDreamingLockscreen=false",
+          "    mTopFullscreenOpaqueWindowState=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}"
+        ],
+        "resumed": [
+          "    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+          "  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}"
+        ]
+      },
+      "enginesBeforeCount": 0,
+      "enginesAfterCount": 0,
+      "mcpStatus": "finished",
+      "mcpRunError": null,
+      "naturalExit": true,
+      "hang": false,
+      "hostDurationMs": 4316,
+      "resultPulled": true,
+      "resultFile": "D:\\MiniGameBot\\tests\\actions\\device_readiness_audit\\phase_2b_3_5\\evidence\\ui_tree\\read2\\device_readonly_ui_tree.result.json",
+      "resultSha256": "b8b14ad3c1f6f442e85b0df7acc5b623a3b80f4f6afdb140abafa5f6e2035c60",
+      "resultBytes": 40590,
+      "deviceResultStatus": "PASS",
+      "post": {
+        "foregroundIsTestActivity": true,
+        "screenIs720x1280_320": true,
+        "orientationUnchanged": true,
+        "accessibilitySettingsUnchanged": true,
+        "accessibilitySettings": [
+          "accessibility_enabled=1",
+          "enabled_accessibility_services=org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+        ],
+        "focus": [
+          "  mCurrentFocus=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+          "  mFocusedApp=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+          "    mShowingDream=false mDreamingLockscreen=false",
+          "    mTopFullscreenOpaqueWindowState=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}"
+        ],
+        "resumed": [
+          "    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+          "  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}"
+        ]
+      },
+      "checks": {
+        "preForegroundOk": true,
+        "preScreenOk": true,
+        "engineCountBeforeZero": true,
+        "mcpStatusFinished": true,
+        "naturalExit": true,
+        "resultPulled": true,
+        "deviceResultStatusPass": true,
+        "postForegroundOk": true,
+        "postScreenOk": true,
+        "orientationUnchanged": true,
+        "accessibilitySettingsUnchanged": true
+      }
+    },
+    {
+      "readIndex": 3,
+      "startedAt": "2026-12-29T11:16:49.4111462+08:00",
+      "finishedAt": "2026-12-29T11:17:00.0800226+08:00",
+      "status": "PASS",
+      "reason": null,
+      "pre": {
+        "foregroundIsTestActivity": true,
+        "screenIs720x1280_320": true,
+        "accessibilitySettings": [
+          "accessibility_enabled=1",
+          "enabled_accessibility_services=org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+        ],
+        "focus": [
+          "  mCurrentFocus=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+          "  mFocusedApp=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+          "    mShowingDream=false mDreamingLockscreen=false",
+          "    mTopFullscreenOpaqueWindowState=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}"
+        ],
+        "resumed": [
+          "    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+          "  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}"
+        ]
+      },
+      "enginesBeforeCount": 0,
+      "enginesAfterCount": 0,
+      "mcpStatus": "finished",
+      "mcpRunError": null,
+      "naturalExit": true,
+      "hang": false,
+      "hostDurationMs": 5161,
+      "resultPulled": true,
+      "resultFile": "D:\\MiniGameBot\\tests\\actions\\device_readiness_audit\\phase_2b_3_5\\evidence\\ui_tree\\read3\\device_readonly_ui_tree.result.json",
+      "resultSha256": "189a86607fafb9382b84f5bcf9a022a9c0c60633d8f3163d3ab455534fb60e75",
+      "resultBytes": 40590,
+      "deviceResultStatus": "PASS",
+      "post": {
+        "foregroundIsTestActivity": true,
+        "screenIs720x1280_320": true,
+        "orientationUnchanged": true,
+        "accessibilitySettingsUnchanged": true,
+        "accessibilitySettings": [
+          "accessibility_enabled=1",
+          "enabled_accessibility_services=org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+        ],
+        "focus": [
+          "  mCurrentFocus=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+          "  mFocusedApp=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+          "    mShowingDream=false mDreamingLockscreen=false",
+          "    mTopFullscreenOpaqueWindowState=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}"
+        ],
+        "resumed": [
+          "    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+          "  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}"
+        ]
+      },
+      "checks": {
+        "preForegroundOk": true,
+        "preScreenOk": true,
+        "engineCountBeforeZero": true,
+        "mcpStatusFinished": true,
+        "naturalExit": true,
+        "resultPulled": true,
+        "deviceResultStatusPass": true,
+        "postForegroundOk": true,
+        "postScreenOk": true,
+        "orientationUnchanged": true,
+        "accessibilitySettingsUnchanged": true
+      }
+    }
+  ],
+  "final": {
+    "foregroundIsTestActivity": true,
+    "screenIs720x1280_320": true,
+    "orientationUnchanged": true,
+    "accessibilitySettingsUnchanged": true,
+    "focus": [
+      "  mCurrentFocus=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+      "  mFocusedApp=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+      "    mShowingDream=false mDreamingLockscreen=false",
+      "    mTopFullscreenOpaqueWindowState=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}"
+    ],
+    "resumed": [
+      "    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+      "  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}"
+    ]
+  },
+  "safety": {
+    "adbReadOnlyQueriesOnly": true,
+    "inputCommandsUsed": false,
+    "settingWritesUsed": false,
+    "screenCaptureCalled": false,
+    "screenStateOnlyCalled": true,
+    "mcpEnginesStopCalled": false,
+    "apkModified": false,
+    "appLaunchedOrSwitchedByHost": false,
+    "deviceScriptRetried": false,
+    "deviceScriptKilled": false,
+    "deviceScriptStopped": false
+  }
+}

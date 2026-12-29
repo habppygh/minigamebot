@@ -1,0 +1,2 @@
+List of devices attached
+127.0.0.1:7555         device product:a52xq model:SM_A5260 device:a52xq transport_id:2

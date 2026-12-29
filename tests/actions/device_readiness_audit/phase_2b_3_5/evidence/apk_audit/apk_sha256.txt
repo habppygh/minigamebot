@@ -1,0 +1,3 @@
+sha256=3b82f10eb8c06a95f1e20d3c34875678ae71f5e5c09e56a3543f0b2f740cc666
+bytes=13004
+path=app/build/outputs/apk/release/app-release.apk

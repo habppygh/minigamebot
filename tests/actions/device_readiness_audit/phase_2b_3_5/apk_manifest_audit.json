@@ -1,0 +1,218 @@
+{
+  "phase": "Phase 2B.3.5 — 专用安全测试界面实现与只读 UI 树验证",
+  "generatedAt": "2026-12-29T03:09:51.288Z",
+  "overallStatus": "PASS",
+  "evidenceLevel": "STATIC_VERIFIED",
+  "apk": {
+    "localBuildPath": "app/build/outputs/apk/release/app-release.apk",
+    "committedToGit": false,
+    "sha256": "3b82f10eb8c06a95f1e20d3c34875678ae71f5e5c09e56a3543f0b2f740cc666",
+    "sizeBytes": 13004,
+    "packageName": "org.minigamebot.testui",
+    "versionCode": 1,
+    "versionName": "1.0.0",
+    "minSdk": 24,
+    "targetSdk": 32,
+    "compileSdk": 34,
+    "applicationLabel": "MiniGameBot Safety Test UI"
+  },
+  "manifest": {
+    "activities": [
+      {
+        "name": "org.minigamebot.testui.SafetyTestActivity",
+        "exported": true,
+        "screenOrientation": "portrait",
+        "screenOrientationCode": 1
+      }
+    ],
+    "activityElementCount": 1,
+    "exportedTrueCount": 1,
+    "exportedFalseCount": 0,
+    "services": [],
+    "receivers": [],
+    "providers": [],
+    "permissions": [],
+    "usesPermissionElementCount": 0,
+    "internetPermissionDeclared": false,
+    "debuggable": false,
+    "allowBackup": false,
+    "usesCleartextTraffic": false
+  },
+  "dependencies": [],
+  "apkEntries": [
+    "META-INF/com/android/build/gradle/app-metadata.properties",
+    "META-INF/version-control-info.textproto",
+    "classes.dex",
+    "AndroidManifest.xml",
+    "res/9f.xml",
+    "resources.arsc"
+  ],
+  "signature": {
+    "verified": true,
+    "v1": false,
+    "v2": true,
+    "v3": false,
+    "signerDN": "C=US, O=Android, CN=Android Debug",
+    "certSha256": "3ad30c88f09abf122c7e6b46f1f75e4ad52c26e04256b2f6118d10b62ecc707a",
+    "note": "测试 APK 使用本机 Android Debug 证书签名以允许安装；未提交 keystore、APK 到 Git。"
+  },
+  "checks": [
+    {
+      "id": "PKG",
+      "item": "package 与 whitelist 一致",
+      "expected": "org.minigamebot.testui",
+      "actual": "org.minigamebot.testui",
+      "result": "PASS"
+    },
+    {
+      "id": "VER",
+      "item": "versionCode/versionName 可读且非空",
+      "expected": "versionCode=1, versionName=1.0.0",
+      "actual": {
+        "versionCode": 1,
+        "versionName": "1.0.0"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "SDK",
+      "item": "minSdk / targetSdk 符合设计",
+      "expected": "minSdk=24, targetSdk=32, compileSdk=34",
+      "actual": {
+        "minSdk": 24,
+        "targetSdk": 32,
+        "compileSdk": 34
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "PERM",
+      "item": "无任何 uses-permission 声明",
+      "expected": "[]",
+      "actual": {
+        "permissions": [],
+        "usesPermissionElements": 0
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "NET",
+      "item": "无 INTERNET 权限",
+      "expected": false,
+      "actual": false,
+      "result": "PASS"
+    },
+    {
+      "id": "DANGER",
+      "item": "无危险权限",
+      "expected": "[]",
+      "actual": [],
+      "result": "PASS"
+    },
+    {
+      "id": "COMP",
+      "item": "无 service / receiver / provider",
+      "expected": "0/0/0",
+      "actual": {
+        "services": 0,
+        "receivers": 0,
+        "providers": 0
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "ACT",
+      "item": "仅一个 Activity 且为唯一 whitelist Activity",
+      "expected": "org.minigamebot.testui.SafetyTestActivity",
+      "actual": {
+        "activityElements": 1,
+        "activityName": "org.minigamebot.testui.SafetyTestActivity"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "EXPORT",
+      "item": "唯一 Activity exported=true（供显式启动）",
+      "expected": "1 exported true",
+      "actual": {
+        "exportedTrueCount": 1,
+        "exportedFalseCount": 0
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "HARDEN",
+      "item": "release 非 debuggable，allowBackup=false，cleartext=false",
+      "expected": "debuggable=false, allowBackup=false, cleartext=false",
+      "actual": {
+        "debuggable": false,
+        "allowBackup": false,
+        "cleartext": false
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "DEPS",
+      "item": "无运行时第三方依赖",
+      "expected": "No dependencies",
+      "actual": [],
+      "result": "PASS"
+    },
+    {
+      "id": "CONTENT",
+      "item": "APK 条目仅含最小原生应用内容，无 native libs、无额外资产/组件",
+      "expected": "no lib/, no unexpected entries",
+      "actual": {
+        "entries": [
+          "META-INF/com/android/build/gradle/app-metadata.properties",
+          "META-INF/version-control-info.textproto",
+          "classes.dex",
+          "AndroidManifest.xml",
+          "res/9f.xml",
+          "resources.arsc"
+        ],
+        "hasNativeLibs": false,
+        "hasUnexpectedEntries": false
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "SIGN",
+      "item": "APK 签名验证通过（本地测试用 debug 证书）",
+      "expected": "verified v2; Android Debug cert",
+      "actual": {
+        "signatureVerified": true,
+        "v1": false,
+        "v2": true,
+        "v3": false,
+        "signerDN": "C=US, O=Android, CN=Android Debug",
+        "certSha256": "3ad30c88f09abf122c7e6b46f1f75e4ad52c26e04256b2f6118d10b62ecc707a"
+      },
+      "result": "PASS"
+    },
+    {
+      "id": "SHA",
+      "item": "APK SHA-256 已记录",
+      "expected": "64 hex chars",
+      "actual": "3b82f10eb8c06a95f1e20d3c34875678ae71f5e5c09e56a3543f0b2f740cc666",
+      "result": "PASS"
+    }
+  ],
+  "sourceSafetyReview": {
+    "language": "Java",
+    "framework": "Android SDK native views only",
+    "externalDependencies": "none",
+    "networkOrPersistenceOrBackgroundInputSourceFound": false,
+    "note": "仅使用 android.app.Activity、android.view.View/MotionEvent、android.widget.Button/TextView；未发现网络、存储、SharedPreferences、SQLite、后台服务、悬浮窗或输入注入代码；无自动触摸/手势。"
+  },
+  "rawEvidenceFiles": [
+    "evidence/apk_audit/aapt2_badging.txt",
+    "evidence/apk_audit/aapt2_permissions.txt",
+    "evidence/apk_audit/manifest_xmltree.txt",
+    "evidence/apk_audit/apksigner_verify.txt",
+    "evidence/apk_audit/apk_entries.txt",
+    "evidence/apk_audit/apk_sha256.txt",
+    "evidence/apk_audit/gradle_dependencies_releaseRuntimeClasspath.txt",
+    "evidence/gradle_build_final.log"
+  ]
+}

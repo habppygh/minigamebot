@@ -1,0 +1,6 @@
+# APK 构建与 Gradle 产物
+app/build/
+.gradle/
+local.properties
+*.iml
+.idea/

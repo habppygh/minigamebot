@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true"
+    android:paddingLeft="24dp"
+    android:paddingRight="24dp"
+    android:paddingTop="12dp"
+    android:paddingBottom="12dp"
+    android:background="#FAFAFA">
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="44dp"
+        android:gravity="center_vertical"
+        android:textSize="11sp"
+        android:textColor="#222222"
+        android:clickable="false"
+        android:focusable="false"
+        android:text="lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0"
+        android:contentDescription="tvStatus lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="12dp" />
+
+    <Button
+        android:id="@+id/btnClick"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:textSize="13sp"
+        android:textAllCaps="false"
+        android:clickable="true"
+        android:focusable="true"
+        android:text="CLICK TARGET&#10;CLICK_COUNT=0"
+        android:contentDescription="btnClick CLICK_COUNT=0" />
+
+    <TextView
+        android:id="@+id/tvClickCount"
+        android:layout_width="match_parent"
+        android:layout_height="20dp"
+        android:gravity="center_vertical"
+        android:textSize="12sp"
+        android:textColor="#222222"
+        android:clickable="false"
+        android:focusable="false"
+        android:text="CLICK_COUNT=0"
+        android:contentDescription="tvClickCount CLICK_COUNT=0" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="12dp" />
+
+    <Button
+        android:id="@+id/btnLongPress"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="4dp"
+        android:textSize="13sp"
+        android:textAllCaps="false"
+        android:clickable="true"
+        android:focusable="true"
+        android:text="LONG PRESS TARGET&#10;LONG_COUNT=0"
+        android:contentDescription="btnLongPress LONG_COUNT=0" />
+
+    <TextView
+        android:id="@+id/tvLongCount"
+        android:layout_width="match_parent"
+        android:layout_height="20dp"
+        android:gravity="center_vertical"
+        android:textSize="12sp"
+        android:textColor="#222222"
+        android:clickable="false"
+        android:focusable="false"
+        android:text="LONG_COUNT=0"
+        android:contentDescription="tvLongCount LONG_COUNT=0" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="12dp" />
+
+    <View
+        android:id="@+id/viewPressPad"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="#ECECEC"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="yes"
+        android:contentDescription="viewPressPad PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0" />
+
+    <TextView
+        android:id="@+id/tvPressStats"
+        android:layout_width="match_parent"
+        android:layout_height="20dp"
+        android:gravity="center_vertical"
+        android:textSize="11sp"
+        android:textColor="#222222"
+        android:clickable="false"
+        android:focusable="false"
+        android:text="PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0"
+        android:contentDescription="tvPressStats PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="12dp" />
+
+    <View
+        android:id="@+id/viewGesturePad"
+        android:layout_width="match_parent"
+        android:layout_height="112dp"
+        android:background="#E8E8E8"
+        android:clickable="false"
+        android:focusable="false"
+        android:importantForAccessibility="yes"
+        android:contentDescription="viewGesturePad STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0" />
+
+    <TextView
+        android:id="@+id/tvGestureStats"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="36dp"
+        android:gravity="center_vertical"
+        android:textSize="10sp"
+        android:textColor="#222222"
+        android:clickable="false"
+        android:focusable="false"
+        android:text="STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0"
+        android:contentDescription="tvGestureStats STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0" />
+
+</LinearLayout>

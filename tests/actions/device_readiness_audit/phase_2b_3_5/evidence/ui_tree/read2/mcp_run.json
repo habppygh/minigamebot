@@ -1,0 +1,28 @@
+{
+  "executionId": 2,
+  "scriptExecutionId": 2,
+  "name": "device_readonly_ui_tree.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 15000,
+  "durationMs": 4177,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 11,
+      "time": 1798514214627,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_5/evidence/device_readonly_ui_tree.node.js]",
+      "thread": "Script-2 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_5/evidence/device_readonly_ui_tree.node.js]",
+      "threadName": "Script-2 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_5/evidence/device_readonly_ui_tree.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_5/evidence/device_readonly_ui_tree.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_5/evidence/device_readonly_ui_tree.node.js",
+      "scriptExecutionId": 2
+    }
+  ],
+  "consoleCount": 1,
+  "consoleTruncated": false
+}

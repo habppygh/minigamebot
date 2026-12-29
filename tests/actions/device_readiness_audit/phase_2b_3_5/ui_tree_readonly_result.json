@@ -1,0 +1,1027 @@
+{
+  "test": "phase_2b_3_5_ui_tree_readonly_result",
+  "phase": "Phase 2B.3.5 — 专用安全测试界面实现与只读 UI 树验证",
+  "generatedAt": "2026-12-29T03:18:20.228Z",
+  "overallStatus": "PASS",
+  "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+  "environment": {
+    "adbSerial": "127.0.0.1:7555",
+    "deviceRuntime": "MuMu Android 12 / SDK 32 / 720x1280 / density 320 / portrait / 15 FPS",
+    "nodeVersion": "v16.14.0",
+    "v8Version": "9.4.146.24-node.20",
+    "autojsproVersion": "Pro 9.3.11-0",
+    "botjsPackage": "org.botjs.app",
+    "botjsVersion": "1.0.4"
+  },
+  "service": {
+    "moduleLoaded": true,
+    "enabled": true,
+    "enabledTypeOf": "boolean",
+    "servicePresent": true,
+    "serviceTypeOf": "object",
+    "serviceError": null
+  },
+  "d1_windows": {
+    "getterAttempted": true,
+    "getterSucceeded": true,
+    "windowCount": 5,
+    "windows": [
+      {
+        "index": 0,
+        "id": 8,
+        "title": "点按相应功能即可开始使用：",
+        "type": 3,
+        "typeName": "TYPE_SYSTEM",
+        "active": false,
+        "layer": 4,
+        "bounds": {
+          "left": 592,
+          "top": 120,
+          "right": 752,
+          "bottom": 280,
+          "width": 160,
+          "height": 160,
+          "centerX": 672,
+          "centerY": 200
+        }
+      },
+      {
+        "index": 1,
+        "id": 4,
+        "title": "",
+        "type": 3,
+        "typeName": "TYPE_SYSTEM",
+        "active": false,
+        "layer": 3,
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 48,
+          "width": 720,
+          "height": 48,
+          "centerX": 360,
+          "centerY": 24
+        }
+      },
+      {
+        "index": 2,
+        "id": 18,
+        "title": "",
+        "type": 3,
+        "typeName": "TYPE_SYSTEM",
+        "active": false,
+        "layer": 2,
+        "bounds": {
+          "left": 257,
+          "top": 100,
+          "right": 657,
+          "bottom": 188,
+          "width": 400,
+          "height": 88,
+          "centerX": 457,
+          "centerY": 144
+        }
+      },
+      {
+        "index": 3,
+        "id": 17,
+        "title": "",
+        "type": 3,
+        "typeName": "TYPE_SYSTEM",
+        "active": false,
+        "layer": 1,
+        "bounds": {
+          "left": 656,
+          "top": 688,
+          "right": 740,
+          "bottom": 772,
+          "width": 84,
+          "height": 84,
+          "centerX": 698,
+          "centerY": 730
+        }
+      },
+      {
+        "index": 4,
+        "id": 21,
+        "title": "MiniGameBot Safety Test UI",
+        "type": 1,
+        "typeName": "TYPE_APPLICATION",
+        "active": true,
+        "layer": 0,
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        }
+      }
+    ],
+    "targetWindowCount": 1,
+    "targetWindow": {
+      "index": 4,
+      "id": 21,
+      "title": "MiniGameBot Safety Test UI",
+      "type": 1,
+      "typeName": "TYPE_APPLICATION",
+      "active": true,
+      "layer": 0,
+      "bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 720,
+        "bottom": 1280,
+        "width": 720,
+        "height": 1280,
+        "centerX": 360,
+        "centerY": 640
+      }
+    },
+    "matchedBy": "title === \"MiniGameBot Safety Test UI\" && type === 1 (TYPE_APPLICATION); then verified root.windowId === targetWindow.id and non-null root packageName === org.minigamebot.testui",
+    "notes": "4 additional windows are TYPE_SYSTEM (system status/tooltip overlays) and are not the active target window; target application window is unique, active, layer 0, bounds 0,0,720,1280. No permission dialog or other application window appeared."
+  },
+  "d2_rootOrNull": {
+    "called": true,
+    "returnType": "object",
+    "isNull": false,
+    "error": null,
+    "className": "android.widget.FrameLayout",
+    "packageName": "org.minigamebot.testui",
+    "windowId": 21,
+    "text": "",
+    "contentDescription": "",
+    "resourceId": "",
+    "bounds": {
+      "left": 0,
+      "top": 0,
+      "right": 720,
+      "bottom": 1280,
+      "width": 720,
+      "height": 1280,
+      "centerX": 360,
+      "centerY": 640
+    },
+    "clickable": false,
+    "longClickable": false,
+    "enabled": true,
+    "childCount": 2
+  },
+  "d3_targetNodes": {
+    "nodeCount": 14,
+    "targetNodeCount": 9,
+    "missingTargets": [],
+    "duplicateTargets": [],
+    "targetIds": [
+      "tvStatus",
+      "btnClick",
+      "tvClickCount",
+      "btnLongPress",
+      "tvLongCount",
+      "viewPressPad",
+      "tvPressStats",
+      "viewGesturePad",
+      "tvGestureStats"
+    ],
+    "textTargetIds": [
+      "tvStatus",
+      "btnClick",
+      "tvClickCount",
+      "btnLongPress",
+      "tvLongCount",
+      "tvPressStats",
+      "tvGestureStats"
+    ],
+    "note": "textTargetIds are TextView/Button classes whose text is readable; viewPressPad/viewGesturePad are android.view.View and expose state via contentDescription only (text empty by design).",
+    "nodes": {
+      "tvStatus": {
+        "text": "lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "contentDescription": "tvStatus lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "className": "android.widget.TextView",
+        "resourceId": "org.minigamebot.testui:id/tvStatus",
+        "shortId": "tvStatus",
+        "bounds": {
+          "left": 48,
+          "top": 72,
+          "right": 672,
+          "bottom": 160,
+          "width": 624,
+          "height": 88,
+          "centerX": 360,
+          "centerY": 116
+        },
+        "clickable": false,
+        "longClickable": false,
+        "enabled": true,
+        "focusable": false,
+        "visibleToUser": true,
+        "depth": 4,
+        "childCount": 0,
+        "windowId": 21
+      },
+      "btnClick": {
+        "text": "CLICK TARGET\nCLICK_COUNT=0",
+        "contentDescription": "btnClick CLICK_COUNT=0",
+        "className": "android.widget.Button",
+        "resourceId": "org.minigamebot.testui:id/btnClick",
+        "shortId": "btnClick",
+        "bounds": {
+          "left": 48,
+          "top": 184,
+          "right": 672,
+          "bottom": 296,
+          "width": 624,
+          "height": 112,
+          "centerX": 360,
+          "centerY": 240
+        },
+        "clickable": true,
+        "longClickable": false,
+        "enabled": true,
+        "focusable": true,
+        "visibleToUser": true,
+        "depth": 4,
+        "childCount": 0,
+        "windowId": 21
+      },
+      "tvClickCount": {
+        "text": "CLICK_COUNT=0",
+        "contentDescription": "tvClickCount CLICK_COUNT=0",
+        "className": "android.widget.TextView",
+        "resourceId": "org.minigamebot.testui:id/tvClickCount",
+        "shortId": "tvClickCount",
+        "bounds": {
+          "left": 48,
+          "top": 296,
+          "right": 672,
+          "bottom": 336,
+          "width": 624,
+          "height": 40,
+          "centerX": 360,
+          "centerY": 316
+        },
+        "clickable": false,
+        "longClickable": false,
+        "enabled": true,
+        "focusable": false,
+        "visibleToUser": true,
+        "depth": 4,
+        "childCount": 0,
+        "windowId": 21
+      },
+      "btnLongPress": {
+        "text": "LONG PRESS TARGET\nLONG_COUNT=0",
+        "contentDescription": "btnLongPress LONG_COUNT=0",
+        "className": "android.widget.Button",
+        "resourceId": "org.minigamebot.testui:id/btnLongPress",
+        "shortId": "btnLongPress",
+        "bounds": {
+          "left": 48,
+          "top": 360,
+          "right": 672,
+          "bottom": 472,
+          "width": 624,
+          "height": 112,
+          "centerX": 360,
+          "centerY": 416
+        },
+        "clickable": true,
+        "longClickable": true,
+        "enabled": true,
+        "focusable": true,
+        "visibleToUser": true,
+        "depth": 4,
+        "childCount": 0,
+        "windowId": 21
+      },
+      "tvLongCount": {
+        "text": "LONG_COUNT=0",
+        "contentDescription": "tvLongCount LONG_COUNT=0",
+        "className": "android.widget.TextView",
+        "resourceId": "org.minigamebot.testui:id/tvLongCount",
+        "shortId": "tvLongCount",
+        "bounds": {
+          "left": 48,
+          "top": 472,
+          "right": 672,
+          "bottom": 512,
+          "width": 624,
+          "height": 40,
+          "centerX": 360,
+          "centerY": 492
+        },
+        "clickable": false,
+        "longClickable": false,
+        "enabled": true,
+        "focusable": false,
+        "visibleToUser": true,
+        "depth": 4,
+        "childCount": 0,
+        "windowId": 21
+      },
+      "viewPressPad": {
+        "text": "",
+        "contentDescription": "viewPressPad PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0",
+        "className": "android.view.View",
+        "resourceId": "org.minigamebot.testui:id/viewPressPad",
+        "shortId": "viewPressPad",
+        "bounds": {
+          "left": 48,
+          "top": 536,
+          "right": 672,
+          "bottom": 664,
+          "width": 624,
+          "height": 128,
+          "centerX": 360,
+          "centerY": 600
+        },
+        "clickable": false,
+        "longClickable": false,
+        "enabled": true,
+        "focusable": false,
+        "visibleToUser": true,
+        "depth": 4,
+        "childCount": 0,
+        "windowId": 21
+      },
+      "tvPressStats": {
+        "text": "PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0",
+        "contentDescription": "tvPressStats PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0",
+        "className": "android.widget.TextView",
+        "resourceId": "org.minigamebot.testui:id/tvPressStats",
+        "shortId": "tvPressStats",
+        "bounds": {
+          "left": 48,
+          "top": 664,
+          "right": 672,
+          "bottom": 704,
+          "width": 624,
+          "height": 40,
+          "centerX": 360,
+          "centerY": 684
+        },
+        "clickable": false,
+        "longClickable": false,
+        "enabled": true,
+        "focusable": false,
+        "visibleToUser": true,
+        "depth": 4,
+        "childCount": 0,
+        "windowId": 21
+      },
+      "viewGesturePad": {
+        "text": "",
+        "contentDescription": "viewGesturePad STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "className": "android.view.View",
+        "resourceId": "org.minigamebot.testui:id/viewGesturePad",
+        "shortId": "viewGesturePad",
+        "bounds": {
+          "left": 48,
+          "top": 728,
+          "right": 672,
+          "bottom": 952,
+          "width": 624,
+          "height": 224,
+          "centerX": 360,
+          "centerY": 840
+        },
+        "clickable": false,
+        "longClickable": false,
+        "enabled": true,
+        "focusable": false,
+        "visibleToUser": true,
+        "depth": 4,
+        "childCount": 0,
+        "windowId": 21
+      },
+      "tvGestureStats": {
+        "text": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "contentDescription": "tvGestureStats STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "className": "android.widget.TextView",
+        "resourceId": "org.minigamebot.testui:id/tvGestureStats",
+        "shortId": "tvGestureStats",
+        "bounds": {
+          "left": 48,
+          "top": 952,
+          "right": 672,
+          "bottom": 1052,
+          "width": 624,
+          "height": 100,
+          "centerX": 360,
+          "centerY": 1002
+        },
+        "clickable": false,
+        "longClickable": false,
+        "enabled": true,
+        "focusable": false,
+        "visibleToUser": true,
+        "depth": 4,
+        "childCount": 0,
+        "windowId": 21
+      }
+    }
+  },
+  "d4_stability": {
+    "readCount": 3,
+    "startIntervalsMs": [
+      12292,
+      11294
+    ],
+    "gapFromPreviousHostFinishedMs": [
+      1048,
+      1034
+    ],
+    "passed": true,
+    "file": "observation_stability.json",
+    "summary": {
+      "nodeCountValues": [
+        14,
+        14,
+        14
+      ],
+      "targetCountValues": [
+        9,
+        9,
+        9
+      ],
+      "windowsIdentical": true,
+      "rootIdentical": true,
+      "targetNodesIdentical": true,
+      "fullNodeTreeIdentical": true,
+      "foregroundActivityIdentical": true,
+      "allReadsNaturalExit": true,
+      "enginesBeforeAfterAllZero": true
+    }
+  },
+  "d5_initialStateChecks": {
+    "expected": {
+      "lastEvent": "NONE",
+      "CLICK_COUNT": 0,
+      "LONG_COUNT": 0,
+      "PRESS_COUNT": 0,
+      "CANCEL_COUNT": 0,
+      "STROKES": 0,
+      "MULTIPTR": 0
+    },
+    "checksTotal": 59,
+    "passed": true,
+    "failures": [],
+    "checks": [
+      {
+        "check": "tvStatus.text[0]",
+        "expectedToken": "lastEvent=NONE",
+        "actual": "lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvStatus.contentDescription[0]",
+        "expectedToken": "lastEvent=NONE",
+        "actual": "tvStatus lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvStatus.text[1]",
+        "expectedToken": "CLICK_COUNT=0",
+        "actual": "lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvStatus.contentDescription[1]",
+        "expectedToken": "CLICK_COUNT=0",
+        "actual": "tvStatus lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvStatus.text[2]",
+        "expectedToken": "LONG_COUNT=0",
+        "actual": "lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvStatus.contentDescription[2]",
+        "expectedToken": "LONG_COUNT=0",
+        "actual": "tvStatus lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvStatus.text[3]",
+        "expectedToken": "PRESS_COUNT=0",
+        "actual": "lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvStatus.contentDescription[3]",
+        "expectedToken": "PRESS_COUNT=0",
+        "actual": "tvStatus lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvStatus.text[4]",
+        "expectedToken": "STROKES=0",
+        "actual": "lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvStatus.contentDescription[4]",
+        "expectedToken": "STROKES=0",
+        "actual": "tvStatus lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvStatus.text[5]",
+        "expectedToken": "MULTIPTR=0",
+        "actual": "lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvStatus.contentDescription[5]",
+        "expectedToken": "MULTIPTR=0",
+        "actual": "tvStatus lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "result": "PASS"
+      },
+      {
+        "check": "btnClick.text",
+        "expectedToken": "CLICK_COUNT=0",
+        "actual": "CLICK TARGET\nCLICK_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "btnClick.contentDescription",
+        "expectedToken": "CLICK_COUNT=0",
+        "actual": "btnClick CLICK_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvClickCount.text",
+        "expectedToken": "CLICK_COUNT=0",
+        "actual": "CLICK_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvClickCount.contentDescription",
+        "expectedToken": "CLICK_COUNT=0",
+        "actual": "tvClickCount CLICK_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "btnLongPress.text",
+        "expectedToken": "LONG_COUNT=0",
+        "actual": "LONG PRESS TARGET\nLONG_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "btnLongPress.contentDescription",
+        "expectedToken": "LONG_COUNT=0",
+        "actual": "btnLongPress LONG_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvLongCount.text",
+        "expectedToken": "LONG_COUNT=0",
+        "actual": "LONG_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvLongCount.contentDescription",
+        "expectedToken": "LONG_COUNT=0",
+        "actual": "tvLongCount LONG_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvPressStats.text[0]",
+        "expectedToken": "PRESS_COUNT=0",
+        "actual": "PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvPressStats.contentDescription[0]",
+        "expectedToken": "PRESS_COUNT=0",
+        "actual": "tvPressStats PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "viewPressPad.contentDescription[0]",
+        "expectedToken": "PRESS_COUNT=0",
+        "actual": "viewPressPad PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvPressStats.text[1]",
+        "expectedToken": "LAST_PRESS_MS=0",
+        "actual": "PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvPressStats.contentDescription[1]",
+        "expectedToken": "LAST_PRESS_MS=0",
+        "actual": "tvPressStats PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "viewPressPad.contentDescription[1]",
+        "expectedToken": "LAST_PRESS_MS=0",
+        "actual": "viewPressPad PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvPressStats.text[2]",
+        "expectedToken": "CANCEL_COUNT=0",
+        "actual": "PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvPressStats.contentDescription[2]",
+        "expectedToken": "CANCEL_COUNT=0",
+        "actual": "tvPressStats PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "viewPressPad.contentDescription[2]",
+        "expectedToken": "CANCEL_COUNT=0",
+        "actual": "viewPressPad PRESS_COUNT=0 LAST_PRESS_MS=0 CANCEL_COUNT=0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.text[0]",
+        "expectedToken": "STROKES=0",
+        "actual": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.contentDescription[0]",
+        "expectedToken": "STROKES=0",
+        "actual": "tvGestureStats STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "viewGesturePad.contentDescription[0]",
+        "expectedToken": "STROKES=0",
+        "actual": "viewGesturePad STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.text[1]",
+        "expectedToken": "MULTIPTR=0",
+        "actual": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.contentDescription[1]",
+        "expectedToken": "MULTIPTR=0",
+        "actual": "tvGestureStats STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "viewGesturePad.contentDescription[1]",
+        "expectedToken": "MULTIPTR=0",
+        "actual": "viewGesturePad STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.text[2]",
+        "expectedToken": "DOWN_COUNT=0",
+        "actual": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.contentDescription[2]",
+        "expectedToken": "DOWN_COUNT=0",
+        "actual": "tvGestureStats STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "viewGesturePad.contentDescription[2]",
+        "expectedToken": "DOWN_COUNT=0",
+        "actual": "viewGesturePad STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.text[3]",
+        "expectedToken": "UP_COUNT=0",
+        "actual": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.contentDescription[3]",
+        "expectedToken": "UP_COUNT=0",
+        "actual": "tvGestureStats STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "viewGesturePad.contentDescription[3]",
+        "expectedToken": "UP_COUNT=0",
+        "actual": "viewGesturePad STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.text[4]",
+        "expectedToken": "GESTURE_CANCEL_COUNT=0",
+        "actual": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.contentDescription[4]",
+        "expectedToken": "GESTURE_CANCEL_COUNT=0",
+        "actual": "tvGestureStats STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "viewGesturePad.contentDescription[4]",
+        "expectedToken": "GESTURE_CANCEL_COUNT=0",
+        "actual": "viewGesturePad STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.text[5]",
+        "expectedToken": "LAST_DURATION_MS=0",
+        "actual": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.contentDescription[5]",
+        "expectedToken": "LAST_DURATION_MS=0",
+        "actual": "tvGestureStats STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "viewGesturePad.contentDescription[5]",
+        "expectedToken": "LAST_DURATION_MS=0",
+        "actual": "viewGesturePad STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.text[6]",
+        "expectedToken": "LAST_SAMPLES=0",
+        "actual": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.contentDescription[6]",
+        "expectedToken": "LAST_SAMPLES=0",
+        "actual": "tvGestureStats STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "viewGesturePad.contentDescription[6]",
+        "expectedToken": "LAST_SAMPLES=0",
+        "actual": "viewGesturePad STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.text[7]",
+        "expectedToken": "LAST_MAX_POINTERS=0",
+        "actual": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.contentDescription[7]",
+        "expectedToken": "LAST_MAX_POINTERS=0",
+        "actual": "tvGestureStats STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "viewGesturePad.contentDescription[7]",
+        "expectedToken": "LAST_MAX_POINTERS=0",
+        "actual": "viewGesturePad STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.text[8]",
+        "expectedToken": "LAST_START=0,0",
+        "actual": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.contentDescription[8]",
+        "expectedToken": "LAST_START=0,0",
+        "actual": "tvGestureStats STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "viewGesturePad.contentDescription[8]",
+        "expectedToken": "LAST_START=0,0",
+        "actual": "viewGesturePad STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.text[9]",
+        "expectedToken": "LAST_END=0,0",
+        "actual": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "tvGestureStats.contentDescription[9]",
+        "expectedToken": "LAST_END=0,0",
+        "actual": "tvGestureStats STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      },
+      {
+        "check": "viewGesturePad.contentDescription[9]",
+        "expectedToken": "LAST_END=0,0",
+        "actual": "viewGesturePad STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "result": "PASS"
+      }
+    ]
+  },
+  "hostGuards": {
+    "overallStatus": "PASS",
+    "completedRunCount": 3,
+    "baseline": {
+      "foregroundIsTestActivity": true,
+      "screenIs720x1280_320": true,
+      "accessibilitySettings": [
+        "accessibility_enabled=1",
+        "enabled_accessibility_services=org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+      ]
+    },
+    "reads": [
+      {
+        "readIndex": 1,
+        "status": "PASS",
+        "hostDurationMs": 6624,
+        "mcpStatus": "finished",
+        "naturalExit": true,
+        "enginesBeforeCount": 0,
+        "enginesAfterCount": 0,
+        "preForegroundOk": true,
+        "postForegroundOk": true,
+        "preScreenOk": true,
+        "postScreenOk": true,
+        "orientationUnchanged": true,
+        "accessibilitySettingsUnchanged": true,
+        "resultPulled": true,
+        "deviceResultStatusPass": true
+      },
+      {
+        "readIndex": 2,
+        "status": "PASS",
+        "hostDurationMs": 4316,
+        "mcpStatus": "finished",
+        "naturalExit": true,
+        "enginesBeforeCount": 0,
+        "enginesAfterCount": 0,
+        "preForegroundOk": true,
+        "postForegroundOk": true,
+        "preScreenOk": true,
+        "postScreenOk": true,
+        "orientationUnchanged": true,
+        "accessibilitySettingsUnchanged": true,
+        "resultPulled": true,
+        "deviceResultStatusPass": true
+      },
+      {
+        "readIndex": 3,
+        "status": "PASS",
+        "hostDurationMs": 5161,
+        "mcpStatus": "finished",
+        "naturalExit": true,
+        "enginesBeforeCount": 0,
+        "enginesAfterCount": 0,
+        "preForegroundOk": true,
+        "postForegroundOk": true,
+        "preScreenOk": true,
+        "postScreenOk": true,
+        "orientationUnchanged": true,
+        "accessibilitySettingsUnchanged": true,
+        "resultPulled": true,
+        "deviceResultStatusPass": true
+      }
+    ],
+    "final": {
+      "foregroundIsTestActivity": true,
+      "screenIs720x1280_320": true,
+      "orientationUnchanged": true,
+      "accessibilitySettingsUnchanged": true
+    },
+    "mcpScreenOpState": {
+      "response": {
+        "screenOn": true,
+        "width": 720,
+        "height": 1280,
+        "orientation": "portrait",
+        "rotation": 0,
+        "rotationDegrees": 0,
+        "density": 2,
+        "densityDpi": 320
+      },
+      "verdict": "DEVICE_READ_ONLY_VERIFIED"
+    }
+  },
+  "safety": {
+    "deviceScript": {
+      "rootOrNullCalled": true,
+      "rootCalled": false,
+      "windowsGetterInvoked": true,
+      "windowsRootGetterInvoked": false,
+      "inputApisInvoked": false,
+      "clickInvoked": false,
+      "longClickInvoked": false,
+      "pressInvoked": false,
+      "swipeInvoked": false,
+      "performGestureInvoked": false,
+      "performGesturesInvoked": false,
+      "performGlobalActionInvoked": false,
+      "backInvoked": false,
+      "homeInvoked": false,
+      "selectInvoked": false,
+      "setTextInvoked": false,
+      "scrollInvoked": false,
+      "nodeActionMethodsInvoked": false,
+      "currentPackageInvoked": false,
+      "currentActivityInvoked": false,
+      "takeScreenshotInvoked": false,
+      "enableServiceInvoked": false,
+      "clearCacheInvoked": false,
+      "getServiceAsyncInvoked": false,
+      "settingsModified": false,
+      "activityStarted": false,
+      "engineStopped": false,
+      "readOnlyNodeGettersOnly": true
+    },
+    "host": {
+      "adbReadOnlyQueriesOnly": true,
+      "inputCommandsUsed": false,
+      "settingWritesUsed": false,
+      "screenCaptureCalled": false,
+      "screenStateOnlyCalled": true,
+      "mcpEnginesStopCalled": false,
+      "apkModified": false,
+      "appLaunchedOrSwitchedByHost": false,
+      "deviceScriptRetried": false,
+      "deviceScriptKilled": false,
+      "deviceScriptStopped": false
+    },
+    "apkAndSettingsUnmodified": true,
+    "mainNodeJsTouched": false,
+    "productionCodeTouched": false,
+    "realInputActionExecuted": false,
+    "screenCaptureExecuted": false,
+    "zipGenerated": false
+  },
+  "capabilityVerdicts": {
+    "windowsGetter": "DEVICE_READ_ONLY_VERIFIED",
+    "rootOrNull": "DEVICE_READ_ONLY_VERIFIED",
+    "nodeTraversal": "DEVICE_READ_ONLY_VERIFIED",
+    "textViewTextRead": "DEVICE_READ_ONLY_VERIFIED",
+    "contentDescriptionRead": "DEVICE_READ_ONLY_VERIFIED",
+    "nodeBoundsRead": "DEVICE_READ_ONLY_VERIFIED",
+    "adbForegroundGuard": "DEVICE_READ_ONLY_VERIFIED",
+    "mcpScreenOpState": "DEVICE_READ_ONLY_VERIFIED"
+  },
+  "stageStatus": {
+    "dedicatedTestUiImplementation": "PASS",
+    "apkStaticSecurityAudit": "PASS",
+    "installAndLaunch": "PASS",
+    "accessibilityUiTreeReadonlyRead": "PASS",
+    "actionsRealInput": "NOT TESTED",
+    "actionsRealInputAuthorization": "NOT APPROVED",
+    "phase2b2ResourceManagement": "BLOCKED",
+    "d1Screenshot": "暂停，等待官方回复",
+    "phase2c": "NOT APPROVED",
+    "emulatorRefreshRate": "保持 15 FPS"
+  },
+  "limitations": [
+    "This verifies only the dedicated whitelisted test UI (org.minigamebot.testui/.SafetyTestActivity) under the current MuMu / Bot.js 1.0.4 / Node v16.14.0 environment.",
+    "rootOrNull() reads the active window root; it does not prove other applications/system windows can be traversed or that their nodes are readable.",
+    "windows getter was read for metadata only; window.root was not accessed; system TYPE_SYSTEM windows are listed but not traversed.",
+    "This does not test or approve any Actions real input (click/longClick/press/swipe/gesture/globalAction).",
+    "No APK or settings changes were made during read-only UI tree verification; APK remains a local ignored build artifact, not committed.",
+    "APK static audit and install/launch evidence are recorded separately in apk_static_audit.md and evidence/device/run1/."
+  ],
+  "rawEvidence": {
+    "uiTreeResultFiles": [
+      {
+        "readIndex": 1,
+        "path": "evidence/ui_tree/read1/device_readonly_ui_tree.result.json",
+        "sha256": "10af1f4143fee0f54767b80f5e1c619920906f71001f321a58804b1b8ba968e3",
+        "bytes": 40590
+      },
+      {
+        "readIndex": 2,
+        "path": "evidence/ui_tree/read2/device_readonly_ui_tree.result.json",
+        "sha256": "b8b14ad3c1f6f442e85b0df7acc5b623a3b80f4f6afdb140abafa5f6e2035c60",
+        "bytes": 40590
+      },
+      {
+        "readIndex": 3,
+        "path": "evidence/ui_tree/read3/device_readonly_ui_tree.result.json",
+        "sha256": "189a86607fafb9382b84f5bcf9a022a9c0c60633d8f3163d3ab455534fb60e75",
+        "bytes": 40590
+      }
+    ],
+    "hostSummary": {
+      "path": "evidence/ui_tree/ui_tree_host_summary.json",
+      "sha256": "78a3750f375330b5eb0694c09d3245af28b94010b9ed29e834fd8f19243c1d99"
+    },
+    "mcpScreenState": {
+      "path": "evidence/ui_tree/mcp_screen_state.json",
+      "sha256": "2b0587592295003f5e04d525334ad0b4256d323995719a089c396151102ff026"
+    },
+    "stabilityFile": "observation_stability.json"
+  },
+  "errors": []
+}

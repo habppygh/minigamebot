@@ -1,0 +1,1 @@
+-rw-rw---- 1 u0_a39 media_rw 18593 2026-12-29 11:14 /storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_5/evidence/device_readonly_ui_tree.node.js50f360a8afa3d4ae303e4c1f2edb60196f66dad2429d72f324369bcb46db936f  /storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_5/evidence/device_readonly_ui_tree.node.js

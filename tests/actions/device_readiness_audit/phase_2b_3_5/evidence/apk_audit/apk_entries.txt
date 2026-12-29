@@ -1,0 +1,6 @@
+META-INF/com/android/build/gradle/app-metadata.properties
+META-INF/version-control-info.textproto
+classes.dex
+AndroidManifest.xml
+res/9f.xml
+resources.arsc

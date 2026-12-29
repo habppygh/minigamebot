@@ -1,0 +1,2 @@
+    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}
+  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}

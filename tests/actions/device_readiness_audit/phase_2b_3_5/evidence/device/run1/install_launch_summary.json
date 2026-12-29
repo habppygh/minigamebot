@@ -1,0 +1,53 @@
+{
+  "phase": "2B.3.5",
+  "runName": "run1",
+  "status": "PASS",
+  "adbSerial": "127.0.0.1:7555",
+  "packageName": "org.minigamebot.testui",
+  "activity": "org.minigamebot.testui/.SafetyTestActivity",
+  "localApkSha256": "3b82f10eb8c06a95f1e20d3c34875678ae71f5e5c09e56a3543f0b2f740cc666",
+  "installedApkSha256": "3b82f10eb8c06a95f1e20d3c34875678ae71f5e5c09e56a3543f0b2f740cc666",
+  "installedApkBytes": 13004,
+  "installedApkPath": "/data/app/~~Ndp5pCzr9hsTODIozzwyFA==/org.minigamebot.testui-GK1-6b-lBgSjAIgXOSlvsQ==/base.apk",
+  "installOutput": [
+    "Performing Streamed Install",
+    "Success"
+  ],
+  "amStartOutput": [
+    "Starting: Intent { cmp=org.minigamebot.testui/.SafetyTestActivity }",
+    "Status: ok",
+    "LaunchState: COLD",
+    "Activity: org.minigamebot.testui/.SafetyTestActivity",
+    "TotalTime: 1332",
+    "WaitTime: 1348",
+    "Complete"
+  ],
+  "checks": {
+    "preInstallPackageAbsent": true,
+    "installSuccess": true,
+    "installedApkHashMatches": true,
+    "startStatusOk": true,
+    "foregroundIsTestActivity": true,
+    "resumedIsTestActivity": true,
+    "accessibilitySettingsUnchanged": true,
+    "screenSizeDensityUnchanged": true
+  },
+  "postFocus": [
+    "  mCurrentFocus=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+    "  mFocusedApp=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+    "    mShowingDream=false mDreamingLockscreen=false",
+    "    mTopFullscreenOpaqueWindowState=Window{80d6491 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}"
+  ],
+  "postResumed": [
+    "    topResumedActivity=ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}",
+    "  ResumedActivity: ActivityRecord{908df35 u0 org.minigamebot.testui/.SafetyTestActivity t372}"
+  ],
+  "safety": {
+    "adbInputUsed": false,
+    "settingsModified": false,
+    "otherAppsModified": false,
+    "uninstallCalled": false,
+    "screenshotCalled": false,
+    "onlyApprovedActivityStarted": true
+  }
+}
