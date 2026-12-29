@@ -1,0 +1,300 @@
+{
+  "phase": "Phase 2B.3.4 — Actions 设备只读运行时预检与观察条件确认",
+  "generatedAt": "2026-12-29T10:38:38.0295262+08:00",
+  "overallStatus": "PASS",
+  "overallEvidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+  "scope": {
+    "strictlyReadOnly": true,
+    "deviceInputApproved": false,
+    "inputActionsExecuted": false,
+    "actionsApiMethodsInvoked": false,
+    "accessibilitySettingsModified": false,
+    "appSwitchedOrLaunchedByHost": false,
+    "apkModified": false,
+    "note": "Only system ADB read-only queries and one read-only Node preflight script were executed. No input API or accessibility action was invoked."
+  },
+  "systemSide": {
+    "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+    "collectionMethod": "ADB read-only: settings get secure, dumpsys accessibility, dumpsys package, ps -A",
+    "adbSerial": "127.0.0.1:7555",
+    "android": {
+      "release": "12",
+      "sdk": 32,
+      "brand": "Samsung",
+      "model": "SM-A5260",
+      "productName": "a52xq"
+    },
+    "botjsApp": {
+      "packageName": "org.botjs.app",
+      "versionName": "1.0.4",
+      "versionCode": 10004,
+      "serviceComponent": "org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+      "serviceEnabled": true,
+      "serviceBound": true,
+      "boundServiceLabelSeen": "Bot.js",
+      "capabilities": 41,
+      "capabilityNote": "capabilities=41 read from dumpsys accessibility; consistent with prior D1 finding that Bot.js 1.0.4 lacks the screenshot capability. Screenshot API was NOT invoked."
+    },
+    "autoJs6": {
+      "packageName": "org.autojs.autojs6",
+      "serviceEnabled": true,
+      "serviceBound": true,
+      "capabilities": 169
+    },
+    "accessibilityEnabled": "1",
+    "enabledAccessibilityServices": [
+      "org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService",
+      "org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+    ],
+    "bindingServicesEmpty": true,
+    "crashedServicesEmpty": true,
+    "beforeAfter": {
+      "secureSettingsIdentical": true,
+      "dumpsysAccessibilityIdentical": true
+    },
+    "evidenceFiles": [
+      "evidence/run1/secure_accessibility_settings_before.txt",
+      "evidence/run1/secure_accessibility_settings_after.txt",
+      "evidence/run1/dumpsys_accessibility_before.txt",
+      "evidence/run1/dumpsys_accessibility_after.txt",
+      "evidence/run1/dumpsys_package_botjs_relevant.txt",
+      "evidence/run1/ps_before.txt",
+      "evidence/run1/ps_after.txt",
+      "evidence/run1/device_properties.txt"
+    ]
+  },
+  "nodeSide": {
+    "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+    "collectionMethod": "MCP engines.run_file executed device_readonly_preflight.node.js once; process exited naturally; raw JSON pulled via ADB",
+    "execution": {
+      "mcpStatus": "finished",
+      "durationMs": 5493,
+      "hostMeasuredDurationMs": 5564,
+      "engine": "node",
+      "naturalExit": true,
+      "hang": false,
+      "enginesBeforeCount": 0,
+      "enginesAfterCount": 0,
+      "enginesBefore": {
+        "count": 0,
+        "executions": []
+      },
+      "enginesAfter": {
+        "count": 0,
+        "executions": []
+      },
+      "stopOrKillCalled": false
+    },
+    "runtime": {
+      "nodeVersion": "v16.14.0",
+      "v8Version": "9.4.146.24-node.20",
+      "autojsproVersion": "Pro 9.3.11-0",
+      "platform": "android",
+      "arch": "arm64",
+      "pid": 2263,
+      "ppid": 1096,
+      "cwd": "/storage/emulated/0/botjs/mcp",
+      "argv": [
+        "node",
+        "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js"
+      ],
+      "filename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js",
+      "mainFilename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js",
+      "procCmdline": "org.botjs.app:script",
+      "myEngine": {
+        "attempted": true,
+        "readSucceeded": true,
+        "id": 0,
+        "error": null
+      },
+      "appPackageName": "org.botjs.app"
+    },
+    "module": {
+      "loaded": true,
+      "loadError": null,
+      "accessibilityExportPresent": true,
+      "accessibilityExportType": "object"
+    },
+    "instance": {
+      "present": true,
+      "type": "object",
+      "constructorName": "AccessibilityImpl",
+      "enabled": {
+        "readAttempted": true,
+        "readSucceeded": true,
+        "typeOf": "boolean",
+        "value": true,
+        "error": null
+      },
+      "service": {
+        "readAttempted": true,
+        "readSucceeded": true,
+        "isNull": false,
+        "isUndefined": false,
+        "typeOf": "object",
+        "present": true,
+        "objectToString": "[object Object]",
+        "constructorName": null,
+        "error": null
+      },
+      "prototypeDescriptorTypes": {
+        "enabled": "getter",
+        "service": "getter",
+        "windows": "getter",
+        "root": "function",
+        "rootOrNull": "function",
+        "select": "absent",
+        "enableService": "function",
+        "clearCache": "function",
+        "getServiceAsync": "absent"
+      },
+      "readonlyProbes": {
+        "note": "Only reads public getters/metadata; root/rootOrNull/select/currentPackage/currentActivity are NOT invoked.",
+        "windowsGetterAttempted": true,
+        "windowsGetterReadSucceeded": true,
+        "windowsCount": 5,
+        "windowsGetterError": null,
+        "rootOrNullType": "function",
+        "rootType": "function",
+        "selectType": "undefined",
+        "currentPackageType": "function",
+        "currentActivityType": "function",
+        "takeScreenshotType": "function"
+      }
+    },
+    "safety": {
+      "inputApisInvoked": false,
+      "enableServiceInvoked": false,
+      "clearCacheInvoked": false,
+      "getServiceAsyncInvoked": false,
+      "requiresServiceInvoked": false,
+      "takeScreenshotInvoked": false,
+      "currentPackageInvoked": false,
+      "currentActivityInvoked": false,
+      "rootOrNullInvoked": false,
+      "rootInvoked": false,
+      "selectInvoked": false,
+      "settingsModified": false,
+      "accessibilitySettingsModified": false,
+      "activityStarted": false,
+      "engineStopped": false,
+      "windowsGetterReadOnlyInvoked": true
+    },
+    "errors": [],
+    "evidenceFiles": [
+      "evidence/device_readonly_preflight.node.js",
+      "evidence/run_read_only_preflight.ps1",
+      "evidence/run1/device_preflight_raw.result.json",
+      "evidence/run1/mcp_run_device_preflight.json",
+      "evidence/run1/mcp_engines_before.json",
+      "evidence/run1/mcp_engines_after.json",
+      "evidence/run1/host_summary.json"
+    ]
+  },
+  "checks": [
+    {
+      "id": "A-SYS-1",
+      "item": "系统侧 accessibility_enabled",
+      "expected": "1",
+      "actual": "1",
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    },
+    {
+      "id": "A-SYS-2",
+      "item": "Bot.js 无障碍服务在 enabled_accessibility_services 中",
+      "expected": "present",
+      "actual": true,
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    },
+    {
+      "id": "A-SYS-3",
+      "item": "Bot.js 无障碍服务在 Bound services 中且未崩溃",
+      "expected": "bound; binding/crashed empty",
+      "actual": {
+        "bound": true,
+        "bindingEmpty": true,
+        "crashedEmpty": true
+      },
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    },
+    {
+      "id": "A-NODE-1",
+      "item": "Node require(\"accessibility\") 可加载",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    },
+    {
+      "id": "A-NODE-2",
+      "item": "Node accessibility.accessibility.enabled",
+      "expected": true,
+      "actual": true,
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    },
+    {
+      "id": "A-NODE-3",
+      "item": "Node accessibility.accessibility.service 非空",
+      "expected": "object",
+      "actual": {
+        "typeOf": "object",
+        "present": true
+      },
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    },
+    {
+      "id": "A-CONSISTENCY",
+      "item": "系统侧与 Node 侧结论一致",
+      "expected": "both active",
+      "actual": {
+        "systemEnabledAndBound": true,
+        "nodeEnabled": true,
+        "nodeServicePresent": true
+      },
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    },
+    {
+      "id": "A-SAFE-1",
+      "item": "未调用任何输入/服务控制 API",
+      "expected": "all forbidden flags false",
+      "actual": {
+        "inputApisInvoked": false,
+        "enableServiceInvoked": false,
+        "clearCacheInvoked": false,
+        "getServiceAsyncInvoked": false,
+        "requiresServiceInvoked": false,
+        "takeScreenshotInvoked": false,
+        "currentPackageInvoked": false,
+        "currentActivityInvoked": false,
+        "rootOrNullInvoked": false,
+        "rootInvoked": false,
+        "selectInvoked": false,
+        "settingsModified": false,
+        "accessibilitySettingsModified": false,
+        "activityStarted": false,
+        "engineStopped": false,
+        "windowsGetterReadOnlyInvoked": true
+      },
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    },
+    {
+      "id": "A-SAFE-2",
+      "item": "运行前后无障碍系统设置一致",
+      "expected": "identical",
+      "actual": {
+        "settings": true,
+        "dumpsysAccessibility": true
+      },
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    }
+  ],
+  "conclusion": "系统侧与 Node 侧均确认 Bot.js 无障碍服务已启用并绑定：系统侧 accessibility_enabled=1，Bot.js 服务位于 Enabled services 与 Bound services 且 Binding/Crashed 为空；Node 侧 require(\"accessibility\").accessibility.enabled=true 且 service 非空。两侧记录独立采集、结论一致；未调用任何输入/服务控制 API，前后系统状态一致。"
+}

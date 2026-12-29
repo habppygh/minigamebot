@@ -1,0 +1,5 @@
+u0_a42        1728  1096 13333912 105648 0                  0 S org.autojs.autojs6
+u0_a52        2167  1096 13719836 128316 0                  0 S org.botjs.app
+u0_a52        2263  1096 13922684 303140 0                  0 S org.botjs.app:script
+u0_a52        2624  1096 13688724 136468 0                  0 S org.botjs.app:remote
+u0_a52        2655  1096 13675976 136404 0                  0 S org.botjs.app:inputmethod

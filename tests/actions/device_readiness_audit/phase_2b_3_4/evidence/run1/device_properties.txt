@@ -1,0 +1,6 @@
+ro.build.version.release=12
+ro.build.version.sdk=32
+ro.product.brand=Samsung
+ro.product.model=SM-A5260
+ro.product.name=a52xq
+ro.product.device=a52xq

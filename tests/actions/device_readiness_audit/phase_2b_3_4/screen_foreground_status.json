@@ -1,0 +1,215 @@
+{
+  "phase": "Phase 2B.3.4 — Actions 设备只读运行时预检与观察条件确认",
+  "generatedAt": "2026-12-29T10:38:38.0295262+08:00",
+  "overallStatus": "PASS",
+  "overallEvidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+  "deviceEnvironment": {
+    "adbSerial": "127.0.0.1:7555",
+    "androidRelease": "12",
+    "sdkInt": 32,
+    "brand": "Samsung",
+    "model": "SM-A5260",
+    "productName": "a52xq",
+    "board": "SM-A5260",
+    "nodeRuntime": "v16.14.0",
+    "v8Version": "9.4.146.24-node.20",
+    "autojsproVersion": "Pro 9.3.11-0",
+    "botjsVersionName": "1.0.4",
+    "botjsVersionCode": 10004,
+    "botjsTargetSdk": 33,
+    "botjsMinSdk": 24,
+    "botjsLastUpdateTime": "2026-12-23 20:35:36",
+    "processesSnapshot": [
+      "u0_a42        1728  1096 13333912 109384 0                  0 S org.autojs.autojs6",
+      "u0_a52        2167  1096 13719836 136780 0                  0 S org.botjs.app",
+      "u0_a52        2263  1096 13746084 234412 0                  0 S org.botjs.app:script",
+      "u0_a52        2624  1096 13688724 151912 0                  0 S org.botjs.app:remote",
+      "u0_a52        2655  1096 13675976 151352 0                  0 S org.botjs.app:inputmethod"
+    ],
+    "processesSnapshotAfter": [
+      "u0_a42        1728  1096 13333912 105648 0                  0 S org.autojs.autojs6",
+      "u0_a52        2167  1096 13719836 128316 0                  0 S org.botjs.app",
+      "u0_a52        2263  1096 13922684 303140 0                  0 S org.botjs.app:script",
+      "u0_a52        2624  1096 13688724 136468 0                  0 S org.botjs.app:remote",
+      "u0_a52        2655  1096 13675976 136404 0                  0 S org.botjs.app:inputmethod"
+    ]
+  },
+  "screen": {
+    "nodeDeviceDisplayMetrics": {
+      "widthPixels": 720,
+      "heightPixels": 1280,
+      "width": 720,
+      "height": 1280,
+      "orientation": "portrait",
+      "density": 2,
+      "densityDpi": 320,
+      "scaledDensity": 2
+    },
+    "adbWmSize": "Physical size: 720x1280",
+    "adbWmDensity": "Physical density: 320",
+    "mcpScreenStateOpReadOnly": {
+      "screenOn": true,
+      "width": 720,
+      "height": 1280,
+      "orientation": "portrait",
+      "rotation": 0,
+      "rotationDegrees": 0,
+      "density": 2,
+      "densityDpi": 320
+    },
+    "display": {
+      "state": "ON",
+      "rotation": 0,
+      "size": "720x1280",
+      "densityDpi": 320,
+      "activeDisplayModeRefreshRateHz": 15.000001,
+      "supportedModeFpsHz": 15.000001,
+      "primaryRefreshRateRange": "0 15",
+      "appRequestRefreshRateRange": "0 15",
+      "systemRefreshSettings": {
+        "min_refresh_rate": "null",
+        "peak_refresh_rate": "null",
+        "refresh_rate": "null"
+      },
+      "refreshRateHzMaintained": 15.000001,
+      "screenshotOrCaptureInvoked": false
+    }
+  },
+  "foreground": {
+    "observationMethod": "ADB read-only dumpsys window / dumpsys activity activities; Bot.js accessibility.currentPackage/currentActivity were NOT called",
+    "before": {
+      "packageName": "app.lawnchair",
+      "activity": "app.lawnchair.LawnchairLauncher",
+      "component": "app.lawnchair/.LawnchairLauncher",
+      "raw": {
+        "mCurrentFocus": "mCurrentFocus=Window{8063f33 u0 app.lawnchair/app.lawnchair.LawnchairLauncher}",
+        "mFocusedApp": "mFocusedApp=ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}",
+        "showingDream": "false",
+        "dreamingLockscreen": "false",
+        "topResumedActivity": "topResumedActivity=ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}",
+        "resumedActivity": "ResumedActivity: ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}"
+      }
+    },
+    "after": {
+      "packageName": "app.lawnchair",
+      "activity": "app.lawnchair.LawnchairLauncher",
+      "component": "app.lawnchair/.LawnchairLauncher",
+      "raw": {
+        "mCurrentFocus": "mCurrentFocus=Window{8063f33 u0 app.lawnchair/app.lawnchair.LawnchairLauncher}",
+        "mFocusedApp": "mFocusedApp=ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}",
+        "showingDream": "false",
+        "dreamingLockscreen": "false",
+        "topResumedActivity": "topResumedActivity=ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}",
+        "resumedActivity": "ResumedActivity: ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}"
+      }
+    },
+    "unchangedBeforeAfter": true,
+    "note": "当前前台为 Lawnchair Launcher，非 Bot.js 或专用测试界面；本阶段未启动/切换应用。"
+  },
+  "checks": [
+    {
+      "id": "C-1",
+      "item": "屏幕宽高与方向（Node 侧）",
+      "expected": "720x1280 portrait",
+      "actual": {
+        "widthPixels": 720,
+        "heightPixels": 1280,
+        "width": 720,
+        "height": 1280,
+        "orientation": "portrait",
+        "density": 2,
+        "densityDpi": 320,
+        "scaledDensity": 2
+      },
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    },
+    {
+      "id": "C-2",
+      "item": "屏幕宽高与密度（ADB 侧）",
+      "expected": "720x1280 / 320dpi",
+      "actual": {
+        "wmSize": "Physical size: 720x1280",
+        "wmDensity": "Physical density: 320"
+      },
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    },
+    {
+      "id": "C-3",
+      "item": "当前刷新率保持 15 FPS 环境",
+      "expected": "15 FPS",
+      "actual": {
+        "activeModeHz": 15.000001,
+        "supportedFps": 15.000001,
+        "settings": {
+          "min_refresh_rate": "null",
+          "peak_refresh_rate": "null",
+          "refresh_rate": "null"
+        }
+      },
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    },
+    {
+      "id": "C-4",
+      "item": "当前前台包名与 Activity",
+      "expected": "app.lawnchair / .LawnchairLauncher",
+      "actual": {
+        "before": {
+          "mCurrentFocus": "mCurrentFocus=Window{8063f33 u0 app.lawnchair/app.lawnchair.LawnchairLauncher}",
+          "mFocusedApp": "mFocusedApp=ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}",
+          "showingDream": "false",
+          "dreamingLockscreen": "false",
+          "topResumedActivity": "topResumedActivity=ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}",
+          "resumedActivity": "ResumedActivity: ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}"
+        },
+        "after": {
+          "mCurrentFocus": "mCurrentFocus=Window{8063f33 u0 app.lawnchair/app.lawnchair.LawnchairLauncher}",
+          "mFocusedApp": "mFocusedApp=ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}",
+          "showingDream": "false",
+          "dreamingLockscreen": "false",
+          "topResumedActivity": "topResumedActivity=ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}",
+          "resumedActivity": "ResumedActivity: ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}"
+        }
+      },
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    },
+    {
+      "id": "C-5",
+      "item": "运行前后前台与进程快照保持",
+      "expected": "unchanged / snapshot only",
+      "actual": {
+        "foregroundUnchanged": true,
+        "processesSnapshotNote": "PID snapshot only; no engine stop/kill"
+      },
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    }
+  ],
+  "safety": {
+    "screenCaptureInvoked": false,
+    "screenStateReadOnlyInvoked": true,
+    "rotationChanged": false,
+    "appSwitchedOrLaunchedByHost": false,
+    "brightnessOrSettingsModified": false,
+    "inputCommandsUsed": false
+  },
+  "evidenceFiles": [
+    "evidence/run1/device_preflight_raw.result.json",
+    "evidence/run1/wm_size.txt",
+    "evidence/run1/wm_density.txt",
+    "evidence/run1/dumpsys_display_relevant.txt",
+    "evidence/run1/system_refresh_settings.txt",
+    "evidence/run1/dumpsys_window_focus_before.txt",
+    "evidence/run1/dumpsys_window_focus_after.txt",
+    "evidence/run1/dumpsys_activity_resumed_before.txt",
+    "evidence/run1/dumpsys_activity_resumed_after.txt",
+    "evidence/run1/mcp_screen_state.json",
+    "evidence/run1/dumpsys_package_botjs_relevant.txt",
+    "evidence/run1/ps_before.txt",
+    "evidence/run1/ps_after.txt"
+  ],
+  "conclusion": "Node 侧 device.displayMetrics、ADB wm size/density 与 MCP screen op=state 均确认 720×1280、密度 320、portrait；显示模式保持 15.000001 Hz 且 system_refresh_rate 设置均为 null；当前前台为 app.lawnchair/.LawnchairLauncher，运行前后一致；未旋转屏幕、未切换应用、未调用截图/输入。"
+}

@@ -1,0 +1,118 @@
+{
+  "id": 3,
+  "result": {
+    "content": [
+      {
+        "text": "{\"ok\":true,\"op\":\"tool\",\"tool\":\"screen\",\"title\":\"Screen\",\"description\":\"Screen operations. op=capture captures the screen; op=state returns screen on/size/orientation/density.\",\"group\":\"screen\",\"methods\":[\"capture\",\"state\"],\"inputSchema\":{\"type\":\"object\",\"properties\":{\"op\":{\"type\":\"string\",\"description\":\"Operation\",\"enum\":[\"capture\",\"state\"]},\"format\":{\"type\":\"string\",\"description\":\"Used by op=capture; jpeg/png/webp\",\"default\":\"jpeg\",\"enum\":[\"jpeg\",\"png\",\"webp\"]},\"quality\":{\"type\":\"integer\",\"description\":\"Used by op=capture; JPEG/WebP quality\",\"minimum\":1,\"maximum\":100,\"default\":70},\"maxWidth\":{\"type\":\"integer\",\"description\":\"Used by op=capture; maximum output width\",\"minimum\":1,\"maximum\":8192},\"scale\":{\"type\":\"number\",\"description\":\"Used by op=capture; scale from 0.0001 to 1\",\"minimum\":1.0E-4,\"maximum\":1.0},\"source\":{\"type\":\"string\",\"description\":\"Used by op=capture; capture source\",\"default\":\"system\",\"enum\":[\"auto\",\"system\",\"accessibility\",\"root\",\"adb\"]},\"region\":{\"type\":\"object\",\"description\":\"Used by op=capture; crop in screen pixels\",\"properties\":{\"left\":{\"type\":\"integer\",\"description\":\"Left edge in device pixels\"},\"top\":{\"type\":\"integer\",\"description\":\"Top edge in device pixels\"},\"right\":{\"type\":\"integer\",\"description\":\"Right edge in device pixels\"},\"bottom\":{\"type\":\"integer\",\"description\":\"Bottom edge in device pixels\"}},\"required\":[\"left\",\"top\",\"right\",\"bottom\"],\"additionalProperties\":false},\"annotate\":{\"type\":\"boolean\",\"description\":\"Used by op=capture; draw latest accessibility dump refs\",\"default\":false}},\"required\":[\"op\"],\"additionalProperties\":false},\"documentation\":\"# screen\\n\\n工具：Screen\\n\\nScreen operations. op=capture captures the screen; op=state returns screen on/size/orientation/density.\\n\\n`op` 必填：`capture` 拍照/截图，`state` 读屏幕状态。capture 的截图流程由 ScreenTools 执行（先读 device.info 取屏幕尺寸，再调用 accessibility.screenshot 获取 base64 图片，支持 region/scale/maxWidth、annotate、并附带 MCP image 内容）；state 读取 device.isScreenOn 与 device.info。失败统一返回 `{ \\\"error\\\": { \\\"code\\\", \\\"message\\\", \\\"hint\\\" } }`。\"}",
+        "type": "text"
+      }
+    ],
+    "isError": false,
+    "structuredContent": {
+      "ok": true,
+      "op": "tool",
+      "tool": "screen",
+      "title": "Screen",
+      "description": "Screen operations. op=capture captures the screen; op=state returns screen on/size/orientation/density.",
+      "group": "screen",
+      "methods": [
+        "capture",
+        "state"
+      ],
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "op": {
+            "type": "string",
+            "description": "Operation",
+            "enum": [
+              "capture",
+              "state"
+            ]
+          },
+          "format": {
+            "type": "string",
+            "description": "Used by op=capture; jpeg/png/webp",
+            "default": "jpeg",
+            "enum": [
+              "jpeg",
+              "png",
+              "webp"
+            ]
+          },
+          "quality": {
+            "type": "integer",
+            "description": "Used by op=capture; JPEG/WebP quality",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 70
+          },
+          "maxWidth": {
+            "type": "integer",
+            "description": "Used by op=capture; maximum output width",
+            "minimum": 1,
+            "maximum": 8192
+          },
+          "scale": {
+            "type": "number",
+            "description": "Used by op=capture; scale from 0.0001 to 1",
+            "minimum": 0.0001,
+            "maximum": 1.0
+          },
+          "source": {
+            "type": "string",
+            "description": "Used by op=capture; capture source",
+            "default": "system",
+            "enum": [
+              "auto",
+              "system",
+              "accessibility",
+              "root",
+              "adb"
+            ]
+          },
+          "region": {
+            "type": "object",
+            "description": "Used by op=capture; crop in screen pixels",
+            "properties": {
+              "left": {
+                "type": "integer",
+                "description": "Left edge in device pixels"
+              },
+              "top": {
+                "type": "integer",
+                "description": "Top edge in device pixels"
+              },
+              "right": {
+                "type": "integer",
+                "description": "Right edge in device pixels"
+              },
+              "bottom": {
+                "type": "integer",
+                "description": "Bottom edge in device pixels"
+              }
+            },
+            "required": [
+              "left",
+              "top",
+              "right",
+              "bottom"
+            ],
+            "additionalProperties": false
+          },
+          "annotate": {
+            "type": "boolean",
+            "description": "Used by op=capture; draw latest accessibility dump refs",
+            "default": false
+          }
+        },
+        "required": [
+          "op"
+        ],
+        "additionalProperties": false
+      },
+      "documentation": "# screen\n\n工具：Screen\n\nScreen operations. op=capture captures the screen; op=state returns screen on/size/orientation/density.\n\n`op` 必填：`capture` 拍照/截图，`state` 读屏幕状态。capture 的截图流程由 ScreenTools 执行（先读 device.info 取屏幕尺寸，再调用 accessibility.screenshot 获取 base64 图片，支持 region/scale/maxWidth、annotate、并附带 MCP image 内容）；state 读取 device.isScreenOn 与 device.info。失败统一返回 `{ \"error\": { \"code\", \"message\", \"hint\" } }`。"
+    }
+  },
+  "jsonrpc": "2.0"
+}

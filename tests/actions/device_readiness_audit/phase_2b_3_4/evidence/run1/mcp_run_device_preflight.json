@@ -1,0 +1,40 @@
+{
+  "executionId": 0,
+  "scriptExecutionId": 0,
+  "name": "device_readonly_preflight.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 15000,
+  "durationMs": 5493,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 1,
+      "time": 1798511925815,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js]",
+      "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js]",
+      "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js",
+      "scriptExecutionId": 0
+    },
+    {
+      "id": 4,
+      "time": 1798511931276,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "\n------------\n[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js]运行结束，用时5.457000秒",
+      "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js]",
+      "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js",
+      "scriptExecutionId": 0
+    }
+  ],
+  "consoleCount": 2,
+  "consoleTruncated": false
+}

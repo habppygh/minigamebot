@@ -1,0 +1,516 @@
+[
+  {
+    "name": "device",
+    "description": "Device status and control. op=info/ping/power_status/settings_get/settings_set/power_request_ignore/wait_event/start_remote_server.",
+    "inputSchema": {
+      "properties": {
+        "op": {
+          "type": "string",
+          "description": "Operation",
+          "enum": [
+            "info",
+            "ping",
+            "power_status",
+            "settings_get",
+            "settings_set",
+            "power_request_ignore",
+            "wait_event",
+            "start_remote_server"
+          ]
+        },
+        "pkg": {
+          "type": "string",
+          "description": "Used by power_status/power_request_ignore; package name",
+          "maxLength": 512
+        },
+        "key": {
+          "type": "string",
+          "description": "Used by settings_get/settings_set/wait_event; setting or hardware key",
+          "maxLength": 128
+        },
+        "enabled": {
+          "type": "boolean",
+          "description": "Used by settings_set; new value",
+          "default": false
+        },
+        "force": {
+          "type": "boolean",
+          "description": "Used by power_request_ignore; request even when exempt",
+          "default": false
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "description": "Used by wait_event; wait timeout",
+          "minimum": 100,
+          "maximum": 60000,
+          "default": 5000
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "app",
+    "description": "Android app and clipboard shortcuts. op=launch/list/clipboard_get/clipboard_set/toast.",
+    "inputSchema": {
+      "properties": {
+        "op": {
+          "type": "string",
+          "description": "Operation",
+          "enum": [
+            "launch",
+            "list",
+            "clipboard_get",
+            "clipboard_set",
+            "toast"
+          ]
+        },
+        "packageName": {
+          "type": "string",
+          "description": "Used by op=launch; Android package name",
+          "maxLength": 512
+        },
+        "appName": {
+          "type": "string",
+          "description": "Used by op=launch; application label",
+          "maxLength": 512
+        },
+        "query": {
+          "type": "string",
+          "description": "Used by op=list; package/label filter",
+          "maxLength": 512
+        },
+        "text": {
+          "type": "string",
+          "description": "Used by clipboard_set/toast",
+          "maxLength": 65536
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "accessibility",
+    "description": "Accessibility status, current page and actions. op=status/current/click/long_click/set_text/scroll/press_key/swipe/gesture/touch_down/touch_move/touch_up. Use layout_inspector to inspect nodes (method=0/1/2); pass a selector from the tree. Coordinate actions need the 允许无障碍坐标操作 switch in 能力 settings; ShellHttp, HID and scripts are controlled by their own permissions.",
+    "inputSchema": {
+      "properties": {
+        "op": {
+          "type": "string",
+          "description": "Operation",
+          "enum": [
+            "status",
+            "current",
+            "click",
+            "long_click",
+            "set_text",
+            "scroll",
+            "press_key",
+            "swipe",
+            "gesture",
+            "touch_down",
+            "touch_move",
+            "touch_up"
+          ]
+        },
+        "selector": {
+          "type": "object",
+          "description": "Selector built from a layout_inspector node",
+          "properties": {
+            "text": {
+              "type": "string",
+              "description": "The node text equals this"
+            },
+            "textContains": {
+              "type": "string",
+              "description": "The node text contains this"
+            },
+            "textMatches": {
+              "type": "string",
+              "description": "The whole node text matches this Java regular expression"
+            },
+            "desc": {
+              "type": "string",
+              "description": "The content description equals this"
+            },
+            "descContains": {
+              "type": "string",
+              "description": "The content description contains this"
+            },
+            "descMatches": {
+              "type": "string",
+              "description": "The whole content description matches this Java regular expression"
+            },
+            "id": {
+              "type": "string",
+              "description": "The view id, or just its name part"
+            },
+            "idMatches": {
+              "type": "string",
+              "description": "The whole view id resource name matches this Java regular expression"
+            },
+            "className": {
+              "type": "string",
+              "description": "The fully qualified or short class name"
+            },
+            "classNameMatches": {
+              "type": "string",
+              "description": "The whole class name matches this Java regular expression"
+            },
+            "clickable": {
+              "type": "boolean",
+              "description": "Whether the node is clickable"
+            },
+            "enabled": {
+              "type": "boolean",
+              "description": "Whether the node is enabled"
+            },
+            "scrollable": {
+              "type": "boolean",
+              "description": "Whether the node is scrollable"
+            },
+            "depth": {
+              "type": "integer",
+              "description": "Depth below the window root; the root is 0",
+              "minimum": 0
+            },
+            "boundsInside": {
+              "type": "object",
+              "description": "Only nodes whose bounds lie inside this rectangle",
+              "properties": {
+                "left": {
+                  "type": "integer",
+                  "description": "Left edge in device pixels"
+                },
+                "top": {
+                  "type": "integer",
+                  "description": "Top edge in device pixels"
+                },
+                "right": {
+                  "type": "integer",
+                  "description": "Right edge in device pixels"
+                },
+                "bottom": {
+                  "type": "integer",
+                  "description": "Bottom edge in device pixels"
+                }
+              },
+              "required": [
+                "left",
+                "top",
+                "right",
+                "bottom"
+              ],
+              "additionalProperties": false
+            },
+            "boundsContains": {
+              "type": "object",
+              "description": "Only nodes whose bounds contain this rectangle",
+              "properties": {
+                "left": {
+                  "type": "integer",
+                  "description": "Left edge in device pixels"
+                },
+                "top": {
+                  "type": "integer",
+                  "description": "Top edge in device pixels"
+                },
+                "right": {
+                  "type": "integer",
+                  "description": "Right edge in device pixels"
+                },
+                "bottom": {
+                  "type": "integer",
+                  "description": "Bottom edge in device pixels"
+                }
+              },
+              "required": [
+                "left",
+                "top",
+                "right",
+                "bottom"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "x": {
+          "type": "integer",
+          "description": "Used by click/long_click/touch_down/touch_move; x",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "y": {
+          "type": "integer",
+          "description": "Used by click/long_click/touch_down/touch_move; y",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "id": {
+          "type": "integer",
+          "description": "Used by touch_down/touch_move/touch_up; pointer id",
+          "minimum": 0,
+          "maximum": 31,
+          "default": 0
+        },
+        "text": {
+          "type": "string",
+          "description": "Used by set_text/click; text or input value",
+          "maxLength": 20000
+        },
+        "direction": {
+          "type": "string",
+          "description": "Used by op=scroll; forward/backward/up/down/left/right"
+        },
+        "times": {
+          "type": "integer",
+          "description": "Used by op=scroll; repeat count",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 1
+        },
+        "key": {
+          "type": "string",
+          "description": "Used by op=press_key; back/home/recents/notifications/quick_settings/power_dialog/lock_screen"
+        },
+        "x1": {
+          "type": "integer",
+          "description": "Used by op=swipe; start x",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "y1": {
+          "type": "integer",
+          "description": "Used by op=swipe; start y",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "x2": {
+          "type": "integer",
+          "description": "Used by op=swipe; end x",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "y2": {
+          "type": "integer",
+          "description": "Used by op=swipe; end y",
+          "minimum": 0,
+          "maximum": 65535
+        },
+        "durationMs": {
+          "type": "integer",
+          "description": "Used by swipe/gesture; duration",
+          "minimum": 1,
+          "maximum": 10000,
+          "default": 300
+        },
+        "points": {
+          "type": "array",
+          "description": "Used by op=gesture; [x,y] pairs",
+          "items": {
+            "type": "array",
+            "description": "One [x,y] point",
+            "items": {
+              "type": "integer",
+              "description": "Coordinate",
+              "minimum": 0,
+              "maximum": 65535
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 2,
+          "maxItems": 64
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "screen",
+    "description": "Screen operations. op=capture captures the screen; op=state returns screen on/size/orientation/density.",
+    "inputSchema": {
+      "properties": {
+        "op": {
+          "type": "string",
+          "description": "Operation",
+          "enum": [
+            "capture",
+            "state"
+          ]
+        },
+        "format": {
+          "type": "string",
+          "description": "Used by op=capture; jpeg/png/webp",
+          "default": "jpeg",
+          "enum": [
+            "jpeg",
+            "png",
+            "webp"
+          ]
+        },
+        "quality": {
+          "type": "integer",
+          "description": "Used by op=capture; JPEG/WebP quality",
+          "minimum": 1,
+          "maximum": 100,
+          "default": 70
+        },
+        "maxWidth": {
+          "type": "integer",
+          "description": "Used by op=capture; maximum output width",
+          "minimum": 1,
+          "maximum": 8192
+        },
+        "scale": {
+          "type": "number",
+          "description": "Used by op=capture; scale from 0.0001 to 1",
+          "minimum": 0.0001,
+          "maximum": 1.0
+        },
+        "source": {
+          "type": "string",
+          "description": "Used by op=capture; capture source",
+          "default": "system",
+          "enum": [
+            "auto",
+            "system",
+            "accessibility",
+            "root",
+            "adb"
+          ]
+        },
+        "region": {
+          "type": "object",
+          "description": "Used by op=capture; crop in screen pixels",
+          "properties": {
+            "left": {
+              "type": "integer",
+              "description": "Left edge in device pixels"
+            },
+            "top": {
+              "type": "integer",
+              "description": "Top edge in device pixels"
+            },
+            "right": {
+              "type": "integer",
+              "description": "Right edge in device pixels"
+            },
+            "bottom": {
+              "type": "integer",
+              "description": "Bottom edge in device pixels"
+            }
+          },
+          "required": [
+            "left",
+            "top",
+            "right",
+            "bottom"
+          ],
+          "additionalProperties": false
+        },
+        "annotate": {
+          "type": "boolean",
+          "description": "Used by op=capture; draw latest accessibility dump refs",
+          "default": false
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "layout_inspector",
+    "description": "直接调用项目里的 LayoutNodeFetcher：method=0 无障碍 / 1 数字助理 / 2 XML。无障碍支持 window=active/all/窗口 id；数字助理/XML 为单窗口。windows 返回窗口列表。若 dump 为空、只有根节点或节点无区分度，提示用户改用 profile=vision + OCR/找图/找色/YOLO；不要对游戏/Canvas/WebView/Flutter/Unity 硬找节点。",
+    "inputSchema": {
+      "properties": {
+        "op": {
+          "type": "string",
+          "description": "methods / windows / dump / find",
+          "enum": [
+            "methods",
+            "windows",
+            "dump",
+            "find",
+            "wait",
+            "explain"
+          ]
+        },
+        "method": {
+          "type": "integer",
+          "description": "0 无障碍 / 1 数字助理 / 2 XML",
+          "minimum": 0,
+          "maximum": 2,
+          "default": 0
+        },
+        "window": {
+          "type": "string",
+          "description": "active / all / 窗口 id（仅 method=0 生效）",
+          "default": "active"
+        },
+        "maxDepth": {
+          "type": "integer",
+          "description": "dump 最大深度",
+          "minimum": 0,
+          "maximum": 64,
+          "default": 12
+        },
+        "maxNodes": {
+          "type": "integer",
+          "description": "dump 最大节点数",
+          "minimum": 1,
+          "maximum": 20000,
+          "default": 1200
+        },
+        "selector": {
+          "description": "find 选择器：text/textContains/desc/id/className/packageName/clickable/editable/scrollable/enabled/checked/selected/focused/depth"
+        },
+        "limit": {
+          "type": "integer",
+          "description": "find 最多返回数",
+          "minimum": 1,
+          "maximum": 500,
+          "default": 20
+        },
+        "index": {
+          "type": "integer",
+          "description": "find 从第几个开始",
+          "minimum": 0,
+          "maximum": 499,
+          "default": 0
+        },
+        "state": {
+          "type": "string",
+          "description": "wait 的状态：appear / disappear",
+          "default": "appear",
+          "enum": [
+            "appear",
+            "disappear"
+          ]
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "description": "wait 超时毫秒",
+          "minimum": 100,
+          "maximum": 120000,
+          "default": 10000
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "type": "object"
+    }
+  }
+]

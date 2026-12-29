@@ -1,0 +1,3 @@
+min_refresh_rate=null
+peak_refresh_rate=null
+refresh_rate=null

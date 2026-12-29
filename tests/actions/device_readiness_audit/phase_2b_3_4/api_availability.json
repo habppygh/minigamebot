@@ -1,0 +1,203 @@
+{
+  "phase": "Phase 2B.3.4 — Actions 设备只读运行时预检与观察条件确认",
+  "generatedAt": "2026-12-29T10:38:38.0295262+08:00",
+  "overallStatus": "PASS",
+  "overallEvidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+  "scopeNote": "仅验证 require(\"accessibility\") 导出存在性与 typeof，未调用任何动作函数，未构造 StrokeDescription，未通过调用动作检查返回值。行为可用性仍为 DEVICE_NOT_TESTED。",
+  "runtime": {
+    "nodeVersion": "v16.14.0",
+    "v8Version": "9.4.146.24-node.20",
+    "autojsproVersion": "Pro 9.3.11-0",
+    "platform": "android",
+    "arch": "arm64",
+    "pid": 2263,
+    "ppid": 1096,
+    "cwd": "/storage/emulated/0/botjs/mcp",
+    "argv": [
+      "node",
+      "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js"
+    ],
+    "filename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js",
+    "mainFilename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js",
+    "procCmdline": "org.botjs.app:script",
+    "myEngine": {
+      "attempted": true,
+      "readSucceeded": true,
+      "id": 0,
+      "error": null
+    },
+    "appPackageName": "org.botjs.app"
+  },
+  "module": {
+    "loaded": true,
+    "loadError": null,
+    "accessibilityExportPresent": true,
+    "accessibilityExportType": "object"
+  },
+  "requiredApis": [
+    {
+      "name": "click",
+      "present": true,
+      "type": "function",
+      "isFunction": true,
+      "invocationInThisPhase": "NOT_INVOKED",
+      "presenceEvidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+      "behaviorEvidenceLevel": "DEVICE_NOT_TESTED"
+    },
+    {
+      "name": "longClick",
+      "present": true,
+      "type": "function",
+      "isFunction": true,
+      "invocationInThisPhase": "NOT_INVOKED",
+      "presenceEvidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+      "behaviorEvidenceLevel": "DEVICE_NOT_TESTED"
+    },
+    {
+      "name": "press",
+      "present": true,
+      "type": "function",
+      "isFunction": true,
+      "invocationInThisPhase": "NOT_INVOKED",
+      "presenceEvidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+      "behaviorEvidenceLevel": "DEVICE_NOT_TESTED"
+    },
+    {
+      "name": "swipe",
+      "present": true,
+      "type": "function",
+      "isFunction": true,
+      "invocationInThisPhase": "NOT_INVOKED",
+      "presenceEvidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+      "behaviorEvidenceLevel": "DEVICE_NOT_TESTED"
+    },
+    {
+      "name": "performGesture",
+      "present": true,
+      "type": "function",
+      "isFunction": true,
+      "invocationInThisPhase": "NOT_INVOKED",
+      "presenceEvidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+      "behaviorEvidenceLevel": "DEVICE_NOT_TESTED"
+    },
+    {
+      "name": "performGestures",
+      "present": true,
+      "type": "function",
+      "isFunction": true,
+      "invocationInThisPhase": "NOT_INVOKED",
+      "presenceEvidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+      "behaviorEvidenceLevel": "DEVICE_NOT_TESTED"
+    },
+    {
+      "name": "performGlobalAction",
+      "present": true,
+      "type": "function",
+      "isFunction": true,
+      "invocationInThisPhase": "NOT_INVOKED",
+      "presenceEvidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+      "behaviorEvidenceLevel": "DEVICE_NOT_TESTED"
+    },
+    {
+      "name": "StrokeDescription",
+      "present": true,
+      "type": "function",
+      "isFunction": true,
+      "invocationInThisPhase": "NOT_INVOKED",
+      "presenceEvidenceLevel": "DEVICE_READ_ONLY_VERIFIED",
+      "behaviorEvidenceLevel": "DEVICE_NOT_TESTED"
+    }
+  ],
+  "strokeDescription": {
+    "type": "function",
+    "isFunction": true,
+    "constructed": false,
+    "note": "仅检查导出类型为 function；未执行 new StrokeDescription，未调用 performGesture/performGestures。"
+  },
+  "additionalReadonlyProbe": {
+    "note": "Only reads public getters/metadata; root/rootOrNull/select/currentPackage/currentActivity are NOT invoked.",
+    "windowsGetterAttempted": true,
+    "windowsGetterReadSucceeded": true,
+    "windowsCount": 5,
+    "windowsGetterError": null,
+    "rootOrNullType": "function",
+    "rootType": "function",
+    "selectType": "undefined",
+    "currentPackageType": "function",
+    "currentActivityType": "function",
+    "takeScreenshotType": "function"
+  },
+  "prohibitedCallsSafetyFlags": {
+    "inputApisInvoked": false,
+    "enableServiceInvoked": false,
+    "clearCacheInvoked": false,
+    "getServiceAsyncInvoked": false,
+    "requiresServiceInvoked": false,
+    "takeScreenshotInvoked": false,
+    "currentPackageInvoked": false,
+    "currentActivityInvoked": false,
+    "rootOrNullInvoked": false,
+    "rootInvoked": false,
+    "selectInvoked": false,
+    "settingsModified": false,
+    "accessibilitySettingsModified": false,
+    "activityStarted": false,
+    "engineStopped": false,
+    "windowsGetterReadOnlyInvoked": true
+  },
+  "perActionTestStatus": {
+    "click": "DEVICE_NOT_TESTED",
+    "longClick": "DEVICE_NOT_TESTED",
+    "press": "DEVICE_NOT_TESTED",
+    "swipe": "DEVICE_NOT_TESTED",
+    "performGesture": "DEVICE_NOT_TESTED",
+    "performGestures": "DEVICE_NOT_TESTED",
+    "performGlobalAction": "DEVICE_NOT_TESTED",
+    "StrokeDescription": "DEVICE_NOT_TESTED"
+  },
+  "checks": [
+    {
+      "id": "B-1",
+      "item": "8 个目标导出均存在且为 function",
+      "expected": "all present",
+      "actual": {
+        "allPresent": true,
+        "presentCount": 8,
+        "total": 8
+      },
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    },
+    {
+      "id": "B-2",
+      "item": "未调用任何目标 API / 未调用 enableService/clearCache/getServiceAsync",
+      "expected": "all false",
+      "actual": {
+        "inputApisInvoked": false,
+        "enableServiceInvoked": false,
+        "clearCacheInvoked": false,
+        "getServiceAsyncInvoked": false,
+        "requiresServiceInvoked": false,
+        "takeScreenshotInvoked": false,
+        "currentPackageInvoked": false,
+        "currentActivityInvoked": false,
+        "rootOrNullInvoked": false,
+        "rootInvoked": false,
+        "selectInvoked": false,
+        "settingsModified": false,
+        "accessibilitySettingsModified": false,
+        "activityStarted": false,
+        "engineStopped": false,
+        "windowsGetterReadOnlyInvoked": true
+      },
+      "result": "PASS",
+      "evidenceLevel": "DEVICE_READ_ONLY_VERIFIED"
+    }
+  ],
+  "evidenceFiles": [
+    "evidence/run1/device_preflight_raw.result.json",
+    "evidence/run1/mcp_run_device_preflight.json",
+    "evidence/device_readonly_preflight.node.js"
+  ],
+  "conclusion": "Bot.js 1.0.4 / Node v16.14.0 下，require(\"accessibility\") 可加载；click、longClick、press、swipe、performGesture、performGestures、performGlobalAction、StrokeDescription 均存在且 typeof 为 function。以上仅为只读存在性核验，不代表任何动作已在设备上执行或行为正确。"
+}

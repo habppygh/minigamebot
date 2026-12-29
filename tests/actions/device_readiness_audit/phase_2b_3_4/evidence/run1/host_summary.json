@@ -1,0 +1,47 @@
+{
+  "phase": "2B.3.4",
+  "runName": "run1",
+  "startedAt": "2026-12-29T10:38:28.5173899+08:00",
+  "finishedAt": "2026-12-29T10:38:38.0295262+08:00",
+  "adbSerial": "127.0.0.1:7555",
+  "deviceScriptPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js",
+  "deviceResultPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_preflight_raw.result.json",
+  "mcpStatus": "finished",
+  "mcpRunError": null,
+  "mcpRunDurationHostMs": 5564,
+  "enginesBeforeCount": 0,
+  "enginesAfterCount": 0,
+  "naturalExit": true,
+  "hang": false,
+  "deviceResultPulled": true,
+  "beforeAfter": {
+    "accessibilityEnabledSame": true,
+    "enabledServicesSame": true,
+    "windowFocusBefore": [
+      "  mCurrentFocus=Window{8063f33 u0 app.lawnchair/app.lawnchair.LawnchairLauncher}",
+      "  mFocusedApp=ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}"
+    ],
+    "windowFocusAfter": [
+      "  mCurrentFocus=Window{8063f33 u0 app.lawnchair/app.lawnchair.LawnchairLauncher}",
+      "  mFocusedApp=ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}"
+    ],
+    "resumedActivityBefore": [
+      "      topResumedActivity=ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}",
+      "  ResumedActivity: ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}"
+    ],
+    "resumedActivityAfter": [
+      "      topResumedActivity=ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}",
+      "  ResumedActivity: ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}"
+    ]
+  },
+  "safety": {
+    "adbReadOnlyQueriesOnly": true,
+    "inputCommandsUsed": false,
+    "settingWritesUsed": false,
+    "screenCaptureCalled": false,
+    "screenStateOnlyCalled": true,
+    "mcpEnginesStopCalled": false,
+    "apkModified": false,
+    "appLaunchedOrSwitchedByHost": false
+  }
+}

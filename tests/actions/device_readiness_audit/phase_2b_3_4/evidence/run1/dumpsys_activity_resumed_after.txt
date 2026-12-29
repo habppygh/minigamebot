@@ -1,0 +1,2 @@
+      topResumedActivity=ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}
+  ResumedActivity: ActivityRecord{2de591b u0 app.lawnchair/.LawnchairLauncher t2}

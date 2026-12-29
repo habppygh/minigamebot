@@ -1,0 +1,186 @@
+{
+  "test": "phase_2b_3_4_readonly_device_preflight",
+  "phase": "Phase 2B.3.4 — Actions 设备只读运行时预检与观察条件确认",
+  "startedAt": "2026-12-29T02:38:50.098Z",
+  "finishedAt": "2026-12-29T02:38:51.221Z",
+  "durationMs": 1124,
+  "runtime": {
+    "nodeVersion": "v16.14.0",
+    "v8Version": "9.4.146.24-node.20",
+    "autojsproVersion": "Pro 9.3.11-0",
+    "platform": "android",
+    "arch": "arm64",
+    "pid": 2263,
+    "ppid": 1096,
+    "cwd": "/storage/emulated/0/botjs/mcp",
+    "argv": [
+      "node",
+      "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js"
+    ],
+    "filename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js",
+    "mainFilename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_readiness_audit/phase_2b_3_4/evidence/device_readonly_preflight.node.js",
+    "procCmdline": "org.botjs.app:script",
+    "myEngine": {
+      "attempted": true,
+      "readSucceeded": true,
+      "id": 0,
+      "error": null
+    },
+    "appPackageName": "org.botjs.app"
+  },
+  "device": {
+    "attempted": true,
+    "ok": true,
+    "source": "require(\"device\").device",
+    "screen": {
+      "widthPixels": 720,
+      "heightPixels": 1280,
+      "width": 720,
+      "height": 1280,
+      "orientation": "portrait",
+      "density": 2,
+      "densityDpi": 320,
+      "scaledDensity": 2
+    },
+    "device": {
+      "brand": "Samsung",
+      "model": "SM-A5260",
+      "productName": "a52xq",
+      "device": "a52xq",
+      "board": "SM-A5260",
+      "androidRelease": "12",
+      "sdkInt": 32,
+      "sdkName": "unknown"
+    },
+    "error": null
+  },
+  "accessibility": {
+    "module": {
+      "loaded": true,
+      "loadError": null,
+      "accessibilityExportPresent": true,
+      "accessibilityExportType": "object"
+    },
+    "instance": {
+      "present": true,
+      "type": "object",
+      "constructorName": "AccessibilityImpl",
+      "enabled": {
+        "readAttempted": true,
+        "readSucceeded": true,
+        "typeOf": "boolean",
+        "value": true,
+        "error": null
+      },
+      "service": {
+        "readAttempted": true,
+        "readSucceeded": true,
+        "isNull": false,
+        "isUndefined": false,
+        "typeOf": "object",
+        "present": true,
+        "objectToString": "[object Object]",
+        "constructorName": null,
+        "error": null
+      },
+      "prototypeDescriptorTypes": {
+        "enabled": "getter",
+        "service": "getter",
+        "windows": "getter",
+        "root": "function",
+        "rootOrNull": "function",
+        "select": "absent",
+        "enableService": "function",
+        "clearCache": "function",
+        "getServiceAsync": "absent"
+      },
+      "readonlyProbes": {
+        "note": "Only reads public getters/metadata; root/rootOrNull/select/currentPackage/currentActivity are NOT invoked.",
+        "windowsGetterAttempted": true,
+        "windowsGetterReadSucceeded": true,
+        "windowsCount": 5,
+        "windowsGetterError": null,
+        "rootOrNullType": "function",
+        "rootType": "function",
+        "selectType": "undefined",
+        "currentPackageType": "function",
+        "currentActivityType": "function",
+        "takeScreenshotType": "function"
+      }
+    },
+    "apiAvailability": {
+      "click": {
+        "present": true,
+        "type": "function",
+        "isFunction": true,
+        "error": null
+      },
+      "longClick": {
+        "present": true,
+        "type": "function",
+        "isFunction": true,
+        "error": null
+      },
+      "press": {
+        "present": true,
+        "type": "function",
+        "isFunction": true,
+        "error": null
+      },
+      "swipe": {
+        "present": true,
+        "type": "function",
+        "isFunction": true,
+        "error": null
+      },
+      "performGesture": {
+        "present": true,
+        "type": "function",
+        "isFunction": true,
+        "error": null
+      },
+      "performGestures": {
+        "present": true,
+        "type": "function",
+        "isFunction": true,
+        "error": null
+      },
+      "performGlobalAction": {
+        "present": true,
+        "type": "function",
+        "isFunction": true,
+        "error": null
+      },
+      "StrokeDescription": {
+        "present": true,
+        "type": "function",
+        "isFunction": true,
+        "error": null
+      }
+    },
+    "safety": {
+      "inputApisInvoked": false,
+      "enableServiceInvoked": false,
+      "clearCacheInvoked": false,
+      "getServiceAsyncInvoked": false,
+      "requiresServiceInvoked": false,
+      "takeScreenshotInvoked": false,
+      "currentPackageInvoked": false,
+      "currentActivityInvoked": false,
+      "rootOrNullInvoked": false,
+      "rootInvoked": false,
+      "selectInvoked": false,
+      "settingsModified": false,
+      "accessibilitySettingsModified": false,
+      "activityStarted": false,
+      "engineStopped": false,
+      "windowsGetterReadOnlyInvoked": true
+    }
+  },
+  "foreground": {
+    "source": "host ADB dumpsys (this script does not call accessibility.currentPackage/currentActivity)",
+    "note": "Foreground package/activity must be collected from host ADB read-only output; not queried from Node."
+  },
+  "errorOccurred": false,
+  "errors": []
+}
