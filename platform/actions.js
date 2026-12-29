@@ -6,6 +6,7 @@
  * Phase 2B.3.2.1: Add lifecycle state fields (underlyingSettled/cancelRequested/cancelConfirmed),
  *   BACKEND_IDLE/BUSY/STUCK diagnostics (threshold diagnosis only, never auto-release queue),
  *   accessibility permission/service error classification, and fixed timedOutAt.
+ * Phase 2B.3.2.2: Add top-level getStatus().underlyingSettled (false while inFlight, null when idle).
  *
  * 设计依据（Phase 2B.3.1 静态审计）：
  *   - 首选后端为 Bot.js Node.js 公开 `accessibility` 模块；
@@ -1044,6 +1045,7 @@ function mapBackendError(e) {
       queueLength: queue.length,
       blockedByPending: !!blockedByPending,
       blockedForMs: blockedByPending ? (blockedSinceMs === null ? null : Math.round((now - blockedSinceMs) * 1000) / 1000) : null,
+      underlyingSettled: inFlight ? false : null,
       cancelRequested: false,
       cancelConfirmed: false,
       counters: cloneSafe(counters),

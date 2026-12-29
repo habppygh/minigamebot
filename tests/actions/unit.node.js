@@ -10,7 +10,8 @@
  *   - 底层迟到 resolve/false/reject 后队列释放，且无 unhandledRejection；
  *   - 参数/屏幕边界校验、屏幕方向刷新、后端错误分类、accessibility 后端映射、日志/历史上限；
  *   - Phase 2B.3.2.1：生命周期状态字段、timedOutAt 固定、BACKEND_BUSY/BACKEND_STUCK
- *     诊断（阈值只诊断不释放队列）、无障碍权限/服务不可用错误分类。
+ *     诊断（阈值只诊断不释放队列）、无障碍权限/服务不可用错误分类；
+ *   - Phase 2B.3.2.2：getStatus() 顶层 underlyingSettled 在空闲/进行中/超时/恢复空闲各状态一致。
  *
  * 本单测只使用 fake backend / fake screen，不加载真实 accessibility/device，不执行任何输入动作。
  * 目标运行时：Node.js 16.14.0（也兼容更新 Node 版本）。
@@ -151,6 +152,8 @@ async function run() {
     check('globalAction 字符串保留并 trim', requests[6].kind === 'globalAction' && requests[6].action === 'BACK' && requests[7].action === 'back' && requests[8].action === 'home', [requests[6], requests[7], requests[8]]);
     check('每个动作执行前都重新读取屏幕信息', screenReads === 9, { screenReads: screenReads });
     check('所有成功动作后队列 idle', actions.getStatus().idle === true, actions.getStatus());
+    const idleStatus = actions.getStatus();
+    check('空闲状态 getStatus() 顶层 underlyingSettled=null', idleStatus.idle === true && idleStatus.underlyingSettled === null, idleStatus);
 
     const beforeInvalid = requests.length;
     const invalidCases = [
@@ -211,6 +214,7 @@ async function run() {
     check('只启动第一个动作，后两条排队', startedIds.length === 1 && startedIds[0] === 1 && actions.getStatus().queueLength === 2 && actions.getStatus().inFlight.actionId === 1, actions.getStatus());
     let serialStatus = actions.getStatus();
     check('进行中暴露完整生命周期字段（underlyingSettled=false, cancelRequested/Confirmed=false）', serialStatus.backendState === BACKEND_STATES.BUSY && serialStatus.inFlight && serialStatus.inFlight.underlyingPending === true && serialStatus.inFlight.underlyingSettled === false && serialStatus.inFlight.cancelRequested === false && serialStatus.inFlight.cancelConfirmed === false && serialStatus.inFlight.callerTimedOut === false && serialStatus.inFlight.timedOutAt === null && serialStatus.cancelRequested === false && serialStatus.cancelConfirmed === false, serialStatus);
+    check('进行中状态 getStatus() 顶层 underlyingSettled=false', serialStatus.underlyingSettled === false, serialStatus);
     pending[0].resolve(true);
     await waitUntil(function () { return startedIds.length === 2; }, 300);
     check('第一条完成后才启动第二条', startedIds.length === 2 && startedIds[1] === 2, startedIds);
@@ -249,6 +253,7 @@ async function run() {
 
     let st = actions.getStatus();
     check('A 超时后 inFlight 仍占用且 blockedByPending=true', calls.length === 1 && st.blockedByPending === true && st.inFlight && st.inFlight.actionId === 1 && st.inFlight.callerTimedOut === true && st.inFlight.underlyingPending === true && st.inFlight.underlyingSettled === false && st.inFlight.cancelRequested === false && st.inFlight.cancelConfirmed === false && st.queueLength === 0, st);
+    check('A 超时占用期间 getStatus() 顶层 underlyingSettled=false', st.underlyingSettled === false, st);
     const timedOutAt1 = st.inFlight ? st.inFlight.timedOutAt : null;
     const timedOutAt1Ms = Date.parse(timedOutAt1);
     await sleep(35);
@@ -271,6 +276,7 @@ async function run() {
     await actions.whenIdle();
     st = actions.getStatus();
     check('迟到 settle 被记录为 lateSettled，队列恢复空闲', st.idle === true && st.backendState === BACKEND_STATES.IDLE && st.blockedByPending === false && st.counters.timedOutInFlight === 1 && st.counters.lateSettled === 1 && st.lastLateSettle && st.lastLateSettle.lateOutcome === 'resolved_true', st);
+    check('底层 settle 并空闲后 getStatus() 顶层 underlyingSettled=null', st.underlyingSettled === null, st);
     check('lastLateSettle 记录 underlyingSettled=true 且 cancel 状态为 false', st.lastLateSettle && st.lastLateSettle.underlyingPending === false && st.lastLateSettle.underlyingSettled === true && st.lastLateSettle.cancelRequested === false && st.lastLateSettle.cancelConfirmed === false && st.lastLateSettle.timedOutAt === timedOutAt1, st.lastLateSettle);
     const historyA = actions.getDiagnostics().history.filter(function (h) { return h.actionId === 1 && h.outcome === 'resolved_true'; })[0];
     check('迟到完成的历史记录生命周期字段完整且 timedOutAt 一致', historyA && historyA.underlyingPending === false && historyA.underlyingSettled === true && historyA.cancelRequested === false && historyA.cancelConfirmed === false && historyA.timedOutAt === timedOutAt1, historyA);
@@ -674,8 +680,8 @@ async function run() {
   const passed = checks.filter(function (c) { return c.pass; }).length;
   const failed = checks.length - passed;
   const out = {
-    phase: '2B.3.2.1',
-    phaseBase: '2B.3.2',
+    phase: '2B.3.2.2',
+    phaseBase: '2B.3.2.1',
     kind: 'local-unit-fake-backend',
     generatedAt: new Date().toISOString(),
     runtime: {
@@ -693,7 +699,7 @@ async function run() {
   };
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(RESULT_FILE, JSON.stringify(out, null, 2) + '\n', 'utf8');
-  console.log('phase2b3_2_1 unit passed=' + passed + ' failed=' + failed + ' total=' + checks.length + ' node=' + process.version + ' -> ' + RESULT_FILE);
+  console.log('phase2b3_2_2 unit passed=' + passed + ' failed=' + failed + ' total=' + checks.length + ' node=' + process.version + ' -> ' + RESULT_FILE);
   process.exitCode = failed === 0 ? 0 : 1;
 }
 
@@ -701,8 +707,8 @@ run().catch(function (e) {
   const passed = checks.filter(function (c) { return c.pass; }).length;
   const failed = checks.filter(function (c) { return !c.pass; }).length + 1;
   const out = {
-    phase: '2B.3.2.1',
-    phaseBase: '2B.3.2',
+    phase: '2B.3.2.2',
+    phaseBase: '2B.3.2.1',
     kind: 'local-unit-fake-backend',
     generatedAt: new Date().toISOString(),
     runtime: {
@@ -723,6 +729,6 @@ run().catch(function (e) {
     fs.mkdirSync(OUT_DIR, { recursive: true });
     fs.writeFileSync(RESULT_FILE, JSON.stringify(out, null, 2) + '\n', 'utf8');
   } catch (_) {}
-  console.error('phase2b3_2_1 unit FATAL: ' + (e && e.stack ? e.stack : e));
+  console.error('phase2b3_2_2 unit FATAL: ' + (e && e.stack ? e.stack : e));
   process.exitCode = 1;
 });
