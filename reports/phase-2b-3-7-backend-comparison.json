@@ -1,0 +1,337 @@
+{
+  "schema_version": "phase-2b-3-7-backend-comparison-v1",
+  "phase": "Phase 2B.3.7",
+  "title": "Alternative Input Backend Feasibility & Selection Audit",
+  "baseline_commit": "71c8950d2815395569f8e259811049aaf87e296e",
+  "audit_type": "STATIC_ONLY",
+  "device_input_executed": false,
+  "production_code_modified": false,
+  "apk_modified": false,
+  "evidence_source": "tests/actions/backend_audit/results/phase_2b_3_7_static_audit.json",
+  "apk": {
+    "filename": "org.botjs.app-1.0.4-base.apk",
+    "package": "org.botjs.app",
+    "version_name": "1.0.4",
+    "version_code": 10004,
+    "size_bytes": 199859307,
+    "sha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+    "identity_matches_historical_audit": true,
+    "nested_template_apk": {
+      "entry": "assets/template/template.apk",
+      "package": "com.template.cn",
+      "version_name": "1.0.1",
+      "size_bytes": 24787236,
+      "sha256": "94d1587ae7ec1a328e4626a197ff5bfda5ce0b32b65ef570035527be22cbd4a8",
+      "root_automator2_defined_in": "classes3.dex",
+      "root_automator2_helper_defined_in": "classes4.dex"
+    }
+  },
+  "decision": {
+    "status": "PREFERRED_CANDIDATE_SELECTED_FOR_NEXT_MINIMAL_CONTROLLED_VALIDATION",
+    "blocked": false,
+    "selection_blocked": false,
+    "preferred_candidate": "C_root_automator2",
+    "preferred_candidate_label": "root_automator2（createRootAutomator2，默认 root/ su；Shizuku 为备选权限路径）",
+    "device_input_approved": false,
+    "production_backend_switch_approved": false,
+    "runtime_status_of_preferred_candidate": "UNKNOWN / DEVICE_NOT_TESTED",
+    "confidence_basis": "STATIC_AUDIT：独立原生调用链已在内嵌 template.apk 的 classes3.dex/classes4.dex 中定位；历史只读记录显示 su root 可用；但当前实时权限、Android 12 隐藏 API/反射接受度、注入成功与目标 UI 效果均未验证。",
+    "rationale": "在 A-E 候选中，只有 root_automator2 同时具备：(1) 不共用 accessibility.dispatchGesture 的独立原生 InputManager.injectInputEvent 调用链；(2) 公开 Node API、类型声明、官方示例和内嵌实现证据；(3) 持久 server、动作级 Promise、可支持 tap/swipe/多指，比每次 spawn input 的 Shell 路径更接近现有 Actions 的串行动作模型。",
+    "what_would_make_it_blocked": "若下一阶段只读 preflight 发现当前设备实际 root/Shizuku 均不可用，或实现运行期无法调用隐藏 InputManager.injectInputEvent，或最小单次点击仍未改变目标 UI，则不能继续扩大验证，必须回到 BLOCKED，不得自动切换到其他候选。",
+    "why_not_others_in_one_line": "A 已两次设备 FAIL 且根因 UNKNOWN；B 与 A 共用 dispatchGesture，不是独立后端；D1/D2 依赖 root/Shizuku Shell 且 D1 的 adb 高层 helper 静态不可用、每次 spawn 开销大；E 是节点动作而非通用坐标点击，且仍依赖同一无障碍服务。"
+  },
+  "comparison_matrix": [
+    {
+      "id": "A_accessibility_click",
+      "name": "Accessibility 坐标点击（当前默认后端）",
+      "api_source": {
+        "value": "官方公开 API（Bot.js 内置模块 accessibility 导出函数）",
+        "status": "STATIC_CONFIRMED"
+      },
+      "actual_entry": "assets/v8/built_in_modules/accessibility.js:428-432 click(x,y) -> 475-479 press(x,y,TAB_TIMEOUT) -> 529-533 performGesture([{x,y}],duration) -> 548-572 performGestures([StrokeDescription]) -> service.dispatchGesture(...)",
+      "underlying_path": "android.accessibilityservice.AccessibilityService.dispatchGesture(GestureDescription, GestureResultCallback, Handler)（Android N+ 无障碍手势派发；Path.moveTo/lineTo 原样使用 x/y）",
+      "independent_from_accessibility_click": {
+        "value": "SELF（本行即当前默认 accessibility.click）",
+        "status": "STATIC_CONFIRMED"
+      },
+      "permission_requirements": "Accessibility service 已启用并绑定；无 root/Shizuku 要求；requiresService() 在服务缺失时抛错。",
+      "coordinate_semantics": "物理 px（屏幕左上角原点；JS 无 dp/density 换算、无 rotation/window 变换；StrokeDescription 直接 Path.moveTo/lineTo(x,y)）。",
+      "promise_semantics": "Promise<boolean>；仅 resolve(true/false)：onCompleted->resolve(true)，onCancelled->resolve(false)，dispatchGesture 同步返回 false->resolve(false)；无 JS reject、无 timeout、无 cancel；requiresService/版本错误同步抛。",
+      "completion_semantics": "派发接受 + GestureResultCallback.onCompleted 回调；true 只表示 JS 收到框架完成回调，不表示目标 View 收到/处理点击；Phase 2B.3.6.1 已确认。",
+      "target_ui_confirmation": "无。未读取目标 View/UI 状态；与 Phase 2B.3.6/retry1 的 CLICK_COUNT 未变化并存。",
+      "timeout_capability": "无底层超时；Actions 调用方超时不会取消底层，队列保持锁定直到 Promise settle。",
+      "cancel_capability": "无调用方取消 API；只有系统主动回调 onCancelled -> resolve(false)。",
+      "node16_compatibility": "已确认（静态：Bot.js 内置 JS，CommonJS/转译 __awaiter；App 运行时为 Node.js v16.14.0；未在本阶段执行）。",
+      "current_environment_applicability": "不可行（作为已证实可靠的默认坐标点击后端）：Phase 2B.3.6 与 retry1 两次真实设备单击均返回 true 但测试 UI CLICK_COUNT 未变化；系统/框架根因 UNKNOWN；端到端 NOT VERIFIED。",
+      "subsequent_test_risk": "继续在同一路径重复单击没有新增证据价值；即使再次返回 true 也不能确认目标效果；根因未定位前会增加设备输入次数而无诊断收益。",
+      "status": "STATIC_CONFIRMED / DEVICE_VERIFIED_FAIL (historical two runs) / ROOT_CAUSE_UNKNOWN",
+      "recommendation": "不继续作为下一轮最小设备验证的首选；保持现有生产代码不改，等待架构师决定是否保留为低权限回退后端。",
+      "evidence_refs": ["E-A01", "E-A02", "E-A03", "E-A04", "E-A05", "STATIC_JSON:js_evidence.A_accessibility_click", "STATIC_JSON:dex_evidence.gesture_dex_checks"]
+    },
+    {
+      "id": "B_accessibility_gesture_api",
+      "name": "Accessibility 手势 API（performGesture / performGestures / StrokeDescription / swipe / press / longClick）",
+      "api_source": {
+        "value": "官方公开 API（accessibility 模块公开函数与 StrokeDescription 类）",
+        "status": "STATIC_CONFIRMED"
+      },
+      "actual_entry": "assets/v8/built_in_modules/accessibility.js:529-533 performGesture -> 531 performGestures([new StrokeDescription(...)])；548-572 performGestures；1158-1207 StrokeDescription/tAndroidStrokeDescription；504-509 swipe、475-479 press、450-455 longClick 同走 performGesture/performGestures。",
+      "underlying_path": "与 A 完全相同的 performGestures -> service.dispatchGesture(GestureDescription, GestureResultCallback, Handler)；仅支持多 stroke/折线路径，未形成独立派发路径。",
+      "independent_from_accessibility_click": {
+        "value": "否（NO）——A/B 是同一底层 dispatchGesture 的包装，B 不是独立输入后端",
+        "status": "STATIC_CONFIRMED"
+      },
+      "permission_requirements": "与 A 相同：Accessibility service 已启用并绑定；无 root/Shizuku。",
+      "coordinate_semantics": "物理 px；Path.moveTo/lineTo 直接使用 points 坐标；无 dp/density/rotation 换算；支持单点/多点折线/多 stroke。",
+      "promise_semantics": "Promise<boolean>；与 A 相同 resolve(true/false) 语义；performGestures 为空数组/Android< N/无服务时同步抛；无 reject、无 timeout、无 cancel。",
+      "completion_semantics": "与 A 相同 GestureResultCallback.onCompleted/onCancelled；onCompleted 不是目标 View 或 UI 效果确认；multi-stroke 也不提供额外目标确认。",
+      "target_ui_confirmation": "无。",
+      "timeout_capability": "无。",
+      "cancel_capability": "无调用方取消；仅系统 onCancelled 回调。",
+      "node16_compatibility": "已确认（静态：Bot.js 内置模块，Node.js v16.14.0 运行时已加载该模块）。",
+      "current_environment_applicability": "不可行作为独立替代后端：与 A 共用 dispatchGesture；若 A 的根因位于该底层，B 不具备绕过能力；本阶段未设备测试。",
+      "subsequent_test_risk": "仅替换为 performGesture/performGestures 无法隔离当前 UNKNOWN 根因；可能重复得到同样的 onCompleted=true 但目标 UI 无变化；不应把包装层当独立后端测试。",
+      "status": "STATIC_CONFIRMED / SAME_UNDERLYING_AS_A / DEVICE_NOT_TESTED",
+      "recommendation": "暂时排除为独立替代后端；保留现有 Actions 中 gesture/gestures 接口能力但不作为根因绕行方案。",
+      "evidence_refs": ["E-A01", "E-B01", "E-B02", "E-A03", "STATIC_JSON:js_evidence.B_accessibility_gesture_api"]
+    },
+    {
+      "id": "C_root_automator2",
+      "name": "root_automator2（createRootAutomator2）",
+      "api_source": {
+        "value": "内置 API（require(\"root_automator\").createRootAutomator2；不在 assets/docs/api_index.json 页面索引，但存在内置模块 assets/v8/built_in_modules/root_automator.js、libautojs9.d.ts:11391 类型声明、Node 示例 assets/sample/English/Node.js/root-automator2.js；顶层 classes6.dex 有 RootAutomator2Helper 绑定）",
+        "status": "STATIC_CONFIRMED"
+      },
+      "actual_entry": "root_automator.js:565-575 createRootAutomator2 -> 571 RootAutomator2Helper.create(new ShellOptions(cmd,adb)) -> 顶层 classes6.dex: org.autojs.autojspro.v8.api.automator.RootAutomator2Helper$a.invokeSuspend -> 模板 classes3.dex: Lcom/stardust/autojs/core/inputevent/RootAutomator2.<init> -> exec app_process -Djava.class.path=<base.apk> /system/bin com.stardust.autojs.shell.RootAutomator2Server -> 模板 classes3.dex: RootAutomator2Server.main -> RootAutomator2Server$a.b(MotionEvent) 反射 InputManager.injectInputEvent(event, 2)",
+      "underlying_path": "root/Shizuku Shell 启动 app_process 运行 RootAutomator2Server；服务端构造 MotionEvent（source=4098/touchscreen），反射 android.hardware.input.InputManager.getInstance() 与 InputManager.injectInputEvent(InputEvent, 2 /*ASYNC*/)；模式 2 无手势完成回调；不调用 AccessibilityService.dispatchGesture。",
+      "independent_from_accessibility_click": {
+        "value": "是（静态调用链独立于 accessibility.dispatchGesture；与 accessibility 无障碍服务无关；运行时实际加载的 DEX 副本/隐藏 API 接受度尚未设备验证）",
+        "status": "STATIC_CONFIRMED (bundled template DEX); RUNTIME_LOADING_UNVERIFIED"
+      },
+      "permission_requirements": "默认 root：createRootAutomator2 未传 options 时 root 默认 false，但 computeOptions 给 cmd=sh，随后 `if (!adb && cmd === 'sh') cmd='su'`，默认走 su；显式 `{adb:true}` 走 Shizuku（ShizukuShell/ShizukuRemoteProcess，需要 Shizuku 服务和 moe.shizuku.manager.permission.API_V23 授权；manifest 已声明 ShizukuProvider 与权限）。历史只读记录显示 su uid=0 成功，但非本阶段实时探测。",
+      "coordinate_semantics": "物理 px（JS 把 x/y 作为 float 写入二进制协议；模板服务端直接填入 MotionEvent PointerCoords.x/y；JS/服务端未见 dp/density/rotation 换算；系统显示映射/旋转处理未静态证实）。",
+      "promise_semantics": "createRootAutomator2 -> Promise<RootAutomator2>；tap/press/swipe/touchDown/touchMove 返回 Promise<void>，由 RootAutomator2Impl.exec() 生成 actionId 记录 pendingActions，服务端回调 code===0 -> resolve，否则 reject Error；id<0 静默返回 undefined；tap 内部调用 press(x,y,TAP_TIMEOUT=5ms)（root_automator.js:105-106,339-340）；touchUp(undefined|number) 直接调用 javaObject.touchUp(...) 绕过 pendingActions（类型/语义缺陷）；无每动作 timeout/cancel。",
+      "completion_semantics": "仅表示 app_process 服务端读取动作并回写响应 `(marker=1, actionId, code=0)`（RootAutomator2Server.main 固定写 code 0）；RootAutomator2Server$a.b 对 injectInputEvent 使用 Method.invoke 但丢弃 Boolean 返回值，catch Throwable 仅 printStackTrace 后返回；服务端仍写 code 0；注入模式 2 为 ASYNC，无系统手势完成回调。因此 code=0 / resolve 不证明系统注入成功或目标 UI 生效。",
+      "target_ui_confirmation": "无。即使 Promise resolve 也不能证明系统接受注入或目标 View 收到点击；必须由外部只读 UI 树/CLICK_COUNT 等确认。",
+      "timeout_capability": "无底层每动作超时；只有 Actions 外层计时（超时后按现有模型继续锁定队列直到底层 Promise settle）；服务端启动失败/挂起时首个动作可能长期 pending，取决于 shell 退出行为。",
+      "cancel_capability": "无每动作取消 API；exit(true) 可结束整个 session/杀 shell（全局停止而非单动作取消）；touchUp 手动抬起指针不等同通用取消。",
+      "node16_compatibility": "已确认（静态：Bot.js 内置模块，CommonJS + __awaiter 转译，无 Node.js >16 专有语法；目标运行时为 Node.js v16.14.0；未执行）。",
+      "current_environment_applicability": "UNKNOWN（静态可进入下一轮最小受控验证；历史 logs/last-startup.json 记录 checkAccessRoot=true、isRootAvailable=true、id 为 uid=0(root)；当前实时 root/Shizuku、Android 12 隐藏 API 反射和实际注入均未在本阶段探测）。",
+      "subsequent_test_risk": "高：需要 root 或 Shizuku 特权；依赖隐藏 InputManager.getInstance/injectInputEvent 反射，Android 12 可能受隐藏 API/权限限制；异常/失败被吞，Promise resolve 不代表成功；无每动作超时/取消；app_process 进程与 injectInputEvent 可能影响系统输入；需严格单动作、最小权限和独立目标 UI 验证。",
+      "status": "STATIC_CONFIRMED (bundled template DEX) / DEVICE_NOT_TESTED",
+      "recommendation": "唯一首选候选：仅批准下一轮独立任务书中的最小受控设备验证（先只读 preflight，再一次最小 tap）；本阶段不实施、不测试。",
+      "evidence_refs": ["E-C01", "E-C02", "E-C03", "E-C04", "E-C05", "E-C06", "E-C07", "E-C08", "E-C09", "STATIC_JSON:js_evidence.C_root_automator2", "STATIC_JSON:dex_evidence.root_automator2_dex_checks", "STATIC_JSON:historical_root_record"]
+    },
+    {
+      "id": "D1_shell_Tap_Swipe_root_default",
+      "name": "Shell 高层输入 helper（shell.Tap / shell.Swipe；默认 root 路径）",
+      "api_source": {
+        "value": "官方公开 API（内置 shell 模块导出 Tap/Swipe/SendKey/InputText）",
+        "status": "STATIC_CONFIRMED"
+      },
+      "actual_entry": "shell.js:447-452 Tap -> getSharedShell() + sh.exec(`input tap ${x} ${y}`)；486-497 Swipe -> `input swipe ...`；595-607 getSharedShell（adb=false 时 createShell({root:true})）；300-308 createShell（adb=false -> new ChildProcessShell(cmd)）；608-616 computeOptions（root=true -> initialCommand='su'）。",
+      "underlying_path": "设备内 ChildProcessShell spawn su 进程 -> Android 设备内 Shell 执行 input tap/input swipe 命令（Android input 二进制内部再走 InputManager 注入）；不是宿主机 ADB，也不是 Bot.js 脚本运行时的 ADB 转发。",
+      "independent_from_accessibility_click": {
+        "value": "是（路径不共用 accessibility.dispatchGesture；与 C 最终都通过系统 InputManager，但 C 是持久 app_process 二进制协议，D1 是每次/共享 shell 的 input 命令）",
+        "status": "STATIC_CONFIRMED"
+      },
+      "permission_requirements": "默认 root（su）；需要设备 root 且 Bot.js 可获得 su（历史只读记录 uid=0 成功，非当前实时）。非 root 普通 sh 下 Android input 命令对外应用注入不可用（静态推断，未执行）。若 defaultOptions.adb=true，则 getSharedShell 创建 JS ShizukuShell，但 ShizukuShell.exec() 静态直接抛错，高层 Tap/Swipe 不可用。",
+      "coordinate_semantics": "命令字符串中的 x/y 数值（Android input 使用屏幕像素坐标）；JS 无额外 dp/density/rotation 换算；字符串拼接依赖调用方保证参数为数字。",
+      "promise_semantics": "Tap/Swipe 返回 Promise<void>；等待 sh.exec() 的 Shell 结果，assertNoError(code===0) 成功返回，code!=0 抛 Error（Promise reject）；无动作级 timeout/cancel。",
+      "completion_semantics": "Shell 命令退出码 0（以及 stdout/stderr）——表示 input 命令进程执行结束，不证明目标 View 响应；input 内部注入模式和系统返回映射未静态证实。",
+      "target_ui_confirmation": "无。",
+      "timeout_capability": "无底层超时；ChildProcessShell 的 exec Promise 可能因子进程启动失败/退出监听缺失而长期 pending（历史 2B.3.1 标 UNKNOWN，未运行时证实）。",
+      "cancel_capability": "无单动作取消；exit(forcedly) 可结束共享 shell，但非上层可用的动作取消语义。",
+      "node16_compatibility": "已确认（静态：Bot.js 内置 shell 模块；Node.js v16.14.0 已加载模块）。",
+      "current_environment_applicability": "UNKNOWN / 低优先级备选：历史 root 可用，但未验证 su + input tap；每次 input 命令启动进程开销大；adb:true 时高层 helper 静态已不可用。",
+      "subsequent_test_risk": "中等偏高：依赖 su/Shell；每次动作 spawn 进程；命令拼接与 shell 生命周期复杂；注入同样可能被系统限制；与 C 相比缺少持久结构化动作响应，不适合作为下一轮首选。",
+      "status": "STATIC_CONFIRMED / ADB_TRUE_HELPER_STATIC_BROKEN / DEVICE_NOT_TESTED",
+      "recommendation": "暂不作为正式运行时后端或下一轮首选；可保留为 C 验证后的诊断/对照路径，若启用需独立任务书。",
+      "evidence_refs": ["E-D01", "E-D02", "E-D03", "E-D04", "E-D05", "E-D06", "STATIC_JSON:js_evidence.D_shell"]
+    },
+    {
+      "id": "D2_shell_exec_adb_shizuku",
+      "name": "Shell exec + Shizuku adb 路径（shell.exec(cmd, {adb:true}) / ShizukuShell）",
+      "api_source": {
+        "value": "官方公开 API（shell.exec(cmd, {adb:true})；ShellOptions.adb 类型注释：当前实现为 Shizuku）",
+        "status": "STATIC_CONFIRMED"
+      },
+      "actual_entry": "shell.js:340-355 exec(cmd, options) -> adb=true 时调用 classes.ShizukuShell.Companion.exec(cmd, cmd, env, 'io')；模板 classes3.dex: Lcom/stardust/autojs/core/shell/ShizukuShell$Companion.execCommand -> ShizukuRemoteProcess；模板 ShizukuShell.init -> ShizukuRemoteProcess；JS ShizukuShell.exec()（196-206）仅抛错，不用于此 exec() 入口。",
+      "underlying_path": "Shizuku 远程进程（ShizukuRemoteProcess / Shizuku.newProcess）在 Shizuku 服务所属 uid 下执行设备命令（如 input tap x y），最终仍是 Android InputManager 注入；不是宿主机 ADB；不是 root su。",
+      "independent_from_accessibility_click": {
+        "value": "是（不共用 accessibility.dispatchGesture；独立 Shell/Shizuku 远程进程路径）",
+        "status": "STATIC_CONFIRMED"
+      },
+      "permission_requirements": "需要安装并运行 Shizuku 服务且授权本应用；manifest 声明 rikka.shizuku.ShizukuProvider 与 moe.shizuku.manager.permission.API_V23；ShizukuShell.Companion.checkPermission 读取 Shizuku binder/授权状态；不要求 root su（若 Shizuku 由其他方式启动）。当前设备 Shizuku 状态未在本阶段探测，UNKNOWN。",
+      "coordinate_semantics": "由传入 Shell 命令决定；例如 input tap 使用像素坐标字符串；无 JS 数值/方向转换。",
+      "promise_semantics": "shell.exec 返回 Promise<ExecutionResult>（code/result/error，来自 Java ShizukuShell.Companion.exec 的 AbstractShell.Result）；无 timeout/cancel；底层 Shizuku 调用异常会 reject/抛出。",
+      "completion_semantics": "ShizukuRemoteProcess.waitFor 退出码 + stdout/stderr；只代表远程命令结束，不证明目标 UI 效果。",
+      "target_ui_confirmation": "无。",
+      "timeout_capability": "无底层超时；Actions 外层超时不取消远程进程。",
+      "cancel_capability": "无每动作取消；ShizukuRemoteProcess.destroy 仅在 ShizukuShell.exit 路径可全局结束 shell。",
+      "node16_compatibility": "已确认（静态：Bot.js 内置 shell 模块与类型声明；未执行 Shizuku 调用）。",
+      "current_environment_applicability": "UNKNOWN：未证明当前设备安装/运行/授权 Shizuku；不得假设 adb:true 可用；历史只读记录只证明 root su 可用，不证明 Shizuku。",
+      "subsequent_test_risk": "较高：需额外 Shizuku 安装/授权配置（本阶段禁止修改）；远程进程/权限依赖强；高层 Tap/Swipe 的 JS ShizukuShell.exec() 抛错陷阱；无动作级超时/取消；若 Shizuku 不可用，问题与当前无障碍根因无关且会增加环境变量。",
+      "status": "STATIC_CONFIRMED (API path) / SHIZUKU_STATUS_UNKNOWN / DEVICE_NOT_TESTED",
+      "recommendation": "暂不作为正式运行时后端或下一轮首选；仅在 C 的 root 路径受架构师审核明确阻断且 Shizuku 状态只读确认可用后，另立任务评估。",
+      "evidence_refs": ["E-D01", "E-D02", "E-D03", "E-D07", "E-D08", "STATIC_JSON:dex_evidence.shizuku_dex_checks"]
+    },
+    {
+      "id": "E_accessibility_node_action",
+      "name": "Accessibility 节点动作（UiObject.click / AccessibilityNodeInfo.performAction(ACTION_CLICK) / selector）",
+      "api_source": {
+        "value": "官方公开 API（ui_object / lazy_ui_object / ui_selector；accessibility.select/clickText/inputText 等；类型声明 UiObject.click())",
+        "status": "STATIC_CONFIRMED"
+      },
+      "actual_entry": "lazy_ui_object.js:314-318 click() -> performAction(ACTION_CLICK=0x10)；414-423 performAction(action) -> javaObject.performAction(action)；ui_object.js 仅包装 javaObject/basic 方法；accessibility.js:898-906 select；1142-1148 UiSelector.defaultUiObjectProvider -> accessibility.rootOrNull()；1121-1140 clickUiObject 向上找 clickable 祖先后调用 o.click()（坐标回退分支在源码控制流中不可达；clickText 走节点点击）。",
+      "underlying_path": "从 AccessibilityService.getRootInActiveWindow()/getWindows() 获取节点，调用 android.view.accessibility.AccessibilityNodeInfo.performAction(ACTION_CLICK=0x10)（或长按 ACTION_LONG_CLICK=0x20）；不使用 dispatchGesture；与坐标手势不同底层，但共享同一个 AccessibilityService 绑定与节点树。",
+      "independent_from_accessibility_click": {
+        "value": "部分独立（不共用 dispatchGesture；但依赖同一 AccessibilityService/无障碍权限与节点树，不是脱离无障碍的独立输入后端）",
+        "status": "STATIC_CONFIRMED"
+      },
+      "permission_requirements": "Accessibility service 已启用并绑定；目标节点需存在、可见(visibleToUser)、clickable=true（或 clickText 能找到可点击父节点）；窗口遮挡/节点不可点击/节点树刷新会导致 false/找不到。",
+      "coordinate_semantics": "无坐标（节点动作）；节点 boundsInScreen 可读但 click() 直接走 performAction，不传坐标。",
+      "promise_semantics": "UiObject.click() 同步 boolean（javaObject.performAction 返回值）；accessibility.clickText 等 async wrapper 返回 Promise<boolean>；selector 查询可能长时间重试（默认 timeout/maxRetries 很大，需显式限制）；无 timeout/cancel 内建动作语义。",
+      "completion_semantics": "performAction 返回 boolean 仅表示框架接受/执行该节点动作请求；不保证目标 View 的 onClick 或 UI 状态已变化；无独立完成回调/目标确认。",
+      "target_ui_confirmation": "可通过只读 UI 树/状态对比（如 CLICK_COUNT/lastEvent）外部确认；但本阶段禁止执行节点点击或查询输入；需要先只读确认节点可点击。",
+      "timeout_capability": "节点动作本身无 timeout；selector 查找可配置 timeout/maxRetries（默认极大，若不配置可能长时间等待）。",
+      "cancel_capability": "无。",
+      "node16_compatibility": "已确认（静态：Bot.js 内置模块；Node.js v16.14.0 运行时已加载 accessibility；未执行节点点击）。",
+      "current_environment_applicability": "不作为通用坐标点击替代：对游戏棋盘/Canvas/自绘 View 往往无 clickable 节点或没有对应节点；对测试 UI 的理论按钮节点 `clickable=true` 可能可用，但需本阶段禁止的节点树只读核查与后续独立授权。",
+      "subsequent_test_risk": "节点不可点击/父节点可点击/窗口遮挡/节点树异步刷新导致 false 或找不到；performAction 返回 true 仍非 onClick 证明；selector 默认长重试可能造成脚本无限等待；本阶段不能执行，若单独验证需先只读 UI 树并设置超时。",
+      "status": "STATIC_CONFIRMED / SAME_ACCESSIBILITY_SERVICE_NOT_SAME_GESTURE_PATH / DEVICE_NOT_TESTED",
+      "recommendation": "不进入下一轮最小设备验证；仅在架构师另立节点动作专项且目标节点确认 clickable 后，作为非坐标输入补充验证，不能替代坐标点击后端。",
+      "evidence_refs": ["E-E01", "E-E02", "E-E03", "E-E04", "E-E05", "E-E06", "STATIC_JSON:js_evidence.E_node_actions"]
+    }
+  ],
+  "architect_questions": {
+    "q1_current_accessibility_click_as_default": {
+      "answer": "否（不值得继续作为下一轮验证的默认坐标点击后端）",
+      "detail": "Phase 2B.3.6 和 retry1 两次设备 FAIL，accessibility.click 返回 true 但 CLICK_COUNT 未变化；Phase 2B.3.6.1 确认 true 仅绑定 onCompleted，根因 UNKNOWN。保留现有生产代码与历史证据不改，不再做同路径重复设备单击。"
+    },
+    "q2_performGesture_independent": {
+      "answer": "否",
+      "detail": "performGesture/performGestures/swipe/press/longClick 全部汇合到 performGestures -> GestureDescription.Builder.addStroke -> service.dispatchGesture；与 accessibility.click 共用同一底层，不能宣称为独立后端。"
+    },
+    "q3_root_automator2_worth_next": {
+      "answer": "是，且是唯一首选候选（仅进入下一轮最小受控设备验证，不批准本阶段）",
+      "detail": "静态确认独立原生路径：su/Shizuku -> app_process RootAutomator2Server -> 反射 InputManager.injectInputEvent(event, 2 ASYNC)；公开 API/类型/示例存在；历史 root su uid=0 记录支持可行性。运行期权限/隐藏 API/目标效果仍 UNKNOWN。"
+    },
+    "q4_shell_adb_as_formal_runtime_backend": {
+      "answer": "否（本阶段不适合作为正式运行时后端）",
+      "detail": "Tap/Swipe 默认 su 且 adb:true 下静态抛错；exec({adb:true}) 依赖 Shizuku 且当前状态 UNKNOWN；每次命令 spawn/远程进程，无动作级超时取消；只返回 shell 退出码，不确认目标 UI；设备内 Shell 不能等同于宿主机 ADB。"
+    },
+    "q5_node_action_worth_separate_validation": {
+      "answer": "值得保留为独立低优先级专项方向，但不值得进入下一轮最小设备验证",
+      "detail": "节点动作与 dispatchGesture 不同底层，可做非坐标输入补充；但依赖同一无障碍服务、要求 clickable 节点，对游戏 Canvas/自绘界面适用性低；本阶段禁止执行节点查询/点击。"
+    },
+    "q6_best_next_minimal_controlled_validation": {
+      "answer": "C_root_automator2",
+      "detail": "唯一具备独立静态实现证据和持久动作协议、且历史 root 记录支持的候选；先只读 preflight 确认当前 root 状态，再在独立任务书中批准一次最小 tap 与只读 UI 验证。"
+    },
+    "q7_candidates_temporarily_excluded": [
+      "B_accessibility_gesture_api：与 A 同底层，不是独立后端。",
+      "D1_shell_Tap_Swipe_root_default：备选但不首选；进程/命令开销、adb:true 高层 helper 静态缺陷、返回语义弱于 C。",
+      "D2_shell_exec_adb_shizuku：Shizuku 状态 UNKNOWN，需额外环境配置与授权，不作首轮变量。",
+      "E_accessibility_node_action：非通用坐标点击，需 clickable 节点且同无障碍服务；另立专项。",
+      "宿主机 ADB（host adb input tap）：不属于 Bot.js 脚本运行时公开能力，不能作为运行时后端。",
+      "createRootAutomator（v1 / libroot_automator.so / RootAutomatorEngine）：不在本阶段 C 指定对象范围，未做同深度底层审计，不列入本次候选。"
+    ],
+    "q8_need_actions_architecture_change": {
+      "answer": "不需要重写队列核心架构；需要新增独立后端 adapter 与生命周期/错误映射",
+      "detail": "platform/actions.js 已支持 createActions({backend}) 注入 backend.dispatch(request)，并保留串行队列/调用方超时锁定队列/targetEffectStatus=UNVERIFIED。root_automator2 adapter 需：(1) 把 Promise<void> resolve 映射为后端 boolean true；(2) 管理 createRootAutomator2 会话生命周期与退出清理；(3) 将 root/Shizuku/启动错误映射到非无障碍错误分类；(4) 明确 timeout 仅调用方超时、不伪造取消，session exit 仅作全局清理；(5) 第一验证仅实现 tap，不扩展到 gesture/gestures/globalAction（root_automator2 无 globalAction，复杂多指/路径需另行设计）。本阶段不修改任何生产代码。"
+    }
+  },
+  "confirmed_excluded_unknown": {
+    "confirmed": [
+      "APK SHA-256 与历史 apk_identity.json 完全一致：07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175。",
+      "accessibility.click/performGesture/performGestures/swipe/press/longClick 同源汇合到 service.dispatchGesture；GestureResultCallback.onCompleted/onCancelled 仅 resolve(true/false)，无目标 UI 确认。",
+      "root_automator2 的 JS 入口与顶层 classes6.dex RootAutomator2Helper 绑定存在；模板 classes3.dex 定义 RootAutomator2、RootAutomator2Server、RootAutomator2Server$a、ShizukuShell；模板 classes4.dex 定义同名 RootAutomator2Helper。",
+      "root_automator2 默认未传参数时 computeOptions 得到 cmd=sh 后由 !adb && cmd==='sh' 改为 su；显式 adb:true 使用 ShizukuShell。",
+      "RootAutomator2Server 启动命令为 exec app_process -Djava.class.path=<classPath> /system/bin com.stardust.autojs.shell.RootAutomator2Server；服务端反射 InputManager.getInstance/injectInputEvent，传入 mode=2 (ASYNC)，source=4098；injectInputEvent 返回 Boolean 被丢弃，Throwable 仅 printStackTrace。",
+      "RootAutomator2Server.main 响应写 DataOutputStream.writeInt 三次 (marker=1, actionId, code=0) 并 flush；JS 以 code===0 resolve，因此服务端注入异常/返回 false 不反映为 reject。",
+      "shell.Tap/Swipe 默认 getSharedShell -> createShell({root:true}) -> su + input tap/swipe；defaultOptions.adb=true 时 JS ShizukuShell.exec() 直接抛错，高层 helper 静态不可用；shell.exec(cmd,{adb:true}) 走 ShizukuShell.Companion.exec，不回落到宿主机 ADB。",
+      "UiObject.click/accessibility.clickText 走节点 performAction(ACTION_CLICK=0x10)，不共用 dispatchGesture；默认节点 provider 是 accessibility.rootOrNull()。",
+      "历史 logs/last-startup.json (startedAt 2026-12-27T10:05:49.685Z) 记录 root.status=RUNTIME_TESTED、checkAccessRoot=true、isRootAvailable=true、idRoot code=0 stdout uid=0(root) context=u:r:su:s0；这只是历史只读记录。"
+    ],
+    "excluded": [
+      "B (performGesture/performGestures) 不是独立输入后端（与 A 共用 dispatchGesture）。",
+      "坐标转换/dp-density/窗口层级不是 Phase 2B.3.6 点击失败的已证实原因（Phase 2B.3.6.1 已排除坐标换算与已采样窗口遮挡）。",
+      "宿主机 ADB/外部工具转发不是 Bot.js 脚本运行时 API，不能写成 Bot.js 运行时能力。",
+      "root_automator2 不等于 accessibility dispatcher，也不是 node performAction；三者底层不同，但 E 仍共享无障碍服务。",
+      "root_automator2 Promise resolve 不等于系统接受 injectInputEvent 或目标 View 响应。"
+    ],
+    "unknown": [
+      "Phase 2B.3.6 两次 accessibility.click 返回 true 而 CLICK_COUNT 未变化的最终系统/框架根因：UNKNOWN。",
+      "当前设备实时无障碍服务绑定状态、MoMu 当前状态、当前前台应用状态：本阶段禁止读取/未探测。",
+      "当前实时 root/Shizuku 状态与授权：仅有历史 logs/last-startup.json 的 root RUNTIME_TESTED 记录，不能当作当前实时状态；Shizuku 未验证。",
+      "Android 12 上 app_process 以 su 运行反射 InputManager.getInstance/injectInputEvent(event, 2) 是否成功及系统接受度：未测试。",
+      "Bot.js 1.0.4 运行时是否确实加载 assets/template/template.apk 中这份 RootAutomator2 DEX 副本（顶层明文 DEX 无该类，顶层存在受保护 assets/baiduprotect*.dex）：UNKNOWN；本阶段只能确认模板 DEX 与顶层 helper 类签名匹配。",
+      "root_automator2 服务端启动失败/挂起、首个动作 Promise 的实际 settle 时间、shell exit 时 pending 动作的 reject 行为：静态推断，未设备测试。",
+      "root_automator2 注入失败被吞后是否仍 resolve、目标 View 实际收到事件比例、坐标显示映射/旋转：未测试。",
+      "shell input tap/swipe 的注入模式、退出码与目标 UI 的对应关系、ChildProcessShell 无 error 监听时的挂起风险：未测试。",
+      "节点动作对当前测试 UI/未来游戏界面的实际可用性、clickable 节点是否存在、performAction 返回值与 UI 变化关系：本阶段禁止执行，UNKNOWN。",
+      "Node.js v16.14.0 下 root_automator2 的实际运行兼容性：仅静态确认模块/语法/类型，未执行。"
+    ]
+  },
+  "actions_compatibility": {
+    "current_api": "platform/actions.js: createActions(options) 支持 options.backend（默认 createAccessibilityBackend）；backend.dispatch(request) 必须存在；createActions 单队列串行、每次取最新屏幕边界校验、调用方超时只拒绝调用方且保留队列直到底层 Promise settle、backendCompletionStatus 与 targetEffectStatus 分层。",
+    "root_automator2_mapping": {
+      "tap": "request {x,y} -> ra.tap(x,y) 内部等价 ra.press(x,y,TAP_TIMEOUT)，root_automator.js:106 定义 TAP_TIMEOUT=5（ms）；与 accessibility 的 TAB_TIMEOUT 不同，首轮最小验证建议显式用 ra.press(x,y,明确durationMs)（如 50-100ms）以避免 5ms 脉冲造成混杂变量，并在结果中记录实际 duration。",
+      "longPress": "ra.longPress(x,y) 映射 Promise<void> -> true",
+      "press": "ra.press(x,y,durationMs)",
+      "swipe": "ra.swipe(x1,y1,x2,y2,durationMs)",
+      "gesture": "root_automator2 公开 API 没有与 accessibility.performGesture 等价的高层折线路径；可由 touchDown/touchMove/touchUp 逐个 pointer 实现，但需另行设计插值、异步时序与失败清理，不属于首轮最小 tap 验证范围。",
+      "gestures": "root_automator2 支持 pointer 数组/touchDown/touchMove/touchUp，可表达多指；但没有 StrokeDescription/gestureDescription 等价参数，需新设计和独立单测，不作为首轮验证。",
+      "globalAction": "root_automator2 无 globalAction API；该 action kind 不应交给 C 后端（应由不支持错误或保留其他后端）。",
+      "return_value_contract": "root_automator2 Promise resolve 为 undefined，不满足 Actions 当前要求 boolean/Promise<boolean> 的严格协议；adapter 必须显式把 resolve 映射为 true 并保留 backendCompletionStatus=BACKEND_COMPLETED，同时 targetEffectStatus 仍为 TARGET_EFFECT_UNVERIFIED（或后续外部确认再升级；不在本阶段实现）。",
+      "lifecycle": "需在 adapter 初始化时 createRootAutomator2({root:true})（或由任务书指定 options），保存实例，并在退出/失败时 exit(true) 清理；不得在每次 tap 都重新创建 server。会话创建失败应映射为 BACKEND_UNAVAILABLE/PERMISSION_DENIED 等非无障碍错误，不误用 accessibility 权限错误分类。",
+      "timeout_cancel": "root_automator2 无每动作 timeout/cancel；现有 Actions 外层超时已防止队列释放但会让 inFlight 保持锁定；adapter 不应伪造 cancelConfirmed；若未来需要超时后清理 server，必须另立设计/审核，不在本阶段实现。",
+      "error_mapping": "现有 matchAccessibilityPermissionError 仅面向无障碍权限/服务错误；root/Shizuku/隐藏 API/app_process 错误需要新增或由 adapter 包装为 ActionsError，并保持原始 cause 与可诊断 details；不要将 root 错误匹配成 accessibility 权限错误。"
+    },
+    "required_changes": "不需要修改队列/超时/并发锁定核心；需要新增 root_automator2 backend adapter（仅设计/后续阶段实施）、权限 preflight、session 生命周期、错误映射与 tap-only 最小接口。本阶段禁止修改平台代码。",
+    "not_approved": [
+      "修改 platform/actions.js",
+      "接入 main.node.js",
+      "安装/重打包/重签 APK",
+      "执行 actions.click / root_automator2 / shell input / 节点点击",
+      "设备截图、应用切换、系统设置或 MCP 配置变更"
+    ]
+  },
+  "next_minimal_device_validation_recommendation": {
+    "approval_status": "NOT_APPROVED_IN_THIS_PHASE; requires separate architect task",
+    "candidate": "C_root_automator2",
+    "scope": "仅 root 路径、仅一次最小 tap、仅测试 UI 目标按钮、仅只读目标 UI 树/状态确认",
+    "steps": [
+      "只读 preflight：确认仓库 baseline/工作区干净、APK SHA-256 与历史一致、当前设备在线与前台测试 UI 状态（只读）；读取 root 检查结果（如 shell.checkAccess/isRootAvailable，仅只读，不执行 input）；不修改 APK/设置/无障碍。",
+      "在独立测试脚本中 require('root_automator')，仅调用一次 createRootAutomator2({root:true})；记录创建耗时/Promise 结果/错误文本；不启用 Shizuku。",
+      "若创建成功，仅对测试 UI 按钮中心 (360,240) 调用一次显式时长的 ra.press(360,240,50)（或架构师指定 duration；不使用默认 ra.tap 的 5ms 脉冲以避免过短输入时长混杂；若任务书明确要求 tap，则记录 TAP_TIMEOUT=5ms 并单独作为变量说明），记录 Promise resolve/reject、耗时、进程/服务端日志；不做重试，不滑、不长按、不多指。",
+      "通过只读 UI 树/状态读取验证 CLICK_COUNT/lastEvent 是否变化（不点击、不截图、不切换应用）；若变化记录目标效果确认，否则记录 FAIL（即使 Promise resolve）。",
+      "结束后仅清理本次创建的 root_automator2 server（exit(true)），记录 exitserver 结果；不得修改系统配置。",
+      "停止条件：任何权限/root 检查失败、APK 哈希不一致、create 超时/异常、tap reject 或目标 UI 未变化，立刻停止并回报证据；不自动切换到 shell、Shizuku、节点动作或其他方案。"
+    ],
+    "success_criteria": [
+      "root_automator2 会话建立成功（在明确的短超时内）",
+      "一次 tap Promise 正常 settle 且耗时被记录",
+      "目标测试 UI 只读状态出现预期 CLICK_COUNT=1 且 lastEvent=CLICK（或等价明确状态变化）",
+      "无 unhandledRejection、无残留 server/进程、无非预期系统变更"
+    ],
+    "failure_handling": "未达到任一目标即标 FAIL/UNKNOWN，保留证据并停止；BLOCKED 条件包括 root 实际不可用、隐藏 API 拒绝、服务端无法启动、目标 UI 未变化。"
+  },
+  "safety_and_permission_risks": [
+    "root_automator2 需要 root 或 Shizuku 特权，属于高权限输入路径；最小验证必须仅 root 默认、仅单动作、仅测试 UI。",
+    "反射隐藏 API InputManager.getInstance()/injectInputEvent 可能受 Android 版本/隐藏 API 限制；异常被服务端吞掉，不能以 Promise resolve 判断成功。",
+    "injectInputEvent 为 ASYNC 模式，无系统完成回调；必须外部只读确认目标 UI。",
+    "无动作级 timeout/cancel，异常可能导致 Actions 队列在 caller timeout 后继续锁定；本阶段禁止设备执行。",
+    "app_process server 与 su 进程涉及高权限，需严格生命周期清理与避免并发输入。",
+    "Shizuku 路径需要额外服务/权限与授权状态，当前 UNKNOWN，不应在首轮混入。",
+    "不得将本次静态审计结果表述为设备验证 PASS；所有运行期状态均标 DEVICE_NOT_TESTED / UNKNOWN。",
+    "本阶段未执行任何 actions.click、accessibility.click、longClick、press、swipe、gesture、gestures、UiObject.click、Shell/ADB 输入、应用启动/切换/关闭、截图/MediaProjection、设置/APK/MCP 修改或生产代码修改。"
+  ],
+  "out_of_scope_exclusions": [
+    "宿主机 ADB 转发/外部 adb input tap：不属于 Bot.js 脚本运行时 API；未纳入候选矩阵。",
+    "createRootAutomator（v1，RootAutomatorEngine/libroot_automator.so）：不在任务 C 指定的 root_automator2 范围内，未做同深度审计。",
+    "MediaProjection/截图/Screen Provider 输入路径：与本阶段替代输入无关，禁止执行。",
+    "无障碍服务设置/Shizuku 安装/APK 修改/MCP 配置：本阶段禁止且未执行。"
+  ]
+}

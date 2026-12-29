@@ -1,0 +1,276 @@
+{
+  "schema_version": "phase-2b-3-7-validation-v1",
+  "phase": "Phase 2B.3.7",
+  "audit_type": "STATIC_VALIDATION_ONLY",
+  "generated_at_utc": "2026-12-29T09:03:48.650Z",
+  "runtime": {
+    "node": "v16.14.0",
+    "platform": "win32"
+  },
+  "baseline_commit": "71c8950d2815395569f8e259811049aaf87e296e",
+  "inputs": {
+    "static_audit": "tests/actions/backend_audit/results/phase_2b_3_7_static_audit.json",
+    "comparison": "reports/phase-2b-3-7-backend-comparison.json",
+    "audit_report": "reports/phase-2b-3-7-alternative-input-backend-audit.md",
+    "evidence_index": "reports/phase-2b-3-7-evidence-index.md"
+  },
+  "checks": [
+    {
+      "id": "static_phase_baseline",
+      "status": "PASS",
+      "detail": {
+        "phase": "Phase 2B.3.7",
+        "baseline_commit": "71c8950d2815395569f8e259811049aaf87e296e"
+      }
+    },
+    {
+      "id": "static_audit_type_read_only",
+      "status": "PASS",
+      "detail": {
+        "checks_total": 10,
+        "pass": 9,
+        "fail": 0,
+        "info": 1,
+        "device_input_executed": false,
+        "apk_modified": false,
+        "production_code_modified": false
+      }
+    },
+    {
+      "id": "static_checks_no_fail",
+      "status": "PASS",
+      "detail": {
+        "pass": 9,
+        "fail": 0,
+        "info": 1,
+        "total": 10
+      }
+    },
+    {
+      "id": "apk_sha256_matches",
+      "status": "PASS",
+      "detail": {
+        "sha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+        "match": true
+      }
+    },
+    {
+      "id": "template_sha256_present",
+      "status": "PASS",
+      "detail": {
+        "entry": "assets/template/template.apk",
+        "size_bytes": 24787236,
+        "sha256": "94d1587ae7ec1a328e4626a197ff5bfda5ce0b32b65ef570035527be22cbd4a8",
+        "package": "com.template.cn",
+        "version_name": "1.0.1",
+        "version_code": "10001",
+        "dex_entries": [
+          "classes.dex",
+          "classes2.dex",
+          "classes3.dex",
+          "classes4.dex",
+          "classes5.dex",
+          "classes6.dex",
+          "classes7.dex",
+          "classes8.dex",
+          "classes9.dex",
+          "classes10.dex",
+          "classes11.dex"
+        ]
+      }
+    },
+    {
+      "id": "required_static_checks_present_pass",
+      "status": "PASS",
+      "detail": [
+        {
+          "id": "apk_identity_sha256_matches_history",
+          "status": "PASS"
+        },
+        {
+          "id": "accessibility_js_click_chain",
+          "status": "PASS"
+        },
+        {
+          "id": "root_automator2_js_chain",
+          "status": "PASS"
+        },
+        {
+          "id": "shell_js_chain",
+          "status": "PASS"
+        },
+        {
+          "id": "node_action_js_chain",
+          "status": "PASS"
+        },
+        {
+          "id": "dex_plaintext_and_template_definition_scan",
+          "status": "PASS"
+        },
+        {
+          "id": "root_automator2_template_dex_chain",
+          "status": "PASS"
+        },
+        {
+          "id": "shizuku_template_dex_chain",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "root_automator2_inject_mode_2_and_swallow_evidence",
+      "status": "PASS",
+      "detail": {
+        "server_inject_mode_2": true,
+        "server_main_writeInt_count": 3,
+        "top_definition": false,
+        "template_definition": true
+      }
+    },
+    {
+      "id": "historical_root_is_labeled_historical",
+      "status": "PASS",
+      "detail": {
+        "available": true,
+        "historical_only": true
+      }
+    },
+    {
+      "id": "comparison_phase_baseline",
+      "status": "PASS",
+      "detail": {
+        "phase": "Phase 2B.3.7",
+        "baseline_commit": "71c8950d2815395569f8e259811049aaf87e296e",
+        "audit_type": "STATIC_ONLY"
+      }
+    },
+    {
+      "id": "comparison_no_device_or_production_approval",
+      "status": "PASS",
+      "detail": {
+        "status": "PREFERRED_CANDIDATE_SELECTED_FOR_NEXT_MINIMAL_CONTROLLED_VALIDATION",
+        "blocked": false,
+        "selection_blocked": false,
+        "preferred_candidate": "C_root_automator2",
+        "preferred_candidate_label": "root_automator2（createRootAutomator2，默认 root/ su；Shizuku 为备选权限路径）",
+        "device_input_approved": false,
+        "production_backend_switch_approved": false,
+        "runtime_status_of_preferred_candidate": "UNKNOWN / DEVICE_NOT_TESTED",
+        "confidence_basis": "STATIC_AUDIT：独立原生调用链已在内嵌 template.apk 的 classes3.dex/classes4.dex 中定位；历史只读记录显示 su root 可用；但当前实时权限、Android 12 隐藏 API/反射接受度、注入成功与目标 UI 效果均未验证。",
+        "rationale": "在 A-E 候选中，只有 root_automator2 同时具备：(1) 不共用 accessibility.dispatchGesture 的独立原生 InputManager.injectInputEvent 调用链；(2) 公开 Node API、类型声明、官方示例和内嵌实现证据；(3) 持久 server、动作级 Promise、可支持 tap/swipe/多指，比每次 spawn input 的 Shell 路径更接近现有 Actions 的串行动作模型。",
+        "what_would_make_it_blocked": "若下一阶段只读 preflight 发现当前设备实际 root/Shizuku 均不可用，或实现运行期无法调用隐藏 InputManager.injectInputEvent，或最小单次点击仍未改变目标 UI，则不能继续扩大验证，必须回到 BLOCKED，不得自动切换到其他候选。",
+        "why_not_others_in_one_line": "A 已两次设备 FAIL 且根因 UNKNOWN；B 与 A 共用 dispatchGesture，不是独立后端；D1/D2 依赖 root/Shizuku Shell 且 D1 的 adb 高层 helper 静态不可用、每次 spawn 开销大；E 是节点动作而非通用坐标点击，且仍依赖同一无障碍服务。"
+      }
+    },
+    {
+      "id": "comparison_unique_preferred_candidate",
+      "status": "PASS",
+      "detail": "PREFERRED_CANDIDATE_SELECTED_FOR_NEXT_MINIMAL_CONTROLLED_VALIDATION"
+    },
+    {
+      "id": "comparison_matrix_has_all_six_candidates",
+      "status": "PASS",
+      "detail": {
+        "rowIds": [
+          "A_accessibility_click",
+          "B_accessibility_gesture_api",
+          "C_root_automator2",
+          "D1_shell_Tap_Swipe_root_default",
+          "D2_shell_exec_adb_shizuku",
+          "E_accessibility_node_action"
+        ]
+      }
+    },
+    {
+      "id": "comparison_matrix_all_dimensions_filled",
+      "status": "PASS",
+      "detail": {
+        "missingFields": []
+      }
+    },
+    {
+      "id": "independence_flags_not_overclaiming",
+      "status": "PASS",
+      "detail": {
+        "A": "SELF（本行即当前默认 accessibility.click）",
+        "B": "否（NO）——A/B 是同一底层 dispatchGesture 的包装，B 不是独立输入后端",
+        "C": "是（静态调用链独立于 accessibility.dispatchGesture；与 accessibility 无障碍服务无关；运行时实际加载的 DEX 副本/隐藏 API 接受度尚未设备验证）",
+        "D1": "是（路径不共用 accessibility.dispatchGesture；与 C 最终都通过系统 InputManager，但 C 是持久 app_process 二进制协议，D1 是每次/共享 shell 的 input 命令）",
+        "D2": "是（不共用 accessibility.dispatchGesture；独立 Shell/Shizuku 远程进程路径）",
+        "E": "部分独立（不共用 dispatchGesture；但依赖同一 AccessibilityService/无障碍权限与节点树，不是脱离无障碍的独立输入后端）"
+      }
+    },
+    {
+      "id": "preferred_candidate_runtime_unknown_not_pass",
+      "status": "PASS",
+      "detail": {
+        "status": "STATIC_CONFIRMED (bundled template DEX) / DEVICE_NOT_TESTED",
+        "applicability": "UNKNOWN（静态可进入下一轮最小受控验证；历史 logs/last-startup.json 记录 checkAccessRoot=true、isRootAvailable=true、id 为 uid=0(root)；当前实时 root/Shizuku、Android 12 隐藏 API 反射和实际注入均未在本阶段探测）。"
+      }
+    },
+    {
+      "id": "gesture_api_not_marked_independent",
+      "status": "PASS",
+      "detail": "与 A 完全相同的 performGestures -> service.dispatchGesture(GestureDescription, GestureResultCallback, Handler)；仅支持多 stroke/折线路径，未形成独立派发路径。"
+    },
+    {
+      "id": "all_architect_questions_answered",
+      "status": "PASS",
+      "detail": {
+        "answered": [
+          "q1_current_accessibility_click_as_default",
+          "q2_performGesture_independent",
+          "q3_root_automator2_worth_next",
+          "q4_shell_adb_as_formal_runtime_backend",
+          "q5_node_action_worth_separate_validation",
+          "q6_best_next_minimal_controlled_validation",
+          "q7_candidates_temporarily_excluded",
+          "q8_need_actions_architecture_change"
+        ]
+      }
+    },
+    {
+      "id": "shell_adb_exclusions_and_host_adb_distinguished",
+      "status": "PASS",
+      "detail": {
+        "excluded": [
+          "宿主机 ADB 转发/外部 adb input tap：不属于 Bot.js 脚本运行时 API；未纳入候选矩阵。",
+          "createRootAutomator（v1，RootAutomatorEngine/libroot_automator.so）：不在任务 C 指定的 root_automator2 范围内，未做同深度审计。",
+          "MediaProjection/截图/Screen Provider 输入路径：与本阶段替代输入无关，禁止执行。",
+          "无障碍服务设置/Shizuku 安装/APK 修改/MCP 配置：本阶段禁止且未执行。"
+        ]
+      }
+    },
+    {
+      "id": "audit_report_exists",
+      "status": "PASS",
+      "detail": {
+        "path": "D:\\MiniGameBot\\reports\\phase-2b-3-7-alternative-input-backend-audit.md",
+        "exists": true
+      }
+    },
+    {
+      "id": "evidence_index_exists",
+      "status": "PASS",
+      "detail": {
+        "path": "D:\\MiniGameBot\\reports\\phase-2b-3-7-evidence-index.md",
+        "exists": true
+      }
+    },
+    {
+      "id": "production_files_unchanged_vs_baseline",
+      "status": "PASS",
+      "detail": {
+        "changed": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 21,
+    "pass": 21,
+    "fail": 0,
+    "device_input_executed": false,
+    "apk_modified": false,
+    "production_code_modified": false
+  }
+}
