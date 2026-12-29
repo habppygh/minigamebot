@@ -7,6 +7,10 @@
  *   BACKEND_IDLE/BUSY/STUCK diagnostics (threshold diagnosis only, never auto-release queue),
  *   accessibility permission/service error classification, and fixed timedOutAt.
  * Phase 2B.3.2.2: Add top-level getStatus().underlyingSettled (false while inFlight, null when idle).
+ * Phase 2B.3.6.2: Add explicit result semantics separating (A/B) Actions backend call completion
+ *   from (C) target UI effect confirmation. Existing ok/result/succeeded fields are retained for
+ *   compatibility, but documented as backend-layer only; targetEffectStatus is always
+ *   TARGET_EFFECT_UNVERIFIED until a real target-UI verification mechanism exists.
  *
  * 设计依据（Phase 2B.3.1 静态审计）：
  *   - 首选后端为 Bot.js Node.js 公开 `accessibility` 模块；
@@ -52,6 +56,24 @@ const ERROR_CODES = Object.freeze({
 const ACTION_KINDS = Object.freeze([
   'tap', 'longPress', 'press', 'swipe', 'gesture', 'gestures', 'globalAction'
 ]);
+
+// Layer A/B: whether the Actions backend received and completed the underlying API call.
+// This is NOT evidence of Layer C (target UI effect).
+const BACKEND_COMPLETION_STATUSES = Object.freeze({
+  NOT_DISPATCHED: 'BACKEND_NOT_DISPATCHED',
+  PENDING: 'BACKEND_PENDING',
+  COMPLETED: 'BACKEND_COMPLETED',
+  FAILED: 'BACKEND_FAILED'
+});
+
+// Layer C: target UI effect confirmation. No current backend has a reliable mechanism to
+// confirm that the target View received/handled the input, so current actions always report
+// UNVERIFIED. CONFIRMED/NOT_OBSERVED are reserved and must not be emitted without evidence.
+const TARGET_EFFECT_STATUSES = Object.freeze({
+  UNVERIFIED: 'TARGET_EFFECT_UNVERIFIED',
+  CONFIRMED: 'TARGET_EFFECT_CONFIRMED',
+  NOT_OBSERVED: 'TARGET_EFFECT_NOT_OBSERVED'
+});
 
 function errMessage(e) {
   try {
@@ -500,11 +522,15 @@ function createActions(options) {
   const counters = {
     enqueued: 0,
     started: 0,
+    // Legacy compatibility name: counts Layer B backend completions whose underlying API
+    // returned true (resolved_true). Does NOT count confirmed target UI effects.
     succeeded: 0,
     failed: 0,
     timedOutQueued: 0,
     timedOutInFlight: 0,
-    lateSettled: 0
+    lateSettled: 0,
+    // Layer C counter: intentionally never incremented without a real target-UI check.
+    targetEffectConfirmed: 0
   };
 
   function emit(level, event, data) {
@@ -566,7 +592,9 @@ function createActions(options) {
       cancelRequested: false,
       cancelConfirmed: false,
       queueLocked: inFlight,
-      queueReleased: !inFlight
+      queueReleased: !inFlight,
+      backendCompletionStatus: inFlight ? BACKEND_COMPLETION_STATUSES.PENDING : BACKEND_COMPLETION_STATUSES.NOT_DISPATCHED,
+      targetEffectStatus: TARGET_EFFECT_STATUSES.UNVERIFIED
     };
     if (phase === 'queued') {
       return new ActionsError(ERROR_CODES.TIMEOUT_QUEUED, 'action ' + entry.actionId + ' timed out while waiting in queue; removed before dispatch', { details: base });
@@ -608,6 +636,8 @@ function createActions(options) {
         callerTimedOut: true,
         cancelRequested: false,
         cancelConfirmed: false,
+        backendCompletionStatus: BACKEND_COMPLETION_STATUSES.NOT_DISPATCHED,
+        targetEffectStatus: TARGET_EFFECT_STATUSES.UNVERIFIED,
         screen: null,
         request: requestFingerprint(entry)
       });
@@ -656,6 +686,8 @@ function createActions(options) {
         callerTimedOut: true,
         cancelRequested: false,
         cancelConfirmed: false,
+        backendCompletionStatus: BACKEND_COMPLETION_STATUSES.PENDING,
+        targetEffectStatus: TARGET_EFFECT_STATUSES.UNVERIFIED,
         queueLocked: true,
         queueReleased: false,
         screen: cloneSafe(entry.screen),
@@ -725,27 +757,40 @@ function mapBackendError(e) {
     let outcomeName;
     let error = null;
     let resultValue = null;
+    let backendCompletionStatus;
+    const targetEffectStatus = TARGET_EFFECT_STATUSES.UNVERIFIED;
     if (outcome.type === 'preflight_error') {
       outcomeName = 'preflight_error';
       error = outcome.error;
+      backendCompletionStatus = BACKEND_COMPLETION_STATUSES.NOT_DISPATCHED;
     } else if (outcome.type === 'sync_error') {
       outcomeName = 'backend_sync_error';
       error = mapBackendError(outcome.error);
+      backendCompletionStatus = BACKEND_COMPLETION_STATUSES.FAILED;
     } else if (outcome.type === 'rejected') {
       outcomeName = 'backend_rejected';
       error = mapBackendError(outcome.error);
+      backendCompletionStatus = BACKEND_COMPLETION_STATUSES.FAILED;
     } else if (outcome.value === true) {
       outcomeName = 'resolved_true';
       resultValue = true;
+      backendCompletionStatus = BACKEND_COMPLETION_STATUSES.COMPLETED;
     } else if (outcome.value === false) {
       outcomeName = 'resolved_false';
+      backendCompletionStatus = BACKEND_COMPLETION_STATUSES.COMPLETED;
       error = new ActionsError(ERROR_CODES.REJECTED, 'backend returned false (gesture cancelled or dispatch rejected)', {
-        details: { actionId: entry.actionId, kind: entry.request.kind }
+        details: {
+          actionId: entry.actionId,
+          kind: entry.request.kind,
+          backendCompletionStatus: backendCompletionStatus,
+          targetEffectStatus: targetEffectStatus
+        }
       });
     } else {
       outcomeName = 'protocol_error';
+      backendCompletionStatus = BACKEND_COMPLETION_STATUSES.FAILED;
       error = new ActionsError(ERROR_CODES.PROTOCOL_ERROR, 'backend must return boolean or Promise<boolean>; got ' + typeof outcome.value, {
-        details: { actionId: entry.actionId, kind: entry.request.kind, receivedType: typeof outcome.value }
+        details: { actionId: entry.actionId, kind: entry.request.kind, receivedType: typeof outcome.value, backendCompletionStatus: backendCompletionStatus, targetEffectStatus: targetEffectStatus }
       });
     }
 
@@ -753,6 +798,8 @@ function mapBackendError(e) {
       actionId: entry.actionId,
       kind: entry.request.kind,
       outcome: outcomeName,
+      backendCompletionStatus: backendCompletionStatus,
+      targetEffectStatus: targetEffectStatus,
       code: error ? error.code : null,
       error: error ? summarizeError(error) : null,
       enqueuedAt: entry.enqueuedAtIso,
@@ -779,6 +826,8 @@ function mapBackendError(e) {
         kind: entry.request.kind,
         lateOutcome: outcomeName,
         lateCode: error ? error.code : null,
+        backendCompletionStatus: backendCompletionStatus,
+        targetEffectStatus: targetEffectStatus,
         finishedAt: record.finishedAt,
         timedOutAt: entry.timedOutAtIso || null,
         backendDurationMs: backendDurationMs,
@@ -821,6 +870,8 @@ function mapBackendError(e) {
         actionId: entry.actionId,
         kind: entry.request.kind,
         result: resultValue,
+        backendCompletionStatus: backendCompletionStatus,
+        targetEffectStatus: targetEffectStatus,
         startedAt: entry.startedAtIso,
         completedAt: record.finishedAt,
         queueWaitMs: entry.queueWaitMs,
@@ -832,6 +883,8 @@ function mapBackendError(e) {
       emit('debug', 'action_succeeded', {
         actionId: entry.actionId,
         kind: entry.request.kind,
+        backendCompletionStatus: backendCompletionStatus,
+        targetEffectStatus: targetEffectStatus,
         backendDurationMs: backendDurationMs,
         totalDurationMs: totalDurationMs
       });
@@ -1038,6 +1091,8 @@ function mapBackendError(e) {
           : null,
         underlyingPending: true,
         underlyingSettled: false,
+        backendCompletionStatus: BACKEND_COMPLETION_STATUSES.PENDING,
+        targetEffectStatus: TARGET_EFFECT_STATUSES.UNVERIFIED,
         cancelRequested: false,
         cancelConfirmed: false,
         screen: cloneSafe(inFlight.screen)
@@ -1094,6 +1149,8 @@ module.exports = {
   BACKEND_STATES: BACKEND_STATES,
   ERROR_CODES: ERROR_CODES,
   ACTION_KINDS: ACTION_KINDS,
+  BACKEND_COMPLETION_STATUSES: BACKEND_COMPLETION_STATUSES,
+  TARGET_EFFECT_STATUSES: TARGET_EFFECT_STATUSES,
   ActionsError: ActionsError,
   createActions: createActions,
   createAccessibilityBackend: createAccessibilityBackend

@@ -12,6 +12,9 @@
  *   - Phase 2B.3.2.1：生命周期状态字段、timedOutAt 固定、BACKEND_BUSY/BACKEND_STUCK
  *     诊断（阈值只诊断不释放队列）、无障碍权限/服务不可用错误分类；
  *   - Phase 2B.3.2.2：getStatus() 顶层 underlyingSettled 在空闲/进行中/超时/恢复空闲各状态一致。
+ *   - Phase 2B.3.6.2：Actions 结果语义显式区分后端调用完成（Layer A/B）与目标 UI 效果确认
+ *     （Layer C，当前始终 UNVERIFIED）；诊断检查器 inFlight/lastAction 的 null/undefined/对象
+ *     三态展示修复（actual 与 PASS 结果一致）。
  *
  * 本单测只使用 fake backend / fake screen，不加载真实 accessibility/device，不执行任何输入动作。
  * 目标运行时：Node.js 16.14.0（也兼容更新 Node 版本）。
@@ -25,11 +28,14 @@ const {
   ActionsError,
   ERROR_CODES,
   BACKEND_STATES,
+  BACKEND_COMPLETION_STATUSES,
+  TARGET_EFFECT_STATUSES,
   DEFAULT_OPTIONS
 } = require('../../platform/actions');
+const diagHelpers = require('./status_diagnostic_helpers.node');
 
 const OUT_DIR = path.join(__dirname, 'out');
-const RESULT_FILE = path.join(OUT_DIR, 'phase2b3_2_unit.result.json');
+const RESULT_FILE = path.join(OUT_DIR, 'phase2b3_6_2_unit.result.json');
 const T0 = Date.now();
 const checks = [];
 const unhandled = [];
@@ -674,14 +680,227 @@ async function run() {
     check('底层 settle 后才释放队列并恢复 BACKEND_IDLE', rB.ok === true && calls === 2 && stFinal.idle === true && stFinal.backendState === BACKEND_STATES.IDLE && stFinal.stuckDiagnosed === false && stFinal.counters.lateSettled === 1, { rB: rB, calls: calls, stFinal: stFinal });
   });
 
+  // ---------- Case 13: Phase 2B.3.6.2 结果语义：后端完成 != 目标 UI 效果确认 ----------
+  await runCase('phase 2B.3.6.2 result semantics', async () => {
+    const allKinds = [];
+    const trueBackend = {
+      name: 'fake',
+      dispatch: function (req) { allKinds.push(req.kind); return Promise.resolve(true); }
+    };
+    const allActions = createActions({ backend: trueBackend, getScreenInfo: function () { return fakeScreen(); }, defaultTimeoutMs: 500 });
+    const results = [
+      await allActions.click(1, 1),
+      await allActions.longClick(1, 1),
+      await allActions.press(1, 1, 50),
+      await allActions.swipe(1, 1, 2, 2, 50),
+      await allActions.gesture([{ x: 1, y: 1 }, { x: 2, y: 2 }], 50),
+      await allActions.gestures([{ points: [{ x: 1, y: 1 }], durationMs: 50 }]),
+      await allActions.globalAction('home'),
+      await allActions.back(),
+      await allActions.home()
+    ];
+    check('全部 9 种动作成功结果均显式标记 backendCompleted + targetEffect UNVERIFIED',
+      results.length === 9 && results.every(function (r) {
+        return r.ok === true && r.result === true &&
+          r.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.COMPLETED &&
+          r.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED &&
+          r.targetEffectStatus !== TARGET_EFFECT_STATUSES.CONFIRMED &&
+          r.targetEffectConfirmed === undefined;
+      }), results.map(function (r) { return { kind: r.kind, ok: r.ok, result: r.result, b: r.backendCompletionStatus, t: r.targetEffectStatus }; }));
+    const allSt = allActions.getStatus();
+    check('成功计数只统计后端 resolved_true，targetEffectConfirmed 始终为 0',
+      allSt.counters.enqueued === 9 && allSt.counters.started === 9 && allSt.counters.succeeded === 9 &&
+        allSt.counters.failed === 0 && allSt.counters.targetEffectConfirmed === 0 &&
+        allSt.lastAction && allSt.lastAction.outcome === 'resolved_true' &&
+        allSt.lastAction.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.COMPLETED &&
+        allSt.lastAction.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED,
+      allSt.counters);
+
+    // true / false / reject / sync throw / protocol error / preflight error 的语义矩阵
+    let n = 0;
+    let screenEnabled = true;
+    const matrixBackend = {
+      name: 'fake',
+      dispatch: function () {
+        n += 1;
+        if (n === 1) return Promise.resolve(true);
+        if (n === 2) return Promise.resolve(false);
+        if (n === 3) return Promise.reject(new Error('matrix reject'));
+        if (n === 4) throw new Error('matrix sync');
+        return 'not-boolean';
+      }
+    };
+    const matrixActions = createActions({
+      backend: matrixBackend,
+      getScreenInfo: function () { return screenEnabled ? fakeScreen() : { ok: false, errors: ['screen unavailable'] }; },
+      defaultTimeoutMs: 500
+    });
+    const rTrue = await matrixActions.click(1, 1);
+    check('矩阵 resolved_true：ok/result 兼容且显式语义无矛盾',
+      rTrue.ok === true && rTrue.result === true &&
+        rTrue.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.COMPLETED &&
+        rTrue.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED,
+      rTrue);
+    const eFalse = await expectReject(matrixActions.click(1, 1));
+    let hist = matrixActions.getDiagnostics().history;
+    let rec = hist[hist.length - 1];
+    check('矩阵 resolved_false：REJECTED 且后端 COMPLETED / 目标 UNVERIFIED',
+      eFalse.rejected && eFalse.error.code === ERROR_CODES.REJECTED &&
+        rec.outcome === 'resolved_false' && rec.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.COMPLETED &&
+        rec.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED,
+      rec);
+    const eReject = await expectReject(matrixActions.click(1, 1));
+    hist = matrixActions.getDiagnostics().history; rec = hist[hist.length - 1];
+    check('矩阵 Promise reject：BACKEND_ERROR 且后端 FAILED / 目标 UNVERIFIED',
+      eReject.rejected && eReject.error.code === ERROR_CODES.BACKEND_ERROR &&
+        rec.outcome === 'backend_rejected' && rec.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.FAILED &&
+        rec.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED,
+      rec);
+    const eSync = await expectReject(matrixActions.click(1, 1));
+    hist = matrixActions.getDiagnostics().history; rec = hist[hist.length - 1];
+    check('矩阵同步抛错：BACKEND_ERROR 且后端 FAILED / 目标 UNVERIFIED',
+      eSync.rejected && eSync.error.code === ERROR_CODES.BACKEND_ERROR &&
+        rec.outcome === 'backend_sync_error' && rec.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.FAILED &&
+        rec.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED,
+      rec);
+    const eProto = await expectReject(matrixActions.click(1, 1));
+    hist = matrixActions.getDiagnostics().history; rec = hist[hist.length - 1];
+    check('矩阵非 boolean：PROTOCOL_ERROR 且后端 FAILED / 目标 UNVERIFIED',
+      eProto.rejected && eProto.error.code === ERROR_CODES.PROTOCOL_ERROR &&
+        rec.outcome === 'protocol_error' && rec.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.FAILED &&
+        rec.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED,
+      rec);
+    screenEnabled = false;
+    const ePreflight = await expectReject(matrixActions.click(1, 1));
+    hist = matrixActions.getDiagnostics().history; rec = hist[hist.length - 1];
+    check('矩阵 preflight 失败：未下发后端的 NOT_DISPATCHED / 目标 UNVERIFIED',
+      ePreflight.rejected && ePreflight.error.code === ERROR_CODES.SCREEN_UNAVAILABLE &&
+        rec.outcome === 'preflight_error' && rec.backendDispatched === false &&
+        rec.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.NOT_DISPATCHED &&
+        rec.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED,
+      rec);
+    const matrixSt = matrixActions.getStatus();
+    check('矩阵结束后 succeeded=1/failed=5/targetEffectConfirmed=0，无目标效果被伪造成成功',
+      matrixSt.counters.succeeded === 1 && matrixSt.counters.failed === 5 && matrixSt.counters.targetEffectConfirmed === 0,
+      matrixSt.counters);
+
+    // 超时语义：queued NOT_DISPATCHED；in-flight PENDING；迟到 settle 后 COMPLETED/FAILED + UNVERIFIED
+    const timeoutCalls = [];
+    let resolveSlow = null;
+    const timeoutBackend = {
+      name: 'fake',
+      dispatch: function (req, ctx) {
+        timeoutCalls.push(ctx.actionId);
+        if (timeoutCalls.length === 1) {
+          const d = deferred();
+          resolveSlow = d.resolve;
+          return d.promise;
+        }
+        return Promise.resolve(true);
+      }
+    };
+    const timeoutActions = createActions({ backend: timeoutBackend, getScreenInfo: function () { return fakeScreen(); }, defaultTimeoutMs: 500 });
+    const pSlow = expectReject(timeoutActions.click(5, 5, { timeoutMs: 30 }));
+    await waitUntil(function () { return timeoutCalls.length === 1; }, 300);
+    const pQueued = expectReject(timeoutActions.click(6, 6, { timeoutMs: 15 }));
+    const queuedErr = await pQueued;
+    let timeoutHist = timeoutActions.getDiagnostics().history;
+    let queuedRec = timeoutHist.filter(function (h) { return h.actionId === 2 && h.outcome === 'timeout_queued'; })[0];
+    check('queued 超时语义：NOT_DISPATCHED + UNVERIFIED，错误 details 一致',
+      queuedErr.rejected && queuedErr.error.code === ERROR_CODES.TIMEOUT_QUEUED &&
+        queuedErr.error.details.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.NOT_DISPATCHED &&
+        queuedErr.error.details.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED &&
+        queuedRec && queuedRec.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.NOT_DISPATCHED &&
+        queuedRec.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED,
+      { err: errInfo(queuedErr.error), rec: queuedRec });
+    const slowErr = await pSlow;
+    const timeoutStatus = timeoutActions.getStatus();
+    const slowErrorRec = timeoutActions.getDiagnostics().history.filter(function (h) { return h.actionId === 1 && h.outcome === 'timeout_in_flight'; })[0];
+    check('in-flight 超时语义：状态/历史/错误 details 均为 PENDING + UNVERIFIED，队列仍锁定',
+      slowErr.rejected && slowErr.error.code === ERROR_CODES.TIMEOUT_IN_FLIGHT &&
+        slowErr.error.details.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.PENDING &&
+        slowErr.error.details.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED &&
+        timeoutStatus.inFlight && timeoutStatus.inFlight.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.PENDING &&
+        timeoutStatus.inFlight.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED &&
+        slowErrorRec && slowErrorRec.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.PENDING &&
+        slowErrorRec.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED &&
+        timeoutStatus.blockedByPending === true && timeoutStatus.inFlight.underlyingSettled === false,
+      { status: timeoutStatus.inFlight, rec: slowErrorRec });
+    resolveSlow(true);
+    await timeoutActions.whenIdle();
+    const settledStatus = timeoutActions.getStatus();
+    check('迟到 settle 后语义：lateSettle/history 为 COMPLETED + UNVERIFIED，targetEffectConfirmed 仍 0',
+      settledStatus.lastLateSettle && settledStatus.lastLateSettle.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.COMPLETED &&
+        settledStatus.lastLateSettle.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED &&
+        settledStatus.lastAction && settledStatus.lastAction.actionId === 1 && settledStatus.lastAction.outcome === 'resolved_true' &&
+        settledStatus.lastAction.backendCompletionStatus === BACKEND_COMPLETION_STATUSES.COMPLETED &&
+        settledStatus.lastAction.targetEffectStatus === TARGET_EFFECT_STATUSES.UNVERIFIED &&
+        settledStatus.counters.targetEffectConfirmed === 0,
+      { lastLateSettle: settledStatus.lastLateSettle, lastAction: settledStatus.lastAction, counters: settledStatus.counters });
+  });
+
+  // ---------- Case 14: Phase 2B.3.6.2 诊断检查器 null/undefined/对象三态展示修复 ----------
+  await runCase('phase 2B.3.6.2 status diagnostic helper', async () => {
+    const nullCheck = diagHelpers.buildNullCheck('inFlight_is_null', null);
+    check('诊断 null：PASS 且 actual 必须是 null（不是 "present"）',
+      nullCheck.result === 'PASS' && nullCheck.actual === null && nullCheck.actualType === 'null',
+      nullCheck);
+    const undefinedCheck = diagHelpers.buildNullCheck('inFlight_is_null', undefined);
+    check('诊断 undefined：FAIL 且 actual 与 null 可区分',
+      undefinedCheck.result === 'FAIL' && undefinedCheck.actual === 'undefined' &&
+        undefinedCheck.actualType === 'undefined' && undefinedCheck.actual !== null,
+      undefinedCheck);
+    const objectCheck = diagHelpers.buildNullCheck('inFlight_is_null', { actionId: 7, kind: 'tap' });
+    check('诊断对象：FAIL 且 actual 显示对象存在及关键字段',
+      objectCheck.result === 'FAIL' && objectCheck.actual && objectCheck.actual.present === true &&
+        objectCheck.actual.type === 'object' && objectCheck.actual.actionId === 7 && objectCheck.actual.kind === 'tap' &&
+        objectCheck.actualType === 'object',
+      objectCheck);
+    const matrix = [null, undefined, {}, { actionId: 1, kind: 'tap' }];
+    const consistent = matrix.every(function (v) {
+      const c = diagHelpers.buildNullCheck('x', v);
+      return (c.result === 'PASS') === (v === null) &&
+        (c.result === 'PASS') === (c.actualType === 'null' && c.actual === null);
+    });
+    check('诊断 PASS 与 actual 在所有三态下严格一致', consistent, matrix.map(function (v) { return diagHelpers.buildNullCheck('x', v); }));
+
+    const sIdle = { inFlight: null, lastAction: null };
+    const idleInFlight = diagHelpers.checkStatusInFlightNull(sIdle);
+    const idleLastAction = diagHelpers.checkStatusLastActionNull(sIdle);
+    check('status.inFlight=null / lastAction=null 时 PASS 且 actual 均为 null',
+      idleInFlight.result === 'PASS' && idleInFlight.actual === null &&
+        idleLastAction.result === 'PASS' && idleLastAction.actual === null,
+      { inFlight: idleInFlight, lastAction: idleLastAction });
+    const sMissing = {};
+    const missingInFlight = diagHelpers.checkStatusInFlightNull(sMissing);
+    const missingLastAction = diagHelpers.checkStatusLastActionNull(sMissing);
+    check('status 字段缺失（undefined）时 FAIL 且 actual="undefined"，不与 null 混淆',
+      missingInFlight.result === 'FAIL' && missingInFlight.actual === 'undefined' &&
+        missingLastAction.result === 'FAIL' && missingLastAction.actual === 'undefined',
+      { inFlight: missingInFlight, lastAction: missingLastAction });
+    const sBusy = { inFlight: { actionId: 3, kind: 'tap' }, lastAction: { actionId: 2, outcome: 'resolved_true' } };
+    const busyInFlight = diagHelpers.checkStatusInFlightNull(sBusy);
+    const busyLastAction = diagHelpers.checkStatusLastActionNull(sBusy);
+    check('status.inFlight/lastAction 为对象时 FAIL 且 actual 显示对象存在',
+      busyInFlight.result === 'FAIL' && busyInFlight.actual && busyInFlight.actual.present === true &&
+        busyInFlight.actual.actionId === 3 && busyInFlight.actual.kind === 'tap' &&
+        busyLastAction.result === 'FAIL' && busyLastAction.actual && busyLastAction.actual.present === true,
+      { inFlight: busyInFlight, lastAction: busyLastAction });
+
+    const mainSrc = fs.readFileSync(path.join(__dirname, '..', '..', 'main.node.js'), 'utf8');
+    check('main.node.js 未接入 Actions（无 platform/actions 或 createActions 引用）',
+      !/platform\/actions|createActions/.test(mainSrc),
+      { containsPlatformActions: /platform\/actions/.test(mainSrc), containsCreateActions: /createActions/.test(mainSrc) });
+  });
+
   await sleep(60);
   check('全程没有 unhandledRejection', unhandled.length === 0, unhandled);
 
   const passed = checks.filter(function (c) { return c.pass; }).length;
   const failed = checks.length - passed;
   const out = {
-    phase: '2B.3.2.2',
-    phaseBase: '2B.3.2.1',
+    phase: '2B.3.6.2',
+    phaseBase: '2B.3.2.2',
     kind: 'local-unit-fake-backend',
     generatedAt: new Date().toISOString(),
     runtime: {
@@ -699,7 +918,7 @@ async function run() {
   };
   fs.mkdirSync(OUT_DIR, { recursive: true });
   fs.writeFileSync(RESULT_FILE, JSON.stringify(out, null, 2) + '\n', 'utf8');
-  console.log('phase2b3_2_2 unit passed=' + passed + ' failed=' + failed + ' total=' + checks.length + ' node=' + process.version + ' -> ' + RESULT_FILE);
+  console.log('phase2b3_6_2 unit passed=' + passed + ' failed=' + failed + ' total=' + checks.length + ' node=' + process.version + ' -> ' + RESULT_FILE);
   process.exitCode = failed === 0 ? 0 : 1;
 }
 
@@ -707,8 +926,8 @@ run().catch(function (e) {
   const passed = checks.filter(function (c) { return c.pass; }).length;
   const failed = checks.filter(function (c) { return !c.pass; }).length + 1;
   const out = {
-    phase: '2B.3.2.2',
-    phaseBase: '2B.3.2.1',
+    phase: '2B.3.6.2',
+    phaseBase: '2B.3.2.2',
     kind: 'local-unit-fake-backend',
     generatedAt: new Date().toISOString(),
     runtime: {
@@ -729,6 +948,6 @@ run().catch(function (e) {
     fs.mkdirSync(OUT_DIR, { recursive: true });
     fs.writeFileSync(RESULT_FILE, JSON.stringify(out, null, 2) + '\n', 'utf8');
   } catch (_) {}
-  console.error('phase2b3_2_2 unit FATAL: ' + (e && e.stack ? e.stack : e));
+  console.error('phase2b3_6_2 unit FATAL: ' + (e && e.stack ? e.stack : e));
   process.exitCode = 1;
 });
