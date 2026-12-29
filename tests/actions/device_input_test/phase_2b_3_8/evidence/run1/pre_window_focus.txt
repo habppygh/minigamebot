@@ -1,0 +1,3 @@
+  mCurrentFocus=Window{873ee9f u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}
+  mFocusedApp=ActivityRecord{41329fd u0 org.minigamebot.testui/.SafetyTestActivity t374}
+    mShowingDream=false mDreamingLockscreen=false

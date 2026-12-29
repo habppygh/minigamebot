@@ -1,0 +1,954 @@
+{
+  "phase": "Phase 2B.3.8",
+  "validator": "validate_phase_2b_3_8.node.js",
+  "nodeVersion": "v16.14.0",
+  "summary": {
+    "total": 79,
+    "pass": 79,
+    "fail": 0,
+    "passed": true
+  },
+  "checks": [
+    {
+      "check": "raw_result_exists",
+      "result": "PASS",
+      "actual": "D:\\MiniGameBot\\tests\\actions\\device_input_test\\phase_2b_3_8\\evidence\\run1\\device_official_vs_actions_raw.result.json"
+    },
+    {
+      "check": "host_summary_exists",
+      "result": "PASS",
+      "actual": "D:\\MiniGameBot\\tests\\actions\\device_input_test\\phase_2b_3_8\\evidence\\run1\\host_summary.json"
+    },
+    {
+      "check": "results_json_exists",
+      "result": "PASS",
+      "actual": "D:\\MiniGameBot\\reports\\phase-2b-3-8-results.json"
+    },
+    {
+      "check": "probe_before_exists",
+      "result": "PASS",
+      "actual": "D:\\MiniGameBot\\tests\\actions\\device_input_test\\phase_2b_3_8\\evidence\\probe\\preflight_probe_raw.before_fixture_reset.result.json"
+    },
+    {
+      "check": "probe_after_exists",
+      "result": "PASS",
+      "actual": "D:\\MiniGameBot\\tests\\actions\\device_input_test\\phase_2b_3_8\\evidence\\probe\\preflight_probe_raw.result.json"
+    },
+    {
+      "check": "preparation_summary_exists",
+      "result": "PASS",
+      "actual": "D:\\MiniGameBot\\tests\\actions\\device_input_test\\phase_2b_3_8\\evidence\\preparation\\preparation_summary.json"
+    },
+    {
+      "check": "report_md_exists",
+      "result": "PASS",
+      "actual": 16560
+    },
+    {
+      "check": "static_official_click_call_count_1",
+      "result": "PASS",
+      "actual": 1
+    },
+    {
+      "check": "static_actions_click_360_count_1",
+      "result": "PASS",
+      "actual": 1
+    },
+    {
+      "check": "static_actions_click_497_count_1",
+      "result": "PASS",
+      "actual": 1
+    },
+    {
+      "check": "static_official_call_has_exactly_two_args",
+      "result": "PASS",
+      "actual": "2 args only"
+    },
+    {
+      "check": "static_no_other_actions_click_calls",
+      "result": "PASS",
+      "actual": 2
+    },
+    {
+      "check": "static_no_unauthorized_input_or_stop_calls",
+      "result": "PASS",
+      "actual": []
+    },
+    {
+      "check": "static_preflight_only_probe_default_false",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "static_actions_timeout_5000_passed_only_to_actions",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "git_repo_root",
+      "result": "PASS",
+      "actual": "D:/MiniGameBot"
+    },
+    {
+      "check": "baseline_is_ancestor_of_HEAD",
+      "result": "PASS",
+      "actual": "e806a77d23325973847c02055c5188b9192fcb1e"
+    },
+    {
+      "check": "production_paths_unchanged_vs_baseline",
+      "result": "PASS",
+      "actual": "(none)"
+    },
+    {
+      "check": "platform_actions_sha_matches_baseline",
+      "result": "PASS",
+      "actual": "b28201ab6ac51bc3895a9d3bcd7ca5f259de7709536bb0ae7d1f5433bca5ffea"
+    },
+    {
+      "check": "platform_device_sha_matches_baseline",
+      "result": "PASS",
+      "actual": "1c2e5e7889147c19e73cb1bc8ffa62030365e6f2f994ee67781e962084bfc920"
+    },
+    {
+      "check": "host_script_exists",
+      "result": "PASS",
+      "actual": "D:\\MiniGameBot\\tests\\actions\\device_input_test\\phase_2b_3_8\\run_comparison.ps1"
+    },
+    {
+      "check": "raw_baseline_commit",
+      "result": "PASS",
+      "actual": "e806a77d23325973847c02055c5188b9192fcb1e"
+    },
+    {
+      "check": "raw_execution_all_three_completed",
+      "result": "PASS",
+      "actual": "ALL_THREE_AUTHORIZED_CALLS_COMPLETED"
+    },
+    {
+      "check": "raw_preflight_passed",
+      "result": "PASS",
+      "actual": []
+    },
+    {
+      "check": "raw_stop_conditions_empty",
+      "result": "PASS",
+      "actual": []
+    },
+    {
+      "check": "raw_errors_empty",
+      "result": "PASS",
+      "actual": []
+    },
+    {
+      "check": "raw_runtime_node_16_14_0",
+      "result": "PASS",
+      "actual": "v16.14.0"
+    },
+    {
+      "check": "raw_device_720x1280_portrait_320",
+      "result": "PASS",
+      "actual": {
+        "width": 720,
+        "height": 1280,
+        "orientation": "portrait",
+        "aspectRatio": 0.5625,
+        "density": 2,
+        "densityDpi": 320,
+        "scaledDensity": 2,
+        "rotationDegrees": null,
+        "rotationNote": "Bot.js device module does not expose rotation degrees; orientation is derived from width/height"
+      }
+    },
+    {
+      "check": "raw_initial_click_count_zero",
+      "result": "PASS",
+      "actual": 0
+    },
+    {
+      "check": "raw_initial_last_event_none",
+      "result": "PASS",
+      "actual": "NONE"
+    },
+    {
+      "check": "raw_initial_other_stats_zero",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "raw_initial_token_checks_pass",
+      "result": "PASS",
+      "actual": 63
+    },
+    {
+      "check": "raw_initial_actions_status_check_pass",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "raw_target_btnClick_bounds_clickable",
+      "result": "PASS",
+      "actual": {
+        "initialChecks": {
+          "checks": {
+            "targetBoundsExact": true,
+            "point360_240InsideBtnClick": true,
+            "btnClickUnique": true,
+            "btnClickClickable": true,
+            "btnClickEnabled": true,
+            "btnClickVisibleToUser": true,
+            "clickCountZeroConsistent": true,
+            "lastEventNone": true,
+            "otherStatsAllZero": true,
+            "allTargetIdsPresent": true
+          },
+          "failed": [],
+          "passed": true
+        },
+        "target": {
+          "targetId": "btnClick",
+          "targetCount": 1,
+          "missingTargets": [],
+          "duplicateTargets": [],
+          "bounds": {
+            "left": 48,
+            "top": 184,
+            "right": 672,
+            "bottom": 296,
+            "width": 624,
+            "height": 112,
+            "centerX": 360,
+            "centerY": 240
+          },
+          "point": {
+            "x": 360,
+            "y": 240
+          },
+          "clickable": true,
+          "enabled": true,
+          "visibleToUser": true
+        }
+      }
+    },
+    {
+      "check": "raw_safety_counts_1_official_2_actions_3_total",
+      "result": "PASS",
+      "actual": {
+        "official": 1,
+        "actions": 2,
+        "total": 3
+      }
+    },
+    {
+      "check": "raw_safety_no_retry_or_extra_input",
+      "result": "PASS",
+      "actual": {
+        "authorizedClickLimit": 3,
+        "officialAccessibilityClickInvocationCount": 1,
+        "actionsClickInvocationCount": 2,
+        "totalRealClickInvocationCount": 3,
+        "retryAttempted": false,
+        "otherInputApisInvoked": false,
+        "shellInputInvoked": false,
+        "adbInputInvoked": false,
+        "screenshotTaken": false,
+        "mediaProjectionUsed": false,
+        "appSwitchedByScript": false,
+        "settingsModified": false,
+        "engineStopInvoked": false,
+        "productionCodeModifiedByScript": false
+      }
+    },
+    {
+      "check": "T1_requested_two_args_no_timeout",
+      "result": "PASS",
+      "actual": {
+        "x": 360,
+        "y": 240,
+        "argumentsPassed": 2,
+        "timeoutMsPassedToOfficialApi": false
+      }
+    },
+    {
+      "check": "T1_promise_resolved_true_201ms",
+      "result": "PASS",
+      "actual": {
+        "status": "resolved",
+        "startedAt": "2026-12-29T11:53:52.569Z",
+        "startedMs": 1798545232569,
+        "returnedAt": "2026-12-29T11:53:52.770Z",
+        "durationMs": 201,
+        "watchdogMs": 5000,
+        "settled": true,
+        "value": true,
+        "valueType": "boolean",
+        "error": null
+      }
+    },
+    {
+      "check": "T1_classification_api_resolved",
+      "result": "PASS",
+      "actual": "API_CALL_RESOLVED"
+    },
+    {
+      "check": "T1_backend_status_not_provided_marker",
+      "result": "PASS",
+      "actual": {
+        "backendCompletionStatus": null,
+        "notProvidedByOfficialApi": true,
+        "source": "Bot.js official accessibility.click(x,y) returns only the Promise boolean; no backendCompletionStatus field exists"
+      }
+    },
+    {
+      "check": "T1_target_effect_not_observed",
+      "result": "PASS",
+      "actual": {
+        "target": "TARGET_EFFECT_NOT_OBSERVED",
+        "snapshots": 13,
+        "duration": 3107
+      }
+    },
+    {
+      "check": "T1_target_text_no_click_observed",
+      "result": "PASS",
+      "actual": "all 13 snapshots checked"
+    },
+    {
+      "check": "T2_requested_actions_360_240_timeout_5000",
+      "result": "PASS",
+      "actual": {
+        "x": 360,
+        "y": 240,
+        "timeoutMs": 5000
+      }
+    },
+    {
+      "check": "T2_pre_state_matches_t1_final",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "T2_promise_resolved_actions_result",
+      "result": "PASS",
+      "actual": {
+        "ok": true,
+        "actionId": 1,
+        "kind": "tap",
+        "result": true,
+        "backendCompletionStatus": "BACKEND_COMPLETED",
+        "targetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+        "startedAt": "2026-12-29T11:53:55.971Z",
+        "completedAt": "2026-12-29T11:53:56.151Z",
+        "queueWaitMs": 1.5836890004575253,
+        "backendDurationMs": 179.97601599991322,
+        "totalDurationMs": 181.55970500037074,
+        "screen": {
+          "width": 720,
+          "height": 1280,
+          "orientation": "portrait"
+        },
+        "request": {
+          "kind": "tap",
+          "x": 360,
+          "y": 240
+        }
+      }
+    },
+    {
+      "check": "T2_classification_api_resolved",
+      "result": "PASS",
+      "actual": "API_CALL_RESOLVED"
+    },
+    {
+      "check": "T2_backend_status_completed",
+      "result": "PASS",
+      "actual": {
+        "backendCompletionStatus": "BACKEND_COMPLETED",
+        "source": "result.backendCompletionStatus"
+      }
+    },
+    {
+      "check": "T2_status_after_call_clean",
+      "result": "PASS",
+      "actual": {
+        "backendName": "accessibility",
+        "clockSource": "process.hrtime.bigint",
+        "backendState": "BACKEND_IDLE",
+        "backendElapsedMs": null,
+        "stuckThresholdMs": 30000,
+        "stuckDiagnosed": false,
+        "idle": true,
+        "inFlight": null,
+        "queueLength": 0,
+        "blockedByPending": false,
+        "blockedForMs": null,
+        "underlyingSettled": null,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
+        "counters": {
+          "enqueued": 1,
+          "started": 1,
+          "succeeded": 1,
+          "failed": 0,
+          "timedOutQueued": 0,
+          "timedOutInFlight": 0,
+          "lateSettled": 0,
+          "targetEffectConfirmed": 0
+        },
+        "lastAction": {
+          "actionId": 1,
+          "kind": "tap",
+          "outcome": "resolved_true",
+          "backendCompletionStatus": "BACKEND_COMPLETED",
+          "targetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+          "code": null,
+          "error": null,
+          "enqueuedAt": "2026-12-29T11:53:55.968Z",
+          "startedAt": "2026-12-29T11:53:55.971Z",
+          "finishedAt": "2026-12-29T11:53:56.151Z",
+          "timedOutAt": null,
+          "queueWaitMs": 1.5836890004575253,
+          "backendDurationMs": 179.97601599991322,
+          "totalDurationMs": 181.55970500037074,
+          "backendDispatched": true,
+          "underlyingPending": false,
+          "underlyingSettled": true,
+          "callerTimedOut": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
+          "screen": {
+            "width": 720,
+            "height": 1280,
+            "orientation": "portrait"
+          },
+          "request": {
+            "kind": "tap",
+            "x": 360,
+            "y": 240
+          }
+        },
+        "lastLateSettle": null
+      }
+    },
+    {
+      "check": "T2_target_effect_not_observed",
+      "result": "PASS",
+      "actual": {
+        "target": "TARGET_EFFECT_NOT_OBSERVED",
+        "snapshots": 13,
+        "duration": 3064
+      }
+    },
+    {
+      "check": "T2_all_snapshots_zero_unchanged",
+      "result": "PASS",
+      "actual": "all 13 snapshots checked"
+    },
+    {
+      "check": "T3_pre_gate_passed",
+      "result": "PASS",
+      "actual": []
+    },
+    {
+      "check": "T3_hit_non_clickable_tvGestureStats_not_pad",
+      "result": "PASS",
+      "actual": {
+        "x": 497,
+        "y": 954,
+        "targetWindowId": 29,
+        "targetWindowTitle": "MiniGameBot Safety Test UI",
+        "targetWindowBounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        },
+        "targetWindowLayer": 0,
+        "rootPackageName": "org.minigamebot.testui",
+        "rootWindowId": 29,
+        "rootBounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        },
+        "insideTargetWindow": true,
+        "insideRootBounds": true,
+        "coveringWindows": [
+          {
+            "index": 4,
+            "id": 29,
+            "title": "MiniGameBot Safety Test UI",
+            "type": 1,
+            "typeName": "TYPE_APPLICATION",
+            "active": true,
+            "layer": 0,
+            "bounds": {
+              "left": 0,
+              "top": 0,
+              "right": 720,
+              "bottom": 1280,
+              "width": 720,
+              "height": 1280,
+              "centerX": 360,
+              "centerY": 640
+            }
+          }
+        ],
+        "nonTargetWindowCovers": [],
+        "hasNonTargetWindowOverlayCoveringPoint": false,
+        "coveringNodeCount": 5,
+        "coveringNodes": [
+          {
+            "shortId": "",
+            "className": "android.widget.FrameLayout",
+            "bounds": {
+              "left": 0,
+              "top": 0,
+              "right": 720,
+              "bottom": 1280,
+              "width": 720,
+              "height": 1280,
+              "centerX": 360,
+              "centerY": 640
+            },
+            "clickable": false,
+            "enabled": true,
+            "visibleToUser": true,
+            "depth": 0
+          },
+          {
+            "shortId": "",
+            "className": "android.widget.LinearLayout",
+            "bounds": {
+              "left": 0,
+              "top": 0,
+              "right": 720,
+              "bottom": 1280,
+              "width": 720,
+              "height": 1280,
+              "centerX": 360,
+              "centerY": 640
+            },
+            "clickable": false,
+            "enabled": true,
+            "visibleToUser": true,
+            "depth": 1
+          },
+          {
+            "shortId": "content",
+            "className": "android.widget.FrameLayout",
+            "bounds": {
+              "left": 0,
+              "top": 48,
+              "right": 720,
+              "bottom": 1280,
+              "width": 720,
+              "height": 1232,
+              "centerX": 360,
+              "centerY": 664
+            },
+            "clickable": false,
+            "enabled": true,
+            "visibleToUser": true,
+            "depth": 2
+          },
+          {
+            "shortId": "",
+            "className": "android.widget.LinearLayout",
+            "bounds": {
+              "left": 0,
+              "top": 48,
+              "right": 720,
+              "bottom": 1280,
+              "width": 720,
+              "height": 1232,
+              "centerX": 360,
+              "centerY": 664
+            },
+            "clickable": false,
+            "enabled": true,
+            "visibleToUser": true,
+            "depth": 3
+          },
+          {
+            "shortId": "tvGestureStats",
+            "className": "android.widget.TextView",
+            "bounds": {
+              "left": 48,
+              "top": 952,
+              "right": 672,
+              "bottom": 1052,
+              "width": 624,
+              "height": 100,
+              "centerX": 360,
+              "centerY": 1002
+            },
+            "clickable": false,
+            "enabled": true,
+            "visibleToUser": true,
+            "depth": 4
+          }
+        ],
+        "deepestNode": {
+          "shortId": "tvGestureStats",
+          "className": "android.widget.TextView",
+          "text": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+          "bounds": {
+            "left": 48,
+            "top": 952,
+            "right": 672,
+            "bottom": 1052,
+            "width": 624,
+            "height": 100,
+            "centerX": 360,
+            "centerY": 1002
+          },
+          "clickable": false,
+          "enabled": true,
+          "visibleToUser": true,
+          "depth": 4
+        },
+        "clickableCoveringNodes": [],
+        "anyClickableCoveringPoint": false,
+        "inDedicatedInputPad": false,
+        "hitRegionClassification": "NON_CLICKABLE_NODE"
+      }
+    },
+    {
+      "check": "T3_requested_actions_497_954_timeout_5000",
+      "result": "PASS",
+      "actual": {
+        "x": 497,
+        "y": 954,
+        "timeoutMs": 5000
+      }
+    },
+    {
+      "check": "T3_promise_resolved_actions_result",
+      "result": "PASS",
+      "actual": {
+        "ok": true,
+        "actionId": 2,
+        "kind": "tap",
+        "result": true,
+        "backendCompletionStatus": "BACKEND_COMPLETED",
+        "targetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+        "startedAt": "2026-12-29T11:53:59.306Z",
+        "completedAt": "2026-12-29T11:53:59.477Z",
+        "queueWaitMs": 0.6261609978973866,
+        "backendDurationMs": 169.9919010028243,
+        "totalDurationMs": 170.6180620007217,
+        "screen": {
+          "width": 720,
+          "height": 1280,
+          "orientation": "portrait"
+        },
+        "request": {
+          "kind": "tap",
+          "x": 497,
+          "y": 954
+        }
+      }
+    },
+    {
+      "check": "T3_classification_api_resolved",
+      "result": "PASS",
+      "actual": "API_CALL_RESOLVED"
+    },
+    {
+      "check": "T3_backend_status_completed",
+      "result": "PASS",
+      "actual": {
+        "backendCompletionStatus": "BACKEND_COMPLETED",
+        "source": "result.backendCompletionStatus"
+      }
+    },
+    {
+      "check": "T3_status_after_call_clean",
+      "result": "PASS",
+      "actual": {
+        "backendName": "accessibility",
+        "clockSource": "process.hrtime.bigint",
+        "backendState": "BACKEND_IDLE",
+        "backendElapsedMs": null,
+        "stuckThresholdMs": 30000,
+        "stuckDiagnosed": false,
+        "idle": true,
+        "inFlight": null,
+        "queueLength": 0,
+        "blockedByPending": false,
+        "blockedForMs": null,
+        "underlyingSettled": null,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
+        "counters": {
+          "enqueued": 2,
+          "started": 2,
+          "succeeded": 2,
+          "failed": 0,
+          "timedOutQueued": 0,
+          "timedOutInFlight": 0,
+          "lateSettled": 0,
+          "targetEffectConfirmed": 0
+        },
+        "lastAction": {
+          "actionId": 2,
+          "kind": "tap",
+          "outcome": "resolved_true",
+          "backendCompletionStatus": "BACKEND_COMPLETED",
+          "targetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+          "code": null,
+          "error": null,
+          "enqueuedAt": "2026-12-29T11:53:59.305Z",
+          "startedAt": "2026-12-29T11:53:59.306Z",
+          "finishedAt": "2026-12-29T11:53:59.477Z",
+          "timedOutAt": null,
+          "queueWaitMs": 0.6261609978973866,
+          "backendDurationMs": 169.9919010028243,
+          "totalDurationMs": 170.6180620007217,
+          "backendDispatched": true,
+          "underlyingPending": false,
+          "underlyingSettled": true,
+          "callerTimedOut": false,
+          "cancelRequested": false,
+          "cancelConfirmed": false,
+          "screen": {
+            "width": 720,
+            "height": 1280,
+            "orientation": "portrait"
+          },
+          "request": {
+            "kind": "tap",
+            "x": 497,
+            "y": 954
+          }
+        },
+        "lastLateSettle": null
+      }
+    },
+    {
+      "check": "T3_target_effect_not_observed_expected_for_nonclickable",
+      "result": "PASS",
+      "actual": {
+        "target": "TARGET_EFFECT_NOT_OBSERVED",
+        "snapshots": 13,
+        "duration": 3102
+      }
+    },
+    {
+      "check": "T3_all_snapshots_zero_unchanged",
+      "result": "PASS",
+      "actual": "all 13 snapshots checked"
+    },
+    {
+      "check": "raw_final_state_clean_zero",
+      "result": "PASS",
+      "actual": "lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0"
+    },
+    {
+      "check": "T2_and_T3_foreground_proxy_kept_testui",
+      "result": "PASS",
+      "actual": "testui preserved across actions"
+    },
+    {
+      "check": "host_overall_completed",
+      "result": "PASS",
+      "actual": "COMPLETED"
+    },
+    {
+      "check": "host_invoked_once",
+      "result": "PASS",
+      "actual": 1
+    },
+    {
+      "check": "host_mcp_finished_natural_exit_pulled",
+      "result": "PASS",
+      "actual": {
+        "mcp": "finished",
+        "natural": true,
+        "pulled": true
+      }
+    },
+    {
+      "check": "host_post_guards_ok",
+      "result": "PASS",
+      "actual": {
+        "hostPreflightPassed": true,
+        "deviceScriptPushedAndHashMatched": true,
+        "engineCountBeforeRunZero": true,
+        "invokedExactlyOnce": true,
+        "mcpStatusFinished": true,
+        "naturalExit": true,
+        "resultPulled": true,
+        "deviceExecutionStatus": "ALL_THREE_AUTHORIZED_CALLS_COMPLETED",
+        "postForegroundOk": true,
+        "postScreenOk": true,
+        "postAccessibilitySettingsUnchanged": true,
+        "postOrientationUnchanged": true
+      }
+    },
+    {
+      "check": "host_device_script_hash_matched",
+      "result": "PASS",
+      "actual": {
+        "localPath": "D:\\MiniGameBot\\tests\\actions\\device_input_test\\phase_2b_3_8\\device_official_vs_actions.node.js",
+        "devicePath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_8/device_official_vs_actions.node.js",
+        "deviceResultPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_8/device_official_vs_actions_raw.result.json",
+        "deviceProbeResultPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_8/preflight_probe_raw.result.json",
+        "localSha256": "fbe5d8dbdd69b9e5ab360b474b6d428fa09aaa7a88a0db524195fb950367d718",
+        "deviceSha256": "fbe5d8dbdd69b9e5ab360b474b6d428fa09aaa7a88a0db524195fb950367d718",
+        "pushed": true
+      }
+    },
+    {
+      "check": "host_preflight_passed",
+      "result": "PASS",
+      "actual": []
+    },
+    {
+      "check": "host_platform_modules_match_baseline",
+      "result": "PASS",
+      "actual": {
+        "actions": "b28201ab6ac51bc3895a9d3bcd7ca5f259de7709536bb0ae7d1f5433bca5ffea",
+        "device": "1c2e5e7889147c19e73cb1bc8ffa62030365e6f2f994ee67781e962084bfc920",
+        "helper": "049127bdbaf1a7beec76f71759f221b822d70bcf4cec2d335a2ec79d7b22f30f"
+      }
+    },
+    {
+      "check": "probe_before_reset_blocked_zero_clicks",
+      "result": "PASS",
+      "actual": "BLOCKED_PREFLIGHT"
+    },
+    {
+      "check": "probe_after_reset_passed_zero_clicks",
+      "result": "PASS",
+      "actual": "PREFLIGHT_ONLY_PASS"
+    },
+    {
+      "check": "preparation_summary_zero_real_clicks",
+      "result": "PASS",
+      "actual": {
+        "realClicksDuringPreparation": 0,
+        "officialAccessibilityClickCallsDuringPreparation": 0,
+        "actionsClickCallsDuringPreparation": 0,
+        "shellInputCommandsUsed": false,
+        "screenshotsTaken": false,
+        "settingsModified": false,
+        "apkModified": false,
+        "productionCodeModified": false
+      }
+    },
+    {
+      "check": "results_actual_real_click_count_3",
+      "result": "PASS",
+      "actual": 3
+    },
+    {
+      "check": "results_same_coordinate_same_return_and_effect",
+      "result": "PASS",
+      "actual": {
+        "coordinate": {
+          "x": 360,
+          "y": 240
+        },
+        "target": "btnClick",
+        "targetExpectedEffect": "CLICK_COUNT +1, lastEvent=CLICK",
+        "t1PromiseStatus": "RESOLVED",
+        "t1RawResult": true,
+        "t1DurationMs": 201,
+        "t1ObservedTargetEffect": "TARGET_EFFECT_NOT_OBSERVED",
+        "t1ActionsCounters": {
+          "enqueued": 0,
+          "started": 0,
+          "succeeded": 0,
+          "failed": 0,
+          "timedOutQueued": 0,
+          "timedOutInFlight": 0,
+          "lateSettled": 0,
+          "targetEffectConfirmed": 0
+        },
+        "t2PromiseStatus": "RESOLVED",
+        "t2RawResult": true,
+        "t2RawResultOk": true,
+        "t2DurationMs": 194,
+        "t2BackendDurationMs": 179.97601599991322,
+        "t2BackendCompletionStatus": "BACKEND_COMPLETED",
+        "t2ObservedTargetEffect": "TARGET_EFFECT_NOT_OBSERVED",
+        "t2ActionsCounters": {
+          "enqueued": 1,
+          "started": 1,
+          "succeeded": 1,
+          "failed": 0,
+          "timedOutQueued": 0,
+          "timedOutInFlight": 0,
+          "lateSettled": 0,
+          "targetEffectConfirmed": 0
+        },
+        "sameRawReturnValue": true,
+        "sameObservedTargetEffect": true,
+        "bothObservedNoTargetEffect": true,
+        "uiStateAfterT1EqualsPreT2": true
+      }
+    },
+    {
+      "check": "results_layered_T1_T2_T3_not_single_pass_fail",
+      "result": "PASS",
+      "actual": "layered conclusions present"
+    },
+    {
+      "check": "results_key_judgment_actions_not_attributed_root_cause_unknown",
+      "result": "PASS",
+      "actual": {
+        "matrixRow": "T1 normal return + T2 normal return; both return true with no UI change",
+        "sameCoordinateBehavior": "SAME: official accessibility.click(360,240) and Actions actions.click(360,240,{timeoutMs:5000}) both resolved true; both produced TARGET_EFFECT_NOT_OBSERVED at (360,240).",
+        "actionsWrapperAttribution": "NOT_SUPPORTED by this experiment: if the issue were specific to Actions wrapper/queue/Promise conversion, official API and Actions would differ; they did not.",
+        "rootCauseStatus": "UNKNOWN. This test narrows the investigation from Actions wrapper toward the underlying system gesture dispatch / target UI delivery path, but does not identify the exact system/framework cause.",
+        "t3Interpretation": "Actions backend completed normally at (497,954) as well. The coordinate lies inside the target app window and inside non-clickable tvGestureStats (bounds 48,952-672,1052), not the gesture pad (bottom=952) and not a system/other-app window. UI unchanged is consistent with non-clickable hit region and does not indicate backend failure."
+      }
+    },
+    {
+      "check": "results_t3_hit_recorded_nonclickable",
+      "result": "PASS",
+      "actual": "NON_CLICKABLE_NODE"
+    },
+    {
+      "check": "results_safety_counts",
+      "result": "PASS",
+      "actual": {
+        "authorizedClickLimit": 3,
+        "officialAccessibilityClickInvocationCount": 1,
+        "actionsClickInvocationCount": 2,
+        "totalRealClickInvocationCount": 3,
+        "retryAttempted": false,
+        "otherInputApisInvoked": false,
+        "shellInputInvoked": false,
+        "adbInputInvoked": false,
+        "screenshotTaken": false,
+        "mediaProjectionUsed": false,
+        "appSwitchedByScript": false,
+        "settingsModified": false,
+        "engineStopInvoked": false,
+        "productionCodeModifiedByScript": false
+      }
+    },
+    {
+      "check": "report_contains_required_sections_and_findings",
+      "result": "PASS",
+      "actual": "report key phrases"
+    },
+    {
+      "check": "results_equals_host_and_raw_status",
+      "result": "PASS",
+      "actual": true
+    }
+  ],
+  "note": "Static/evidence validation only; does not claim target UI success. Device runtime result: T1/T2/T3 API_CALL_RESOLVED + TARGET_EFFECT_NOT_OBSERVED (T3 non-clickable expected)."
+}

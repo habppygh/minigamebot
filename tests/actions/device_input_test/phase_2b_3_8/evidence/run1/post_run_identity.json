@@ -1,0 +1,43 @@
+{
+  "capturedAt": "2026-12-29T19:54:37.7183250+08:00",
+  "adbDevices": [
+    "List of devices attached",
+    "127.0.0.1:7555         device product:a52xq model:SM_A5260 device:a52xq transport_id:2",
+    ""
+  ],
+  "botjsPackage": [
+    "versionCode=10004 minSdk=24 targetSdk=33",
+    "versionName=1.0.4"
+  ],
+  "testUiPackage": [
+    "versionCode=1 minSdk=24 targetSdk=32",
+    "versionName=1.0.0"
+  ],
+  "deviceProps": [
+    {
+      "key": "ro.build.version.release",
+      "value": "12"
+    },
+    {
+      "key": "ro.build.version.sdk",
+      "value": "32"
+    },
+    {
+      "key": "ro.product.model",
+      "value": "SM-A5260"
+    },
+    {
+      "key": "ro.product.manufacturer",
+      "value": "Samsung"
+    },
+    {
+      "key": "ro.product.cpu.abi",
+      "value": "x86_64"
+    }
+  ],
+  "postForeground": [
+    "mCurrentFocus=Window{873ee9f u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+    "mFocusedApp=ActivityRecord{41329fd u0 org.minigamebot.testui/.SafetyTestActivity t374}"
+  ],
+  "note": "Read-only host queries after run; no device input."
+}

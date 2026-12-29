@@ -1,0 +1,28 @@
+{
+  "executionId": 6,
+  "scriptExecutionId": 6,
+  "name": "device_official_vs_actions.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 45000,
+  "durationMs": 11845,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 29,
+      "time": 1798545230924,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_8/device_official_vs_actions.node.js]",
+      "thread": "Script-6 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_8/device_official_vs_actions.node.js]",
+      "threadName": "Script-6 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_8/device_official_vs_actions.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_8/device_official_vs_actions.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_8/device_official_vs_actions.node.js",
+      "scriptExecutionId": 6
+    }
+  ],
+  "consoleCount": 1,
+  "consoleTruncated": false
+}

@@ -1,0 +1,58 @@
+{
+  "phase": "2B.3.8",
+  "preparedAt": "2026-12-29T11:53:00Z",
+  "note": "Pre-run preparation only; zero real click inputs were executed during preparation or read-only probes.",
+  "steps": [
+    {
+      "step": "bring_designated_test_ui_to_foreground",
+      "command": "adb -s 127.0.0.1:7555 shell am start -n org.minigamebot.testui/.SafetyTestActivity",
+      "purpose": "The device was on Bot.js workspace MainActivity before this phase; bring only the designated test UI to foreground.",
+      "result": "Success: mCurrentFocus=org.minigamebot.testui/.SafetyTestActivity"
+    },
+    {
+      "step": "deploy_unmodified_baseline_dependencies_to_device_repo",
+      "localPlatformActionsSha256": "b28201ab6ac51bc3895a9d3bcd7ca5f259de7709536bb0ae7d1f5433bca5ffea",
+      "devicePlatformActionsShaBefore": "7b0589ec53f531c652a9ef085c05eeca730613821f58e6046bc977c91afb800d",
+      "devicePlatformActionsShaAfter": "b28201ab6ac51bc3895a9d3bcd7ca5f259de7709536bb0ae7d1f5433bca5ffea",
+      "devicePlatformDeviceSha256": "1c2e5e7889147c19e73cb1bc8ffa62030365e6f2f994ee67781e962084bfc920",
+      "localStatusDiagnosticHelpersSha256": "049127bdbaf1a7beec76f71759f221b822d70bcf4cec2d335a2ec79d7b22f30f",
+      "deviceStatusDiagnosticHelpersShaBefore": "MISSING",
+      "deviceStatusDiagnosticHelpersShaAfter": "049127bdbaf1a7beec76f71759f221b822d70bcf4cec2d335a2ec79d7b22f30f",
+      "note": "Only unmodified baseline platform/actions.js and existing helper were copied to the device repo path; local production files were not modified."
+    },
+    {
+      "step": "first_read_only_preflight_probe",
+      "script": "tests/actions/device_input_test/phase_2b_3_8/evidence/probe/device_official_vs_actions.preflight_probe.node.js",
+      "resultFile": "tests/actions/device_input_test/phase_2b_3_8/evidence/probe/preflight_probe_raw.before_fixture_reset.result.json",
+      "executionStatus": "BLOCKED_PREFLIGHT",
+      "realClickCount": 0,
+      "observed": "Initial UI was not fresh: lastEvent=PRESS, CLICK_COUNT=0, PRESS_COUNT=1, LAST_PRESS_MS=356 (all other stats zero). This was pre-existing in-memory test-UI state before any Phase 2B.3.8 click; no click API was invoked by the probe (official=0, actions=0).",
+      "decision": "Gate failed; no input executed. Because SafetyTestActivity has no persistence and resets all counters when Activity is recreated, recreate only the designated test UI task/Activity to restore the fixture initial state."
+    },
+    {
+      "step": "recreate_designated_test_ui_activity_for_fixture_reset",
+      "command": "adb -s 127.0.0.1:7555 shell am start -f 0x10008000 -n org.minigamebot.testui/.SafetyTestActivity",
+      "flags": "FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TASK (0x10000000 | 0x00008000)",
+      "scope": "Only org.minigamebot.testui/.SafetyTestActivity task was cleared/recreated. Bot.js was not force-stopped, no engine stop/kill was invoked, no setting/APK changed, no input commands were executed."
+    },
+    {
+      "step": "second_read_only_preflight_probe",
+      "script": "tests/actions/device_input_test/phase_2b_3_8/evidence/probe/device_official_vs_actions.preflight_probe.node.js",
+      "resultFile": "tests/actions/device_input_test/phase_2b_3_8/evidence/probe/preflight_probe_raw.result.json",
+      "executionStatus": "PREFLIGHT_ONLY_PASS",
+      "realClickCount": 0,
+      "observedInitialStatus": "lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+      "observedT3Hit": "NON_CLICKABLE_NODE, deepest=tvGestureStats, clickable=false, inDedicatedInputPad=false"
+    }
+  ],
+  "safety": {
+    "realClicksDuringPreparation": 0,
+    "officialAccessibilityClickCallsDuringPreparation": 0,
+    "actionsClickCallsDuringPreparation": 0,
+    "shellInputCommandsUsed": false,
+    "screenshotsTaken": false,
+    "settingsModified": false,
+    "apkModified": false,
+    "productionCodeModified": false
+  }
+}

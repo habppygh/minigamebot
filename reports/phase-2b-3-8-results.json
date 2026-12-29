@@ -1,0 +1,2107 @@
+{
+  "phase": "Phase 2B.3.8 — Official API vs Actions Click Controlled Comparison",
+  "generatedAt": "2026-12-29T11:55:19.333Z",
+  "baselineCommit": "e806a77d23325973847c02055c5188b9192fcb1e",
+  "branch": "main",
+  "testExecutedOnDevice": true,
+  "authorizedRealClickLimit": 3,
+  "actualRealClickCount": 3,
+  "identity": {
+    "device": {
+      "capturedAt": "2026-12-29T19:54:37.7183250+08:00",
+      "adbDevices": [
+        "List of devices attached",
+        "127.0.0.1:7555         device product:a52xq model:SM_A5260 device:a52xq transport_id:2",
+        ""
+      ],
+      "botjsPackage": [
+        "versionCode=10004 minSdk=24 targetSdk=33",
+        "versionName=1.0.4"
+      ],
+      "testUiPackage": [
+        "versionCode=1 minSdk=24 targetSdk=32",
+        "versionName=1.0.0"
+      ],
+      "deviceProps": [
+        {
+          "key": "ro.build.version.release",
+          "value": "12"
+        },
+        {
+          "key": "ro.build.version.sdk",
+          "value": "32"
+        },
+        {
+          "key": "ro.product.model",
+          "value": "SM-A5260"
+        },
+        {
+          "key": "ro.product.manufacturer",
+          "value": "Samsung"
+        },
+        {
+          "key": "ro.product.cpu.abi",
+          "value": "x86_64"
+        }
+      ],
+      "postForeground": [
+        "mCurrentFocus=Window{873ee9f u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+        "mFocusedApp=ActivityRecord{41329fd u0 org.minigamebot.testui/.SafetyTestActivity t374}"
+      ],
+      "note": "Read-only host queries after run; no device input."
+    }
+  },
+  "runtime": {
+    "nodeVersion": "v16.14.0",
+    "v8Version": "9.4.146.24-node.20",
+    "autojsproVersion": "Pro 9.3.11-0",
+    "platform": "android",
+    "arch": "arm64",
+    "pid": 2203,
+    "cwd": "/storage/emulated/0/botjs/mcp",
+    "filename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_8/device_official_vs_actions.node.js",
+    "dirname": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_8"
+  },
+  "preparation": {
+    "phase": "2B.3.8",
+    "preparedAt": "2026-12-29T11:53:00Z",
+    "note": "Pre-run preparation only; zero real click inputs were executed during preparation or read-only probes.",
+    "steps": [
+      {
+        "step": "bring_designated_test_ui_to_foreground",
+        "command": "adb -s 127.0.0.1:7555 shell am start -n org.minigamebot.testui/.SafetyTestActivity",
+        "purpose": "The device was on Bot.js workspace MainActivity before this phase; bring only the designated test UI to foreground.",
+        "result": "Success: mCurrentFocus=org.minigamebot.testui/.SafetyTestActivity"
+      },
+      {
+        "step": "deploy_unmodified_baseline_dependencies_to_device_repo",
+        "localPlatformActionsSha256": "b28201ab6ac51bc3895a9d3bcd7ca5f259de7709536bb0ae7d1f5433bca5ffea",
+        "devicePlatformActionsShaBefore": "7b0589ec53f531c652a9ef085c05eeca730613821f58e6046bc977c91afb800d",
+        "devicePlatformActionsShaAfter": "b28201ab6ac51bc3895a9d3bcd7ca5f259de7709536bb0ae7d1f5433bca5ffea",
+        "devicePlatformDeviceSha256": "1c2e5e7889147c19e73cb1bc8ffa62030365e6f2f994ee67781e962084bfc920",
+        "localStatusDiagnosticHelpersSha256": "049127bdbaf1a7beec76f71759f221b822d70bcf4cec2d335a2ec79d7b22f30f",
+        "deviceStatusDiagnosticHelpersShaBefore": "MISSING",
+        "deviceStatusDiagnosticHelpersShaAfter": "049127bdbaf1a7beec76f71759f221b822d70bcf4cec2d335a2ec79d7b22f30f",
+        "note": "Only unmodified baseline platform/actions.js and existing helper were copied to the device repo path; local production files were not modified."
+      },
+      {
+        "step": "first_read_only_preflight_probe",
+        "script": "tests/actions/device_input_test/phase_2b_3_8/evidence/probe/device_official_vs_actions.preflight_probe.node.js",
+        "resultFile": "tests/actions/device_input_test/phase_2b_3_8/evidence/probe/preflight_probe_raw.before_fixture_reset.result.json",
+        "executionStatus": "BLOCKED_PREFLIGHT",
+        "realClickCount": 0,
+        "observed": "Initial UI was not fresh: lastEvent=PRESS, CLICK_COUNT=0, PRESS_COUNT=1, LAST_PRESS_MS=356 (all other stats zero). This was pre-existing in-memory test-UI state before any Phase 2B.3.8 click; no click API was invoked by the probe (official=0, actions=0).",
+        "decision": "Gate failed; no input executed. Because SafetyTestActivity has no persistence and resets all counters when Activity is recreated, recreate only the designated test UI task/Activity to restore the fixture initial state."
+      },
+      {
+        "step": "recreate_designated_test_ui_activity_for_fixture_reset",
+        "command": "adb -s 127.0.0.1:7555 shell am start -f 0x10008000 -n org.minigamebot.testui/.SafetyTestActivity",
+        "flags": "FLAG_ACTIVITY_NEW_TASK | FLAG_ACTIVITY_CLEAR_TASK (0x10000000 | 0x00008000)",
+        "scope": "Only org.minigamebot.testui/.SafetyTestActivity task was cleared/recreated. Bot.js was not force-stopped, no engine stop/kill was invoked, no setting/APK changed, no input commands were executed."
+      },
+      {
+        "step": "second_read_only_preflight_probe",
+        "script": "tests/actions/device_input_test/phase_2b_3_8/evidence/probe/device_official_vs_actions.preflight_probe.node.js",
+        "resultFile": "tests/actions/device_input_test/phase_2b_3_8/evidence/probe/preflight_probe_raw.result.json",
+        "executionStatus": "PREFLIGHT_ONLY_PASS",
+        "realClickCount": 0,
+        "observedInitialStatus": "lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+        "observedT3Hit": "NON_CLICKABLE_NODE, deepest=tvGestureStats, clickable=false, inDedicatedInputPad=false"
+      }
+    ],
+    "safety": {
+      "realClicksDuringPreparation": 0,
+      "officialAccessibilityClickCallsDuringPreparation": 0,
+      "actionsClickCallsDuringPreparation": 0,
+      "shellInputCommandsUsed": false,
+      "screenshotsTaken": false,
+      "settingsModified": false,
+      "apkModified": false,
+      "productionCodeModified": false
+    }
+  },
+  "readOnlyProbes": {
+    "beforeFixtureReset": {
+      "executionStatus": "BLOCKED_PREFLIGHT",
+      "preflightPassed": false,
+      "failures": [
+        "initial UI state checks failed: lastEventNone,otherStatsAllZero",
+        "initial UI token checks failed: 10"
+      ],
+      "initialStatus": "lastEvent=PRESS | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=1 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+      "realClickCount": 0
+    },
+    "afterFixtureReset": {
+      "executionStatus": "PREFLIGHT_ONLY_PASS",
+      "preflightPassed": true,
+      "failures": [],
+      "initialStatus": "lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+      "initialChecksPassed": true,
+      "initialTokenChecksPassed": true,
+      "t3Hit": {
+        "x": 497,
+        "y": 954,
+        "targetWindowId": 29,
+        "targetWindowTitle": "MiniGameBot Safety Test UI",
+        "targetWindowBounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        },
+        "targetWindowLayer": 0,
+        "rootPackageName": "org.minigamebot.testui",
+        "rootWindowId": 29,
+        "rootBounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        },
+        "insideTargetWindow": true,
+        "insideRootBounds": true,
+        "coveringWindows": [
+          {
+            "index": 4,
+            "id": 29,
+            "title": "MiniGameBot Safety Test UI",
+            "type": 1,
+            "typeName": "TYPE_APPLICATION",
+            "active": true,
+            "layer": 0,
+            "bounds": {
+              "left": 0,
+              "top": 0,
+              "right": 720,
+              "bottom": 1280,
+              "width": 720,
+              "height": 1280,
+              "centerX": 360,
+              "centerY": 640
+            }
+          }
+        ],
+        "nonTargetWindowCovers": [],
+        "hasNonTargetWindowOverlayCoveringPoint": false,
+        "coveringNodeCount": 5,
+        "coveringNodes": [
+          {
+            "shortId": "",
+            "className": "android.widget.FrameLayout",
+            "bounds": {
+              "left": 0,
+              "top": 0,
+              "right": 720,
+              "bottom": 1280,
+              "width": 720,
+              "height": 1280,
+              "centerX": 360,
+              "centerY": 640
+            },
+            "clickable": false,
+            "enabled": true,
+            "visibleToUser": true,
+            "depth": 0
+          },
+          {
+            "shortId": "",
+            "className": "android.widget.LinearLayout",
+            "bounds": {
+              "left": 0,
+              "top": 0,
+              "right": 720,
+              "bottom": 1280,
+              "width": 720,
+              "height": 1280,
+              "centerX": 360,
+              "centerY": 640
+            },
+            "clickable": false,
+            "enabled": true,
+            "visibleToUser": true,
+            "depth": 1
+          },
+          {
+            "shortId": "content",
+            "className": "android.widget.FrameLayout",
+            "bounds": {
+              "left": 0,
+              "top": 48,
+              "right": 720,
+              "bottom": 1280,
+              "width": 720,
+              "height": 1232,
+              "centerX": 360,
+              "centerY": 664
+            },
+            "clickable": false,
+            "enabled": true,
+            "visibleToUser": true,
+            "depth": 2
+          },
+          {
+            "shortId": "",
+            "className": "android.widget.LinearLayout",
+            "bounds": {
+              "left": 0,
+              "top": 48,
+              "right": 720,
+              "bottom": 1280,
+              "width": 720,
+              "height": 1232,
+              "centerX": 360,
+              "centerY": 664
+            },
+            "clickable": false,
+            "enabled": true,
+            "visibleToUser": true,
+            "depth": 3
+          },
+          {
+            "shortId": "tvGestureStats",
+            "className": "android.widget.TextView",
+            "bounds": {
+              "left": 48,
+              "top": 952,
+              "right": 672,
+              "bottom": 1052,
+              "width": 624,
+              "height": 100,
+              "centerX": 360,
+              "centerY": 1002
+            },
+            "clickable": false,
+            "enabled": true,
+            "visibleToUser": true,
+            "depth": 4
+          }
+        ],
+        "deepestNode": {
+          "shortId": "tvGestureStats",
+          "className": "android.widget.TextView",
+          "text": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+          "bounds": {
+            "left": 48,
+            "top": 952,
+            "right": 672,
+            "bottom": 1052,
+            "width": 624,
+            "height": 100,
+            "centerX": 360,
+            "centerY": 1002
+          },
+          "clickable": false,
+          "enabled": true,
+          "visibleToUser": true,
+          "depth": 4
+        },
+        "clickableCoveringNodes": [],
+        "anyClickableCoveringPoint": false,
+        "inDedicatedInputPad": false,
+        "hitRegionClassification": "NON_CLICKABLE_NODE"
+      },
+      "realClickCount": 0
+    }
+  },
+  "preflight": {
+    "passed": true,
+    "failures": [],
+    "initialStatusText": "lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+    "initialChecks": {
+      "checks": {
+        "targetBoundsExact": true,
+        "point360_240InsideBtnClick": true,
+        "btnClickUnique": true,
+        "btnClickClickable": true,
+        "btnClickEnabled": true,
+        "btnClickVisibleToUser": true,
+        "clickCountZeroConsistent": true,
+        "lastEventNone": true,
+        "otherStatsAllZero": true,
+        "allTargetIdsPresent": true
+      },
+      "failed": [],
+      "passed": true
+    },
+    "initialTokenChecks": {
+      "checkCount": 63,
+      "passCount": 63,
+      "passed": true,
+      "failures": []
+    },
+    "target": {
+      "targetId": "btnClick",
+      "targetCount": 1,
+      "missingTargets": [],
+      "duplicateTargets": [],
+      "bounds": {
+        "left": 48,
+        "top": 184,
+        "right": 672,
+        "bottom": 296,
+        "width": 624,
+        "height": 112,
+        "centerX": 360,
+        "centerY": 240
+      },
+      "point": {
+        "x": 360,
+        "y": 240
+      },
+      "clickable": true,
+      "enabled": true,
+      "visibleToUser": true
+    },
+    "pointT3Hit": {
+      "x": 497,
+      "y": 954,
+      "targetWindowId": 29,
+      "targetWindowTitle": "MiniGameBot Safety Test UI",
+      "targetWindowBounds": {
+        "left": 0,
+        "top": 0,
+        "right": 720,
+        "bottom": 1280,
+        "width": 720,
+        "height": 1280,
+        "centerX": 360,
+        "centerY": 640
+      },
+      "targetWindowLayer": 0,
+      "rootPackageName": "org.minigamebot.testui",
+      "rootWindowId": 29,
+      "rootBounds": {
+        "left": 0,
+        "top": 0,
+        "right": 720,
+        "bottom": 1280,
+        "width": 720,
+        "height": 1280,
+        "centerX": 360,
+        "centerY": 640
+      },
+      "insideTargetWindow": true,
+      "insideRootBounds": true,
+      "coveringWindows": [
+        {
+          "index": 4,
+          "id": 29,
+          "title": "MiniGameBot Safety Test UI",
+          "type": 1,
+          "typeName": "TYPE_APPLICATION",
+          "active": true,
+          "layer": 0,
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1280,
+            "centerX": 360,
+            "centerY": 640
+          }
+        }
+      ],
+      "nonTargetWindowCovers": [],
+      "hasNonTargetWindowOverlayCoveringPoint": false,
+      "coveringNodeCount": 5,
+      "coveringNodes": [
+        {
+          "shortId": "",
+          "className": "android.widget.FrameLayout",
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1280,
+            "centerX": 360,
+            "centerY": 640
+          },
+          "clickable": false,
+          "enabled": true,
+          "visibleToUser": true,
+          "depth": 0
+        },
+        {
+          "shortId": "",
+          "className": "android.widget.LinearLayout",
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1280,
+            "centerX": 360,
+            "centerY": 640
+          },
+          "clickable": false,
+          "enabled": true,
+          "visibleToUser": true,
+          "depth": 1
+        },
+        {
+          "shortId": "content",
+          "className": "android.widget.FrameLayout",
+          "bounds": {
+            "left": 0,
+            "top": 48,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1232,
+            "centerX": 360,
+            "centerY": 664
+          },
+          "clickable": false,
+          "enabled": true,
+          "visibleToUser": true,
+          "depth": 2
+        },
+        {
+          "shortId": "",
+          "className": "android.widget.LinearLayout",
+          "bounds": {
+            "left": 0,
+            "top": 48,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1232,
+            "centerX": 360,
+            "centerY": 664
+          },
+          "clickable": false,
+          "enabled": true,
+          "visibleToUser": true,
+          "depth": 3
+        },
+        {
+          "shortId": "tvGestureStats",
+          "className": "android.widget.TextView",
+          "bounds": {
+            "left": 48,
+            "top": 952,
+            "right": 672,
+            "bottom": 1052,
+            "width": 624,
+            "height": 100,
+            "centerX": 360,
+            "centerY": 1002
+          },
+          "clickable": false,
+          "enabled": true,
+          "visibleToUser": true,
+          "depth": 4
+        }
+      ],
+      "deepestNode": {
+        "shortId": "tvGestureStats",
+        "className": "android.widget.TextView",
+        "text": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "bounds": {
+          "left": 48,
+          "top": 952,
+          "right": 672,
+          "bottom": 1052,
+          "width": 624,
+          "height": 100,
+          "centerX": 360,
+          "centerY": 1002
+        },
+        "clickable": false,
+        "enabled": true,
+        "visibleToUser": true,
+        "depth": 4
+      },
+      "clickableCoveringNodes": [],
+      "anyClickableCoveringPoint": false,
+      "inDedicatedInputPad": false,
+      "hitRegionClassification": "NON_CLICKABLE_NODE"
+    },
+    "actionsStatusBefore": {
+      "backendName": "accessibility",
+      "backendState": "BACKEND_IDLE",
+      "idle": true,
+      "inFlight": null,
+      "queueLength": 0,
+      "blockedByPending": false,
+      "underlyingSettled": null,
+      "counters": {
+        "enqueued": 0,
+        "started": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "timedOutQueued": 0,
+        "timedOutInFlight": 0,
+        "lateSettled": 0,
+        "targetEffectConfirmed": 0
+      },
+      "lastAction": null
+    },
+    "actionsStatusCheck": {
+      "passed": true,
+      "total": 16,
+      "passCount": 16,
+      "failures": []
+    },
+    "modules": {
+      "actionsExpectedSha256": "b28201ab6ac51bc3895a9d3bcd7ca5f259de7709536bb0ae7d1f5433bca5ffea",
+      "actionsActualSha256": "b28201ab6ac51bc3895a9d3bcd7ca5f259de7709536bb0ae7d1f5433bca5ffea",
+      "actionsHashMatches": true,
+      "actionsPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/platform/actions.js",
+      "deviceExpectedSha256": "1c2e5e7889147c19e73cb1bc8ffa62030365e6f2f994ee67781e962084bfc920",
+      "deviceActualSha256": "1c2e5e7889147c19e73cb1bc8ffa62030365e6f2f994ee67781e962084bfc920",
+      "deviceHashMatches": true,
+      "devicePath": "/storage/emulated/0/botjs/mcp/MiniGameBot/platform/device.js"
+    },
+    "factory": {
+      "createActionsType": "function",
+      "callStyle": "createActions()",
+      "argumentCount": 0,
+      "backendInjected": false,
+      "created": true,
+      "backendName": "accessibility",
+      "clickType": "function"
+    },
+    "deviceInfo": {
+      "ok": true,
+      "capturedAt": "2026-12-29T11:53:52.255Z",
+      "source": "botjs:device",
+      "screen": {
+        "width": 720,
+        "height": 1280,
+        "orientation": "portrait",
+        "aspectRatio": 0.5625,
+        "density": 2,
+        "densityDpi": 320,
+        "scaledDensity": 2,
+        "rotationDegrees": null,
+        "rotationNote": "Bot.js device module does not expose rotation degrees; orientation is derived from width/height"
+      },
+      "device": {
+        "brand": "Samsung",
+        "model": "SM-A5260",
+        "productName": "a52xq",
+        "device": "a52xq",
+        "board": "SM-A5260",
+        "androidRelease": "12",
+        "sdkInt": 32,
+        "sdkName": "unknown"
+      },
+      "missing": [
+        "screen.rotationDegrees"
+      ],
+      "warnings": [],
+      "errors": []
+    }
+  },
+  "calls": {
+    "T1": {
+      "id": "T1",
+      "mode": "official_accessibility_click",
+      "coordinate": {
+        "x": 360,
+        "y": 240
+      },
+      "requested": {
+        "x": 360,
+        "y": 240,
+        "argumentsPassed": 2,
+        "timeoutMsPassedToOfficialApi": false
+      },
+      "promise": {
+        "finalStatus": "RESOLVED",
+        "rawResultType": "boolean",
+        "rawResult": true,
+        "rawResultOk": null,
+        "rawResultValue": true,
+        "exception": null,
+        "durationMs": 201,
+        "startedAt": "2026-12-29T11:53:52.569Z",
+        "returnedAt": "2026-12-29T11:53:52.770Z",
+        "watchdogMs": 5000,
+        "settledAtWatchdog": true
+      },
+      "classification": {
+        "apiCall": "API_CALL_RESOLVED",
+        "backendLayer": null,
+        "backendLayerSource": "Bot.js official accessibility.click(x,y) returns only the Promise boolean; no backendCompletionStatus field exists",
+        "apiResultTargetEffectStatus": null,
+        "observedTargetEffectStatus": "TARGET_EFFECT_NOT_OBSERVED",
+        "observedTargetEffectSummary": "All tracked UI state fields remained identical to pre-call state across the observation window (no CLICK_COUNT increase, lastEvent unchanged)"
+      },
+      "targetObservation": {
+        "preClickCount": 0,
+        "preLastEvent": "NONE",
+        "postClickCount": 0,
+        "postLastEvent": "NONE",
+        "clickCountChange": 0,
+        "allOtherStatsZeroAtPre": true,
+        "allOtherStatsZeroAtPost": true,
+        "observationSnapshots": 13,
+        "observationDurationMs": 3107,
+        "observationWindowMs": 3000,
+        "observationIntervalMs": 250,
+        "firstSnapshotOffsetMs": 20,
+        "lastSnapshotOffsetMs": 3006,
+        "allSnapshotsOk": true,
+        "diffSnapshotCount": 0,
+        "everChanged": false,
+        "everExpectedButtonEffect": false
+      },
+      "actionsStatus": {
+        "before": {
+          "backendName": "accessibility",
+          "backendState": "BACKEND_IDLE",
+          "idle": true,
+          "inFlight": null,
+          "queueLength": 0,
+          "blockedByPending": false,
+          "underlyingSettled": null,
+          "counters": {
+            "enqueued": 0,
+            "started": 0,
+            "succeeded": 0,
+            "failed": 0,
+            "timedOutQueued": 0,
+            "timedOutInFlight": 0,
+            "lateSettled": 0,
+            "targetEffectConfirmed": 0
+          },
+          "lastAction": null
+        },
+        "afterCall": {
+          "backendName": "accessibility",
+          "backendState": "BACKEND_IDLE",
+          "idle": true,
+          "inFlight": null,
+          "queueLength": 0,
+          "blockedByPending": false,
+          "underlyingSettled": null,
+          "counters": {
+            "enqueued": 0,
+            "started": 0,
+            "succeeded": 0,
+            "failed": 0,
+            "timedOutQueued": 0,
+            "timedOutInFlight": 0,
+            "lateSettled": 0,
+            "targetEffectConfirmed": 0
+          },
+          "lastAction": null
+        },
+        "beforeCallCheckPassed": null,
+        "afterCallCheck": null,
+        "afterObservation": {
+          "backendName": "accessibility",
+          "backendState": "BACKEND_IDLE",
+          "idle": true,
+          "inFlight": null,
+          "queueLength": 0,
+          "blockedByPending": false,
+          "underlyingSettled": null,
+          "counters": {
+            "enqueued": 0,
+            "started": 0,
+            "succeeded": 0,
+            "failed": 0,
+            "timedOutQueued": 0,
+            "timedOutInFlight": 0,
+            "lateSettled": 0,
+            "targetEffectConfirmed": 0
+          },
+          "lastAction": null
+        },
+        "afterCallForegroundProxy": {
+          "packageName": "org.minigamebot.testui",
+          "windowId": 29,
+          "className": "android.widget.FrameLayout",
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1280,
+            "centerX": 360,
+            "centerY": 640
+          }
+        }
+      }
+    },
+    "T2": {
+      "id": "T2",
+      "mode": "actions_click_same_coordinate",
+      "coordinate": {
+        "x": 360,
+        "y": 240
+      },
+      "requested": {
+        "x": 360,
+        "y": 240,
+        "timeoutMs": 5000
+      },
+      "promise": {
+        "finalStatus": "RESOLVED",
+        "rawResultType": "object",
+        "rawResult": {
+          "ok": true,
+          "actionId": 1,
+          "kind": "tap",
+          "result": true,
+          "backendCompletionStatus": "BACKEND_COMPLETED",
+          "targetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+          "startedAt": "2026-12-29T11:53:55.971Z",
+          "completedAt": "2026-12-29T11:53:56.151Z",
+          "queueWaitMs": 1.5836890004575253,
+          "backendDurationMs": 179.97601599991322,
+          "totalDurationMs": 181.55970500037074,
+          "screen": {
+            "width": 720,
+            "height": 1280,
+            "orientation": "portrait"
+          },
+          "request": {
+            "kind": "tap",
+            "x": 360,
+            "y": 240
+          }
+        },
+        "rawResultOk": true,
+        "rawResultValue": true,
+        "exception": null,
+        "durationMs": 194,
+        "startedAt": "2026-12-29T11:53:55.966Z",
+        "returnedAt": "2026-12-29T11:53:56.160Z",
+        "watchdogMs": 8000,
+        "settledAtWatchdog": true
+      },
+      "classification": {
+        "apiCall": "API_CALL_RESOLVED",
+        "backendLayer": "BACKEND_COMPLETED",
+        "backendLayerSource": "result.backendCompletionStatus",
+        "apiResultTargetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+        "observedTargetEffectStatus": "TARGET_EFFECT_NOT_OBSERVED",
+        "observedTargetEffectSummary": "All tracked UI state fields remained identical to pre-call state across the observation window (no CLICK_COUNT increase, lastEvent unchanged)"
+      },
+      "targetObservation": {
+        "preClickCount": 0,
+        "preLastEvent": "NONE",
+        "postClickCount": 0,
+        "postLastEvent": "NONE",
+        "clickCountChange": 0,
+        "allOtherStatsZeroAtPre": true,
+        "allOtherStatsZeroAtPost": true,
+        "observationSnapshots": 13,
+        "observationDurationMs": 3064,
+        "observationWindowMs": 3000,
+        "observationIntervalMs": 250,
+        "firstSnapshotOffsetMs": 29,
+        "lastSnapshotOffsetMs": 3005,
+        "allSnapshotsOk": true,
+        "diffSnapshotCount": 0,
+        "everChanged": false,
+        "everExpectedButtonEffect": false
+      },
+      "actionsStatus": {
+        "before": {
+          "backendName": "accessibility",
+          "backendState": "BACKEND_IDLE",
+          "idle": true,
+          "inFlight": null,
+          "queueLength": 0,
+          "blockedByPending": false,
+          "underlyingSettled": null,
+          "counters": {
+            "enqueued": 0,
+            "started": 0,
+            "succeeded": 0,
+            "failed": 0,
+            "timedOutQueued": 0,
+            "timedOutInFlight": 0,
+            "lateSettled": 0,
+            "targetEffectConfirmed": 0
+          },
+          "lastAction": null
+        },
+        "afterCall": {
+          "backendName": "accessibility",
+          "backendState": "BACKEND_IDLE",
+          "idle": true,
+          "inFlight": null,
+          "queueLength": 0,
+          "blockedByPending": false,
+          "underlyingSettled": null,
+          "counters": {
+            "enqueued": 1,
+            "started": 1,
+            "succeeded": 1,
+            "failed": 0,
+            "timedOutQueued": 0,
+            "timedOutInFlight": 0,
+            "lateSettled": 0,
+            "targetEffectConfirmed": 0
+          },
+          "lastAction": {
+            "actionId": 1,
+            "kind": "tap",
+            "outcome": "resolved_true",
+            "backendCompletionStatus": "BACKEND_COMPLETED",
+            "targetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+            "code": null,
+            "error": null
+          }
+        },
+        "beforeCallCheckPassed": true,
+        "afterCallCheck": {
+          "passed": true,
+          "checks": [
+            {
+              "check": "backendState_BACKEND_IDLE",
+              "result": "PASS",
+              "actual": "BACKEND_IDLE"
+            },
+            {
+              "check": "idle_true",
+              "result": "PASS",
+              "actual": true
+            },
+            {
+              "check": "status_inFlight_null",
+              "result": "PASS",
+              "actual": null,
+              "actualType": "null"
+            },
+            {
+              "check": "queueLength_0",
+              "result": "PASS",
+              "actual": 0
+            },
+            {
+              "check": "blockedByPending_false",
+              "result": "PASS",
+              "actual": false
+            },
+            {
+              "check": "underlyingSettled_null",
+              "result": "PASS",
+              "actual": null
+            },
+            {
+              "check": "enqueued_matches",
+              "result": "PASS",
+              "actual": 1
+            },
+            {
+              "check": "started_matches",
+              "result": "PASS",
+              "actual": 1
+            },
+            {
+              "check": "succeeded_matches",
+              "result": "PASS",
+              "actual": 1
+            },
+            {
+              "check": "failed_0",
+              "result": "PASS",
+              "actual": 0
+            },
+            {
+              "check": "timedOutQueued_0",
+              "result": "PASS",
+              "actual": 0
+            },
+            {
+              "check": "timedOutInFlight_0",
+              "result": "PASS",
+              "actual": 0
+            },
+            {
+              "check": "lateSettled_0",
+              "result": "PASS",
+              "actual": 0
+            },
+            {
+              "check": "targetEffectConfirmed_0",
+              "result": "PASS",
+              "actual": 0
+            },
+            {
+              "check": "lastAction_resolved_true",
+              "result": "PASS",
+              "actual": "resolved_true"
+            },
+            {
+              "check": "lastAction_backendCompleted",
+              "result": "PASS",
+              "actual": "BACKEND_COMPLETED"
+            },
+            {
+              "check": "lastAction_targetEffectUnverified",
+              "result": "PASS",
+              "actual": "TARGET_EFFECT_UNVERIFIED"
+            }
+          ]
+        },
+        "afterObservation": {
+          "backendName": "accessibility",
+          "backendState": "BACKEND_IDLE",
+          "idle": true,
+          "inFlight": null,
+          "queueLength": 0,
+          "blockedByPending": false,
+          "underlyingSettled": null,
+          "counters": {
+            "enqueued": 1,
+            "started": 1,
+            "succeeded": 1,
+            "failed": 0,
+            "timedOutQueued": 0,
+            "timedOutInFlight": 0,
+            "lateSettled": 0,
+            "targetEffectConfirmed": 0
+          },
+          "lastAction": {
+            "actionId": 1,
+            "kind": "tap",
+            "outcome": "resolved_true",
+            "backendCompletionStatus": "BACKEND_COMPLETED",
+            "targetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+            "code": null,
+            "error": null
+          }
+        },
+        "afterCallForegroundProxy": {
+          "packageName": "org.minigamebot.testui",
+          "windowId": 29,
+          "className": "android.widget.FrameLayout",
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1280,
+            "centerX": 360,
+            "centerY": 640
+          }
+        }
+      }
+    },
+    "T3": {
+      "id": "T3",
+      "mode": "actions_click_second_point",
+      "coordinate": {
+        "x": 497,
+        "y": 954
+      },
+      "requested": {
+        "x": 497,
+        "y": 954,
+        "timeoutMs": 5000
+      },
+      "promise": {
+        "finalStatus": "RESOLVED",
+        "rawResultType": "object",
+        "rawResult": {
+          "ok": true,
+          "actionId": 2,
+          "kind": "tap",
+          "result": true,
+          "backendCompletionStatus": "BACKEND_COMPLETED",
+          "targetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+          "startedAt": "2026-12-29T11:53:59.306Z",
+          "completedAt": "2026-12-29T11:53:59.477Z",
+          "queueWaitMs": 0.6261609978973866,
+          "backendDurationMs": 169.9919010028243,
+          "totalDurationMs": 170.6180620007217,
+          "screen": {
+            "width": 720,
+            "height": 1280,
+            "orientation": "portrait"
+          },
+          "request": {
+            "kind": "tap",
+            "x": 497,
+            "y": 954
+          }
+        },
+        "rawResultOk": true,
+        "rawResultValue": true,
+        "exception": null,
+        "durationMs": 174,
+        "startedAt": "2026-12-29T11:53:59.305Z",
+        "returnedAt": "2026-12-29T11:53:59.479Z",
+        "watchdogMs": 8000,
+        "settledAtWatchdog": true
+      },
+      "classification": {
+        "apiCall": "API_CALL_RESOLVED",
+        "backendLayer": "BACKEND_COMPLETED",
+        "backendLayerSource": "result.backendCompletionStatus",
+        "apiResultTargetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+        "observedTargetEffectStatus": "TARGET_EFFECT_NOT_OBSERVED",
+        "observedTargetEffectSummary": "No tracked UI state change observed; expected for non-clickable hit region"
+      },
+      "targetObservation": {
+        "preClickCount": 0,
+        "preLastEvent": "NONE",
+        "postClickCount": 0,
+        "postLastEvent": "NONE",
+        "clickCountChange": 0,
+        "allOtherStatsZeroAtPre": true,
+        "allOtherStatsZeroAtPost": true,
+        "observationSnapshots": 13,
+        "observationDurationMs": 3102,
+        "observationWindowMs": 3000,
+        "observationIntervalMs": 250,
+        "firstSnapshotOffsetMs": 28,
+        "lastSnapshotOffsetMs": 3009,
+        "allSnapshotsOk": true,
+        "diffSnapshotCount": 0,
+        "everChanged": false,
+        "everExpectedButtonEffect": false
+      },
+      "actionsStatus": {
+        "before": {
+          "backendName": "accessibility",
+          "backendState": "BACKEND_IDLE",
+          "idle": true,
+          "inFlight": null,
+          "queueLength": 0,
+          "blockedByPending": false,
+          "underlyingSettled": null,
+          "counters": {
+            "enqueued": 1,
+            "started": 1,
+            "succeeded": 1,
+            "failed": 0,
+            "timedOutQueued": 0,
+            "timedOutInFlight": 0,
+            "lateSettled": 0,
+            "targetEffectConfirmed": 0
+          },
+          "lastAction": {
+            "actionId": 1,
+            "kind": "tap",
+            "outcome": "resolved_true",
+            "backendCompletionStatus": "BACKEND_COMPLETED",
+            "targetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+            "code": null,
+            "error": null
+          }
+        },
+        "afterCall": {
+          "backendName": "accessibility",
+          "backendState": "BACKEND_IDLE",
+          "idle": true,
+          "inFlight": null,
+          "queueLength": 0,
+          "blockedByPending": false,
+          "underlyingSettled": null,
+          "counters": {
+            "enqueued": 2,
+            "started": 2,
+            "succeeded": 2,
+            "failed": 0,
+            "timedOutQueued": 0,
+            "timedOutInFlight": 0,
+            "lateSettled": 0,
+            "targetEffectConfirmed": 0
+          },
+          "lastAction": {
+            "actionId": 2,
+            "kind": "tap",
+            "outcome": "resolved_true",
+            "backendCompletionStatus": "BACKEND_COMPLETED",
+            "targetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+            "code": null,
+            "error": null
+          }
+        },
+        "beforeCallCheckPassed": true,
+        "afterCallCheck": {
+          "passed": true,
+          "checks": [
+            {
+              "check": "backendState_BACKEND_IDLE",
+              "result": "PASS",
+              "actual": "BACKEND_IDLE"
+            },
+            {
+              "check": "idle_true",
+              "result": "PASS",
+              "actual": true
+            },
+            {
+              "check": "status_inFlight_null",
+              "result": "PASS",
+              "actual": null,
+              "actualType": "null"
+            },
+            {
+              "check": "queueLength_0",
+              "result": "PASS",
+              "actual": 0
+            },
+            {
+              "check": "blockedByPending_false",
+              "result": "PASS",
+              "actual": false
+            },
+            {
+              "check": "underlyingSettled_null",
+              "result": "PASS",
+              "actual": null
+            },
+            {
+              "check": "enqueued_matches",
+              "result": "PASS",
+              "actual": 2
+            },
+            {
+              "check": "started_matches",
+              "result": "PASS",
+              "actual": 2
+            },
+            {
+              "check": "succeeded_matches",
+              "result": "PASS",
+              "actual": 2
+            },
+            {
+              "check": "failed_0",
+              "result": "PASS",
+              "actual": 0
+            },
+            {
+              "check": "timedOutQueued_0",
+              "result": "PASS",
+              "actual": 0
+            },
+            {
+              "check": "timedOutInFlight_0",
+              "result": "PASS",
+              "actual": 0
+            },
+            {
+              "check": "lateSettled_0",
+              "result": "PASS",
+              "actual": 0
+            },
+            {
+              "check": "targetEffectConfirmed_0",
+              "result": "PASS",
+              "actual": 0
+            },
+            {
+              "check": "lastAction_resolved_true",
+              "result": "PASS",
+              "actual": "resolved_true"
+            },
+            {
+              "check": "lastAction_backendCompleted",
+              "result": "PASS",
+              "actual": "BACKEND_COMPLETED"
+            },
+            {
+              "check": "lastAction_targetEffectUnverified",
+              "result": "PASS",
+              "actual": "TARGET_EFFECT_UNVERIFIED"
+            }
+          ]
+        },
+        "afterObservation": {
+          "backendName": "accessibility",
+          "backendState": "BACKEND_IDLE",
+          "idle": true,
+          "inFlight": null,
+          "queueLength": 0,
+          "blockedByPending": false,
+          "underlyingSettled": null,
+          "counters": {
+            "enqueued": 2,
+            "started": 2,
+            "succeeded": 2,
+            "failed": 0,
+            "timedOutQueued": 0,
+            "timedOutInFlight": 0,
+            "lateSettled": 0,
+            "targetEffectConfirmed": 0
+          },
+          "lastAction": {
+            "actionId": 2,
+            "kind": "tap",
+            "outcome": "resolved_true",
+            "backendCompletionStatus": "BACKEND_COMPLETED",
+            "targetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+            "code": null,
+            "error": null
+          }
+        },
+        "afterCallForegroundProxy": {
+          "packageName": "org.minigamebot.testui",
+          "windowId": 29,
+          "className": "android.widget.FrameLayout",
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1280,
+            "centerX": 360,
+            "centerY": 640
+          }
+        }
+      }
+    }
+  },
+  "sameCoordinateComparison": {
+    "coordinate": {
+      "x": 360,
+      "y": 240
+    },
+    "target": "btnClick",
+    "targetExpectedEffect": "CLICK_COUNT +1, lastEvent=CLICK",
+    "t1PromiseStatus": "RESOLVED",
+    "t1RawResult": true,
+    "t1DurationMs": 201,
+    "t1ObservedTargetEffect": "TARGET_EFFECT_NOT_OBSERVED",
+    "t1ActionsCounters": {
+      "enqueued": 0,
+      "started": 0,
+      "succeeded": 0,
+      "failed": 0,
+      "timedOutQueued": 0,
+      "timedOutInFlight": 0,
+      "lateSettled": 0,
+      "targetEffectConfirmed": 0
+    },
+    "t2PromiseStatus": "RESOLVED",
+    "t2RawResult": true,
+    "t2RawResultOk": true,
+    "t2DurationMs": 194,
+    "t2BackendDurationMs": 179.97601599991322,
+    "t2BackendCompletionStatus": "BACKEND_COMPLETED",
+    "t2ObservedTargetEffect": "TARGET_EFFECT_NOT_OBSERVED",
+    "t2ActionsCounters": {
+      "enqueued": 1,
+      "started": 1,
+      "succeeded": 1,
+      "failed": 0,
+      "timedOutQueued": 0,
+      "timedOutInFlight": 0,
+      "lateSettled": 0,
+      "targetEffectConfirmed": 0
+    },
+    "sameRawReturnValue": true,
+    "sameObservedTargetEffect": true,
+    "bothObservedNoTargetEffect": true,
+    "uiStateAfterT1EqualsPreT2": true
+  },
+  "t3HitAnalysis": {
+    "x": 497,
+    "y": 954,
+    "targetWindowId": 29,
+    "targetWindowTitle": "MiniGameBot Safety Test UI",
+    "targetWindowBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 720,
+      "bottom": 1280,
+      "width": 720,
+      "height": 1280,
+      "centerX": 360,
+      "centerY": 640
+    },
+    "targetWindowLayer": 0,
+    "rootPackageName": "org.minigamebot.testui",
+    "rootWindowId": 29,
+    "rootBounds": {
+      "left": 0,
+      "top": 0,
+      "right": 720,
+      "bottom": 1280,
+      "width": 720,
+      "height": 1280,
+      "centerX": 360,
+      "centerY": 640
+    },
+    "insideTargetWindow": true,
+    "insideRootBounds": true,
+    "coveringWindows": [
+      {
+        "index": 4,
+        "id": 29,
+        "title": "MiniGameBot Safety Test UI",
+        "type": 1,
+        "typeName": "TYPE_APPLICATION",
+        "active": true,
+        "layer": 0,
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        }
+      }
+    ],
+    "nonTargetWindowCovers": [],
+    "hasNonTargetWindowOverlayCoveringPoint": false,
+    "coveringNodeCount": 5,
+    "coveringNodes": [
+      {
+        "shortId": "",
+        "className": "android.widget.FrameLayout",
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        },
+        "clickable": false,
+        "enabled": true,
+        "visibleToUser": true,
+        "depth": 0
+      },
+      {
+        "shortId": "",
+        "className": "android.widget.LinearLayout",
+        "bounds": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        },
+        "clickable": false,
+        "enabled": true,
+        "visibleToUser": true,
+        "depth": 1
+      },
+      {
+        "shortId": "content",
+        "className": "android.widget.FrameLayout",
+        "bounds": {
+          "left": 0,
+          "top": 48,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1232,
+          "centerX": 360,
+          "centerY": 664
+        },
+        "clickable": false,
+        "enabled": true,
+        "visibleToUser": true,
+        "depth": 2
+      },
+      {
+        "shortId": "",
+        "className": "android.widget.LinearLayout",
+        "bounds": {
+          "left": 0,
+          "top": 48,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1232,
+          "centerX": 360,
+          "centerY": 664
+        },
+        "clickable": false,
+        "enabled": true,
+        "visibleToUser": true,
+        "depth": 3
+      },
+      {
+        "shortId": "tvGestureStats",
+        "className": "android.widget.TextView",
+        "bounds": {
+          "left": 48,
+          "top": 952,
+          "right": 672,
+          "bottom": 1052,
+          "width": 624,
+          "height": 100,
+          "centerX": 360,
+          "centerY": 1002
+        },
+        "clickable": false,
+        "enabled": true,
+        "visibleToUser": true,
+        "depth": 4
+      }
+    ],
+    "deepestNode": {
+      "shortId": "tvGestureStats",
+      "className": "android.widget.TextView",
+      "text": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+      "bounds": {
+        "left": 48,
+        "top": 952,
+        "right": 672,
+        "bottom": 1052,
+        "width": 624,
+        "height": 100,
+        "centerX": 360,
+        "centerY": 1002
+      },
+      "clickable": false,
+      "enabled": true,
+      "visibleToUser": true,
+      "depth": 4
+    },
+    "clickableCoveringNodes": [],
+    "anyClickableCoveringPoint": false,
+    "inDedicatedInputPad": false,
+    "hitRegionClassification": "NON_CLICKABLE_NODE"
+  },
+  "t3PreGate": {
+    "attempted": true,
+    "passed": true,
+    "failures": [
+      {
+        "check": "snapshot_ok",
+        "result": "PASS",
+        "actual": []
+      },
+      {
+        "check": "root_package_testui",
+        "result": "PASS",
+        "actual": "org.minigamebot.testui"
+      },
+      {
+        "check": "target_window_unique_active",
+        "result": "PASS",
+        "actual": {
+          "index": 4,
+          "id": 29,
+          "title": "MiniGameBot Safety Test UI",
+          "type": 1,
+          "typeName": "TYPE_APPLICATION",
+          "active": true,
+          "layer": 0,
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1280,
+            "centerX": 360,
+            "centerY": 640
+          }
+        }
+      },
+      {
+        "check": "screen_720_1280_portrait_320",
+        "result": "PASS",
+        "actual": {
+          "width": 720,
+          "height": 1280,
+          "orientation": "portrait",
+          "aspectRatio": 0.5625,
+          "density": 2,
+          "densityDpi": 320,
+          "scaledDensity": 2,
+          "rotationDegrees": null,
+          "rotationNote": "Bot.js device module does not expose rotation degrees; orientation is derived from width/height"
+        }
+      },
+      {
+        "check": "point_inside_target_window",
+        "result": "PASS",
+        "actual": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        }
+      },
+      {
+        "check": "point_inside_root_bounds",
+        "result": "PASS",
+        "actual": {
+          "left": 0,
+          "top": 0,
+          "right": 720,
+          "bottom": 1280,
+          "width": 720,
+          "height": 1280,
+          "centerX": 360,
+          "centerY": 640
+        }
+      },
+      {
+        "check": "no_non_target_window_covering_point",
+        "result": "PASS",
+        "actual": [
+          {
+            "index": 4,
+            "id": 29,
+            "title": "MiniGameBot Safety Test UI",
+            "type": 1,
+            "typeName": "TYPE_APPLICATION",
+            "active": true,
+            "layer": 0,
+            "bounds": {
+              "left": 0,
+              "top": 0,
+              "right": 720,
+              "bottom": 1280,
+              "width": 720,
+              "height": 1280,
+              "centerX": 360,
+              "centerY": 640
+            }
+          }
+        ]
+      },
+      {
+        "check": "point_not_in_system_status_bar",
+        "result": "PASS",
+        "actual": {
+          "y": 954,
+          "status_bar_bottom": 48
+        }
+      }
+    ],
+    "snapshotOk": true,
+    "snapshotErrors": [],
+    "screenInfo": {
+      "ok": true,
+      "capturedAt": "2026-12-29T11:53:59.288Z",
+      "source": "botjs:device",
+      "screen": {
+        "width": 720,
+        "height": 1280,
+        "orientation": "portrait",
+        "aspectRatio": 0.5625,
+        "density": 2,
+        "densityDpi": 320,
+        "scaledDensity": 2,
+        "rotationDegrees": null,
+        "rotationNote": "Bot.js device module does not expose rotation degrees; orientation is derived from width/height"
+      },
+      "device": {
+        "brand": "Samsung",
+        "model": "SM-A5260",
+        "productName": "a52xq",
+        "device": "a52xq",
+        "board": "SM-A5260",
+        "androidRelease": "12",
+        "sdkInt": 32,
+        "sdkName": "unknown"
+      },
+      "missing": [
+        "screen.rotationDegrees"
+      ],
+      "warnings": [],
+      "errors": []
+    },
+    "foregroundAccessibilityProxy": {
+      "packageName": "org.minigamebot.testui",
+      "windowId": 29,
+      "className": "android.widget.FrameLayout"
+    },
+    "targetWindow": {
+      "id": 29,
+      "title": "MiniGameBot Safety Test UI",
+      "active": true,
+      "bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 720,
+        "bottom": 1280,
+        "width": 720,
+        "height": 1280,
+        "centerX": 360,
+        "centerY": 640
+      }
+    },
+    "hit": {
+      "x": 497,
+      "y": 954,
+      "targetWindowId": 29,
+      "targetWindowTitle": "MiniGameBot Safety Test UI",
+      "targetWindowBounds": {
+        "left": 0,
+        "top": 0,
+        "right": 720,
+        "bottom": 1280,
+        "width": 720,
+        "height": 1280,
+        "centerX": 360,
+        "centerY": 640
+      },
+      "targetWindowLayer": 0,
+      "rootPackageName": "org.minigamebot.testui",
+      "rootWindowId": 29,
+      "rootBounds": {
+        "left": 0,
+        "top": 0,
+        "right": 720,
+        "bottom": 1280,
+        "width": 720,
+        "height": 1280,
+        "centerX": 360,
+        "centerY": 640
+      },
+      "insideTargetWindow": true,
+      "insideRootBounds": true,
+      "coveringWindows": [
+        {
+          "index": 4,
+          "id": 29,
+          "title": "MiniGameBot Safety Test UI",
+          "type": 1,
+          "typeName": "TYPE_APPLICATION",
+          "active": true,
+          "layer": 0,
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1280,
+            "centerX": 360,
+            "centerY": 640
+          }
+        }
+      ],
+      "nonTargetWindowCovers": [],
+      "hasNonTargetWindowOverlayCoveringPoint": false,
+      "coveringNodeCount": 5,
+      "coveringNodes": [
+        {
+          "shortId": "",
+          "className": "android.widget.FrameLayout",
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1280,
+            "centerX": 360,
+            "centerY": 640
+          },
+          "clickable": false,
+          "enabled": true,
+          "visibleToUser": true,
+          "depth": 0
+        },
+        {
+          "shortId": "",
+          "className": "android.widget.LinearLayout",
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1280,
+            "centerX": 360,
+            "centerY": 640
+          },
+          "clickable": false,
+          "enabled": true,
+          "visibleToUser": true,
+          "depth": 1
+        },
+        {
+          "shortId": "content",
+          "className": "android.widget.FrameLayout",
+          "bounds": {
+            "left": 0,
+            "top": 48,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1232,
+            "centerX": 360,
+            "centerY": 664
+          },
+          "clickable": false,
+          "enabled": true,
+          "visibleToUser": true,
+          "depth": 2
+        },
+        {
+          "shortId": "",
+          "className": "android.widget.LinearLayout",
+          "bounds": {
+            "left": 0,
+            "top": 48,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1232,
+            "centerX": 360,
+            "centerY": 664
+          },
+          "clickable": false,
+          "enabled": true,
+          "visibleToUser": true,
+          "depth": 3
+        },
+        {
+          "shortId": "tvGestureStats",
+          "className": "android.widget.TextView",
+          "bounds": {
+            "left": 48,
+            "top": 952,
+            "right": 672,
+            "bottom": 1052,
+            "width": 624,
+            "height": 100,
+            "centerX": 360,
+            "centerY": 1002
+          },
+          "clickable": false,
+          "enabled": true,
+          "visibleToUser": true,
+          "depth": 4
+        }
+      ],
+      "deepestNode": {
+        "shortId": "tvGestureStats",
+        "className": "android.widget.TextView",
+        "text": "STROKES=0 MULTIPTR=0 DOWN_COUNT=0 UP_COUNT=0 GESTURE_CANCEL_COUNT=0 LAST_DURATION_MS=0 LAST_SAMPLES=0 LAST_MAX_POINTERS=0 LAST_START=0,0 LAST_END=0,0",
+        "bounds": {
+          "left": 48,
+          "top": 952,
+          "right": 672,
+          "bottom": 1052,
+          "width": 624,
+          "height": 100,
+          "centerX": 360,
+          "centerY": 1002
+        },
+        "clickable": false,
+        "enabled": true,
+        "visibleToUser": true,
+        "depth": 4
+      },
+      "clickableCoveringNodes": [],
+      "anyClickableCoveringPoint": false,
+      "inDedicatedInputPad": false,
+      "hitRegionClassification": "NON_CLICKABLE_NODE"
+    },
+    "actionsStatusBefore": {
+      "backendName": "accessibility",
+      "clockSource": "process.hrtime.bigint",
+      "backendState": "BACKEND_IDLE",
+      "backendElapsedMs": null,
+      "stuckThresholdMs": 30000,
+      "stuckDiagnosed": false,
+      "idle": true,
+      "inFlight": null,
+      "queueLength": 0,
+      "blockedByPending": false,
+      "blockedForMs": null,
+      "underlyingSettled": null,
+      "cancelRequested": false,
+      "cancelConfirmed": false,
+      "counters": {
+        "enqueued": 1,
+        "started": 1,
+        "succeeded": 1,
+        "failed": 0,
+        "timedOutQueued": 0,
+        "timedOutInFlight": 0,
+        "lateSettled": 0,
+        "targetEffectConfirmed": 0
+      },
+      "lastAction": {
+        "actionId": 1,
+        "kind": "tap",
+        "outcome": "resolved_true",
+        "backendCompletionStatus": "BACKEND_COMPLETED",
+        "targetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+        "code": null,
+        "error": null,
+        "enqueuedAt": "2026-12-29T11:53:55.968Z",
+        "startedAt": "2026-12-29T11:53:55.971Z",
+        "finishedAt": "2026-12-29T11:53:56.151Z",
+        "timedOutAt": null,
+        "queueWaitMs": 1.5836890004575253,
+        "backendDurationMs": 179.97601599991322,
+        "totalDurationMs": 181.55970500037074,
+        "backendDispatched": true,
+        "underlyingPending": false,
+        "underlyingSettled": true,
+        "callerTimedOut": false,
+        "cancelRequested": false,
+        "cancelConfirmed": false,
+        "screen": {
+          "width": 720,
+          "height": 1280,
+          "orientation": "portrait"
+        },
+        "request": {
+          "kind": "tap",
+          "x": 360,
+          "y": 240
+        }
+      },
+      "lastLateSettle": null
+    },
+    "actionsStatusBeforeSummary": {
+      "backendName": "accessibility",
+      "backendState": "BACKEND_IDLE",
+      "idle": true,
+      "inFlight": null,
+      "queueLength": 0,
+      "blockedByPending": false,
+      "underlyingSettled": null,
+      "counters": {
+        "enqueued": 1,
+        "started": 1,
+        "succeeded": 1,
+        "failed": 0,
+        "timedOutQueued": 0,
+        "timedOutInFlight": 0,
+        "lateSettled": 0,
+        "targetEffectConfirmed": 0
+      },
+      "lastAction": {
+        "actionId": 1,
+        "kind": "tap",
+        "outcome": "resolved_true",
+        "backendCompletionStatus": "BACKEND_COMPLETED",
+        "targetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+        "code": null,
+        "error": null
+      }
+    },
+    "failedChecks": []
+  },
+  "finalState": {
+    "uiTreeOk": true,
+    "statusText": "lastEvent=NONE | CLICK_COUNT=0 | LONG_COUNT=0 | PRESS_COUNT=0 | PRESS_CANCEL_COUNT=0 | GESTURE_CANCEL_COUNT=0 | STROKES=0 | MULTIPTR=0",
+    "clickCount": 0,
+    "lastEvent": "NONE",
+    "allOtherStatsZero": true,
+    "actionsStatus": {
+      "backendName": "accessibility",
+      "backendState": "BACKEND_IDLE",
+      "idle": true,
+      "inFlight": null,
+      "queueLength": 0,
+      "blockedByPending": false,
+      "underlyingSettled": null,
+      "counters": {
+        "enqueued": 2,
+        "started": 2,
+        "succeeded": 2,
+        "failed": 0,
+        "timedOutQueued": 0,
+        "timedOutInFlight": 0,
+        "lateSettled": 0,
+        "targetEffectConfirmed": 0
+      },
+      "lastAction": {
+        "actionId": 2,
+        "kind": "tap",
+        "outcome": "resolved_true",
+        "backendCompletionStatus": "BACKEND_COMPLETED",
+        "targetEffectStatus": "TARGET_EFFECT_UNVERIFIED",
+        "code": null,
+        "error": null
+      }
+    },
+    "foregroundProxy": {
+      "packageName": "org.minigamebot.testui",
+      "windowId": 29,
+      "className": "android.widget.FrameLayout",
+      "bounds": {
+        "left": 0,
+        "top": 0,
+        "right": 720,
+        "bottom": 1280,
+        "width": 720,
+        "height": 1280,
+        "centerX": 360,
+        "centerY": 640
+      }
+    },
+    "deviceInfo": {
+      "ok": true,
+      "capturedAt": "2026-12-29T11:54:02.640Z",
+      "source": "botjs:device",
+      "screen": {
+        "width": 720,
+        "height": 1280,
+        "orientation": "portrait",
+        "aspectRatio": 0.5625,
+        "density": 2,
+        "densityDpi": 320,
+        "scaledDensity": 2,
+        "rotationDegrees": null,
+        "rotationNote": "Bot.js device module does not expose rotation degrees; orientation is derived from width/height"
+      },
+      "device": {
+        "brand": "Samsung",
+        "model": "SM-A5260",
+        "productName": "a52xq",
+        "device": "a52xq",
+        "board": "SM-A5260",
+        "androidRelease": "12",
+        "sdkInt": 32,
+        "sdkName": "unknown"
+      },
+      "missing": [
+        "screen.rotationDegrees"
+      ],
+      "warnings": [],
+      "errors": []
+    }
+  },
+  "host": {
+    "overallStatus": "COMPLETED",
+    "stopReason": null,
+    "invokedDeviceScript": true,
+    "deviceScriptRunCount": 1,
+    "mcpStatus": "finished",
+    "naturalExit": true,
+    "resultPulled": true,
+    "hostDurationMs": 11922,
+    "checks": {
+      "hostPreflightPassed": true,
+      "deviceScriptPushedAndHashMatched": true,
+      "engineCountBeforeRunZero": true,
+      "invokedExactlyOnce": true,
+      "mcpStatusFinished": true,
+      "naturalExit": true,
+      "resultPulled": true,
+      "deviceExecutionStatus": "ALL_THREE_AUTHORIZED_CALLS_COMPLETED",
+      "postForegroundOk": true,
+      "postScreenOk": true,
+      "postAccessibilitySettingsUnchanged": true,
+      "postOrientationUnchanged": true
+    },
+    "post": {
+      "foregroundIsTestActivity": true,
+      "screenIs720x1280_320_rotation0": true,
+      "accessibilitySettingsUnchanged": true,
+      "orientationUnchanged": true,
+      "focus": [
+        "  mCurrentFocus=Window{873ee9f u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+        "  mFocusedApp=ActivityRecord{41329fd u0 org.minigamebot.testui/.SafetyTestActivity t374}",
+        "    mShowingDream=false mDreamingLockscreen=false"
+      ]
+    }
+  },
+  "safety": {
+    "deviceScriptSafety": {
+      "authorizedClickLimit": 3,
+      "officialAccessibilityClickInvocationCount": 1,
+      "actionsClickInvocationCount": 2,
+      "totalRealClickInvocationCount": 3,
+      "retryAttempted": false,
+      "otherInputApisInvoked": false,
+      "shellInputInvoked": false,
+      "adbInputInvoked": false,
+      "screenshotTaken": false,
+      "mediaProjectionUsed": false,
+      "appSwitchedByScript": false,
+      "settingsModified": false,
+      "engineStopInvoked": false,
+      "productionCodeModifiedByScript": false
+    },
+    "hostSafety": {
+      "adbReadOnlyQueriesOnly": true,
+      "adbInputCommandsUsed": false,
+      "mcpInputCommandsUsed": false,
+      "screenCaptureCalled": false,
+      "screenStateOnlyCalled": true,
+      "mcpEnginesStopCalled": false,
+      "deviceScriptKilled": false,
+      "deviceScriptRetried": false,
+      "settingWritesUsed": false,
+      "testUiBroughtToForegroundAsPreparation": true,
+      "otherAppLaunchedOrSwitched": false,
+      "apkModified": false,
+      "productionCodeModifiedByHost": false,
+      "baselinePlatformModuleDeployedToDeviceOnly": true,
+      "statusHelperDeployedToDeviceOnly": true,
+      "tokenPersistedInEvidence": false
+    },
+    "preparationSafety": {
+      "realClicksDuringPreparation": 0,
+      "officialAccessibilityClickCallsDuringPreparation": 0,
+      "actionsClickCallsDuringPreparation": 0,
+      "shellInputCommandsUsed": false,
+      "screenshotsTaken": false,
+      "settingsModified": false,
+      "apkModified": false,
+      "productionCodeModified": false
+    },
+    "stopConditions": [],
+    "errors": []
+  },
+  "layeredConclusions": {
+    "T1": {
+      "promiseLayer": "API_CALL_RESOLVED (Promise resolved with boolean true after 201ms; watchdog 5000ms not fired)",
+      "backendLayer": "Not exposed by official accessibility.click(x,y); according to Phase 2B.3.7 static audit its boolean true comes from GestureResultCallback.onCompleted, not from target UI click execution.",
+      "targetEffectLayer": "TARGET_EFFECT_NOT_OBSERVED — CLICK_COUNT stayed 0, lastEvent stayed NONE, all other input stats stayed zero across 13 snapshots over >=3s (0 diff snapshots)."
+    },
+    "T2": {
+      "promiseLayer": "API_CALL_RESOLVED (Promise resolved with Actions result object: ok=true, result=true, totalDurationMs=181.56, backendDurationMs=179.98)",
+      "backendLayer": "BACKEND_COMPLETED (result.backendCompletionStatus=BACKEND_COMPLETED; Actions status after call: BACKEND_IDLE, idle=true, inFlight=null, queueLength=0, blockedByPending=false, counters.enqueued/started/succeeded=1, failed=0, targetEffectConfirmed=0; lastAction.outcome=resolved_true).",
+      "targetEffectLayer": "TARGET_EFFECT_NOT_OBSERVED — CLICK_COUNT stayed 0, lastEvent stayed NONE, all other input stats stayed zero across 13 snapshots over >=3s (0 diff snapshots). API result.targetEffectStatus is TARGET_EFFECT_UNVERIFIED by design and is not claimed as target success."
+    },
+    "T3": {
+      "promiseLayer": "API_CALL_RESOLVED (Promise resolved with Actions result object: ok=true, result=true, totalDurationMs=170.62, backendDurationMs=169.99)",
+      "backendLayer": "BACKEND_COMPLETED (result.backendCompletionStatus=BACKEND_COMPLETED; Actions status after call: BACKEND_IDLE, idle=true, inFlight=null, queueLength=0, blockedByPending=false, counters.enqueued/started/succeeded=2, failed=0, targetEffectConfirmed=0; lastAction.outcome=resolved_true).",
+      "targetEffectLayer": "TARGET_EFFECT_NOT_OBSERVED — expected for hit region NON_CLICKABLE_NODE (deepest tvGestureStats, clickable=false, inDedicatedInputPad=false); no tracked UI state change over 13 snapshots over >=3s. No UI change here does NOT mean backend failure."
+    }
+  },
+  "keyJudgment": {
+    "matrixRow": "T1 normal return + T2 normal return; both return true with no UI change",
+    "sameCoordinateBehavior": "SAME: official accessibility.click(360,240) and Actions actions.click(360,240,{timeoutMs:5000}) both resolved true; both produced TARGET_EFFECT_NOT_OBSERVED at (360,240).",
+    "actionsWrapperAttribution": "NOT_SUPPORTED by this experiment: if the issue were specific to Actions wrapper/queue/Promise conversion, official API and Actions would differ; they did not.",
+    "rootCauseStatus": "UNKNOWN. This test narrows the investigation from Actions wrapper toward the underlying system gesture dispatch / target UI delivery path, but does not identify the exact system/framework cause.",
+    "t3Interpretation": "Actions backend completed normally at (497,954) as well. The coordinate lies inside the target app window and inside non-clickable tvGestureStats (bounds 48,952-672,1052), not the gesture pad (bottom=952) and not a system/other-app window. UI unchanged is consistent with non-clickable hit region and does not indicate backend failure."
+  },
+  "nextStageInputs": {
+    "deviceTestApprovedByThisReport": false,
+    "notes": [
+      "Do not implement root_automator2 or change production code based on this report alone.",
+      "If architect authorizes further investigation, focus on why dispatchGesture onCompleted completes without target UI receiving click at (360,240): e.g. compare system gesture/window target dispatch and target UI input trace with a separately authorized experiment."
+    ]
+  }
+}
