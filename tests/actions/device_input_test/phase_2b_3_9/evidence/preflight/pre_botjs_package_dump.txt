@@ -1,0 +1,2 @@
+    versionCode=10004 minSdk=24 targetSdk=33
+    versionName=1.0.4

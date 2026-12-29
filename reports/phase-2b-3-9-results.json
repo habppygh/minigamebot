@@ -1,0 +1,415 @@
+{
+  "phase": "Phase 2B.3.9",
+  "test": "root_automator2_minimal_controlled_device_validation",
+  "baselineCommit": "267dbf775967beda97c361c49e497deb64d4b6ed",
+  "generatedAt": "2026-12-29T13:06:27.854Z",
+  "finalVerdict": "BLOCKED",
+  "finalVerdictReason": "INITIAL_FOREGROUND_GATE_FAILED_NO_INPUT",
+  "summary": {
+    "authorizedRealInputLimit": 1,
+    "actualRealInputCount": 0,
+    "createRootAutomator2CallCount": 0,
+    "rootAutomatorSessionCreated": false,
+    "pressCallCount": 0,
+    "tapCallCount": 0,
+    "exitCallCount": 0,
+    "safetyTestActivityForeground": false,
+    "currentForeground": "app.lawnchair/.LawnchairLauncher",
+    "rootAvailability": "AVAILABLE",
+    "rootAutomator2CreateFunctionPresent": true,
+    "pressMethodFoundInDeviceModuleSource": true,
+    "exitMethodFoundInDeviceModuleSource": true,
+    "targetEffect": "TARGET_EFFECT_UNVERIFIED",
+    "sessionCleanup": "NOT_APPLICABLE_NO_SESSION_CREATED",
+    "residualRootAutomatorServerProcess": false,
+    "residualSuProcessesObserved": [
+      1881,
+      4669
+    ],
+    "residualProcessNote": "su pid 1881 existed before the read-only probe (ppid 1863 sh); su pid 4669 (ppid 2203 org.botjs.app:script) was observed after the read-only root id check. No cleanup/kill was attempted, per task rules."
+  },
+  "identity": {
+    "repoRoot": "D:\\MiniGameBot",
+    "gitHead": "267dbf775967beda97c361c49e497deb64d4b6ed",
+    "baselineMatch": true,
+    "remoteMainAtStart": "267dbf775967beda97c361c49e497deb64d4b6ed",
+    "botjs": {
+      "packageName": "org.botjs.app",
+      "apkPath": "/data/app/~~grhHZGlcIL6DKAgN6cFMaQ==/org.botjs.app-oxMWFIesF4pTIpTcNk0PJA==/base.apk",
+      "versionName": "1.0.4",
+      "versionCode": "10004",
+      "expectedApkSha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+      "actualApkSha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175"
+    },
+    "deviceOs": {
+      "androidRelease": "12",
+      "sdk": "32",
+      "model": "SM-A5260",
+      "abi": "x86_64"
+    },
+    "deviceNodeRuntime": {
+      "nodeVersion": "v16.14.0",
+      "v8Version": "9.4.146.24-node.20",
+      "autojsproVersion": "Pro 9.3.11-0",
+      "platform": "android",
+      "arch": "arm64",
+      "pid": 2203,
+      "cwd": "/storage/emulated/0/botjs/mcp",
+      "filename": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_9/device_readonly_probe.node.js",
+      "dirname": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_9"
+    },
+    "hostChecks": {
+      "gitBaselineHeadMatch": true,
+      "productionPathsUnchangedVsBaseline": true,
+      "adbUniqueConnected": true,
+      "android12Sdk32": true,
+      "botjsVersion10004": true,
+      "botjsApkShaMatch": true,
+      "testUiInstalled": true,
+      "safetyTestActivityForeground": false,
+      "screen720x1280Portrait320Rotation0": true,
+      "accessibilityEnabledAndBotjsBound": true,
+      "noResidualRootAutomatorAppProcess": true,
+      "mcpEnginesBeforeZero": true,
+      "mcpScreenStateOk": true,
+      "hostPreflightAllGatesPassed": false,
+      "probeInvokedExactlyOnce": true,
+      "probeNaturalExit": true,
+      "probeResultPulled": true,
+      "postStateUnchanged": false
+    },
+    "adbSerial": "127.0.0.1:7555"
+  },
+  "preflightGate": {
+    "hostAllGatesPassed": false,
+    "failures": [
+      "org.minigamebot.testui/.SafetyTestActivity is not the foreground/resumed Activity (per task must BLOCKED, no Activity reset/launch)"
+    ],
+    "foreground": {
+      "isSafetyTestActivityForeground": false,
+      "focus": [
+        "  mCurrentFocus=Window{d87ede0 u0 app.lawnchair/app.lawnchair.LawnchairLauncher}",
+        "  mFocusedApp=ActivityRecord{dcb2d3 u0 app.lawnchair/.LawnchairLauncher t2}",
+        "    mShowingDream=false mDreamingLockscreen=false"
+      ],
+      "resumed": [
+        "      topResumedActivity=ActivityRecord{dcb2d3 u0 app.lawnchair/.LawnchairLauncher t2}",
+        "  ResumedActivity: ActivityRecord{dcb2d3 u0 app.lawnchair/.LawnchairLauncher t2}"
+      ]
+    },
+    "screen": {
+      "screenOk720x1280_320_rotation0": true,
+      "wmSize": "Physical size: 720x1280",
+      "wmDensity": "Physical density: 320",
+      "orientation": [
+        "  overrideConfig={1.0 460mcc65535mnc [zh_CN_#Hans] ldltr sw360dp w360dp h616dp 320dpi nrml long port finger -keyb/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.21 fontWeightAdjustment=0}",
+        "    mRotation=0 mDeferredRotationPauseCount=0",
+        "      mCurrentRotation=ROTATION_0"
+      ],
+      "powerLines": [
+        "  mWakefulness=Awake"
+      ]
+    },
+    "accessibilityHostCheck": {
+      "checksPassed": true,
+      "settingsFile": "evidence/preflight/pre_accessibility_settings.txt"
+    },
+    "deviceAccessibilityProbe": {
+      "moduleLoaded": true,
+      "enabled": true,
+      "servicePresent": true,
+      "windowsCount": 5,
+      "activeWindowTitle": [
+        "Lawnchair"
+      ],
+      "rootPackageName": "app.lawnchair",
+      "rootClassName": "android.widget.FrameLayout",
+      "rootWindowId": 7,
+      "targetWindowPresent": false,
+      "targetWindowCount": 0,
+      "targetNodesFound": {}
+    },
+    "processes": {
+      "relevantLines": [
+        "u0_a42        1881  1863 8657120   1256 0                   0 S su",
+        "u0_a52        2156  1095 13791192 100164 0                  0 S org.botjs.app",
+        "u0_a52        2203  1095 14042296 263768 0                  0 S org.botjs.app:script",
+        "u0_a52        2603  1095 13715580 106388 0                  0 S org.botjs.app:remote",
+        "u0_a52        2609  1095 13772676 107640 0                  0 S org.botjs.app:inputmethod",
+        "u0_a54        3119  1095 12568524 69612 0                   0 S org.minigamebot.testui"
+      ],
+      "hasRootAutomatorOrAppProcess": false,
+      "hasBotjsProcess": true
+    },
+    "mcpEnginesBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "probeGateEvaluation": {
+      "rootAvailable": true,
+      "rootAvailability": "AVAILABLE",
+      "rootAutomatorApiCreateFunctionPresent": true,
+      "targetForegroundByAccessibilityRoot": false,
+      "initialUiStateVerified": false,
+      "allGatesPassed": false,
+      "failures": [
+        "SAFETY_TEST_UI_NOT_FOREGROUND",
+        "INITIAL_UI_STATE_NOT_VERIFIED_TARGET_UI_ABSENT"
+      ]
+    }
+  },
+  "rootPermission": {
+    "checked": true,
+    "checkAccess": {
+      "label": "shell.checkAccess(\"root\")",
+      "settled": true,
+      "timedOut": false,
+      "resolved": true,
+      "startedAt": "2026-12-29T13:05:33.580Z",
+      "endedAt": "2026-12-29T13:05:33.884Z",
+      "durationMs": 304,
+      "value": true,
+      "rawType": "boolean",
+      "rawValueIsBoolean": true,
+      "error": null
+    },
+    "isRootAvailable": {
+      "label": "shell.isRootAvailable()",
+      "settled": true,
+      "timedOut": false,
+      "resolved": true,
+      "startedAt": "2026-12-29T13:05:33.885Z",
+      "endedAt": "2026-12-29T13:05:34.032Z",
+      "durationMs": 147,
+      "value": true,
+      "rawType": "boolean",
+      "rawValueIsBoolean": true,
+      "error": null
+    },
+    "accessGrantedFlag": true,
+    "idRoot": {
+      "code": 0,
+      "stdout": "uid=0(root) gid=0(root) groups=0(root) context=u:r:su:s0",
+      "stderr": "",
+      "rawType": "object"
+    },
+    "idRootHasUidZero": true,
+    "availability": "AVAILABLE",
+    "notes": [],
+    "shellExportsKeys": [
+      "setDefaultShellOptions",
+      "getDefaultShellOptions",
+      "createShell",
+      "exec",
+      "checkAccess",
+      "isRootAvailable",
+      "Tap",
+      "Swipe",
+      "SendKey",
+      "InputText"
+    ],
+    "checkAccessType": "function",
+    "isRootAvailableType": "function",
+    "execType": "function"
+  },
+  "rootAutomator2ApiCheck": {
+    "moduleLoadAttempted": true,
+    "moduleLoaded": true,
+    "loadError": null,
+    "exportsKeys": [
+      "createRootAutomator",
+      "createRootAutomator2"
+    ],
+    "createRootAutomator2Type": "function",
+    "createRootAutomator2IsFunction": true,
+    "sessionCreated": false,
+    "pressCallCount": 0,
+    "tapCallCount": 0,
+    "exitCallCount": 0,
+    "resolvedModulePath": "/data/data/org.botjs.app/files/v8/built_in_modules/root_automator.js",
+    "sourceFileReadable": true,
+    "sourceSha256": "b88c745c82613bf63097a9302f502857579ac09018b52895af34a6f5567d9a3e",
+    "sourceBytes": 23508,
+    "sourceChecks": {
+      "createRootAutomator2_function": {
+        "needle": "function createRootAutomator2(options)",
+        "found": true,
+        "charIndex": 21049
+      },
+      "createRootAutomator2_export": {
+        "needle": "exports.createRootAutomator2 = createRootAutomator2;",
+        "found": true,
+        "charIndex": 21437
+      },
+      "press_method": {
+        "needle": "press(x, y, duration) {",
+        "found": true,
+        "charIndex": 12899
+      },
+      "exit_method": {
+        "needle": "exit(forced) {",
+        "found": true,
+        "charIndex": 11348
+      },
+      "tap_calls_press": {
+        "needle": "return this.press(x, y, TAP_TIMEOUT);",
+        "found": true,
+        "charIndex": 12726
+      },
+      "tap_timeout_5": {
+        "needle": "const TAP_TIMEOUT = 5;",
+        "found": true,
+        "charIndex": 4553
+      }
+    },
+    "staticAuditReference": "reports/phase-2b-3-7-alternative-input-backend-audit.md §3.3 (frozen historical audit)"
+  },
+  "session": {
+    "attempted": false,
+    "status": "NOT_ATTEMPTED",
+    "reason": "BLOCKED_PREFLIGHT_FOREGROUND_GATE_BEFORE_SESSION_CREATION",
+    "createRootAutomator2CallCount": 0,
+    "created": false,
+    "rawResult": null,
+    "durationMs": null
+  },
+  "press": {
+    "attempted": false,
+    "status": "NOT_ATTEMPTED",
+    "authorizedCallShape": "await ra.press(360, 240, 50);",
+    "requested": {
+      "x": 360,
+      "y": 240,
+      "durationMs": 50
+    },
+    "pressCallCount": 0,
+    "tapCallCount": 0,
+    "rawResult": null,
+    "durationMs": null
+  },
+  "targetUiObservation": {
+    "observed": false,
+    "status": "TARGET_EFFECT_UNVERIFIED",
+    "note": "SafetyTestActivity is not in foreground (Lawnchair launcher is active); test UI Activity is absent from dumpsys activity activities; no btnClick node exists in the current accessibility tree; no press was executed, so no target UI effect was attempted or observed.",
+    "preForegroundFocus": [
+      "  mCurrentFocus=Window{d87ede0 u0 app.lawnchair/app.lawnchair.LawnchairLauncher}",
+      "  mFocusedApp=ActivityRecord{dcb2d3 u0 app.lawnchair/.LawnchairLauncher t2}",
+      "    mShowingDream=false mDreamingLockscreen=false"
+    ],
+    "postForegroundFocus": [
+      "  mCurrentFocus=Window{d87ede0 u0 app.lawnchair/app.lawnchair.LawnchairLauncher}",
+      "  mFocusedApp=ActivityRecord{dcb2d3 u0 app.lawnchair/.LawnchairLauncher t2}",
+      "    mShowingDream=false mDreamingLockscreen=false"
+    ],
+    "testUiProcessPresent": true,
+    "testUiActivityInResumedTask": false,
+    "clickCountBefore": null,
+    "clickCountAfter": null,
+    "lastEventBefore": null,
+    "lastEventAfter": null,
+    "snapshotsCount": 0
+  },
+  "sessionCleanup": {
+    "attempted": false,
+    "status": "NOT_APPLICABLE_NO_SESSION_CREATED",
+    "exitCallCount": 0,
+    "rootAutomatorServerProcessResidual": false,
+    "residualRootShellProcNote": "Two sleeping su processes observed in supplemental read-only process snapshot: pid 1881 (pre-existing before probe; ppid 1863 sh) and pid 4669 (observed after probe; ppid 2203 org.botjs.app:script). Neither is an app_process/RootAutomator2 server; no kill/cleanup attempted.",
+    "postProcessListUnchanged": false,
+    "postStateUnchangedComposite": false,
+    "whyCompositeFalse": "Process list string changed due to a new sleeping su process (pid 4669) and RSS/VSZ fields of existing Bot.js processes after the probe; foreground, screen, accessibility settings are unchanged."
+  },
+  "probeRun": {
+    "invoked": true,
+    "invocationCount": 1,
+    "readOnly": true,
+    "mcpStatus": "finished",
+    "hostDurationMs": 6489,
+    "naturalExit": true,
+    "resultPulled": true,
+    "probeResultSha256": "619334db4b06821e345e9730a1c9cc306fda2ca106fb3c2a4438961880beb91e",
+    "probeResultBytes": 41489,
+    "deviceExecutionStatus": "READONLY_PREFLIGHT_BLOCKED"
+  },
+  "safety": {
+    "authorizedRealInputLimit": 1,
+    "actualRealInputCount": 0,
+    "officialAccessibilityClickInvocationCount": 0,
+    "actionsClickInvocationCount": 0,
+    "rootAutomatorPressInvocationCount": 0,
+    "rootAutomatorTapInvocationCount": 0,
+    "rootAutomatorCreateSessionInvocationCount": 0,
+    "rootAutomatorExitInvocationCount": 0,
+    "shizukuInvoked": false,
+    "shellInputCommandCount": 0,
+    "adbInputCommandUsed": false,
+    "screenshotOrMediaProjectionUsed": false,
+    "appLaunchedSwitchedOrRecreated": false,
+    "accessibilitySettingsModified": false,
+    "androidSettingsModified": false,
+    "apkModified": false,
+    "mcpConfigModified": false,
+    "engineStopKillOrForceStopUsed": false,
+    "productionCodeModified": false,
+    "probeReadOnlySafety": {
+      "readOnlyProbe": true,
+      "createRootAutomator2CallCount": 0,
+      "rootAutomatorSessionCreated": false,
+      "pressCallCount": 0,
+      "tapCallCount": 0,
+      "touchDownCallCount": 0,
+      "touchMoveCallCount": 0,
+      "touchUpCallCount": 0,
+      "exitCallCount": 0,
+      "accessibilityClickCallCount": 0,
+      "actionsClickCallCount": 0,
+      "shellInputCommandCount": 0,
+      "screenshotTaken": false,
+      "appSwitchedByScript": false,
+      "settingsModified": false
+    },
+    "hostSafety": {
+      "hostReadOnlyAdbQueriesOnly": true,
+      "adbInputCommandsUsed": false,
+      "adbPushOnlyProbeScriptAndMkdir": true,
+      "mcpRunFileInvokedOnceForReadOnlyProbe": true,
+      "rootAutomatorSessionCreated": false,
+      "pressInvoked": false,
+      "accessibilityInputInvoked": false,
+      "actionsInputInvoked": false,
+      "shellInputCommandInvoked": false,
+      "screenshotOrMediaProjectionUsed": false,
+      "appLaunchedSwitchedOrRecreated": false,
+      "settingsModifiedOrApkChanged": false,
+      "engineStopKillOrForceStopUsed": false,
+      "productionCodeModifiedByHost": false
+    }
+  },
+  "git": {
+    "head": "267dbf775967beda97c361c49e497deb64d4b6ed",
+    "baselineMatch": true,
+    "statusShort": [
+      "?? tests/actions/device_input_test/phase_2b_3_9/"
+    ],
+    "productionDiffVsBaseline": []
+  },
+  "evidence": {
+    "hostSummaryPath": "tests/actions/device_input_test/phase_2b_3_9/evidence/preflight/host_preflight_summary.json",
+    "hostSummarySha256": "649f49cde166d6cb1d8fa1c9b4b2109ceded2549afaa84c92be320374b3a2141",
+    "probeResultPath": "tests/actions/device_input_test/phase_2b_3_9/evidence/preflight/device_readonly_probe_raw.result.json",
+    "probeResultSha256": "619334db4b06821e345e9730a1c9cc306fda2ca106fb3c2a4438961880beb91e",
+    "probeScriptSha256": "cba95a612625abe224f827de982ab002d1a62b2d436f2e9f1b1f0cf4b3723354",
+    "hostScriptSha256": "a358e5aee05fc2399e46252d38ba69bfc324234e3a3ee14878f894d94c11f877",
+    "supplementalProcessDetailPath": "tests/actions/device_input_test/phase_2b_3_9/evidence/preflight/post_probe_process_detail.txt"
+  },
+  "stopConditionsHit": [
+    "SAFETY_TEST_ACTIVITY_NOT_FOREGROUND_BEFORE_SESSION",
+    "TASK_RULE_BLOCKED_WITHOUT_ACTIVITY_LAUNCH_OR_RESET"
+  ],
+  "nextStageInputs": [
+    "Architect decision required: whether to authorize preparing SafetyTestActivity to foreground (and any clean-state handling) before a fresh Phase 2B.3.9 attempt.",
+    "Residual sleeping su processes pid 1881 and pid 4669 observed; task forbids kill/cleanup here. Architect should decide whether to leave as-is or address in a separate authorized step.",
+    "Root is currently confirmed AVAILABLE via read-only shell checkAccess/isRootAvailable/id; root_automator module exports createRootAutomator2 and local device source contains press(x,y,duration) and exit(forced).",
+    "No RootAutomator2 session was created and no press was executed in this run."
+  ]
+}

@@ -1,0 +1,3 @@
+  mCurrentFocus=Window{d87ede0 u0 app.lawnchair/app.lawnchair.LawnchairLauncher}
+  mFocusedApp=ActivityRecord{dcb2d3 u0 app.lawnchair/.LawnchairLauncher t2}
+    mShowingDream=false mDreamingLockscreen=false

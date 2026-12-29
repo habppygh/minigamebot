@@ -1,0 +1,28 @@
+{
+  "executionId": 7,
+  "scriptExecutionId": 7,
+  "name": "device_readonly_probe.node.js",
+  "engine": "node",
+  "workingDirectory": "/storage/emulated/0/botjs/mcp",
+  "status": "finished",
+  "waited": true,
+  "waitMs": 30000,
+  "durationMs": 6423,
+  "resultReported": false,
+  "console": [
+    {
+      "id": 34,
+      "time": 1798549532551,
+      "level": "trace",
+      "levelName": "TRACE",
+      "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_9/device_readonly_probe.node.js]",
+      "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_9/device_readonly_probe.node.js]",
+      "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_9/device_readonly_probe.node.js]",
+      "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_9/device_readonly_probe.node.js",
+      "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_9/device_readonly_probe.node.js",
+      "scriptExecutionId": 7
+    }
+  ],
+  "consoleCount": 1,
+  "consoleTruncated": false
+}

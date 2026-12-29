@@ -1,0 +1,622 @@
+{
+  "phase": "Phase 2B.3.9",
+  "validator": "validate_phase_2b_3_9.node.js",
+  "nodeVersion": "v16.14.0",
+  "summary": {
+    "total": 54,
+    "pass": 54,
+    "fail": 0,
+    "passed": true
+  },
+  "checks": [
+    {
+      "check": "host_summary_exists",
+      "result": "PASS",
+      "actual": null
+    },
+    {
+      "check": "probe_raw_exists",
+      "result": "PASS",
+      "actual": null
+    },
+    {
+      "check": "results_json_exists",
+      "result": "PASS",
+      "actual": null
+    },
+    {
+      "check": "report_md_exists",
+      "result": "PASS",
+      "actual": 12131
+    },
+    {
+      "check": "supplement_process_detail_exists",
+      "result": "PASS",
+      "actual": 1552
+    },
+    {
+      "check": "static_probe_no_forbidden_session_or_input_calls",
+      "result": "PASS",
+      "actual": []
+    },
+    {
+      "check": "static_probe_has_readonly_root_checks",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "static_probe_root_id_readonly_exec_count_1",
+      "result": "PASS",
+      "actual": 1
+    },
+    {
+      "check": "static_probe_has_no_input_commands",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "static_host_no_input_or_app_launch_or_kill",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "static_host_has_readonly_apis_and_mcp_probe",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "static_build_and_host_files_exist",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "git_repo_root",
+      "result": "PASS",
+      "actual": "D:/MiniGameBot"
+    },
+    {
+      "check": "baseline_is_ancestor_of_HEAD",
+      "result": "PASS",
+      "actual": "267dbf775967beda97c361c49e497deb64d4b6ed"
+    },
+    {
+      "check": "production_paths_unchanged_vs_baseline",
+      "result": "PASS",
+      "actual": "(none)"
+    },
+    {
+      "check": "validator_self_exists",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "host_overall_BLOCKED",
+      "result": "PASS",
+      "actual": "BLOCKED"
+    },
+    {
+      "check": "host_stop_reason_foreground_no_input",
+      "result": "PASS",
+      "actual": "INITIAL_FOREGROUND_GATE_FAILED_NO_INPUT"
+    },
+    {
+      "check": "host_git_head_baseline",
+      "result": "PASS",
+      "actual": "267dbf775967beda97c361c49e497deb64d4b6ed"
+    },
+    {
+      "check": "host_production_diff_empty",
+      "result": "PASS",
+      "actual": []
+    },
+    {
+      "check": "host_apk_identity_sha_match",
+      "result": "PASS",
+      "actual": {
+        "packageName": "org.botjs.app",
+        "apkPath": "/data/app/~~grhHZGlcIL6DKAgN6cFMaQ==/org.botjs.app-oxMWFIesF4pTIpTcNk0PJA==/base.apk",
+        "versionName": "1.0.4",
+        "versionCode": "10004",
+        "expectedApkSha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+        "actualApkSha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175"
+      }
+    },
+    {
+      "check": "host_device_android12_sdk32",
+      "result": "PASS",
+      "actual": {
+        "androidRelease": "12",
+        "sdk": "32",
+        "model": "SM-A5260",
+        "abi": "x86_64"
+      }
+    },
+    {
+      "check": "host_adb_unique_connected",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "host_screen_and_mcp_screen_ok",
+      "result": "PASS",
+      "actual": {
+        "screen": true,
+        "mcp": true
+      }
+    },
+    {
+      "check": "host_accessibility_ok",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "host_no_app_process_residual_before",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "host_engines_before_zero",
+      "result": "PASS",
+      "actual": true
+    },
+    {
+      "check": "host_foreground_gate_failed",
+      "result": "PASS",
+      "actual": [
+        "org.minigamebot.testui/.SafetyTestActivity is not the foreground/resumed Activity (per task must BLOCKED, no Activity reset/launch)"
+      ]
+    },
+    {
+      "check": "host_preflight_overall_failed",
+      "result": "PASS",
+      "actual": false
+    },
+    {
+      "check": "host_foreground_actual_lawnchair",
+      "result": "PASS",
+      "actual": {
+        "isSafetyTestActivityForeground": false,
+        "focus": [
+          "  mCurrentFocus=Window{d87ede0 u0 app.lawnchair/app.lawnchair.LawnchairLauncher}",
+          "  mFocusedApp=ActivityRecord{dcb2d3 u0 app.lawnchair/.LawnchairLauncher t2}",
+          "    mShowingDream=false mDreamingLockscreen=false"
+        ],
+        "resumed": [
+          "      topResumedActivity=ActivityRecord{dcb2d3 u0 app.lawnchair/.LawnchairLauncher t2}",
+          "  ResumedActivity: ActivityRecord{dcb2d3 u0 app.lawnchair/.LawnchairLauncher t2}"
+        ]
+      }
+    },
+    {
+      "check": "host_probe_invoked_once_natural_exit_pulled",
+      "result": "PASS",
+      "actual": {
+        "count": 1,
+        "mcp": "finished",
+        "natural": true,
+        "pulled": true
+      }
+    },
+    {
+      "check": "host_probe_execution_status_blocked",
+      "result": "PASS",
+      "actual": "READONLY_PREFLIGHT_BLOCKED"
+    },
+    {
+      "check": "host_safety_all_no_input",
+      "result": "PASS",
+      "actual": {
+        "hostReadOnlyAdbQueriesOnly": true,
+        "adbInputCommandsUsed": false,
+        "adbPushOnlyProbeScriptAndMkdir": true,
+        "mcpRunFileInvokedOnceForReadOnlyProbe": true,
+        "rootAutomatorSessionCreated": false,
+        "pressInvoked": false,
+        "accessibilityInputInvoked": false,
+        "actionsInputInvoked": false,
+        "shellInputCommandInvoked": false,
+        "screenshotOrMediaProjectionUsed": false,
+        "appLaunchedSwitchedOrRecreated": false,
+        "settingsModifiedOrApkChanged": false,
+        "engineStopKillOrForceStopUsed": false,
+        "productionCodeModifiedByHost": false
+      }
+    },
+    {
+      "check": "host_post_foreground_screen_accessibility_unchanged",
+      "result": "PASS",
+      "actual": {
+        "fg": true,
+        "screen": true,
+        "acc": true
+      }
+    },
+    {
+      "check": "host_post_process_changed_truthfully_recorded",
+      "result": "PASS",
+      "actual": {
+        "procs": false,
+        "composite": false
+      }
+    },
+    {
+      "check": "probe_status_blacked_zero_input",
+      "result": "PASS",
+      "actual": "READONLY_PREFLIGHT_BLOCKED"
+    },
+    {
+      "check": "probe_safety_zero_session_press_tap_exit_clicks",
+      "result": "PASS",
+      "actual": {
+        "readOnlyProbe": true,
+        "createRootAutomator2CallCount": 0,
+        "rootAutomatorSessionCreated": false,
+        "pressCallCount": 0,
+        "tapCallCount": 0,
+        "touchDownCallCount": 0,
+        "touchMoveCallCount": 0,
+        "touchUpCallCount": 0,
+        "exitCallCount": 0,
+        "accessibilityClickCallCount": 0,
+        "actionsClickCallCount": 0,
+        "shellInputCommandCount": 0,
+        "screenshotTaken": false,
+        "appSwitchedByScript": false,
+        "settingsModified": false
+      }
+    },
+    {
+      "check": "probe_runtime_node16_14_0",
+      "result": "PASS",
+      "actual": "v16.14.0"
+    },
+    {
+      "check": "probe_root_checks_true",
+      "result": "PASS",
+      "actual": {
+        "check": {
+          "label": "shell.checkAccess(\"root\")",
+          "settled": true,
+          "timedOut": false,
+          "resolved": true,
+          "startedAt": "2026-12-29T13:05:33.580Z",
+          "endedAt": "2026-12-29T13:05:33.884Z",
+          "durationMs": 304,
+          "value": true,
+          "rawType": "boolean",
+          "rawValueIsBoolean": true,
+          "error": null
+        },
+        "avail": {
+          "label": "shell.isRootAvailable()",
+          "settled": true,
+          "timedOut": false,
+          "resolved": true,
+          "startedAt": "2026-12-29T13:05:33.885Z",
+          "endedAt": "2026-12-29T13:05:34.032Z",
+          "durationMs": 147,
+          "value": true,
+          "rawType": "boolean",
+          "rawValueIsBoolean": true,
+          "error": null
+        }
+      }
+    },
+    {
+      "check": "probe_root_id_uid0",
+      "result": "PASS",
+      "actual": {
+        "code": 0,
+        "stdout": "uid=0(root) gid=0(root) groups=0(root) context=u:r:su:s0",
+        "stderr": "",
+        "rawType": "object"
+      }
+    },
+    {
+      "check": "probe_api_module_and_create_function",
+      "result": "PASS",
+      "actual": {
+        "keys": [
+          "createRootAutomator",
+          "createRootAutomator2"
+        ],
+        "type": "function"
+      }
+    },
+    {
+      "check": "probe_api_device_source_all_methods_found",
+      "result": "PASS",
+      "actual": {
+        "sha": "b88c745c82613bf63097a9302f502857579ac09018b52895af34a6f5567d9a3e",
+        "bytes": 23508
+      }
+    },
+    {
+      "check": "probe_api_no_session_press_tap_exit",
+      "result": "PASS",
+      "actual": {
+        "session": false,
+        "press": 0,
+        "tap": 0,
+        "exit": 0
+      }
+    },
+    {
+      "check": "probe_accessibility_enabled_and_lawnchair_active",
+      "result": "PASS",
+      "actual": {
+        "enabled": true,
+        "service": true,
+        "pkg": "app.lawnchair",
+        "target": false
+      }
+    },
+    {
+      "check": "probe_active_window_is_lawnchair",
+      "result": "PASS",
+      "actual": [
+        {
+          "index": 0,
+          "id": 8,
+          "title": "点按相应功能即可开始使用：",
+          "type": 3,
+          "active": false,
+          "layer": 4,
+          "bounds": {
+            "left": 592,
+            "top": 48,
+            "right": 752,
+            "bottom": 208,
+            "width": 160,
+            "height": 160,
+            "centerX": 672,
+            "centerY": 128
+          }
+        },
+        {
+          "index": 1,
+          "id": 5,
+          "title": "",
+          "type": 3,
+          "active": false,
+          "layer": 3,
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 48,
+            "width": 720,
+            "height": 48,
+            "centerX": 360,
+            "centerY": 24
+          }
+        },
+        {
+          "index": 2,
+          "id": 18,
+          "title": "",
+          "type": 3,
+          "active": false,
+          "layer": 2,
+          "bounds": {
+            "left": 8,
+            "top": 75,
+            "right": 408,
+            "bottom": 163,
+            "width": 400,
+            "height": 88,
+            "centerX": 208,
+            "centerY": 119
+          }
+        },
+        {
+          "index": 3,
+          "id": 17,
+          "title": "",
+          "type": 3,
+          "active": false,
+          "layer": 1,
+          "bounds": {
+            "left": 656,
+            "top": 73,
+            "right": 740,
+            "bottom": 157,
+            "width": 84,
+            "height": 84,
+            "centerX": 698,
+            "centerY": 115
+          }
+        },
+        {
+          "index": 4,
+          "id": 7,
+          "title": "Lawnchair",
+          "type": 1,
+          "active": true,
+          "layer": 0,
+          "bounds": {
+            "left": 0,
+            "top": 0,
+            "right": 720,
+            "bottom": 1280,
+            "width": 720,
+            "height": 1280,
+            "centerX": 360,
+            "centerY": 640
+          }
+        }
+      ]
+    },
+    {
+      "check": "probe_target_nodes_absent",
+      "result": "PASS",
+      "actual": {
+        "targetCounts": {},
+        "nodeCount": 57
+      }
+    },
+    {
+      "check": "probe_gate_blocked_foreground",
+      "result": "PASS",
+      "actual": {
+        "rootAvailable": true,
+        "rootAvailability": "AVAILABLE",
+        "rootAutomatorApiCreateFunctionPresent": true,
+        "targetForegroundByAccessibilityRoot": false,
+        "initialUiStateVerified": false,
+        "allGatesPassed": false,
+        "failures": [
+          "SAFETY_TEST_UI_NOT_FOREGROUND",
+          "INITIAL_UI_STATE_NOT_VERIFIED_TARGET_UI_ABSENT"
+        ]
+      }
+    },
+    {
+      "check": "probe_foreground_assessment_not_target",
+      "result": "PASS",
+      "actual": {
+        "currentAccessibilityRootPackage": "app.lawnchair",
+        "targetPackage": "org.minigamebot.testui",
+        "isTargetAppForegroundByProbe": false,
+        "point360_240": {
+          "targetPoint": {
+            "x": 360,
+            "y": 240
+          },
+          "btnClickFound": false,
+          "btnClickBounds": null,
+          "pointInsideBtnClick": false,
+          "clickable": null,
+          "enabled": null,
+          "visibleToUser": null,
+          "initialUiStateVerified": false,
+          "reason": "btnClick not present; current root is not the SafetyTestActivity UI"
+        },
+        "note": "Authoritative foreground also checked by host ADB dumpsys; see host summary"
+      }
+    },
+    {
+      "check": "results_verdict_blocked_zero_input",
+      "result": "PASS",
+      "actual": {
+        "authorizedRealInputLimit": 1,
+        "actualRealInputCount": 0,
+        "createRootAutomator2CallCount": 0,
+        "rootAutomatorSessionCreated": false,
+        "pressCallCount": 0,
+        "tapCallCount": 0,
+        "exitCallCount": 0,
+        "safetyTestActivityForeground": false,
+        "currentForeground": "app.lawnchair/.LawnchairLauncher",
+        "rootAvailability": "AVAILABLE",
+        "rootAutomator2CreateFunctionPresent": true,
+        "pressMethodFoundInDeviceModuleSource": true,
+        "exitMethodFoundInDeviceModuleSource": true,
+        "targetEffect": "TARGET_EFFECT_UNVERIFIED",
+        "sessionCleanup": "NOT_APPLICABLE_NO_SESSION_CREATED",
+        "residualRootAutomatorServerProcess": false,
+        "residualSuProcessesObserved": [
+          1881,
+          4669
+        ],
+        "residualProcessNote": "su pid 1881 existed before the read-only probe (ppid 1863 sh); su pid 4669 (ppid 2203 org.botjs.app:script) was observed after the read-only root id check. No cleanup/kill was attempted, per task rules."
+      }
+    },
+    {
+      "check": "results_layers_root_available_session_press_not_attempted_target_unverified",
+      "result": "PASS",
+      "actual": {
+        "root": "AVAILABLE",
+        "session": "NOT_ATTEMPTED",
+        "press": "NOT_ATTEMPTED",
+        "target": "TARGET_EFFECT_UNVERIFIED",
+        "cleanup": "NOT_APPLICABLE_NO_SESSION_CREATED"
+      }
+    },
+    {
+      "check": "results_safety_zero_inputs",
+      "result": "PASS",
+      "actual": {
+        "authorizedRealInputLimit": 1,
+        "actualRealInputCount": 0,
+        "officialAccessibilityClickInvocationCount": 0,
+        "actionsClickInvocationCount": 0,
+        "rootAutomatorPressInvocationCount": 0,
+        "rootAutomatorTapInvocationCount": 0,
+        "rootAutomatorCreateSessionInvocationCount": 0,
+        "rootAutomatorExitInvocationCount": 0,
+        "shizukuInvoked": false,
+        "shellInputCommandCount": 0,
+        "adbInputCommandUsed": false,
+        "screenshotOrMediaProjectionUsed": false,
+        "appLaunchedSwitchedOrRecreated": false,
+        "accessibilitySettingsModified": false,
+        "androidSettingsModified": false,
+        "apkModified": false,
+        "mcpConfigModified": false,
+        "engineStopKillOrForceStopUsed": false,
+        "productionCodeModified": false,
+        "probeReadOnlySafety": {
+          "readOnlyProbe": true,
+          "createRootAutomator2CallCount": 0,
+          "rootAutomatorSessionCreated": false,
+          "pressCallCount": 0,
+          "tapCallCount": 0,
+          "touchDownCallCount": 0,
+          "touchMoveCallCount": 0,
+          "touchUpCallCount": 0,
+          "exitCallCount": 0,
+          "accessibilityClickCallCount": 0,
+          "actionsClickCallCount": 0,
+          "shellInputCommandCount": 0,
+          "screenshotTaken": false,
+          "appSwitchedByScript": false,
+          "settingsModified": false
+        },
+        "hostSafety": {
+          "hostReadOnlyAdbQueriesOnly": true,
+          "adbInputCommandsUsed": false,
+          "adbPushOnlyProbeScriptAndMkdir": true,
+          "mcpRunFileInvokedOnceForReadOnlyProbe": true,
+          "rootAutomatorSessionCreated": false,
+          "pressInvoked": false,
+          "accessibilityInputInvoked": false,
+          "actionsInputInvoked": false,
+          "shellInputCommandInvoked": false,
+          "screenshotOrMediaProjectionUsed": false,
+          "appLaunchedSwitchedOrRecreated": false,
+          "settingsModifiedOrApkChanged": false,
+          "engineStopKillOrForceStopUsed": false,
+          "productionCodeModifiedByHost": false
+        }
+      }
+    },
+    {
+      "check": "results_hashes_match_evidence",
+      "result": "PASS",
+      "actual": {
+        "hostSummaryPath": "tests/actions/device_input_test/phase_2b_3_9/evidence/preflight/host_preflight_summary.json",
+        "hostSummarySha256": "649f49cde166d6cb1d8fa1c9b4b2109ceded2549afaa84c92be320374b3a2141",
+        "probeResultPath": "tests/actions/device_input_test/phase_2b_3_9/evidence/preflight/device_readonly_probe_raw.result.json",
+        "probeResultSha256": "619334db4b06821e345e9730a1c9cc306fda2ca106fb3c2a4438961880beb91e",
+        "probeScriptSha256": "cba95a612625abe224f827de982ab002d1a62b2d436f2e9f1b1f0cf4b3723354",
+        "hostScriptSha256": "a358e5aee05fc2399e46252d38ba69bfc324234e3a3ee14878f894d94c11f877",
+        "supplementalProcessDetailPath": "tests/actions/device_input_test/phase_2b_3_9/evidence/preflight/post_probe_process_detail.txt"
+      }
+    },
+    {
+      "check": "results_residual_process_recorded",
+      "result": "PASS",
+      "actual": [
+        1881,
+        4669
+      ]
+    },
+    {
+      "check": "report_contains_key_findings",
+      "result": "PASS",
+      "actual": true
+    }
+  ],
+  "note": "Static/evidence validation only. Device result: BLOCKED at read-only foreground gate; RootAutomator2 session/press never attempted; zero real inputs."
+}

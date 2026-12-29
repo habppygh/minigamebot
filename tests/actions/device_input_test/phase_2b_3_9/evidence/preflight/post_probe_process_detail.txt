@@ -1,0 +1,30 @@
+# Supplemental read-only observation after the single read-only probe (no input, no process kill).
+## ps relevant
+  PID  PPID USER         NAME                        ARGS                       
+ 1881  1863 u0_a42       su                          su
+ 2156  1095 u0_a52       org.botjs.app               org.botjs.app
+ 2203  1095 u0_a52       org.botjs.app:script        org.botjs.app:script
+ 2603  1095 u0_a52       org.botjs.app:remote        org.botjs.app:remote
+ 2609  1095 u0_a52       org.botjs.app:inputmethod   org.botjs.app:inputmethod
+ 3119  1095 u0_a54       org.minigamebot.testui      org.minigamebot.testui
+ 4669  2203 u0_a52       su                          su
+ 4812  1117 shell        sh                          sh -c ps -A -o PID,PPID,USER,NAME,ARGS | grep -E "PID|su($| )|org.botjs|org.minigamebot|app_process|root_automator|RootAutomator|com.stardust"
+ 4814  4812 shell        ps                          ps -A -o PID,PPID,USER,NAME,ARGS
+ 4815  4812 shell        grep                        grep -E PID|su($| )|org.botjs|org.minigamebot|app_process|root_automator|RootAutomator|com.stardust
+## pid 1881 detail
+Name:	su
+State:	S (sleeping)
+Pid:	1881
+PPid:	1863
+Uid:	10042	10042	10042	10042
+## pid 4669 detail
+Name:	su
+State:	S (sleeping)
+Pid:	4669
+PPid:	2203
+Uid:	10052	10052	10052	10052
+## focus
+  mCurrentFocus=Window{d87ede0 u0 app.lawnchair/app.lawnchair.LawnchairLauncher}
+  mFocusedApp=ActivityRecord{dcb2d3 u0 app.lawnchair/.LawnchairLauncher t2}
+    mShowingDream=false mDreamingLockscreen=false
+## testui activity presence

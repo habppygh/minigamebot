@@ -1,0 +1,6 @@
+u0_a42        1881  1863 8657120   1256 0                   0 S su
+u0_a52        2156  1095 13791192 100164 0                  0 S org.botjs.app
+u0_a52        2203  1095 14042296 263768 0                  0 S org.botjs.app:script
+u0_a52        2603  1095 13715580 106388 0                  0 S org.botjs.app:remote
+u0_a52        2609  1095 13772676 107640 0                  0 S org.botjs.app:inputmethod
+u0_a54        3119  1095 12568524 69612 0                   0 S org.minigamebot.testui

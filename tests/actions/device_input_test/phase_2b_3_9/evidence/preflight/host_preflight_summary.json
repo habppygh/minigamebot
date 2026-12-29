@@ -1,0 +1,207 @@
+{
+  "phase": "2B.3.9",
+  "test": "root_automator2_minimal_validation_host_readonly_preflight",
+  "baselineCommit": "267dbf775967beda97c361c49e497deb64d4b6ed",
+  "startedAt": "2026-12-29T21:05:13.6103279+08:00",
+  "finishedAt": "2026-12-29T21:05:25.8919191+08:00",
+  "overallStatus": "BLOCKED",
+  "stopReason": "INITIAL_FOREGROUND_GATE_FAILED_NO_INPUT",
+  "git": {
+    "head": "267dbf775967beda97c361c49e497deb64d4b6ed",
+    "baselineMatch": true,
+    "statusShort": [
+      "?? tests/actions/device_input_test/phase_2b_3_9/"
+    ],
+    "productionDiffVsBaseline": []
+  },
+  "checks": {
+    "gitBaselineHeadMatch": true,
+    "productionPathsUnchangedVsBaseline": true,
+    "adbUniqueConnected": true,
+    "android12Sdk32": true,
+    "botjsVersion10004": true,
+    "botjsApkShaMatch": true,
+    "testUiInstalled": true,
+    "safetyTestActivityForeground": false,
+    "screen720x1280Portrait320Rotation0": true,
+    "accessibilityEnabledAndBotjsBound": true,
+    "noResidualRootAutomatorAppProcess": true,
+    "mcpEnginesBeforeZero": true,
+    "mcpScreenStateOk": true,
+    "hostPreflightAllGatesPassed": false,
+    "probeInvokedExactlyOnce": true,
+    "probeNaturalExit": true,
+    "probeResultPulled": true,
+    "postStateUnchanged": false
+  },
+  "failures": [
+    "org.minigamebot.testui/.SafetyTestActivity is not the foreground/resumed Activity (per task must BLOCKED, no Activity reset/launch)"
+  ],
+  "preflight": {
+    "deviceOs": {
+      "androidRelease": "12",
+      "sdk": "32",
+      "model": "SM-A5260",
+      "abi": "x86_64"
+    },
+    "botjs": {
+      "packageName": "org.botjs.app",
+      "apkPath": "/data/app/~~grhHZGlcIL6DKAgN6cFMaQ==/org.botjs.app-oxMWFIesF4pTIpTcNk0PJA==/base.apk",
+      "versionName": "1.0.4",
+      "versionCode": "10004",
+      "expectedApkSha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175",
+      "actualApkSha256": "07e947d7ae2a22226842e316e29d9962afd031a725ee211bd527ded74e974175"
+    },
+    "foreground": {
+      "isSafetyTestActivityForeground": false,
+      "focus": [
+        "  mCurrentFocus=Window{d87ede0 u0 app.lawnchair/app.lawnchair.LawnchairLauncher}",
+        "  mFocusedApp=ActivityRecord{dcb2d3 u0 app.lawnchair/.LawnchairLauncher t2}",
+        "    mShowingDream=false mDreamingLockscreen=false"
+      ],
+      "resumed": [
+        "      topResumedActivity=ActivityRecord{dcb2d3 u0 app.lawnchair/.LawnchairLauncher t2}",
+        "  ResumedActivity: ActivityRecord{dcb2d3 u0 app.lawnchair/.LawnchairLauncher t2}"
+      ]
+    },
+    "screen": {
+      "screenOk720x1280_320_rotation0": true,
+      "wmSize": "Physical size: 720x1280",
+      "wmDensity": "Physical density: 320",
+      "orientation": [
+        "  overrideConfig={1.0 460mcc65535mnc [zh_CN_#Hans] ldltr sw360dp w360dp h616dp 320dpi nrml long port finger -keyb/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.21 fontWeightAdjustment=0}",
+        "    mRotation=0 mDeferredRotationPauseCount=0",
+        "      mCurrentRotation=ROTATION_0"
+      ],
+      "powerLines": [
+        "  mWakefulness=Awake"
+      ]
+    },
+    "processes": {
+      "relevantLines": [
+        "u0_a42        1881  1863 8657120   1256 0                   0 S su",
+        "u0_a52        2156  1095 13791192 100164 0                  0 S org.botjs.app",
+        "u0_a52        2203  1095 14042296 263768 0                  0 S org.botjs.app:script",
+        "u0_a52        2603  1095 13715580 106388 0                  0 S org.botjs.app:remote",
+        "u0_a52        2609  1095 13772676 107640 0                  0 S org.botjs.app:inputmethod",
+        "u0_a54        3119  1095 12568524 69612 0                   0 S org.minigamebot.testui"
+      ],
+      "hasRootAutomatorOrAppProcess": false,
+      "hasBotjsProcess": true
+    },
+    "mcpEnginesBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "passedAllHostGates": false
+  },
+  "probeRun": {
+    "script": {
+      "localPath": "D:\\MiniGameBot\\tests\\actions\\device_input_test\\phase_2b_3_9\\device_readonly_probe.node.js",
+      "devicePath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_9/device_readonly_probe.node.js",
+      "localSha256": "cba95a612625abe224f827de982ab002d1a62b2d436f2e9f1b1f0cf4b3723354",
+      "deviceSha256": "cba95a612625abe224f827de982ab002d1a62b2d436f2e9f1b1f0cf4b3723354",
+      "pushedAndHashMatched": true
+    },
+    "mcpEnginesBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "invoked": true,
+    "invocationCount": 1,
+    "hostDurationMs": 6489,
+    "mcpError": null,
+    "mcpRun": {
+      "executionId": 7,
+      "scriptExecutionId": 7,
+      "name": "device_readonly_probe.node.js",
+      "engine": "node",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 30000,
+      "durationMs": 6423,
+      "resultReported": false,
+      "console": [
+        {
+          "id": 34,
+          "time": 1798549532551,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_9/device_readonly_probe.node.js]",
+          "thread": "Script-7 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_9/device_readonly_probe.node.js]",
+          "threadName": "Script-7 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_9/device_readonly_probe.node.js]",
+          "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_9/device_readonly_probe.node.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_9/device_readonly_probe.node.js",
+          "scriptExecutionId": 7
+        }
+      ],
+      "consoleCount": 1,
+      "consoleTruncated": false
+    },
+    "mcpStatus": "finished",
+    "mcpEnginesAfter": {
+      "count": 0,
+      "executions": []
+    },
+    "naturalExit": true,
+    "resultPulled": true,
+    "resultSha256": "619334db4b06821e345e9730a1c9cc306fda2ca106fb3c2a4438961880beb91e",
+    "resultBytes": 41489,
+    "deviceExecutionStatus": "READONLY_PREFLIGHT_BLOCKED",
+    "deviceSafety": {
+      "readOnlyProbe": true,
+      "createRootAutomator2CallCount": 0,
+      "rootAutomatorSessionCreated": false,
+      "pressCallCount": 0,
+      "tapCallCount": 0,
+      "touchDownCallCount": 0,
+      "touchMoveCallCount": 0,
+      "touchUpCallCount": 0,
+      "exitCallCount": 0,
+      "accessibilityClickCallCount": 0,
+      "actionsClickCallCount": 0,
+      "shellInputCommandCount": 0,
+      "screenshotTaken": false,
+      "appSwitchedByScript": false,
+      "settingsModified": false
+    }
+  },
+  "post": {
+    "foregroundIsSafetyTestActivity": false,
+    "foregroundUnchanged": true,
+    "screenIs720x1280_320_rotation0": true,
+    "accessibilitySettingsUnchanged": true,
+    "processListRelevantUnchanged": false,
+    "processes": [
+      "u0_a42        1881  1863 8657120   1256 0                   0 S su",
+      "u0_a52        2156  1095 13791192 98424 0                   0 S org.botjs.app",
+      "u0_a52        2203  1095 14068020 324988 0                  0 S org.botjs.app:script",
+      "u0_a52        2603  1095 13715580 104948 0                  0 S org.botjs.app:remote",
+      "u0_a52        2609  1095 13772676 106232 0                  0 S org.botjs.app:inputmethod",
+      "u0_a52        4669  2203 8657120   1576 0                   0 S su",
+      "u0_a54        3119  1095 12568524 67964 0                   0 S org.minigamebot.testui"
+    ],
+    "focus": [
+      "  mCurrentFocus=Window{d87ede0 u0 app.lawnchair/app.lawnchair.LawnchairLauncher}",
+      "  mFocusedApp=ActivityRecord{dcb2d3 u0 app.lawnchair/.LawnchairLauncher t2}",
+      "    mShowingDream=false mDreamingLockscreen=false"
+    ]
+  },
+  "safety": {
+    "hostReadOnlyAdbQueriesOnly": true,
+    "adbInputCommandsUsed": false,
+    "adbPushOnlyProbeScriptAndMkdir": true,
+    "mcpRunFileInvokedOnceForReadOnlyProbe": true,
+    "rootAutomatorSessionCreated": false,
+    "pressInvoked": false,
+    "accessibilityInputInvoked": false,
+    "actionsInputInvoked": false,
+    "shellInputCommandInvoked": false,
+    "screenshotOrMediaProjectionUsed": false,
+    "appLaunchedSwitchedOrRecreated": false,
+    "settingsModifiedOrApkChanged": false,
+    "engineStopKillOrForceStopUsed": false,
+    "productionCodeModifiedByHost": false
+  }
+}
