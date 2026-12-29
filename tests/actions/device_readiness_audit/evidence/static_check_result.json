@@ -1,0 +1,364 @@
+{
+  "phase": "2B.3.3",
+  "kind": "static-audit-read-only-no-device",
+  "generatedAt": "2026-12-29T01:30:46.388Z",
+  "runtime": {
+    "node": "v16.14.0",
+    "v8": "9.4.146.24-node.20",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "baseline": {
+    "branch": "main",
+    "head": "87b5af19e03b166f0f6dc70585373e267e3fcfb2",
+    "parent": "481dd8ffced30bac3384e1d3dc7f6053e705bcb6",
+    "expectedHead": "87b5af19e03b166f0f6dc70585373e267e3fcfb2",
+    "expectedParent": "481dd8ffced30bac3384e1d3dc7f6053e705bcb6"
+  },
+  "git": {
+    "trackedDiff": [],
+    "stagedDiff": [],
+    "untracked": [
+      "reports/phase-2b-3-3-device-readiness-audit.md",
+      "tests/actions/device_readiness_audit/README.md",
+      "tests/actions/device_readiness_audit/api_mapping.md",
+      "tests/actions/device_readiness_audit/device_test_plan.md",
+      "tests/actions/device_readiness_audit/evidence/local_unit_regression.result.json",
+      "tests/actions/device_readiness_audit/evidence/static_audit_check.node.js",
+      "tests/actions/device_readiness_audit/evidence/static_check_result.json",
+      "tests/actions/device_readiness_audit/preflight_checklist.md",
+      "tests/actions/device_readiness_audit/risk_register.md"
+    ],
+    "unexpectedUntracked": [],
+    "trackedModifiedOutsideAudit": []
+  },
+  "sourceHashes": {
+    "platform/actions.js": "7b0589ec53f531c652a9ef085c05eeca730613821f58e6046bc977c91afb800d",
+    "main.node.js": "301edab4d667c059a5a30e5aadacd9ab05b5c19ee5fb2fc78a4878529003e9b4",
+    "tests/actions/unit.node.js": "d0e51cb8186e3e770015edcfad9b21c338c41da955abb28b131254843e043caf",
+    "tests/actions/out/phase2b3_2_unit.result.json": "672f0bc159eb9a2ddb1a2b04b1cc7d3a85cd25e8b29ec429b7dc9276e8f70e60"
+  },
+  "checks": [
+    {
+      "id": "git_branch_main",
+      "description": "当前分支为 main",
+      "pass": true,
+      "detail": {
+        "actual": "main"
+      }
+    },
+    {
+      "id": "git_head_baseline",
+      "description": "HEAD 等于任务书指定基线 commit",
+      "pass": true,
+      "detail": {
+        "expected": "87b5af19e03b166f0f6dc70585373e267e3fcfb2",
+        "actual": "87b5af19e03b166f0f6dc70585373e267e3fcfb2"
+      }
+    },
+    {
+      "id": "git_parent_baseline",
+      "description": "HEAD^ 等于任务书指定父提交",
+      "pass": true,
+      "detail": {
+        "expected": "481dd8ffced30bac3384e1d3dc7f6053e705bcb6",
+        "actual": "481dd8ffced30bac3384e1d3dc7f6053e705bcb6"
+      }
+    },
+    {
+      "id": "git_no_tracked_changes",
+      "description": "tracked/staged 文件无任何修改（审计期间只能新增未跟踪审计文件）",
+      "pass": true,
+      "detail": {
+        "trackedDiff": [],
+        "stagedDiff": [],
+        "trackedModifiedOutsideAudit": []
+      }
+    },
+    {
+      "id": "git_untracked_only_allowed_audit_files",
+      "description": "未跟踪文件仅位于允许的审计交付路径内",
+      "pass": true,
+      "detail": {
+        "untracked": [
+          "reports/phase-2b-3-3-device-readiness-audit.md",
+          "tests/actions/device_readiness_audit/README.md",
+          "tests/actions/device_readiness_audit/api_mapping.md",
+          "tests/actions/device_readiness_audit/device_test_plan.md",
+          "tests/actions/device_readiness_audit/evidence/local_unit_regression.result.json",
+          "tests/actions/device_readiness_audit/evidence/static_audit_check.node.js",
+          "tests/actions/device_readiness_audit/evidence/static_check_result.json",
+          "tests/actions/device_readiness_audit/preflight_checklist.md",
+          "tests/actions/device_readiness_audit/risk_register.md"
+        ],
+        "unexpectedUntracked": [],
+        "allowedPrefixes": [
+          "tests/actions/device_readiness_audit/",
+          "reports/phase-2b-3-3-device-readiness-audit.md"
+        ]
+      }
+    },
+    {
+      "id": "main_does_not_require_actions",
+      "description": "main.node.js 未接入 platform/actions 或 createActions",
+      "pass": true,
+      "detail": {
+        "evidence": "no occurrence of \"actions\" in main.node.js"
+      }
+    },
+    {
+      "id": "actions_top_level_no_real_module_require",
+      "description": "platform/actions.js 顶层（createAccessibilityBackend 之前）不 require accessibility 或 ./device",
+      "pass": true,
+      "detail": {
+        "createAccessibilityBackendLine": 376,
+        "createActionsLine": 478,
+        "accessibilityRequireLine": 372,
+        "deviceRequireLine": 484
+      }
+    },
+    {
+      "id": "accessibility_require_lazy_in_backend_load_module",
+      "description": "require(\"accessibility\") 仅出现在 createAccessibilityBackend 的默认 loadModule 函数中",
+      "pass": true,
+      "detail": {
+        "occurrencesInCode": 1,
+        "line": 372
+      }
+    },
+    {
+      "id": "device_require_lazy_in_get_screen_info",
+      "description": "require(\"./device\") 仅出现在 createActions 内部的默认 getScreenInfo 函数中",
+      "pass": true,
+      "detail": {
+        "occurrencesInCode": 1,
+        "line": 484
+      }
+    },
+    {
+      "id": "actions_construct_does_not_dispatch_or_load",
+      "description": "createActions 构造阶段不调用 backend.dispatch 且使用延迟加载的默认 backend",
+      "pass": true,
+      "detail": {
+        "backendConstructionLine": 485,
+        "backendDispatchLine": 862,
+        "executeLine": 846
+      }
+    },
+    {
+      "id": "actions_no_forbidden_device_or_shell_apis",
+      "description": "platform/actions.js 不含 enableService、shell/child_process、root_automator 等越权调用",
+      "pass": true,
+      "detail": {
+        "forbiddenPatternsChecked": [
+          "enableService(",
+          "child_process",
+          "execSync",
+          "spawnSync",
+          "root_automator",
+          "shell("
+        ]
+      }
+    },
+    {
+      "id": "execute_reads_screen_every_action",
+      "description": "每次 execute 都重新调用 readScreenSnapshot(getScreenInfo) 并立即 validateBounds",
+      "pass": true,
+      "detail": {
+        "readScreenSnapshotCallOccurrences": 1,
+        "executeLine": 846,
+        "readLine": 849,
+        "validateLine": 850
+      }
+    },
+    {
+      "id": "queue_single_inflight_fifo_pump",
+      "description": "pump 仅在 inFlight 为空时取下一条，设置 inFlight 后 return，不同时启动第二条",
+      "pass": true,
+      "detail": {
+        "pumpLine": 885,
+        "inFlightGuardLine": 886,
+        "executeReturnLine": 902
+      }
+    },
+    {
+      "id": "submit_queue_limit_and_timer",
+      "description": "submit 在 queue.length >= maxQueueSize 时返回 ACTIONS_QUEUE_FULL，并为每个 entry 设置 timeout",
+      "pass": true,
+      "detail": {
+        "queueFullLine": 921,
+        "timerLine": 953
+      }
+    },
+    {
+      "id": "in_flight_timeout_never_unlocks_queue",
+      "description": "in_flight 超时分支只标记 callerTimedOut/timedOutAt、拒绝调用方，不清空 inFlight 不调用 pump",
+      "pass": true,
+      "detail": {
+        "onTimeoutLine": 577,
+        "inFlightBranchLine": 617,
+        "timedOutAtLine": 622,
+        "commentStrippedChecks": [
+          "no inFlight = null",
+          "no pump("
+        ]
+      }
+    },
+    {
+      "id": "queued_timeout_removes_without_dispatch",
+      "description": "queued 超时分支从队列 splice，只拒绝调用方并 pump，不下发 backend",
+      "pass": true,
+      "detail": {
+        "spliceLine": 582,
+        "rejectLine": 593
+      }
+    },
+    {
+      "id": "finish_only_release_after_underlying_settle",
+      "description": "finish 仅在底层 Promise settle 回调中清空 inFlight 并 pump，且记录迟到 settle 和晚到结果",
+      "pass": true,
+      "detail": {
+        "finishLine": 711,
+        "releaseLine": 719,
+        "pumpCallLine": "inside finish (grep line below)",
+        "lastLateSettleLine": 498
+      }
+    },
+    {
+      "id": "execute_handles_sync_throw_and_promise_reject",
+      "description": "execute 同时捕获 backend 同步 throw 与 Promise rejection，并统一进入 finish 观察路径",
+      "pass": true,
+      "detail": {
+        "dispatchLine": 862,
+        "promiseResolveLine": 874
+      }
+    },
+    {
+      "id": "status_top_level_underlying_settled",
+      "description": "getStatus() 顶层包含 underlyingSettled: inFlight ? false : null",
+      "pass": true,
+      "detail": {
+        "line": 565
+      }
+    },
+    {
+      "id": "status_lifecycle_fields_complete",
+      "description": "getStatus() 顶层/inFlight 包含 backendState、stuckThresholdMs、stuckDiagnosed、underlyingPending、underlyingSettled、cancelRequested、cancelConfirmed",
+      "pass": true,
+      "detail": {
+        "getStatusLine": 1018,
+        "lifecycleFieldLines": {
+          "backendState": 1024,
+          "underlyingSettledTop": 565,
+          "cancelRequestedTop": 566,
+          "cancelConfirmedTop": 567
+        }
+      }
+    },
+    {
+      "id": "timedOutAt_uses_recorded_time",
+      "description": "getStatus().inFlight.timedOutAt 使用超时回调记录的 timedOutAtMs 转换 ISO，而非读取状态时的当前时间",
+      "pass": true,
+      "detail": {
+        "recordLine": 622,
+        "convertLine": 1037
+      }
+    },
+    {
+      "id": "backend_stuck_diagnostic_only",
+      "description": "BACKEND_BUSY/BACKEND_STUCK 仅由 diagnoseBackendState 计算；BUSY/STUCK 条件明确且诊断函数不释放队列",
+      "pass": true,
+      "detail": {
+        "diagnoseLine": 1003,
+        "stuckFormula": "callerTimedOut && elapsedMs >= cfg.stuckThresholdMs",
+        "defaultStuckThresholdMs": 30000
+      }
+    },
+    {
+      "id": "bounds_half_open_interval",
+      "description": "validateBounds 使用半开区间 [0,width) × [0,height)，并覆盖 tap/longPress/press/swipe/gesture/gestures 全部坐标点",
+      "pass": true,
+      "detail": {
+        "validateBoundsLine": 309,
+        "conditionLine": 311
+      }
+    },
+    {
+      "id": "all_nine_backend_mappings_present",
+      "description": "默认 accessibility 后端完整映射 tap/longPress/press/swipe/gesture/gestures/globalAction 及其底层 API",
+      "pass": true,
+      "detail": {
+        "dispatchCases": [
+          "tap->click",
+          "longPress->longClick",
+          "press->press",
+          "swipe->swipe",
+          "gesture->performGesture",
+          "gestures->StrokeDescription+performGestures",
+          "globalAction->performGlobalAction"
+        ]
+      }
+    },
+    {
+      "id": "all_nine_public_methods_present",
+      "description": "公开九种方法 click/longClick/press/swipe/gesture/gestures/globalAction/back/home 均存在并映射到 submit/globalAction",
+      "pass": true,
+      "detail": {
+        "publicMethodsLine": 967
+      }
+    },
+    {
+      "id": "permission_error_classification_and_fallback",
+      "description": "明确无障碍服务/权限错误映射 ACTIONS_PERMISSION_DENIED，其余错误回退 ACTIONS_BACKEND_ERROR 并保留原始消息/cause",
+      "pass": true,
+      "detail": {
+        "permissionCodeLine": 44,
+        "mapBackendErrorLine": 689,
+        "patternArrayLine": 668
+      }
+    },
+    {
+      "id": "existing_unit_tests_fake_backend_only",
+      "description": "仓库既有 tests/actions/unit.node.js 为 fake backend/fake screen 单测，并覆盖延迟加载、超时锁定、权限分类和顶层字段",
+      "pass": true,
+      "detail": {
+        "unitTestPath": "tests/actions/unit.node.js",
+        "unitTestLineCount": 734
+      }
+    },
+    {
+      "id": "existing_result_json_metadata",
+      "description": "既有 Phase 2B.3.2.2 结果 JSON 为 Node v16.14.0、107/107 PASS、0 unhandledRejections（来自上一阶段既有证据，不是本阶段新运行结果）",
+      "pass": true,
+      "detail": {
+        "phase": "2B.3.2.2",
+        "phaseBase": "2B.3.2.1",
+        "passed": 107,
+        "failed": 0,
+        "total": 107,
+        "runtime": {
+          "node": "v16.14.0",
+          "v8": "9.4.146.24-node.20",
+          "platform": "win32",
+          "arch": "x64"
+        },
+        "unhandledRejections": []
+      }
+    },
+    {
+      "id": "deliverables_present",
+      "description": "任务书要求的审计文档、证据脚本与阶段报告均已创建",
+      "pass": true,
+      "detail": {
+        "requiredCount": 7,
+        "missing": []
+      }
+    }
+  ],
+  "summary": {
+    "passed": 29,
+    "failed": 0,
+    "total": 29,
+    "conclusion": "PASS"
+  }
+}
