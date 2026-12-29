@@ -1,0 +1,367 @@
+{
+  "test": "phase_2b_3_6_retry1_single_tap_action",
+  "phase": "Phase 2B.3.6 retry1 — Controlled Device Input Test A: Single Tap after emulator restart",
+  "baselineCommit": "fd2e940b8fb4004abc51ba1a3b581b78248124b4",
+  "generatedAt": "2026-12-29T06:17:11.703Z",
+  "called": true,
+  "callCount": 1,
+  "requested": {
+    "kind": "tap",
+    "x": 360,
+    "y": 240,
+    "timeoutMs": 5000
+  },
+  "callStartedAt": "2026-12-29T06:16:32.784Z",
+  "callReturnedAt": "2026-12-29T06:16:33.020Z",
+  "callDurationMs": 236,
+  "promiseResolved": true,
+  "promiseRejected": false,
+  "apiResult": {
+    "ok": true,
+    "actionId": 1,
+    "kind": "tap",
+    "result": true,
+    "startedAt": "2026-12-29T06:16:32.791Z",
+    "completedAt": "2026-12-29T06:16:33.007Z",
+    "queueWaitMs": 4.465397000021767,
+    "backendDurationMs": 215.03005399997346,
+    "totalDurationMs": 219.49545099999523,
+    "screen": {
+      "width": 720,
+      "height": 1280,
+      "orientation": "portrait"
+    },
+    "request": {
+      "kind": "tap",
+      "x": 360,
+      "y": 240
+    }
+  },
+  "error": null,
+  "actionsApiAChecks": {
+    "checks": [
+      {
+        "check": "promise_resolved",
+        "result": "PASS",
+        "actual": true
+      },
+      {
+        "check": "promise_not_rejected",
+        "result": "PASS",
+        "actual": false
+      },
+      {
+        "check": "api_ok_true",
+        "result": "PASS",
+        "actual": true
+      },
+      {
+        "check": "api_kind_tap",
+        "result": "PASS",
+        "actual": "tap"
+      },
+      {
+        "check": "api_result_true",
+        "result": "PASS",
+        "actual": true
+      },
+      {
+        "check": "api_actionId_1",
+        "result": "PASS",
+        "actual": 1
+      },
+      {
+        "check": "api_request_360_240",
+        "result": "PASS",
+        "actual": {
+          "kind": "tap",
+          "x": 360,
+          "y": 240
+        }
+      },
+      {
+        "check": "api_screen_720_1280_portrait",
+        "result": "PASS",
+        "actual": {
+          "width": 720,
+          "height": 1280,
+          "orientation": "portrait"
+        }
+      },
+      {
+        "check": "status_backendState_BACKEND_IDLE",
+        "result": "PASS",
+        "actual": "BACKEND_IDLE"
+      },
+      {
+        "check": "status_idle_true",
+        "result": "PASS",
+        "actual": true
+      },
+      {
+        "check": "status_inFlight_null",
+        "result": "PASS",
+        "actual": "present"
+      },
+      {
+        "check": "status_queueLength_0",
+        "result": "PASS",
+        "actual": 0
+      },
+      {
+        "check": "status_blockedByPending_false",
+        "result": "PASS",
+        "actual": false
+      },
+      {
+        "check": "status_underlyingSettled_null",
+        "result": "PASS",
+        "actual": null
+      },
+      {
+        "check": "status_counters_enqueued_1",
+        "result": "PASS",
+        "actual": 1
+      },
+      {
+        "check": "status_counters_started_1",
+        "result": "PASS",
+        "actual": 1
+      },
+      {
+        "check": "status_counters_succeeded_1",
+        "result": "PASS",
+        "actual": 1
+      },
+      {
+        "check": "status_counters_failed_0",
+        "result": "PASS",
+        "actual": 0
+      },
+      {
+        "check": "status_counters_timedOutQueued_0",
+        "result": "PASS",
+        "actual": 0
+      },
+      {
+        "check": "status_counters_timedOutInFlight_0",
+        "result": "PASS",
+        "actual": 0
+      },
+      {
+        "check": "status_counters_lateSettled_0",
+        "result": "PASS",
+        "actual": 0
+      },
+      {
+        "check": "status_lastAction_outcome_resolved_true",
+        "result": "PASS",
+        "actual": "resolved_true"
+      },
+      {
+        "check": "status_lastAction_code_null",
+        "result": "PASS",
+        "actual": null
+      },
+      {
+        "check": "status_lastAction_error_null",
+        "result": "PASS",
+        "actual": null
+      }
+    ],
+    "failures": [],
+    "passed": true
+  },
+  "actionsApiAPassed": true,
+  "uiObservationPassed": false,
+  "overallStatus": "FAIL",
+  "stopConditions": [],
+  "errors": [],
+  "actionCall": {
+    "called": true,
+    "callCount": 1,
+    "requested": {
+      "kind": "tap",
+      "x": 360,
+      "y": 240,
+      "timeoutMs": 5000
+    },
+    "callStartedAt": "2026-12-29T06:16:32.784Z",
+    "callReturnedAt": "2026-12-29T06:16:33.020Z",
+    "callDurationMs": 236,
+    "promiseResolved": true,
+    "promiseRejected": false,
+    "apiResult": {
+      "ok": true,
+      "actionId": 1,
+      "kind": "tap",
+      "result": true,
+      "startedAt": "2026-12-29T06:16:32.791Z",
+      "completedAt": "2026-12-29T06:16:33.007Z",
+      "queueWaitMs": 4.465397000021767,
+      "backendDurationMs": 215.03005399997346,
+      "totalDurationMs": 219.49545099999523,
+      "screen": {
+        "width": 720,
+        "height": 1280,
+        "orientation": "portrait"
+      },
+      "request": {
+        "kind": "tap",
+        "x": 360,
+        "y": 240
+      }
+    },
+    "error": null,
+    "aChecks": {
+      "checks": [
+        {
+          "check": "promise_resolved",
+          "result": "PASS",
+          "actual": true
+        },
+        {
+          "check": "promise_not_rejected",
+          "result": "PASS",
+          "actual": false
+        },
+        {
+          "check": "api_ok_true",
+          "result": "PASS",
+          "actual": true
+        },
+        {
+          "check": "api_kind_tap",
+          "result": "PASS",
+          "actual": "tap"
+        },
+        {
+          "check": "api_result_true",
+          "result": "PASS",
+          "actual": true
+        },
+        {
+          "check": "api_actionId_1",
+          "result": "PASS",
+          "actual": 1
+        },
+        {
+          "check": "api_request_360_240",
+          "result": "PASS",
+          "actual": {
+            "kind": "tap",
+            "x": 360,
+            "y": 240
+          }
+        },
+        {
+          "check": "api_screen_720_1280_portrait",
+          "result": "PASS",
+          "actual": {
+            "width": 720,
+            "height": 1280,
+            "orientation": "portrait"
+          }
+        },
+        {
+          "check": "status_backendState_BACKEND_IDLE",
+          "result": "PASS",
+          "actual": "BACKEND_IDLE"
+        },
+        {
+          "check": "status_idle_true",
+          "result": "PASS",
+          "actual": true
+        },
+        {
+          "check": "status_inFlight_null",
+          "result": "PASS",
+          "actual": "present"
+        },
+        {
+          "check": "status_queueLength_0",
+          "result": "PASS",
+          "actual": 0
+        },
+        {
+          "check": "status_blockedByPending_false",
+          "result": "PASS",
+          "actual": false
+        },
+        {
+          "check": "status_underlyingSettled_null",
+          "result": "PASS",
+          "actual": null
+        },
+        {
+          "check": "status_counters_enqueued_1",
+          "result": "PASS",
+          "actual": 1
+        },
+        {
+          "check": "status_counters_started_1",
+          "result": "PASS",
+          "actual": 1
+        },
+        {
+          "check": "status_counters_succeeded_1",
+          "result": "PASS",
+          "actual": 1
+        },
+        {
+          "check": "status_counters_failed_0",
+          "result": "PASS",
+          "actual": 0
+        },
+        {
+          "check": "status_counters_timedOutQueued_0",
+          "result": "PASS",
+          "actual": 0
+        },
+        {
+          "check": "status_counters_timedOutInFlight_0",
+          "result": "PASS",
+          "actual": 0
+        },
+        {
+          "check": "status_counters_lateSettled_0",
+          "result": "PASS",
+          "actual": 0
+        },
+        {
+          "check": "status_lastAction_outcome_resolved_true",
+          "result": "PASS",
+          "actual": "resolved_true"
+        },
+        {
+          "check": "status_lastAction_code_null",
+          "result": "PASS",
+          "actual": null
+        },
+        {
+          "check": "status_lastAction_error_null",
+          "result": "PASS",
+          "actual": null
+        }
+      ],
+      "failures": [],
+      "passed": true
+    },
+    "aPassed": true
+  },
+  "observationSummary": {
+    "snapshotCount": 12,
+    "okAll": true,
+    "noClickOver1All": true,
+    "otherZeroAll": true,
+    "bEverPassed": false,
+    "bFailedAfterPass": false,
+    "bFinalSnapshotPassed": false,
+    "firstSuccessOffsetMs": null,
+    "stopReason": null,
+    "finalUiTreeOk": true,
+    "finalUiTreeBPass": false,
+    "finalUiTreeOtherZero": true,
+    "finalUiTreeNoClickOver1": true
+  }
+}

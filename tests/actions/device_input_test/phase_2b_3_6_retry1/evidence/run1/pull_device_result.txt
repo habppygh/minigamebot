@@ -1,0 +1,1 @@
+/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_6_retry1/device_single_tap_raw.result.json: 1 file pulled, 0 skipped. 4.0 MB/s (305825 bytes in 0.074s)

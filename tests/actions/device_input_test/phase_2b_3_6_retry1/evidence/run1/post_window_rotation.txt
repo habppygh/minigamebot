@@ -1,0 +1,3 @@
+  overrideConfig={1.0 460mcc65535mnc [zh_CN_#Hans] ldltr sw360dp w360dp h616dp 320dpi nrml long port finger -keyb/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.21 fontWeightAdjustment=0}
+    mRotation=0 mDeferredRotationPauseCount=0
+      mCurrentRotation=ROTATION_0

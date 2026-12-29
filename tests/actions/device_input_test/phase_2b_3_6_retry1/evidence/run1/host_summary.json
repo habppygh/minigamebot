@@ -1,0 +1,212 @@
+{
+  "phase": "2B.3.6-retry1",
+  "test": "controlled_single_tap_host",
+  "baselineCommit": "fd2e940b8fb4004abc51ba1a3b581b78248124b4",
+  "startedAt": "2026-12-29T14:16:08.5793050+08:00",
+  "finishedAt": "2026-12-29T14:16:23.5383772+08:00",
+  "adbSerial": "127.0.0.1:7555",
+  "overallStatus": "FAIL",
+  "stopReason": null,
+  "invokedDeviceScript": true,
+  "deviceScriptRunCount": 1,
+  "preflight": {
+    "checks": {
+      "deviceResultAbsentBeforeRun": true,
+      "adbUniqueConnected": true,
+      "testAppInstalled": true,
+      "foregroundIsTestActivity": true,
+      "screenIs720x1280_320_rotation0": true,
+      "accessibilitySystemAndBoundServiceOk": true,
+      "mcpEnginesBeforeZero": true,
+      "mcpScreenStateOk": true,
+      "platformModulesMatchBaseline": true,
+      "mcpEnginesBeforeRunZero": true,
+      "preRunForegroundStillOk": true,
+      "preRunScreenStillOk": true
+    },
+    "failures": [],
+    "devicesRaw": [
+      "List of devices attached",
+      "127.0.0.1:7555         device product:a52xq model:SM_A5260 device:a52xq transport_id:2",
+      ""
+    ],
+    "foreground": {
+      "foregroundIsTestActivity": true,
+      "focus": [
+        "  mCurrentFocus=Window{daaf030 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+        "  mFocusedApp=ActivityRecord{e5211cd u0 org.minigamebot.testui/.SafetyTestActivity t374}",
+        "    mShowingDream=false mDreamingLockscreen=false"
+      ],
+      "resumed": [
+        "    topResumedActivity=ActivityRecord{e5211cd u0 org.minigamebot.testui/.SafetyTestActivity t374}",
+        "  ResumedActivity: ActivityRecord{e5211cd u0 org.minigamebot.testui/.SafetyTestActivity t374}"
+      ]
+    },
+    "screen": {
+      "screenIs720x1280_320_rotation0": true,
+      "wmSize": "Physical size: 720x1280",
+      "wmDensity": "Physical density: 320",
+      "orientation": [
+        "  overrideConfig={1.0 460mcc65535mnc [zh_CN_#Hans] ldltr sw360dp w360dp h616dp 320dpi nrml long port finger -keyb/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.21 fontWeightAdjustment=0}",
+        "    mRotation=0 mDeferredRotationPauseCount=0",
+        "      mCurrentRotation=ROTATION_0"
+      ]
+    },
+    "accessibility": {
+      "settingsAndBoundServiceOk": true,
+      "settings": [
+        "accessibility_enabled=1",
+        "enabled_accessibility_services=org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+      ],
+      "dumpsysRelevant": [
+        "     Bound services:{Service[label=AutoJs6, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=169, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false], ",
+        "                     Service[label=Bot.js, feedbackType[FEEDBACK_SPOKEN, FEEDBACK_HAPTIC, FEEDBACK_AUDIBLE, FEEDBACK_VISUAL, FEEDBACK_GENERIC, FEEDBACK_BRAILLE], capabilities=41, eventTypes=TYPES_ALL_MASK, notificationTimeout=0, requestA11yBtn=false]}",
+        "     Enabled services:{{org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService}, {org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher}}"
+      ]
+    },
+    "mcpEnginesBefore": {
+      "count": 0,
+      "executions": []
+    },
+    "mcpScreenState": {
+      "screenOn": true,
+      "width": 720,
+      "height": 1280,
+      "orientation": "portrait",
+      "rotation": 0,
+      "rotationDegrees": 0,
+      "density": 2,
+      "densityDpi": 320
+    },
+    "actionsModule": {
+      "localPath": "D:\\MiniGameBot\\platform\\actions.js",
+      "devicePath": "/storage/emulated/0/botjs/mcp/MiniGameBot/platform/actions.js",
+      "expectedSha256": "7b0589ec53f531c652a9ef085c05eeca730613821f58e6046bc977c91afb800d",
+      "localSha256": "7b0589ec53f531c652a9ef085c05eeca730613821f58e6046bc977c91afb800d",
+      "deviceShaBefore": "7b0589ec53f531c652a9ef085c05eeca730613821f58e6046bc977c91afb800d",
+      "deviceShaAfter": "7b0589ec53f531c652a9ef085c05eeca730613821f58e6046bc977c91afb800d",
+      "deployedFromLocalBaselineOnly": false
+    },
+    "deviceModule": {
+      "localPath": "D:\\MiniGameBot\\platform\\device.js",
+      "devicePath": "/storage/emulated/0/botjs/mcp/MiniGameBot/platform/device.js",
+      "expectedSha256": "1c2e5e7889147c19e73cb1bc8ffa62030365e6f2f994ee67781e962084bfc920",
+      "localSha256": "1c2e5e7889147c19e73cb1bc8ffa62030365e6f2f994ee67781e962084bfc920",
+      "deviceShaBefore": "1c2e5e7889147c19e73cb1bc8ffa62030365e6f2f994ee67781e962084bfc920",
+      "deviceShaAfter": "1c2e5e7889147c19e73cb1bc8ffa62030365e6f2f994ee67781e962084bfc920"
+    },
+    "passed": true
+  },
+  "deviceScript": {
+    "localPath": "D:\\MiniGameBot\\tests\\actions\\device_input_test\\phase_2b_3_6_retry1\\device_single_tap.node.js",
+    "devicePath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_6_retry1/device_single_tap.node.js",
+    "deviceResultPath": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_6_retry1/device_single_tap_raw.result.json",
+    "localSha256": "d129fa612880240a296c64dcd8c7b0bb876445f665551a33408e5d7025779373",
+    "deviceSha256": "d129fa612880240a296c64dcd8c7b0bb876445f665551a33408e5d7025779373",
+    "pushed": true
+  },
+  "execution": {
+    "mcpEnginesBeforeRun": {
+      "count": 0,
+      "executions": []
+    },
+    "mcpRun": {
+      "executionId": 0,
+      "scriptExecutionId": 0,
+      "name": "device_single_tap.node.js",
+      "engine": "node",
+      "workingDirectory": "/storage/emulated/0/botjs/mcp",
+      "status": "finished",
+      "waited": true,
+      "waitMs": 25000,
+      "durationMs": 10240,
+      "resultReported": false,
+      "console": [
+        {
+          "id": 1,
+          "time": 1798524986068,
+          "level": "trace",
+          "levelName": "TRACE",
+          "text": "开始运行[/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_6_retry1/device_single_tap.node.js]",
+          "thread": "Script-0 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_6_retry1/device_single_tap.node.js]",
+          "threadName": "Script-0 Main [/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_6_retry1/device_single_tap.node.js]",
+          "source": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_6_retry1/device_single_tap.node.js",
+          "sourceName": "/storage/emulated/0/botjs/mcp/MiniGameBot/tests/actions/device_input_test/phase_2b_3_6_retry1/device_single_tap.node.js",
+          "scriptExecutionId": 0
+        }
+      ],
+      "consoleCount": 1,
+      "consoleTruncated": false
+    },
+    "mcpRunError": null,
+    "mcpStatus": "finished",
+    "enginesAfterRun": {
+      "count": 0,
+      "executions": []
+    },
+    "naturalExit": true,
+    "hang": false,
+    "hostDurationMs": 10325,
+    "resultPulled": true,
+    "resultFile": "D:\\MiniGameBot\\tests\\actions\\device_input_test\\phase_2b_3_6_retry1\\evidence\\run1\\device_single_tap_raw.result.json",
+    "resultSha256": "31ec648368b678dde4d0e8ef0f1dee5bcbc59b31d34c7e6cacefb400a57576d1",
+    "resultBytes": 305825,
+    "deviceResultStatus": "FAIL"
+  },
+  "post": {
+    "foregroundIsTestActivity": true,
+    "screenIs720x1280_320_rotation0": true,
+    "accessibilitySettingsUnchanged": true,
+    "orientationUnchanged": true,
+    "focus": [
+      "  mCurrentFocus=Window{daaf030 u0 org.minigamebot.testui/org.minigamebot.testui.SafetyTestActivity}",
+      "  mFocusedApp=ActivityRecord{e5211cd u0 org.minigamebot.testui/.SafetyTestActivity t374}",
+      "    mShowingDream=false mDreamingLockscreen=false"
+    ],
+    "resumed": [
+      "    topResumedActivity=ActivityRecord{e5211cd u0 org.minigamebot.testui/.SafetyTestActivity t374}",
+      "  ResumedActivity: ActivityRecord{e5211cd u0 org.minigamebot.testui/.SafetyTestActivity t374}"
+    ],
+    "accessibilitySettings": [
+      "accessibility_enabled=1",
+      "enabled_accessibility_services=org.botjs.app/com.google.android.accessibility.selecttospeak.SelectToSpeakService:org.autojs.autojs6/org.autojs.autojs.core.accessibility.AccessibilityServiceUsher"
+    ],
+    "wmSize": "Physical size: 720x1280",
+    "wmDensity": "Physical density: 320",
+    "orientation": [
+      "  overrideConfig={1.0 460mcc65535mnc [zh_CN_#Hans] ldltr sw360dp w360dp h616dp 320dpi nrml long port finger -keyb/v/v dpad/v winConfig={ mBounds=Rect(0, 0 - 720, 1280) mAppBounds=Rect(0, 0 - 720, 1280) mMaxBounds=Rect(0, 0 - 720, 1280) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.21 fontWeightAdjustment=0}",
+      "    mRotation=0 mDeferredRotationPauseCount=0",
+      "      mCurrentRotation=ROTATION_0"
+    ]
+  },
+  "safety": {
+    "adbReadOnlyQueriesOnly": true,
+    "adbInputCommandsUsed": false,
+    "mcpInputCommandsUsed": false,
+    "screenCaptureCalled": false,
+    "screenStateOnlyCalled": true,
+    "mcpEnginesStopCalled": false,
+    "deviceScriptKilled": false,
+    "deviceScriptRetried": false,
+    "settingWritesUsed": false,
+    "appLaunchedOrSwitchedByHost": false,
+    "apkModified": false,
+    "productionCodeModifiedByHost": false,
+    "baselinePlatformModuleDeployedToDeviceOnly": true,
+    "tokenPersistedInEvidence": false
+  },
+  "checks": {
+    "hostPreflightPassed": true,
+    "deviceScriptPushedAndHashMatched": true,
+    "engineCountBeforeRunZero": true,
+    "invokedExactlyOnce": true,
+    "mcpStatusFinished": true,
+    "naturalExit": true,
+    "resultPulled": true,
+    "deviceResultStatus": "FAIL",
+    "postForegroundOk": true,
+    "postScreenOk": true,
+    "postAccessibilitySettingsUnchanged": true,
+    "postOrientationUnchanged": true
+  }
+}

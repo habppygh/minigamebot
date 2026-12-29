@@ -1,0 +1,10 @@
+{
+  "screenOn": true,
+  "width": 720,
+  "height": 1280,
+  "orientation": "portrait",
+  "rotation": 0,
+  "rotationDegrees": 0,
+  "density": 2,
+  "densityDpi": 320
+}
